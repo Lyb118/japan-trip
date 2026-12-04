@@ -442,6 +442,15 @@ footer{margin-top:22px;text-align:center;font-size:11.5px;color:var(--sub)}
 .acc-body{display:none;padding:0 16px 16px;border-top:1px solid var(--line)}
 .acc-sec.open .acc-body{display:block;padding-top:12px}
 
+
+.prov-sep{display:inline-block;width:1px;height:16px;background:var(--line);margin:0 4px;vertical-align:middle}
+.day-route-btn{
+  display:inline-flex;align-items:center;gap:4px;margin-left:6px;
+  border:1px solid #bbf7d0;background:var(--green-soft);color:var(--green);
+  font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;
+  text-decoration:none;vertical-align:middle;
+}
+
 </style>
 </head>
 <body>
@@ -692,7 +701,7 @@ var DAYS = [
     {t:"15:50–17:00",type:"🏞️ 游玩",tt:"神楽岡公園 + 上川神社 + 宫前公园",d:"合计游玩 70 分钟，按文档导览路线走"},
     {t:"17:15–18:45",type:"🍖 晚餐",tt:"炭火烧肉二选一",d:"17:30 左右到；也可先回酒店办入住再来吃",meal:"晚餐二选一（具名店）",opts:[
       {n:"成吉思汗 大黑屋（老牌烤羊肉）",e:"原文档推荐。旭川站步行约 13 分钟；羊肉专门店，成吉思汗烤法。"},
-      {n:"炭火焼肉 金花郎 一条本店（新增备选）",e:"北海道旭川市1条通4丁目2043-2，旭川站步行约 10 分钟；炭火和牛烧肉，人均约 3,000–4,500 円，支持刷卡。营业 <b>11:30–14:30 / 17:00–22:00（L.O. 21:30</b>，周末晚市 16:00 起，不定休）。人气高易排队，建议提前让旭川 JR Inn 前台帮忙电话订位（0166-22-8929）；若 D4 吃大黑屋，D5 晚上也能顺路去。"}
+      {n:"炭火焼肉 金花郎 一条本店（新增备选）",e:"北海道旭川市1条通4丁目2043-2，旭川站步行约 10 分钟；炭火和牛烧肉，人均约 3,000–4,500 円，支持刷卡。营业 11:30–14:30 / 17:00–22:00（L.O. 21:30，周末晚市 16:00 起，不定休）。人气高易排队，建议提前让旭川 JR Inn 前台帮忙电话订位（0166-22-8929）；若 D4 吃大黑屋，D5 晚上也能顺路去。"}
     ]},
     {t:"19:15 后",type:"🏨 回酒店",tt:"返回旭川 JR Inn 取行李办入住",d:"酒店自带大浴场，泡汤放松，便利店就在楼下"}
   ],
@@ -726,7 +735,7 @@ var DAYS = [
       {n:"松屋",e:"烧肉、炸猪排等，连锁快餐，快且稳。"},
       {n:"鸟贵族",e:"烧鸟居酒屋连锁。"},
       {n:"尼泊尔咖喱 / 印度菜",e:"原文备注「地图上看印度菜好像都不会踩雷」。"},
-      {n:"炭火焼肉 金花郎 一条本店（备选）",e:"北海道旭川市1条通4丁目2043-2，旭川站步行约 10 分钟；平日晚市 <b>17:00–22:00（L.O. 21:30）</b>，支持刷卡。若 D4 吃了大黑屋，D5 从美瑛回旭川后可来吃炭火烧肉，建议提前订位（0166-22-8929）。"}
+      {n:"炭火焼肉 金花郎 一条本店（备选）",e:"北海道旭川市1条通4丁目2043-2，旭川站步行约 10 分钟；平日晚市 17:00–22:00（L.O. 21:30），支持刷卡。若 D4 吃了大黑屋，D5 从美瑛回旭川后可来吃炭火烧肉，建议提前订位（0166-22-8929）。"}
     ]}
   ],
   warns:[]
@@ -770,7 +779,7 @@ var DAYS = [
   blocks:[
     {t:"07:20 前",type:"🚌 集合",tt:"到集合点等车（需提前 10 分钟）",d:"下单时<b>必须备注集合点</b>，无备注默认东京站出发；同组客人请一起下单，分开下单可能被安排到不同车导。不能异地上下，只能东京站或新宿站上下。",badge:"迟到不候",redline:"需提前 10 分钟到集合点，迟到不候——从浜松町出发务必预留步行与换乘时间。",list:{h:"集合点二选一",rows:[
       {time:"07:30 东京站",place:"东京站",body:"JR 东京站<b>丸之内北口</b>出发。旅之棲浜松町酒店（地图标注 Hotel Tavinos Hamamatsucho）离东京站很近，山手线/京滨东北线几站直达，建议 07:00 前从酒店出门（含步行出站，仅供参考）。",rec:1},
-      {time:"08:00 新宿站",body:"新宿西口<b>三井住友银行</b>出发。住浜松町去新宿较远，除非顺路，否则选东京站集合更省事。"}
+      {time:"08:00 新宿站",place:"新宿站",body:"新宿西口<b>三井住友银行</b>出发。住浜松町去新宿较远，除非顺路，否则选东京站集合更省事。"}
     ]}},
     {t:"07:30–18:00",type:"🗻 景点",tt:"全天由车导带玩（约 10.5 小时）",d:"景点顺序以当日安排为准，原文列出的停靠点与游玩时长如下。",redline:"原文免责：堵车会推迟结束时间，当日若有大交通不建议预约本团——好在 D8 当天无航班/新干线，D9 才回程。",list:{h:"景点与游玩时长",rows:[
       {time:"山中湖 · 40分",place:"山中湖",body:"山梨县经典必去榜第4名，富士山倒影湖。"},
@@ -780,7 +789,7 @@ var DAYS = [
       {time:"富士山人民公园 · 1h",place:"人民公园",body:"「摄影师要去的21个地方」之一，可一次拍下富士山+山下街景，冬雪/秋叶都好看，可俯瞰富士吉田市。"},
       {time:"日川时计店 · 20分",place:"日川",body:"富士山街景机位，和风古钟楼打卡。"}
     ]}},
-    {t:"18:00 / 18:30",type:"🔙 解散",tt:"自行返回酒店",map:"ホテルタヴィノス浜松町",d:"解散地点为新宿站或东京站，按集合点对应回程下车，自行返回浜松町酒店。",list:{h:"解散安排",rows:[
+    {t:"18:00 / 18:30",type:"🔙 解散",tt:"自行返回酒店",map:"ホテルタビノス浜松町",d:"解散地点为新宿站或东京站，按集合点对应回程下车，自行返回浜松町酒店。",list:{h:"解散安排",rows:[
       {time:"18:00 新宿站",place:"新宿站",body:"新宿集合上车的客人，此处下车返回。"},
       {time:"18:30 东京站",place:"东京站",body:"东京集合上车的客人（多数），此处下车返回；回浜松町酒店约 20–30 分钟。"}
     ]}},
@@ -904,9 +913,9 @@ function buildMeal(b, fallback){
 
 /* SECTION: map links */
 var MAP_PLACES = [
-  ["札幌北2条JR酒店","JRイン札幌"],
+  ["札幌北2条JR酒店","JRイン札幌北2条"],
   ["旭川 JR Inn","JRイン旭川"],
-  ["旅之棲浜松町酒店","ホテルタヴィノス浜松町"],
+  ["旅之棲浜松町酒店","ホテルタビノス浜松町"],
   ["新千岁机场","新千歳空港"],
   ["羽田T2","羽田空港 第2ターミナル"],
   ["羽田 T2","羽田空港 第2ターミナル"],
@@ -925,6 +934,7 @@ var MAP_PLACES = [
   ["AEON","イオンモール旭川駅前"],
   ["Koshiro","こしろ 旭川"],
   ["泽崎水产","澤崎水産 小樽"],
+  ["小樽运河食堂","小樽運河食堂"],
   ["运河食堂","小樽運河食堂"],
   ["寿司屋通","小樽寿司屋通り"],
   ["六花亭","六花亭 神宮茶屋店 札幌"],
@@ -951,7 +961,7 @@ var MAP_PLACES = [
   ["上川神社","上川神社 旭川"],
   ["宫前公园","宮前公園 旭川"],
   ["常磐公园","常盤公園 旭川"],
-  ["白金不動","白金不動の滝 東神楽"],
+  ["白金不動","白金不動の滝 美瑛"],
   ["蓝河","青い池 美瑛"],
   ["白须瀑布","白ひげの滝 美瑛"],
   ["美瑛小镇","美瑛駅"],
@@ -964,8 +974,8 @@ var MAP_PLACES = [
   ["山中湖","山中湖"],
   ["忍野八海","忍野八海"],
   ["河口湖","河口湖"],
-  ["罗森","ローソン 富士河口湖町役場前店"],
-  ["人民公园","公見下町公園 富士吉田"],
+  ["罗森","ローソン 河口湖駅前店"],
+  ["人民公园","新倉山浅間公園 富士吉田"],
   ["日川","日川時計店 富士吉田"],
   ["札幌","札幌駅"],
   ["旭川","旭川駅"],
@@ -1062,10 +1072,42 @@ try{
   if(saved && okIds.indexOf(saved) >= 0) MAP_PROVIDER = saved;
 }catch(e){}
 
+var MAP_MODE = "dir";
+try{
+  var savedMode = localStorage.getItem("map_mode");
+  if(savedMode === "dir" || savedMode === "search") MAP_MODE = savedMode;
+}catch(e){}
+
 function mapHref(q){
   var e = encodeURIComponent(q);
-  if(MAP_PROVIDER === "apple") return "https://maps.apple.com/?q=" + e;
+  if(MAP_PROVIDER === "apple"){
+    if(MAP_MODE === "dir") return "https://maps.apple.com/?daddr=" + e + "&dirflg=r";
+    return "https://maps.apple.com/?q=" + e;
+  }
+  if(MAP_MODE === "dir") return "https://www.google.com/maps/dir/?api=1&destination=" + e + "&travelmode=transit";
   return "https://www.google.com/maps/search/?api=1&query=" + e;
+}
+
+var DAY_ROUTES = {
+  d1: ["新千歳空港", "JRイン札幌北2条", "スープカレーgaraku 札幌", "さっぽろテレビ塔"],
+  d2: ["JRイン札幌北2条", "北海道大学", "大通公園 札幌", "中島公園 札幌", "北海道神宮", "狸小路商店街 札幌", "さっぽろテレビ塔"],
+  d3: ["JRイン札幌北2条", "札幌駅", "銭函駅", "朝里駅", "船見坂 小樽", "小樽運河", "天狗山ロープウェイ 小樽"],
+  d4: ["JRイン旭川", "外国樹種見本林 旭川", "神楽岡公園 旭川", "上川神社 旭川", "炭火焼肉 金花郎 一条店 旭川"],
+  d5: ["JRイン旭川", "白金不動の滝 美瑛", "白ひげの滝 美瑛", "美瑛駅", "四季の塔 美瑛"],
+  d6: ["JRイン旭川", "スープカレーKingBear 旭川", "旭川空港"],
+  d6_tokyo: ["羽田空港 第2ターミナル", "ホテルタビノス浜松町", "銀座 東京", "東京ミルクチーズ工場 アトレ秋葉原"],
+  d7: ["ホテルタビノス浜松町", "東京ディズニーランド"],
+  d8: ["東京駅 丸の内北口", "山中湖", "忍野八海", "河口湖", "ローソン 河口湖駅前店", "新倉山浅間公園 富士吉田", "日川時計店 富士吉田"]
+};
+function dayRouteHref(stops){
+  if(!stops || stops.length < 2) return "";
+  var origin = encodeURIComponent(stops[0]);
+  var dest = encodeURIComponent(stops[stops.length - 1]);
+  var url = "https://www.google.com/maps/dir/?api=1&origin=" + origin + "&destination=" + dest + "&travelmode=transit";
+  if(stops.length > 2){
+    url += "&waypoints=" + stops.slice(1, -1).map(encodeURIComponent).join("|");
+  }
+  return url;
 }
 
 function makeMapLink(query){
@@ -1143,6 +1185,16 @@ function renderDays(){
       hbtn.type = "button";
       hbtn.addEventListener("click", function(){ openHotelModal(d.stay); });
       stay.appendChild(hbtn);
+    }
+    var rStops = (d.id === "d6") ? DAY_ROUTES.d6_tokyo : DAY_ROUTES[d.id];
+    if(rStops && rStops.length >= 2){
+      var rbtn = document.createElement("a");
+      rbtn.className = "day-route-btn";
+      rbtn.href = dayRouteHref(rStops);
+      rbtn.target = "_blank";
+      rbtn.rel = "noopener noreferrer";
+      rbtn.textContent = (d.id === "d6") ? "🗺 东京段路线" : "🗺 全天地图路线";
+      stay.appendChild(rbtn);
     }
     head.appendChild(stay);
     if(d.cost) head.appendChild(h("span","costline","💴 今日交通参考：" + d.cost));
@@ -1230,23 +1282,41 @@ function renderProviders(){
   var bar = document.getElementById("provbar");
   if(!bar) return;
   bar.textContent = "";
-  bar.appendChild(h("span","plb","📍 点「导航」拉起："));
+  bar.appendChild(h("span","plb","📍 地图："));
   MAP_PROVIDERS.forEach(function(p){
     var b = h("button","provbtn" + (MAP_PROVIDER === p.id ? " on" : ""), p.label);
     b.type = "button";
     b.dataset.prov = p.id;
     bar.appendChild(b);
   });
-  var note = h("span","provnote","手机浏览器点「导航」时，装了所选 App 会自动跳进 App；没装则打开对应网页版。选择会记住。");
+  bar.appendChild(h("span","prov-sep",""));
+  var modes = [
+    {id:"dir", label:"🚌 直接查公交路线"},
+    {id:"search", label:"📌 查地点/评价"}
+  ];
+  modes.forEach(function(m){
+    var mb = h("button","provbtn modebtn" + (MAP_MODE === m.id ? " on" : ""), m.label);
+    mb.type = "button";
+    mb.dataset.mode = m.id;
+    bar.appendChild(mb);
+  });
+  var note = h("span","provnote","默认点「导航」直接拉起 App 从当前位置规划电车/地铁/巴士换乘路线；想看餐厅评分可切到「查地点/评价」。");
   bar.appendChild(note);
   bar.addEventListener("click", function(ev){
     var btn = ev.target.closest ? ev.target.closest(".provbtn") : null;
     if(!btn) return;
-    MAP_PROVIDER = btn.dataset.prov;
-    try{ localStorage.setItem("map_provider", MAP_PROVIDER); }catch(e){}
-    var btns = bar.querySelectorAll(".provbtn");
-    for(var i=0;i<btns.length;i++) btns[i].classList.toggle("on", btns[i].dataset.prov === MAP_PROVIDER);
-    var links = document.querySelectorAll("a.maplink");
+    if(btn.dataset.prov){
+      MAP_PROVIDER = btn.dataset.prov;
+      try{ localStorage.setItem("map_provider", MAP_PROVIDER); }catch(e){}
+      var pbtns = bar.querySelectorAll(".provbtn[data-prov]");
+      for(var i=0;i<pbtns.length;i++) pbtns[i].classList.toggle("on", pbtns[i].dataset.prov === MAP_PROVIDER);
+    }else if(btn.dataset.mode){
+      MAP_MODE = btn.dataset.mode;
+      try{ localStorage.setItem("map_mode", MAP_MODE); }catch(e){}
+      var mbtns = bar.querySelectorAll(".provbtn[data-mode]");
+      for(var k=0;k<mbtns.length;k++) mbtns[k].classList.toggle("on", mbtns[k].dataset.mode === MAP_MODE);
+    }
+    var links = document.querySelectorAll("a.maplink, #hmMap");
     for(var j=0;j<links.length;j++){
       if(links[j].dataset.q) links[j].href = mapHref(links[j].dataset.q);
     }
