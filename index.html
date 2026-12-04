@@ -338,6 +338,110 @@ footer{margin-top:22px;text-align:center;font-size:11.5px;color:var(--sub)}
   .hero h1{font-size:28px;letter-spacing:8px;text-indent:8px}
   .hero{padding:30px 14px 40px}
 }
+
+/* SECTION: optimizations (today badge, fx calc, hotel card modal, accordion) */
+.daybtn .today-dot{
+  display:inline-block;background:#c2410c;color:#fff;font-size:10px;
+  font-weight:700;padding:1px 5px;border-radius:999px;line-height:1.3;margin-left:2px;
+}
+.daybtn.on .today-dot{background:#fff;color:#182a56}
+.hotel-card-btn{
+  display:inline-flex;align-items:center;gap:4px;margin-left:8px;
+  border:1px solid #bfdbfe;background:var(--blue-soft);color:var(--blue);
+  font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;
+  cursor:pointer;vertical-align:middle;
+}
+.hotel-card-btn:active{transform:scale(.97)}
+
+/* FX Quick Calculator */
+.fxbar{
+  margin-top:10px;background:var(--card);border:1px solid var(--line);
+  border-radius:14px;overflow:hidden;box-shadow:0 2px 8px rgba(30,40,80,.04);
+}
+.fx-toggle{
+  width:100%;display:flex;align-items:center;justify-content:space-between;
+  padding:12px 14px;background:transparent;border:0;cursor:pointer;
+  font-size:14px;font-weight:700;color:var(--ink);text-align:left;
+}
+.fx-toggle .arr{font-size:12px;color:var(--sub);font-weight:600}
+.fx-body{display:none;padding:0 14px 14px;border-top:1px solid var(--line)}
+.fx-body.open{display:block}
+.fx-row{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.fx-input{
+  flex:1;min-width:140px;height:42px;border:1.5px solid var(--line);border-radius:10px;
+  padding:0 12px;font-size:16px;font-weight:700;color:var(--ink);background:#faf9f6;
+}
+.fx-input:focus{outline:none;border-color:var(--blue);background:#fff}
+.fx-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.fx-chip{
+  border:1px solid var(--line);background:#faf9f6;color:var(--ink);
+  font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;cursor:pointer;
+}
+.fx-chip:active{background:var(--blue-soft);border-color:#93c5fd}
+.fx-res{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;
+}
+.fx-box{
+  background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:9px 11px;
+}
+.fx-box.taxfree{background:var(--green-soft);border-color:#bbf7d0}
+.fx-box small{display:block;font-size:11px;color:var(--sub)}
+.fx-box b{display:block;font-size:18px;color:var(--ink);margin-top:2px}
+.fx-box.taxfree b{color:var(--green)}
+.fx-fill{
+  margin-top:10px;width:100%;height:38px;border:1px solid #fed7aa;
+  background:var(--accent-soft);color:var(--accent);font-size:13px;font-weight:700;
+  border-radius:10px;cursor:pointer;
+}
+
+/* Hotel Japanese Address Modal */
+.hmodal-bg{
+  position:fixed;inset:0;z-index:999;background:rgba(13,19,48,.62);
+  backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:18px;
+}
+.hmodal-bg.open{display:flex}
+.hmodal{
+  width:100%;max-width:440px;background:#fff;border-radius:18px;
+  padding:20px 18px;box-shadow:0 20px 50px rgba(0,0,0,.28);position:relative;
+}
+.hmodal-tag{
+  display:inline-block;font-size:11px;font-weight:700;color:var(--blue);
+  background:var(--blue-soft);padding:3px 9px;border-radius:999px;margin-bottom:8px;
+}
+.hmodal-jp{font-size:24px;font-weight:800;line-height:1.3;color:#0f172a;margin-bottom:4px}
+.hmodal-cn{font-size:13px;color:var(--sub);margin-bottom:14px}
+.hmodal-addr{
+  background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:12px;padding:12px 14px;
+  font-size:17px;font-weight:700;line-height:1.5;color:#0f172a;margin-bottom:10px;
+}
+.hmodal-sub{font-size:13px;color:var(--sub);margin-bottom:14px;line-height:1.55}
+.hmodal-actions{display:flex;gap:8px;flex-wrap:wrap}
+.hmodal-btn{
+  flex:1;min-width:110px;height:40px;border-radius:10px;font-size:13px;font-weight:700;
+  border:1px solid var(--line);background:#f8fafc;color:var(--ink);cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;text-decoration:none;
+}
+.hmodal-btn.primary{background:#182a56;color:#fff;border-color:#182a56}
+.hmodal-close{
+  position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:50%;
+  border:0;background:#f1f5f9;color:#475569;font-size:18px;cursor:pointer;
+}
+
+/* Collapsible bottom sections */
+.acc-sec{padding:0 !important;overflow:hidden}
+.acc-head{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:15px 16px;background:transparent;border:0;cursor:pointer;text-align:left;
+}
+.acc-head h3{margin:0 !important;font-size:15px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.acc-badge{
+  font-size:11px;font-weight:600;color:var(--sub);background:#f3f1eb;
+  padding:2px 8px;border-radius:999px;
+}
+.acc-arr{font-size:12px;color:var(--sub);font-weight:600;flex:0 0 auto}
+.acc-body{display:none;padding:0 16px 16px;border-top:1px solid var(--line)}
+.acc-sec.open .acc-body{display:block;padding-top:12px}
+
 </style>
 </head>
 <body>
@@ -379,39 +483,108 @@ footer{margin-top:22px;text-align:center;font-size:11.5px;color:var(--sub)}
     </button>
     <div class="phrase-body" id="phraseBody"></div>
   </section>
+
+  <!-- SECTION: fx calc html -->
+  <section class="fxbar" id="fxbar">
+    <button class="fx-toggle" id="fxToggle" type="button">
+      <span id="fxTitle">💴 日元汇率 &amp; 10% 免税速算</span><span class="arr" id="fxArr">展开 ▾</span>
+    </button>
+    <div class="fx-body" id="fxBody">
+      <div class="fx-row">
+        <input class="fx-input" id="fxJpy" type="number" inputmode="decimal" placeholder="输入日元金额，如 5500">
+        <span style="font-weight:700;color:var(--sub)">円 (JPY)</span>
+      </div>
+      <div class="fx-chips" id="fxChips">
+        <button type="button" class="fx-chip" data-v="500">¥500</button>
+        <button type="button" class="fx-chip" data-v="1000">¥1,000</button>
+        <button type="button" class="fx-chip" data-v="3000">¥3,000</button>
+        <button type="button" class="fx-chip" data-v="5000">¥5,000</button>
+        <button type="button" class="fx-chip" data-v="10000">¥10,000</button>
+        <button type="button" class="fx-chip" data-v="30000">¥30,000</button>
+      </div>
+      <div class="fx-res">
+        <div class="fx-box">
+          <small>含税实付约合人民币</small>
+          <b id="fxCny">¥ 0.0</b>
+        </div>
+        <div class="fx-box taxfree">
+          <small>免税 10% 后约合人民币</small>
+          <b id="fxTaxFree">¥ 0.0</b>
+        </div>
+      </div>
+      <button type="button" class="fx-fill" id="fxFillBtn">📝 把该日元金额填入今日记账</button>
+    </div>
+  </section>
 </div>
 
 <main class="wrap">
   <div id="days"></div>
 
   <!-- SECTION: expense -->
-  <section class="budget" id="expsheet">
-    <h3>💳 消费记录（回来算实际花了多少）</h3>
-    <div class="exp-cfg" id="expcfg"></div>
-    <div class="exp-cfg" id="expimport"></div>
-    <div class="exp-stats" id="expstats"></div>
-    <div id="explist"></div>
-    <h3 style="margin-top:18px">📊 分类对比：实际 vs 预算（人均）</h3>
-    <div id="expcmp"></div>
+  <section class="budget acc-sec" id="expsheet">
+    <button type="button" class="acc-head" data-acc="expsheet">
+      <h3>💳 消费汇总与账单导入 <span class="acc-badge" id="expAccBadge">点击展开</span></h3>
+      <span class="acc-arr">展开 ▾</span>
+    </button>
+    <div class="acc-body">
+      <div class="exp-cfg" id="expcfg"></div>
+      <div class="exp-cfg" id="expimport"></div>
+      <div class="exp-stats" id="expstats"></div>
+      <div id="explist"></div>
+      <h3 style="margin-top:18px">📊 分类对比：实际 vs 预算（人均）</h3>
+      <div id="expcmp"></div>
+    </div>
   </section>
 
   <!-- SECTION: budget -->
-  <section class="budget">
-    <h3>💰 费用速查（均为人均口径）</h3>
-    <div id="budgetrows"></div>
+  <section class="budget acc-sec" id="budgetsec">
+    <button type="button" class="acc-head" data-acc="budgetsec">
+      <h3>💰 费用速查（人均口径） <span class="acc-badge">≈ ¥11,500</span></h3>
+      <span class="acc-arr">展开 ▾</span>
+    </button>
+    <div class="acc-body">
+      <div id="budgetrows"></div>
+    </div>
   </section>
 
   <!-- SECTION: tips -->
-  <section class="tips">
-    <h3>🎒 全程通用提醒</h3>
-    <ul id="tiprows"></ul>
+  <section class="tips acc-sec" id="tipssec">
+    <button type="button" class="acc-head" data-acc="tipssec">
+      <h3>🎒 全程通用提醒 <span class="acc-badge">IC卡 / 退税 / 保暖</span></h3>
+      <span class="acc-arr">展开 ▾</span>
+    </button>
+    <div class="acc-body">
+      <ul id="tiprows"></ul>
+    </div>
   </section>
 
   <!-- SECTION: fixes -->
-  <section class="fixes">
-    <h3>🔍 本版对照原文档修订</h3>
-    <ul id="fixrows"></ul>
+  <section class="fixes acc-sec" id="fixessec">
+    <button type="button" class="acc-head" data-acc="fixessec">
+      <h3>🔍 本版修订说明 <span class="acc-badge">文档校对记录</span></h3>
+      <span class="acc-arr">展开 ▾</span>
+    </button>
+    <div class="acc-body">
+      <ul id="fixrows"></ul>
+    </div>
   </section>
+
+  <!-- SECTION: hotel address modal -->
+  <div class="hmodal-bg" id="hmodalBg" role="dialog" aria-modal="true">
+    <div class="hmodal">
+      <button type="button" class="hmodal-close" id="hmodalClose" aria-label="关闭">×</button>
+      <div class="hmodal-tag">🚕 出示给司机 / 问路用（日文地址卡）</div>
+      <div class="hmodal-jp" id="hmJp"></div>
+      <div class="hmodal-cn" id="hmCn"></div>
+      <div class="hmodal-addr" id="hmAddr"></div>
+      <div class="hmodal-sub" id="hmSub"></div>
+      <div class="hmodal-actions">
+        <button type="button" class="hmodal-btn primary" id="hmCopy">📋 复制日文地址</button>
+        <a class="hmodal-btn" id="hmMap" target="_blank" rel="noopener">🗺 导航到酒店</a>
+        <a class="hmodal-btn" id="hmTel">📞 拨打前台</a>
+      </div>
+    </div>
+  </div>
 
   <footer>依据桌面《日本北海道攻略.doc》整理 ｜ 时刻与票价以当日站内公示为准</footer>
 </main>
@@ -908,23 +1081,38 @@ function makeMapLink(query){
 
 /* SECTION: nav render（顶部选天 = 翻页，每天独立一页） */
 var CUR_PAGE = 0;
-function showPage(idx){
+var TRIP_DATES = ["2027-01-16","2027-01-17","2027-01-18","2027-01-19","2027-01-20","2027-01-21","2027-01-22","2027-01-23","2027-01-24"];
+function getTodayTripIdx(){
+  var now = new Date();
+  var y = now.getFullYear(), m = String(now.getMonth()+1).padStart(2,"0"), d = String(now.getDate()).padStart(2,"0");
+  return TRIP_DATES.indexOf(y + "-" + m + "-" + d);
+}
+function showPage(idx, skipScrollTop){
   CUR_PAGE = Math.max(0, Math.min(DAYS.length - 1, idx));
+  try{ localStorage.setItem("jp_last_day", String(CUR_PAGE)); }catch(e){}
   var cards = document.querySelectorAll(".daycard");
   for(var j=0;j<cards.length;j++){
     cards[j].style.display = (cards[j].dataset.day === DAYS[CUR_PAGE].id) ? "" : "none";
   }
   var btns = document.querySelectorAll(".daybtn");
-  for(var i=0;i<btns.length;i++) btns[i].classList.toggle("on", btns[i].dataset.day === DAYS[CUR_PAGE].id);
-  window.scrollTo(0, 0);
+  for(var i=0;i<btns.length;i++){
+    var on = (btns[i].dataset.day === DAYS[CUR_PAGE].id);
+    btns[i].classList.toggle("on", on);
+    if(on && btns[i].scrollIntoView){
+      try{ btns[i].scrollIntoView({behavior:"smooth", inline:"center", block:"nearest"}); }catch(e){}
+    }
+  }
+  if(!skipScrollTop) window.scrollTo(0, 0);
 }
 
 function renderNav(){
   var nav = document.getElementById("daynav");
-  DAYS.forEach(function(d){
+  var todayIdx = getTodayTripIdx();
+  DAYS.forEach(function(d, i){
     var b = h("button","daybtn"); b.type = "button"; b.dataset.day = d.id;
     b.appendChild(h("span","",d.nav));
     b.appendChild(h("small","",d.date));
+    if(i === todayIdx) b.appendChild(h("span","today-dot","今"));
     nav.appendChild(b);
   });
   nav.addEventListener("click", function(ev){
@@ -950,6 +1138,12 @@ function renderDays(){
     var stay = h("p","stayline");
     stay.appendChild(document.createTextNode("🏨 入住："));
     stay.appendChild(h("b","", d.stay));
+    if(HOTEL_CARDS[d.stay]){
+      var hbtn = h("button","hotel-card-btn","🪪 日文地址卡");
+      hbtn.type = "button";
+      hbtn.addEventListener("click", function(){ openHotelModal(d.stay); });
+      stay.appendChild(hbtn);
+    }
     head.appendChild(stay);
     if(d.cost) head.appendChild(h("span","costline","💴 今日交通参考：" + d.cost));
     card.appendChild(head);
@@ -1542,12 +1736,163 @@ function initSnow(){
   }
 }
 
+/* SECTION: optimization modules */
+var HOTEL_CARDS = {
+  "札幌北2条JR酒店": {
+    jp: "JRイン札幌北2条",
+    cn: "札幌北2条 JR 酒店（JR Inn Sapporo Kita 2-jo）",
+    addr: "〒060-0002 北海道札幌市中央区北2条西2丁目8番地1",
+    tel: "011-212-1256",
+    sub: "JR札幌站步行约 7 分钟，地铁札幌站出口近；自带大浴场。",
+    mapQ: "JRイン札幌北2条"
+  },
+  "旭川 JR Inn": {
+    jp: "JRイン旭川",
+    cn: "旭川 JR Inn（旭川站直连旁）",
+    addr: "〒070-0030 北海道旭川市宮下通7丁目2番5号",
+    tel: "0166-24-8888",
+    sub: "JR旭川站出站步行约 2 分钟（AEON MALL 旁），自带大浴场。",
+    mapQ: "JRイン旭川"
+  },
+  "旅之棲浜松町酒店": {
+    jp: "ホテルタビノス浜松町",
+    cn: "旅之棲浜松町酒店（HOTEL TAVINOS Hamamatsucho）",
+    addr: "〒105-0022 東京都港区海岸1丁目13番3号",
+    tel: "03-6837-6863",
+    sub: "百合海鸥线「竹芝站」2B 出口步行 1 分钟 / JR「浜松町站」北口步行 8 分钟。",
+    mapQ: "ホテルタビノス浜松町"
+  }
+};
+
+function openHotelModal(stayName){
+  var info = HOTEL_CARDS[stayName];
+  if(!info) return;
+  document.getElementById("hmJp").textContent = info.jp;
+  document.getElementById("hmCn").textContent = info.cn;
+  document.getElementById("hmAddr").textContent = info.addr;
+  document.getElementById("hmSub").textContent = "TEL: " + info.tel + " ｜ " + info.sub;
+  var mlink = document.getElementById("hmMap");
+  mlink.href = mapHref(info.mapQ);
+  mlink.dataset.q = info.mapQ;
+  document.getElementById("hmTel").href = "tel:" + info.tel;
+  document.getElementById("hmCopy").onclick = function(){
+    var txt = info.jp + "\n" + info.addr + "\nTEL: " + info.tel;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){
+        var b = document.getElementById("hmCopy");
+        b.textContent = "已复制 ✓";
+        setTimeout(function(){ b.textContent = "📋 复制日文地址"; }, 1400);
+      });
+    }
+  };
+  document.getElementById("hmodalBg").classList.add("open");
+}
+
+function initHotelModal(){
+  var bg = document.getElementById("hmodalBg");
+  var cl = document.getElementById("hmodalClose");
+  if(!bg || !cl) return;
+  cl.addEventListener("click", function(){ bg.classList.remove("open"); });
+  bg.addEventListener("click", function(ev){ if(ev.target === bg) bg.classList.remove("open"); });
+}
+
+function initFxCalc(){
+  var tog = document.getElementById("fxToggle");
+  var body = document.getElementById("fxBody");
+  var arr = document.getElementById("fxArr");
+  var inp = document.getElementById("fxJpy");
+  var outCny = document.getElementById("fxCny");
+  var outTf = document.getElementById("fxTaxFree");
+  var title = document.getElementById("fxTitle");
+  if(!tog || !body) return;
+  function refreshFx(){
+    var r = xpRate();
+    title.textContent = "💴 日元汇率 & 10% 免税速算（1元 ≈ " + r + "円）";
+    var v = parseFloat(inp.value);
+    if(isNaN(v) || v <= 0){
+      outCny.textContent = "¥ 0.0";
+      outTf.textContent = "¥ 0.0";
+      return;
+    }
+    outCny.textContent = "¥ " + (v / r).toFixed(1);
+    outTf.textContent = "¥ " + (v / 1.1 / r).toFixed(1);
+  }
+  tog.addEventListener("click", function(){
+    var open = body.classList.toggle("open");
+    arr.textContent = open ? "收起 ▴" : "展开 ▾";
+    if(open){ refreshFx(); setTimeout(function(){ inp.focus(); }, 60); }
+  });
+  inp.addEventListener("input", refreshFx);
+  document.getElementById("fxChips").addEventListener("click", function(ev){
+    var b = ev.target.closest ? ev.target.closest(".fx-chip") : null;
+    if(!b) return;
+    inp.value = b.dataset.v;
+    refreshFx();
+  });
+  document.getElementById("fxFillBtn").addEventListener("click", function(){
+    var v = parseFloat(inp.value);
+    if(isNaN(v) || v <= 0) return;
+    var curId = DAYS[CUR_PAGE].id;
+    var card = document.getElementById(curId);
+    if(!card) return;
+    var amtEl = card.querySelector("input[type='number']");
+    if(amtEl){
+      amtEl.value = String(v);
+      var sels = card.querySelectorAll("select");
+      for(var i=0;i<sels.length;i++){
+        for(var j=0;j<sels[i].options.length;j++){
+          if(sels[i].options[j].value === "JPY"){ sels[i].value = "JPY"; break; }
+        }
+      }
+      amtEl.scrollIntoView({behavior:"smooth", block:"center"});
+      amtEl.focus();
+    }
+  });
+  refreshFx();
+}
+
+function initAccordions(){
+  var heads = document.querySelectorAll(".acc-head");
+  for(var i=0;i<heads.length;i++){
+    heads[i].addEventListener("click", function(){
+      var sec = this.parentElement;
+      var open = sec.classList.toggle("open");
+      var arr = this.querySelector(".acc-arr");
+      if(arr) arr.textContent = open ? "收起 ▴" : "展开 ▾";
+    });
+  }
+}
+
+function updateExpAccBadge(){
+  var b = document.getElementById("expAccBadge");
+  if(!b) return;
+  var list = xpLoad(), tot = 0;
+  list.forEach(function(it){ tot += cnyOf(it); });
+  b.textContent = list.length ? ("已记 " + list.length + " 笔 · ¥" + Math.round(tot)) : "尚未记账 · 点击展开";
+}
+var _origRenderExp = renderExp;
+renderExp = function(){
+  _origRenderExp();
+  updateExpAccBadge();
+};
+
 initSnow();
 renderProviders();
 renderPhrase();
+initFxCalc();
+initHotelModal();
+initAccordions();
 renderNav();
 renderDays();
-showPage(0);
+var _initIdx = getTodayTripIdx();
+if(_initIdx < 0){
+  try{
+    var _saved = parseInt(localStorage.getItem("jp_last_day"), 10);
+    if(!isNaN(_saved) && _saved >= 0 && _saved < DAYS.length) _initIdx = _saved;
+    else _initIdx = 0;
+  }catch(e){ _initIdx = 0; }
+}
+showPage(_initIdx, true);
 renderExpCfg();
 renderExpImport();
 renderExp();
