@@ -1078,12 +1078,37 @@ try{
   if(savedMode === "dir" || savedMode === "search") MAP_MODE = savedMode;
 }catch(e){}
 
-function mapHref(q){
-  var e = encodeURIComponent(q);
-  if(MAP_PROVIDER === "apple"){
-    if(MAP_MODE === "dir") return "https://maps.apple.com/?daddr=" + e + "&dirflg=r";
-    return "https://maps.apple.com/?q=" + e;
+var EXACT_PLACES = {
+  "JRイン札幌北2条": {
+    pid: "ChIJjXp-lxcpC18RLd2XViNE6Eo",
+    gname: "JR Inn Sapporo N2",
+    appleQ: "JRイン札幌北2条 北海道札幌市中央区北2条西2丁目8-1"
+  },
+  "JRイン旭川": {
+    pid: "ChIJOdlckhDmDF8RBCotONjS4B4",
+    gname: "JR INN Asahikawa",
+    appleQ: "JRイン旭川 北海道旭川市宮下通7丁目2-5"
+  },
+  "ホテルタビノス浜松町": {
+    pid: "ChIJ174fFgSNGGARzZxCfmJ0sco",
+    gname: "Hotel Tavinos Hamamatsucho",
+    appleQ: "ホテルタビノス浜松町 東京都港区海岸1-13-3"
   }
+};
+
+function mapHref(q){
+  var ex = EXACT_PLACES[q];
+  if(MAP_PROVIDER === "apple"){
+    var ae = encodeURIComponent(ex ? ex.appleQ : q);
+    if(MAP_MODE === "dir") return "https://maps.apple.com/?daddr=" + ae + "&dirflg=r";
+    return "https://maps.apple.com/?q=" + ae;
+  }
+  if(ex){
+    var ge = encodeURIComponent(ex.gname);
+    if(MAP_MODE === "dir") return "https://www.google.com/maps/dir/?api=1&destination=" + ge + "&destination_place_id=" + ex.pid + "&travelmode=transit";
+    return "https://www.google.com/maps/search/?api=1&query=" + ge + "&query_place_id=" + ex.pid;
+  }
+  var e = encodeURIComponent(q);
   if(MAP_MODE === "dir") return "https://www.google.com/maps/dir/?api=1&destination=" + e + "&travelmode=transit";
   return "https://www.google.com/maps/search/?api=1&query=" + e;
 }
@@ -1101,11 +1126,16 @@ var DAY_ROUTES = {
 };
 function dayRouteHref(stops){
   if(!stops || stops.length < 2) return "";
-  var origin = encodeURIComponent(stops[0]);
-  var dest = encodeURIComponent(stops[stops.length - 1]);
-  var url = "https://www.google.com/maps/dir/?api=1&origin=" + origin + "&destination=" + dest + "&travelmode=transit";
+  var o0 = stops[0], d0 = stops[stops.length - 1];
+  var ox = EXACT_PLACES[o0], dx = EXACT_PLACES[d0];
+  var url = "https://www.google.com/maps/dir/?api=1&origin=" + encodeURIComponent(ox ? ox.gname : o0);
+  if(ox) url += "&origin_place_id=" + ox.pid;
+  url += "&destination=" + encodeURIComponent(dx ? dx.gname : d0);
+  if(dx) url += "&destination_place_id=" + dx.pid;
+  url += "&travelmode=transit";
   if(stops.length > 2){
-    url += "&waypoints=" + stops.slice(1, -1).map(encodeURIComponent).join("|");
+    var wps = stops.slice(1, -1).map(function(s){ return EXACT_PLACES[s] ? EXACT_PLACES[s].gname : s; });
+    url += "&waypoints=" + wps.map(encodeURIComponent).join("|");
   }
   return url;
 }
