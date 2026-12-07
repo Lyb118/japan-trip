@@ -1,13 +1,13 @@
 {
   "name": "日本行",
   "short_name": "日本行",
-  "description": "2027年1月北海道+东京九日出行速查卡（行程、导航、日语短句、汇率免税、离线记账）",
+  "description": "2027年1月北海道+东京九日出行速查卡（日系手账时间轴、导航、日语短句、汇率免税、离线记账、行囊清单）",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0d1330",
-  "theme_color": "#0d1330",
+  "background_color": "#f5f1e8",
+  "theme_color": "#f5f1e8",
   "lang": "zh-CN",
   "icons": [
     { "src": "icon-180-v2.png", "sizes": "180x180", "type": "image/png" },
