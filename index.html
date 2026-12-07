@@ -3,41 +3,71 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="2027年1月日本北海道+东京9日出行速查卡：每日时间轴、Google/苹果地图直达公交导航、日语语音与大字短句卡、汇率免税速算、酒店日文地址卡与离线记账。">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="日本行">
 <meta name="theme-color" content="#0d1330">
 <link rel="apple-touch-icon" href="icon-180-v2.png">
-<link rel="manifest" href="manifest.webmanifest?v=2">
+<link rel="manifest" href="manifest.webmanifest?v=3">
 <title>日本行</title>
 <style>
 /* SECTION: base */
-*{box-sizing:border-box;margin:0;padding:0}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 :root{
   --bg:#f4f2ed; --card:#ffffff; --ink:#26241f; --sub:#6b675e;
   --line:#e5e1d8; --accent:#c2410c; --accent-soft:#fff1e8;
   --blue:#1d4ed8; --blue-soft:#e8efff; --green:#15803d; --green-soft:#e9f7ee;
   --warn:#b91c1c; --warn-soft:#fdeaea; --gold:#a16207; --gold-soft:#fdf5e0;
+  --indigo:#182a56; --tab-h:64px;
 }
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;overscroll-behavior-y:none}
 body{
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
   background:var(--bg); color:var(--ink); line-height:1.6;
-  padding-bottom:72px;
+  padding-bottom:calc(var(--tab-h) + 22px + env(safe-area-inset-bottom, 0px));
+  min-height:100vh;
 }
 .wrap{max-width:780px;margin:0 auto;padding:0 14px}
 
-/* SECTION: header */
+/* SECTION: tab panels */
+.tab-panel{display:none}
+.tab-panel.active{display:block;animation:tabIn .18s ease-out}
+@keyframes tabIn{
+  from{opacity:.55;transform:translateY(4px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@media (prefers-reduced-motion: reduce){
+  .tab-panel.active{animation:none}
+}
+
+/* SECTION: compact subpage header */
+.tab-header{
+  position:sticky;top:0;z-index:20;
+  padding:calc(14px + env(safe-area-inset-top, 0px)) 16px 12px;
+  background:linear-gradient(178deg,#0d1330 0%,#182a56 100%);
+  color:#fff;
+  box-shadow:0 3px 14px rgba(13,19,48,.16);
+}
+.tab-header-in{
+  max-width:780px;margin:0 auto;
+  display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+.tab-header h2{font-size:19px;font-weight:800;letter-spacing:1px}
+.tab-header p{font-size:12px;color:rgba(215,230,255,.84);margin-top:2px}
+
+/* SECTION: header (Trip hero) */
 .hero{
-  position:relative;overflow:hidden;color:#fff;padding:38px 14px 46px;
+  position:relative;overflow:hidden;color:#fff;
+  padding:calc(28px + env(safe-area-inset-top, 0px)) 14px 40px;
   background:
     radial-gradient(560px 240px at 88% -12%, rgba(64,214,195,.42), transparent 62%),
     radial-gradient(460px 220px at 6% 0%, rgba(122,132,255,.36), transparent 58%),
     linear-gradient(178deg,#0d1330 0%,#182a56 46%,#2c5b8c 100%);
 }
 .hero-mountains{
-  position:absolute;left:0;right:0;bottom:-2px;height:96px;display:block;pointer-events:none;
+  position:absolute;left:0;right:0;bottom:-2px;height:86px;display:block;pointer-events:none;
 }
 .snow{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .flake{
@@ -51,79 +81,113 @@ body{
 }
 @media (prefers-reduced-motion: reduce){.flake{animation:none;display:none}}
 .hero-in{max-width:780px;margin:0 auto;position:relative;z-index:2}
+.hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
 .hero h1{
-  font-size:36px;font-weight:800;letter-spacing:12px;text-indent:12px;
+  font-size:32px;font-weight:800;letter-spacing:10px;text-indent:10px;
   text-shadow:0 0 26px rgba(150,220,255,.55), 0 2px 6px rgba(0,0,0,.3);
 }
+.pwa-pill{
+  flex:0 0 auto;margin-top:6px;
+  font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.26);
+  color:#d9f9ee;backdrop-filter:blur(6px);white-space:nowrap;
+}
+.pwa-pill.offline{background:rgba(194,65,12,.38);border-color:rgba(253,186,116,.55);color:#ffedd5}
 .hero .sub-en{
-  font-size:11px;letter-spacing:.3em;text-transform:uppercase;
-  color:rgba(205,225,255,.8);margin-top:6px;
+  font-size:11px;letter-spacing:.28em;text-transform:uppercase;
+  color:rgba(205,225,255,.8);margin-top:4px;
 }
 .hero .divider{
-  width:44px;height:3px;border-radius:3px;margin:14px 0 12px;
+  width:42px;height:3px;border-radius:3px;margin:12px 0 10px;
   background:linear-gradient(90deg,#7ce7d8,#7a84ff);
 }
-.hero .trip{font-size:14px;font-weight:600;color:rgba(240,246,255,.95)}
-.hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.hero .trip{font-size:13.5px;font-weight:600;color:rgba(240,246,255,.95)}
+.hero .meta{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
 .hero .chip{
-  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.26);
-  font-size:12px;padding:4px 11px;border-radius:999px;backdrop-filter:blur(4px);
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);
+  font-size:11.5px;padding:3px 10px;border-radius:999px;backdrop-filter:blur(4px);
 }
 .hero .chip b{color:#8ef0dd;font-weight:700}
 .hero .chip.warn b{color:#ffc9a3}
 
 /* SECTION: day nav */
 .daynav{
-  position:sticky;top:0;z-index:20;background:rgba(244,242,237,.92);
-  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+  position:sticky;top:0;z-index:20;background:rgba(244,242,237,.94);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--line);
   box-shadow:0 2px 12px rgba(30,40,80,.06);
 }
 .daynav-inner{
   max-width:780px;margin:0 auto;display:flex;gap:8px;overflow-x:auto;
-  padding:10px 14px;scrollbar-width:none;
+  padding:9px 14px;scrollbar-width:none;
 }
 .daynav-inner::-webkit-scrollbar{display:none}
 .daybtn{
   flex:0 0 auto;border:1px solid var(--line);background:var(--card);
   color:var(--sub);font-size:13px;font-weight:600;padding:7px 13px;
-  border-radius:999px;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:5px;
+  border-radius:999px;cursor:pointer;min-height:42px;display:flex;align-items:center;gap:5px;
   box-shadow:0 1px 3px rgba(30,40,80,.05);transition:transform .15s, box-shadow .15s;
+  font-family:inherit;
 }
 .daybtn:active{transform:scale(.96)}
 .daybtn small{font-weight:400;opacity:.75}
 .daybtn.on{
-  background:linear-gradient(135deg,#3a3f8f,#2d5a87);color:#fff;border-color:transparent;
-  box-shadow:0 3px 10px rgba(45,90,135,.35);
+  background:linear-gradient(135deg,#243b6b,#182a56);color:#fff;border-color:transparent;
+  box-shadow:0 3px 10px rgba(24,42,86,.32);
 }
+.daybtn .today-dot{
+  display:inline-block;background:#c2410c;color:#fff;font-size:10px;
+  font-weight:700;padding:1px 5px;border-radius:999px;line-height:1.3;margin-left:2px;
+}
+.daybtn.on .today-dot{background:#fff;color:#182a56}
 
 /* SECTION: day card */
+.days-swipe{touch-action:pan-y}
 .daycard{
   background:var(--card);border:1px solid var(--line);border-radius:18px;
-  margin-top:16px;overflow:hidden;
+  margin-top:12px;overflow:hidden;
   box-shadow:0 4px 20px rgba(30,40,80,.07);
 }
+.daycard.swipe-left{animation:swipeL .22s ease-out}
+.daycard.swipe-right{animation:swipeR .22s ease-out}
+@keyframes swipeL{from{opacity:.6;transform:translateX(18px)}to{opacity:1;transform:translateX(0)}}
+@keyframes swipeR{from{opacity:.6;transform:translateX(-18px)}to{opacity:1;transform:translateX(0)}}
 .dayhead{
   padding:14px 16px 12px;border-bottom:1px solid var(--line);
   background:linear-gradient(180deg,#f4f7ff 0%,#fbfaf7 100%);
 }
-.dayhead .row1{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}
+.dayhead .row1{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px}
+.dayhead .row1-left{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}
 .daytag{
   background:linear-gradient(135deg,#e05a2b,#c2410c);color:#fff;font-size:12px;font-weight:700;
   padding:3px 11px;border-radius:999px;box-shadow:0 2px 6px rgba(194,65,12,.3);
 }
 .dayhead h2{font-size:17px;font-weight:700}
-.stayline{font-size:12.5px;color:var(--sub);margin-top:6px}
+.swipe-hint{font-size:11px;color:var(--sub);white-space:nowrap}
+.stayline{font-size:12.5px;color:var(--sub);margin-top:7px;line-height:1.9}
 .stayline b{color:var(--ink)}
 .costline{
-  display:inline-block;margin-top:8px;font-size:12.5px;color:var(--green);
+  display:inline-block;margin-top:7px;font-size:12.5px;color:var(--green);
   background:var(--green-soft);border-radius:6px;padding:3px 9px;font-weight:600;
+}
+.hotel-card-btn{
+  display:inline-flex;align-items:center;gap:4px;margin-left:8px;
+  border:1px solid #bfdbfe;background:var(--blue-soft);color:var(--blue);
+  font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;
+  cursor:pointer;vertical-align:middle;font-family:inherit;
+}
+.hotel-card-btn:active{transform:scale(.97)}
+.day-route-btn{
+  display:inline-flex;align-items:center;gap:4px;margin-left:6px;
+  border:1px solid #bbf7d0;background:var(--green-soft);color:var(--green);
+  font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;
+  text-decoration:none;vertical-align:middle;
 }
 
 /* SECTION: timeline */
 .tl{padding:12px 16px 4px}
-.titem{display:flex;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.titem{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line)}
 .titem:last-child{border-bottom:none}
-.thead{flex:0 0 86px;min-width:86px}
+.thead{flex:0 0 84px;min-width:84px}
 .ttime{
   font-size:12px;font-weight:700;color:var(--blue);
   background:linear-gradient(135deg,var(--blue-soft),#dbe7ff);
@@ -140,7 +204,7 @@ body{
 .tp::before{content:"📷 "}
 .tbadge{display:inline-block;font-size:11px;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:5px;padding:1px 6px;margin-left:6px;vertical-align:1px}
 
-/* 地点导航链接（Google Maps） */
+/* 地点导航链接（Google Maps / 苹果地图） */
 .maplink{
   display:inline-block;font-size:11px;font-weight:700;color:var(--blue);
   background:var(--blue-soft);border:1px solid #cfdcff;border-radius:5px;
@@ -149,53 +213,23 @@ body{
 .maplink:active,.maplink:hover{background:#d7e4ff}
 .maplink::before{content:"🗺 "}
 
-/* SECTION: provider switch（选择拉起哪个地图 App） */
+/* SECTION: provider switch */
 .provbar{
-  margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;
-  background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px;
+  margin-top:12px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;
+  background:var(--card);border:1px solid var(--line);border-radius:14px;padding:9px 12px;
+  box-shadow:0 2px 8px rgba(30,40,80,.04);
 }
-.provbar .plb{font-size:12.5px;font-weight:700;color:var(--sub)}
+.provbar .plb{font-size:12px;font-weight:700;color:var(--sub)}
 .provbtn{
   border:1px solid var(--line);background:#fff;color:var(--sub);
-  font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:999px;cursor:pointer;min-height:38px;
+  font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;cursor:pointer;min-height:34px;
+  font-family:inherit;transition:background .15s,color .15s;
 }
 .provbtn.on{background:var(--blue);border-color:var(--blue);color:#fff}
-.provnote{font-size:11.5px;color:var(--sub);width:100%}
+.prov-sep{display:inline-block;width:1px;height:16px;background:var(--line);margin:0 2px;vertical-align:middle}
+.provnote{font-size:11.5px;color:var(--sub);width:100%;line-height:1.45}
 
-/* SECTION: phrasebook（日语求助短句卡） */
-.phrase{
-  margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;
-}
-.phrase-toggle{
-  width:100%;display:flex;justify-content:space-between;align-items:center;
-  background:#fbfaf7;border:none;padding:13px 16px;font-size:15px;font-weight:700;
-  color:var(--ink);cursor:pointer;min-height:48px;font-family:inherit;
-}
-.phrase-toggle .arr{font-size:12px;color:var(--sub);font-weight:400}
-.phrase-body{display:none;border-top:1px solid var(--line)}
-.phrase-body.open{display:block}
-.phr-group-h{
-  font-size:12.5px;font-weight:700;color:var(--sub);padding:9px 16px 4px;
-}
-.phr-item{padding:9px 16px;border-bottom:1px dashed var(--line);cursor:pointer;-webkit-tap-highlight-color:transparent}
-.phr-item:last-child{border-bottom:none}
-.phr-item:active{background:var(--blue-soft)}
-.phr-jp{font-size:15.5px;font-weight:700;color:var(--ink)}
-.phr-rom{font-size:11.5px;color:var(--sub);margin-top:1px}
-.phr-cn{font-size:12.5px;color:#4c483f;margin-top:2px}
-.phr-en{font-size:12.5px;color:#1d4ed8;margin-top:2px;font-weight:600}
-.phr-copy{
-  display:inline-block;font-size:10.5px;font-weight:700;color:var(--blue);background:var(--blue-soft);
-  border-radius:5px;padding:1px 7px;margin-left:7px;vertical-align:2px;
-}
-.phr-toast{
-  position:fixed;left:50%;bottom:26px;transform:translateX(-50%);
-  background:rgba(38,36,31,.92);color:#fff;font-size:13px;font-weight:600;
-  padding:9px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:50;
-}
-.phr-toast.show{opacity:1}
-
-/* SECTION: transport list（交通班次平铺，不用下拉） */
+/* SECTION: transport list */
 .tlist{margin-top:8px;background:#f8f6f1;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
 .tlist-h{font-size:11.5px;font-weight:700;color:var(--sub);margin-bottom:5px}
 .tlrow{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;padding:5px 0;border-top:1px dashed var(--line)}
@@ -211,52 +245,140 @@ body{
   border-radius:5px;padding:1px 7px;
 }
 
-/* SECTION: meal chooser（仅具名餐厅才用下拉） */
+/* SECTION: meal chooser */
 .meal{margin-top:8px;background:#f8f6f1;border:1px solid var(--line);border-radius:10px;padding:9px 10px}
 .meal-lb{font-size:11.5px;color:var(--sub);font-weight:700;margin-bottom:6px}
 .meal-sel{
-  width:100%;font-size:16px;padding:9px 10px;border-radius:8px;
+  width:100%;font-size:15px;padding:9px 10px;border-radius:8px;
   border:1px solid #cdc7ba;background:#fff;color:var(--ink);
   min-height:44px;font-family:inherit;appearance:auto;
 }
 .meal-d{font-size:12.5px;color:#4c483f;margin-top:8px;padding-top:7px;border-top:1px dashed var(--line)}
 .meal-d b{color:var(--ink)}
 
-/* SECTION: inline red line（红线嵌在具体时间段条目内） */
+/* SECTION: inline red line & day warns */
 .twarn{
   margin-top:7px;font-size:12.5px;font-weight:700;color:#fff;background:var(--warn);
   border-left:4px solid #7f1d1d;border-radius:0 8px 8px 0;padding:7px 10px;line-height:1.55;
 }
 .twarn::before{content:"🚨 "}
-
-/* SECTION: day warns */
 .dwarns{padding:4px 16px 14px}
 .dw{
   font-size:12.5px;color:var(--warn);background:var(--warn-soft);
   border-left:3px solid var(--warn);border-radius:0 8px 8px 0;
   padding:7px 10px;margin-top:7px;
 }
-/* 当日硬红线：比普通提醒更醒目，置顶显示 */
-.dw.hard{
-  font-size:13px;font-weight:700;color:#fff;background:var(--warn);
-  border-left:4px solid #7f1d1d;padding:9px 11px;margin-top:8px;
-}
-.dw.hard::before{content:"🚨 当日红线 · "}
-.dwarns.top{padding:12px 16px 2px;background:#fffdfb;border-bottom:1px solid var(--line)}
-.dwarns.top .dw{margin-top:0}
-.dwarns.top .dw + .dw{margin-top:8px}
 
-/* SECTION: day expense（每天页内记账） */
+/* SECTION: reusable section cards */
+.scard{
+  margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;
+  overflow:hidden;box-shadow:0 3px 14px rgba(30,40,80,.05);
+}
+.scard-h{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:13px 16px;border-bottom:1px solid var(--line);background:#fbfaf7;
+}
+.scard-h h3{font-size:15px;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.scard-body{padding:14px 16px}
+.scard-body.flush{padding:0}
+.acc-badge{
+  font-size:11px;font-weight:600;color:var(--sub);background:#f0ede6;
+  padding:2px 8px;border-radius:999px;
+}
+
+/* SECTION: Tools - FX Quick Calculator */
+.fx-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.fx-input{
+  flex:1;min-width:140px;height:46px;border:1.5px solid var(--line);border-radius:11px;
+  padding:0 13px;font-size:18px;font-weight:700;color:var(--ink);background:#faf9f6;
+  font-family:inherit;
+}
+.fx-input:focus{outline:none;border-color:var(--blue);background:#fff}
+.fx-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.fx-chip{
+  border:1px solid var(--line);background:#faf9f6;color:var(--ink);
+  font-size:12.5px;font-weight:600;padding:6px 11px;border-radius:999px;cursor:pointer;
+  min-height:34px;font-family:inherit;
+}
+.fx-chip:active{background:var(--blue-soft);border-color:#93c5fd;transform:scale(.96)}
+.fx-res{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.fx-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:11px;padding:10px 12px}
+.fx-box.taxfree{background:var(--green-soft);border-color:#bbf7d0}
+.fx-box small{display:block;font-size:11.5px;color:var(--sub)}
+.fx-box b{display:block;font-size:20px;color:var(--ink);margin-top:2px}
+.fx-box.taxfree b{color:var(--green)}
+.fx-fill{
+  margin-top:12px;width:100%;min-height:42px;border:1px solid #fed7aa;
+  background:var(--accent-soft);color:var(--accent);font-size:13.5px;font-weight:700;
+  border-radius:11px;cursor:pointer;font-family:inherit;
+}
+.fx-fill:active{transform:scale(.98)}
+
+/* SECTION: Tools - Quick Hotel Cards */
+.hotel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.hquick{
+  text-align:left;width:100%;border:1px solid var(--line);background:#fbfaf7;
+  border-radius:12px;padding:11px 12px;cursor:pointer;font-family:inherit;
+  display:flex;flex-direction:column;gap:4px;transition:transform .14s,border-color .14s;
+}
+.hquick:active{transform:scale(.98);border-color:#93c5fd;background:var(--blue-soft)}
+.hquick-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.hquick-days{font-size:11px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:1px 7px;border-radius:999px}
+.hquick-jp{font-size:15px;font-weight:800;color:var(--ink)}
+.hquick-cn{font-size:12px;color:var(--sub)}
+
+/* SECTION: Tools - Upgraded Phrasebook */
+.phr-tabs{
+  display:flex;gap:6px;overflow-x:auto;padding:10px 14px;border-bottom:1px solid var(--line);
+  background:#fbfaf7;scrollbar-width:none;
+}
+.phr-tabs::-webkit-scrollbar{display:none}
+.phr-tab{
+  flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--sub);
+  font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:999px;cursor:pointer;
+  min-height:36px;font-family:inherit;
+}
+.phr-tab.on{background:var(--indigo);border-color:var(--indigo);color:#fff}
+.phr-group-h{
+  font-size:12px;font-weight:700;color:var(--sub);padding:10px 16px 4px;background:#faf9f6;
+  border-bottom:1px solid #efece4;
+}
+.phr-item{padding:12px 16px;border-bottom:1px dashed var(--line)}
+.phr-item:last-child{border-bottom:none}
+.phr-jp{font-size:16.5px;font-weight:800;color:var(--ink);line-height:1.4}
+.phr-rom{font-size:12px;color:var(--accent);margin-top:2px;font-weight:600}
+.phr-cn{font-size:13px;color:#4c483f;margin-top:2px}
+.phr-en{font-size:12px;color:var(--blue);margin-top:2px;font-weight:600}
+.phr-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.phr-btn{
+  border:1px solid var(--line);background:#faf9f6;color:var(--ink);
+  font-size:12px;font-weight:700;padding:6px 11px;border-radius:8px;cursor:pointer;
+  min-height:34px;display:inline-flex;align-items:center;gap:4px;font-family:inherit;
+  transition:transform .12s,background .15s;
+}
+.phr-btn:active{transform:scale(.96)}
+.phr-btn.speak{background:var(--blue-soft);border-color:#bfdbfe;color:var(--blue)}
+.phr-btn.speak.speaking{background:var(--blue);border-color:var(--blue);color:#fff}
+.phr-btn.big{background:var(--indigo);border-color:var(--indigo);color:#fff}
+
+/* SECTION: day expense (inside Trip day card) */
 .dexp{margin-top:6px;padding:12px 16px 14px;border-top:1px solid var(--line);background:#fbfaf7}
-.dexp-h{font-size:13px;font-weight:700;color:var(--ink)}
-.dexp-quick{margin-top:8px}
+.dexp-h{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;font-weight:700;color:var(--ink)}
+.dexp-link{
+  border:0;background:transparent;color:var(--blue);font-size:12px;font-weight:700;
+  cursor:pointer;padding:2px 4px;font-family:inherit;
+}
+.dexp-quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .chipbtn{
   border:1px solid #cfdcff;background:var(--blue-soft);color:var(--blue);
   font-size:12.5px;font-weight:700;border-radius:999px;padding:7px 13px;cursor:pointer;min-height:38px;
+  font-family:inherit;
 }
+.chipbtn:active{transform:scale(.97)}
+.chipbtn.secondary{border-color:var(--line);background:#faf9f6;color:var(--ink)}
 .dexp-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px;margin-top:8px}
 .dexp-form select,.dexp-form input{
-  width:100%;font-size:16px;padding:8px 9px;border:1px solid #cdc7ba;border-radius:8px;
+  width:100%;font-size:15px;padding:8px 9px;border:1px solid #cdc7ba;border-radius:8px;
   background:#fff;color:var(--ink);min-height:44px;font-family:inherit;min-width:0;
 }
 .dexp-form .note-in{grid-column:1/-1}
@@ -264,38 +386,38 @@ body{
   grid-column:1/-1;min-height:44px;border:none;border-radius:10px;background:var(--accent);
   color:#fff;font-size:14.5px;font-weight:700;cursor:pointer;font-family:inherit;
 }
-.dexp-list{margin-top:6px}
+.dexp-add:active{transform:scale(.99)}
+.dexp-list{margin-top:8px}
 .dexp-list .exp-row{padding:8px 0;border-bottom:1px dashed var(--line)}
 .dexp-list .exp-row:last-child{border-bottom:none}
-.exp-empty{font-size:12px;color:var(--sub);padding:6px 0}
+.exp-empty{font-size:12.5px;color:var(--sub);padding:10px 4px}
 
-/* SECTION: expense（消费汇总） */
-.exp-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:14px}
-.exp-stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
-.exp-stat .k{font-size:11.5px;color:var(--sub)}
-.exp-stat .v{font-size:18px;font-weight:800;margin-top:2px;word-break:break-all}
-.exp-cfg{
-  display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px;
-  background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:12.5px;color:var(--sub);
+/* SECTION: Expense tab */
+.exp-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:14px}
+@media (min-width:560px){.exp-stats{grid-template-columns:repeat(3,1fr)}}
+.exp-stat{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 13px;min-width:0;
+  box-shadow:0 2px 8px rgba(30,40,80,.04);
 }
-.exp-cfg input{
-  width:84px;font-size:16px;padding:7px 8px;border:1px solid #cdc7ba;border-radius:8px;
+.exp-stat.highlight{
+  background:linear-gradient(135deg,#182a56,#26467a);border-color:transparent;color:#fff;
+}
+.exp-stat.highlight .k{color:rgba(215,230,255,.85)}
+.exp-stat .k{font-size:11.5px;color:var(--sub)}
+.exp-stat .v{font-size:18px;font-weight:800;margin-top:2px;word-break:break-word}
+.exp-cfg{
+  display:flex;flex-wrap:wrap;gap:9px;align-items:center;font-size:12.5px;color:var(--sub);
+}
+.exp-cfg input[type="number"]{
+  width:84px;font-size:15px;padding:7px 8px;border:1px solid #cdc7ba;border-radius:8px;
   background:#fff;color:var(--ink);min-height:40px;font-family:inherit;
 }
-.exp-form{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:10px;
-  background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;
+.exp-filter{
+  display:flex;gap:6px;overflow-x:auto;padding:10px 14px;border-bottom:1px solid var(--line);
+  background:#fbfaf7;scrollbar-width:none;
 }
-.exp-form select,.exp-form input{
-  width:100%;font-size:16px;padding:9px 10px;border:1px solid #cdc7ba;border-radius:8px;
-  background:#fff;color:var(--ink);min-height:44px;font-family:inherit;min-width:0;
-}
-.exp-form .wide{grid-column:1/-1}
-.exp-add{
-  grid-column:1/-1;min-height:46px;border:none;border-radius:10px;background:var(--accent);
-  color:#fff;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;
-}
-.exp-row{display:flex;align-items:center;gap:8px;padding:9px 16px;border-bottom:1px dashed var(--line);font-size:13px}
+.exp-filter::-webkit-scrollbar{display:none}
+.exp-row{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px dashed var(--line);font-size:13px}
 .exp-row:last-child{border-bottom:none}
 .exp-row .tag{flex:0 0 auto;font-size:11px;font-weight:700;color:var(--blue);background:var(--blue-soft);border-radius:5px;padding:2px 7px}
 .exp-row .nm{flex:1;min-width:0;color:var(--ink)}
@@ -304,109 +426,94 @@ body{
 .exp-del{
   flex:0 0 auto;border:1px solid #f3c8c8;background:var(--warn-soft);color:var(--warn);
   font-size:11.5px;font-weight:700;border-radius:6px;padding:5px 9px;cursor:pointer;min-height:34px;
+  font-family:inherit;
 }
 .exp-del.arm{background:var(--warn);color:#fff}
-.cmp-row{display:flex;justify-content:space-between;gap:8px;padding:8px 16px;border-bottom:1px dashed var(--line);font-size:13px;flex-wrap:wrap}
+.cmp-row{padding:10px 16px;border-bottom:1px dashed var(--line);font-size:13px}
 .cmp-row:last-child{border-bottom:none}
+.cmp-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.cmp-bar-bg{height:7px;border-radius:999px;background:#ece8df;overflow:hidden;margin-top:6px}
+.cmp-bar-fill{height:100%;border-radius:999px;background:var(--green);transition:width .25s ease}
+.cmp-bar-fill.over{background:var(--warn)}
 .cmp-row .over{color:var(--warn);font-weight:700}
 .cmp-row .under{color:var(--green);font-weight:700}
 
-/* SECTION: budget */
-.budget{margin-top:24px;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.budget h3{font-size:16px;padding:14px 16px 10px;border-bottom:1px solid var(--line);background:#fbfaf7}
-.brow{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:9px 16px;border-bottom:1px dashed var(--line);font-size:13.5px}
+/* SECTION: budget / tips / fixes / pwa status */
+.brow{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:10px 16px;border-bottom:1px dashed var(--line);font-size:13.5px}
 .brow:last-child{border-bottom:none}
 .brow .note{color:var(--sub);font-size:12px;margin-top:2px}
 .brow b{flex:0 0 auto}
 .btotal{background:var(--accent-soft)}
 .btotal span,.btotal b{color:var(--accent);font-weight:800}
+.tip-list li{list-style:none;font-size:13px;color:#4c483f;padding:9px 16px;border-bottom:1px dashed var(--line)}
+.tip-list li:last-child{border-bottom:none}
+.tip-list li b{color:var(--ink)}
+.fixes{background:var(--blue-soft);border-color:#cfdcff}
+.fixes .acc-head h3{color:var(--blue)}
+.fixes li{list-style:none;font-size:13px;color:#3a4a66;padding:8px 16px;border-top:1px dashed #cfdcff}
+.pwa-status-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pwa-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--green);margin-right:6px}
+.pwa-dot.warn{background:var(--accent)}
 
-/* SECTION: tips / fixes */
-.tips{margin:18px 0 0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.tips h3{font-size:16px;padding:14px 16px 10px;border-bottom:1px solid var(--line);background:#fbfaf7}
-.tips li{list-style:none;font-size:13px;color:#4c483f;padding:8px 16px;border-bottom:1px dashed var(--line)}
-.tips li:last-child{border-bottom:none}
-.tips li b{color:var(--ink)}
-.fixes{margin-top:18px;background:var(--blue-soft);border:1px solid #cfdcff;border-radius:16px;overflow:hidden}
-.fixes h3{font-size:15px;padding:13px 16px 9px;color:var(--blue)}
-.fixes li{list-style:none;font-size:13px;color:#3a4a66;padding:7px 16px;border-top:1px dashed #cfdcff}
+/* Collapsible accordion */
+.acc-head{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:14px 16px;background:transparent;border:0;cursor:pointer;text-align:left;font-family:inherit;
+}
+.acc-head h3{margin:0;font-size:15px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.acc-arr{font-size:12px;color:var(--sub);font-weight:600;flex:0 0 auto}
+.acc-body{display:none;border-top:1px solid var(--line)}
+.acc-sec.open .acc-body{display:block}
 
-footer{margin-top:22px;text-align:center;font-size:11.5px;color:var(--sub)}
+/* SECTION: Bottom TabBar (Mini-Program style) */
+.tabbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border-top:1px solid rgba(229,225,216,.95);
+  box-shadow:0 -4px 18px rgba(13,19,48,.06);
+  padding-bottom:env(safe-area-inset-bottom, 0px);
+}
+.tabbar-in{
+  max-width:780px;margin:0 auto;height:var(--tab-h);
+  display:grid;grid-template-columns:repeat(4,1fr);
+}
+.tab-btn{
+  position:relative;border:0;background:transparent;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  color:var(--sub);font-size:11px;font-weight:600;font-family:inherit;
+  transition:color .15s;
+}
+.tab-btn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+.tab-btn.on{color:var(--indigo);font-weight:800}
+.tab-btn.on svg{transform:translateY(-1px)}
+.tab-btn.on::before{
+  content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:28px;height:3px;border-radius:0 0 4px 4px;background:var(--accent);
+}
+.tab-badge{
+  position:absolute;top:7px;left:calc(50% + 9px);
+  min-width:16px;height:16px;padding:0 4px;border-radius:999px;
+  background:var(--accent);color:#fff;font-size:10px;font-weight:700;
+  display:none;align-items:center;justify-content:center;line-height:1;
+}
+.tab-badge.show{display:inline-flex}
 
-@media (max-width:480px){
-  .thead{flex:0 0 76px;min-width:76px}
-  .hero h1{font-size:28px;letter-spacing:8px;text-indent:8px}
-  .hero{padding:30px 14px 40px}
-}
-
-/* SECTION: optimizations (today badge, fx calc, hotel card modal, accordion) */
-.daybtn .today-dot{
-  display:inline-block;background:#c2410c;color:#fff;font-size:10px;
-  font-weight:700;padding:1px 5px;border-radius:999px;line-height:1.3;margin-left:2px;
-}
-.daybtn.on .today-dot{background:#fff;color:#182a56}
-.hotel-card-btn{
-  display:inline-flex;align-items:center;gap:4px;margin-left:8px;
-  border:1px solid #bfdbfe;background:var(--blue-soft);color:var(--blue);
-  font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;
-  cursor:pointer;vertical-align:middle;
-}
-.hotel-card-btn:active{transform:scale(.97)}
-
-/* FX Quick Calculator */
-.fxbar{
-  margin-top:10px;background:var(--card);border:1px solid var(--line);
-  border-radius:14px;overflow:hidden;box-shadow:0 2px 8px rgba(30,40,80,.04);
-}
-.fx-toggle{
-  width:100%;display:flex;align-items:center;justify-content:space-between;
-  padding:12px 14px;background:transparent;border:0;cursor:pointer;
-  font-size:14px;font-weight:700;color:var(--ink);text-align:left;
-}
-.fx-toggle .arr{font-size:12px;color:var(--sub);font-weight:600}
-.fx-body{display:none;padding:0 14px 14px;border-top:1px solid var(--line)}
-.fx-body.open{display:block}
-.fx-row{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
-.fx-input{
-  flex:1;min-width:140px;height:42px;border:1.5px solid var(--line);border-radius:10px;
-  padding:0 12px;font-size:16px;font-weight:700;color:var(--ink);background:#faf9f6;
-}
-.fx-input:focus{outline:none;border-color:var(--blue);background:#fff}
-.fx-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.fx-chip{
-  border:1px solid var(--line);background:#faf9f6;color:var(--ink);
-  font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;cursor:pointer;
-}
-.fx-chip:active{background:var(--blue-soft);border-color:#93c5fd}
-.fx-res{
-  display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;
-}
-.fx-box{
-  background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:9px 11px;
-}
-.fx-box.taxfree{background:var(--green-soft);border-color:#bbf7d0}
-.fx-box small{display:block;font-size:11px;color:var(--sub)}
-.fx-box b{display:block;font-size:18px;color:var(--ink);margin-top:2px}
-.fx-box.taxfree b{color:var(--green)}
-.fx-fill{
-  margin-top:10px;width:100%;height:38px;border:1px solid #fed7aa;
-  background:var(--accent-soft);color:var(--accent);font-size:13px;font-weight:700;
-  border-radius:10px;cursor:pointer;
-}
-
-/* Hotel Japanese Address Modal */
+/* SECTION: Modals (Hotel Card, Fullscreen Phrase, IC Recharge) */
 .hmodal-bg{
-  position:fixed;inset:0;z-index:999;background:rgba(13,19,48,.62);
-  backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:18px;
+  position:fixed;inset:0;z-index:999;background:rgba(13,19,48,.66);
+  backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);
+  display:none;align-items:center;justify-content:center;padding:18px;
 }
 .hmodal-bg.open{display:flex}
 .hmodal{
-  width:100%;max-width:440px;background:#fff;border-radius:18px;
-  padding:20px 18px;box-shadow:0 20px 50px rgba(0,0,0,.28);position:relative;
+  width:100%;max-width:440px;background:#fff;border-radius:20px;
+  padding:22px 18px 20px;box-shadow:0 24px 60px rgba(0,0,0,.32);position:relative;
+  max-height:90vh;overflow-y:auto;
 }
 .hmodal-tag{
-  display:inline-block;font-size:11px;font-weight:700;color:var(--blue);
-  background:var(--blue-soft);padding:3px 9px;border-radius:999px;margin-bottom:8px;
+  display:inline-block;font-size:11.5px;font-weight:700;color:var(--blue);
+  background:var(--blue-soft);padding:3px 10px;border-radius:999px;margin-bottom:10px;
 }
 .hmodal-jp{font-size:24px;font-weight:800;line-height:1.3;color:#0f172a;margin-bottom:4px}
 .hmodal-cn{font-size:13px;color:var(--sub);margin-bottom:14px}
@@ -417,186 +524,401 @@ footer{margin-top:22px;text-align:center;font-size:11.5px;color:var(--sub)}
 .hmodal-sub{font-size:13px;color:var(--sub);margin-bottom:14px;line-height:1.55}
 .hmodal-actions{display:flex;gap:8px;flex-wrap:wrap}
 .hmodal-btn{
-  flex:1;min-width:110px;height:40px;border-radius:10px;font-size:13px;font-weight:700;
+  flex:1;min-width:106px;min-height:44px;border-radius:11px;font-size:13.5px;font-weight:700;
   border:1px solid var(--line);background:#f8fafc;color:var(--ink);cursor:pointer;
-  display:inline-flex;align-items:center;justify-content:center;gap:4px;text-decoration:none;
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;text-decoration:none;
+  font-family:inherit;
 }
-.hmodal-btn.primary{background:#182a56;color:#fff;border-color:#182a56}
+.hmodal-btn:active{transform:scale(.98)}
+.hmodal-btn.primary{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+.hmodal-btn.accent{background:var(--accent);color:#fff;border-color:var(--accent)}
 .hmodal-close{
-  position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:50%;
-  border:0;background:#f1f5f9;color:#475569;font-size:18px;cursor:pointer;
+  position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;
+  border:0;background:#f1f5f9;color:#475569;font-size:20px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
 }
 
-/* Collapsible bottom sections */
-.acc-sec{padding:0 !important;overflow:hidden}
-.acc-head{
-  width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;
-  padding:15px 16px;background:transparent;border:0;cursor:pointer;text-align:left;
+/* Full-screen Big Text Phrase Modal */
+.pmodal{
+  max-width:520px;padding:26px 20px 22px;text-align:center;
 }
-.acc-head h3{margin:0 !important;font-size:15px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.acc-badge{
-  font-size:11px;font-weight:600;color:var(--sub);background:#f3f1eb;
-  padding:2px 8px;border-radius:999px;
+.pmodal-jp{
+  font-size:34px;font-weight:900;line-height:1.32;color:#0f172a;
+  margin:10px 0 12px;word-break:break-word;
 }
-.acc-arr{font-size:12px;color:var(--sub);font-weight:600;flex:0 0 auto}
-.acc-body{display:none;padding:0 16px 16px;border-top:1px solid var(--line)}
-.acc-sec.open .acc-body{display:block;padding-top:12px}
+.pmodal-en{
+  font-size:18px;font-weight:700;color:var(--blue);line-height:1.4;margin-bottom:16px;
+}
+.pmodal-ref{
+  background:#faf9f6;border:1px solid var(--line);border-radius:12px;padding:11px 14px;
+  text-align:left;margin-bottom:16px;
+}
+.pmodal-ref .cn{font-size:14px;font-weight:700;color:var(--ink)}
+.pmodal-ref .rom{font-size:12.5px;color:var(--accent);margin-top:3px;font-weight:600}
 
-
-.prov-sep{display:inline-block;width:1px;height:16px;background:var(--line);margin:0 4px;vertical-align:middle}
-.day-route-btn{
-  display:inline-flex;align-items:center;gap:4px;margin-left:6px;
-  border:1px solid #bbf7d0;background:var(--green-soft);color:var(--green);
-  font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;
-  text-decoration:none;vertical-align:middle;
+/* Toast & SW update banner */
+.phr-toast{
+  position:fixed;left:50%;bottom:calc(var(--tab-h) + 18px + env(safe-area-inset-bottom, 0px));
+  transform:translateX(-50%);
+  background:rgba(24,42,86,.94);color:#fff;font-size:13px;font-weight:600;
+  padding:9px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .22s;z-index:1100;
+  white-space:nowrap;max-width:90vw;overflow:hidden;text-overflow:ellipsis;
+  box-shadow:0 6px 20px rgba(0,0,0,.22);
+}
+.phr-toast.show{opacity:1}
+.sw-banner{
+  position:fixed;left:50%;transform:translateX(-50%);
+  bottom:calc(var(--tab-h) + 12px + env(safe-area-inset-bottom, 0px));
+  width:calc(100% - 28px);max-width:520px;z-index:900;
+  background:#0f172a;color:#fff;border-radius:14px;padding:10px 14px;
+  display:none;align-items:center;justify-content:space-between;gap:10px;
+  box-shadow:0 10px 28px rgba(0,0,0,.28);font-size:13px;
+}
+.sw-banner.show{display:flex}
+.sw-banner button{
+  border:0;background:#38bdf8;color:#0f172a;font-size:12.5px;font-weight:800;
+  padding:6px 12px;border-radius:8px;cursor:pointer;flex:0 0 auto;font-family:inherit;
 }
 
+footer{margin:20px 0 6px;text-align:center;font-size:11.5px;color:var(--sub)}
+
+@media (max-width:520px){
+  .prov-sep{display:none}
+}
+@media (max-width:480px){
+  .thead{flex:0 0 74px;min-width:74px}
+  .hero h1{font-size:27px;letter-spacing:8px;text-indent:8px}
+  .hero{padding:calc(24px + env(safe-area-inset-top, 0px)) 14px 36px}
+  .pmodal-jp{font-size:30px}
+}
 </style>
 </head>
 <body>
 
-<!-- SECTION: hero -->
-<header class="hero">
-  <div class="snow" id="snow"></div>
-  <svg class="hero-mountains" viewBox="0 0 1440 96" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 96 L0 64 L130 22 L250 72 L360 40 L470 88 L560 52 L670 10 L790 76 L880 44 L990 92 L1090 34 L1200 68 L1310 26 L1440 70 L1440 96 Z" fill="rgba(255,255,255,.10)"/>
-    <path d="M0 96 L0 82 L180 46 L330 86 L480 60 L640 96 L780 66 L930 90 L1080 54 L1240 88 L1360 62 L1440 84 L1440 96 Z" fill="rgba(255,255,255,.18)"/>
-    <path d="M640 96 L720 34 L760 58 L800 26 L880 96 Z" fill="rgba(255,255,255,.30)"/>
-  </svg>
-  <div class="hero-in">
-    <h1>日本行</h1>
-    <div class="sub-en">Hokkaido · Tokyo · 9 Days</div>
-    <div class="divider"></div>
-    <div class="trip">2027.1.16 – 1.24 ｜ 成都 → 札幌 → 旭川 → 东京 → 成都</div>
-    <div class="meta">
-      <span class="chip">人均预算 <b>≈ ¥11,500</b></span>
-      <span class="chip">日落 <b>约 16:27</b> · 天黑早</span>
-      <span class="chip warn">⛄ 雪国行程 · 保暖防滑</span>
-    </div>
-  </div>
-</header>
-
-<!-- SECTION: day nav -->
-<nav class="daynav">
-  <div class="daynav-inner" id="daynav"></div>
-</nav>
-
-<!-- SECTION: provider bar -->
-<div class="wrap">
-  <div class="provbar" id="provbar"></div>
-
-  <!-- SECTION: phrasebook html -->
-  <section class="phrase" id="phrase">
-    <button class="phrase-toggle" id="phraseToggle" type="button">
-      <span>🗣 日语求助短句（点开展开 · 点任意一句可复制）</span><span class="arr" id="phraseArr">展开 ▾</span>
-    </button>
-    <div class="phrase-body" id="phraseBody"></div>
-  </section>
-
-  <!-- SECTION: fx calc html -->
-  <section class="fxbar" id="fxbar">
-    <button class="fx-toggle" id="fxToggle" type="button">
-      <span id="fxTitle">💴 日元汇率 &amp; 10% 免税速算</span><span class="arr" id="fxArr">展开 ▾</span>
-    </button>
-    <div class="fx-body" id="fxBody">
-      <div class="fx-row">
-        <input class="fx-input" id="fxJpy" type="number" inputmode="decimal" placeholder="输入日元金额，如 5500">
-        <span style="font-weight:700;color:var(--sub)">円 (JPY)</span>
-      </div>
-      <div class="fx-chips" id="fxChips">
-        <button type="button" class="fx-chip" data-v="500">¥500</button>
-        <button type="button" class="fx-chip" data-v="1000">¥1,000</button>
-        <button type="button" class="fx-chip" data-v="3000">¥3,000</button>
-        <button type="button" class="fx-chip" data-v="5000">¥5,000</button>
-        <button type="button" class="fx-chip" data-v="10000">¥10,000</button>
-        <button type="button" class="fx-chip" data-v="30000">¥30,000</button>
-      </div>
-      <div class="fx-res">
-        <div class="fx-box">
-          <small>含税实付约合人民币</small>
-          <b id="fxCny">¥ 0.0</b>
+<!-- ==================== TAB 1: 行程 ==================== -->
+<div class="tab-panel active" id="view-trip" role="tabpanel" aria-label="行程">
+  <!-- SECTION: hero -->
+  <header class="hero">
+    <div class="snow" id="snow"></div>
+    <svg class="hero-mountains" viewBox="0 0 1440 96" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 96 L0 64 L130 22 L250 72 L360 40 L470 88 L560 52 L670 10 L790 76 L880 44 L990 92 L1090 34 L1200 68 L1310 26 L1440 70 L1440 96 Z" fill="rgba(255,255,255,.10)"/>
+      <path d="M0 96 L0 82 L180 46 L330 86 L480 60 L640 96 L780 66 L930 90 L1080 54 L1240 88 L1360 62 L1440 84 L1440 96 Z" fill="rgba(255,255,255,.18)"/>
+      <path d="M640 96 L720 34 L760 58 L800 26 L880 96 Z" fill="rgba(255,255,255,.30)"/>
+    </svg>
+    <div class="hero-in">
+      <div class="hero-top">
+        <div>
+          <h1>日本行</h1>
+          <div class="sub-en">Hokkaido · Tokyo · 9 Days</div>
         </div>
-        <div class="fx-box taxfree">
-          <small>免税 10% 后约合人民币</small>
-          <b id="fxTaxFree">¥ 0.0</b>
-        </div>
+        <span class="pwa-pill" id="pwaPill">在线模式</span>
       </div>
-      <button type="button" class="fx-fill" id="fxFillBtn">📝 把该日元金额填入今日记账</button>
+      <div class="divider"></div>
+      <div class="trip">2027.1.16 – 1.24 ｜ 成都 → 札幌 → 旭川 → 东京 → 成都</div>
+      <div class="meta">
+        <span class="chip">人均预算 <b>≈ ¥11,500</b></span>
+        <span class="chip">日落 <b>约 16:27</b> · 天黑早</span>
+        <span class="chip warn">⛄ 雪国行程 · 保暖防滑</span>
+      </div>
     </div>
-  </section>
+  </header>
+
+  <!-- SECTION: day nav -->
+  <nav class="daynav" aria-label="选择日期">
+    <div class="daynav-inner" id="daynav"></div>
+  </nav>
+
+  <main class="wrap">
+    <!-- SECTION: provider bar -->
+    <div class="provbar" id="provbar"></div>
+
+    <!-- SECTION: day cards (supports left/right swipe) -->
+    <div class="days-swipe" id="days"></div>
+  </main>
 </div>
 
-<main class="wrap">
-  <div id="days"></div>
-
-  <!-- SECTION: expense -->
-  <section class="budget acc-sec" id="expsheet">
-    <button type="button" class="acc-head" data-acc="expsheet">
-      <h3>💳 消费汇总与账单导入 <span class="acc-badge" id="expAccBadge">点击展开</span></h3>
-      <span class="acc-arr">展开 ▾</span>
-    </button>
-    <div class="acc-body">
-      <div class="exp-cfg" id="expcfg"></div>
-      <div class="exp-cfg" id="expimport"></div>
-      <div class="exp-stats" id="expstats"></div>
-      <div id="explist"></div>
-      <h3 style="margin-top:18px">📊 分类对比：实际 vs 预算（人均）</h3>
-      <div id="expcmp"></div>
-    </div>
-  </section>
-
-  <!-- SECTION: budget -->
-  <section class="budget acc-sec" id="budgetsec">
-    <button type="button" class="acc-head" data-acc="budgetsec">
-      <h3>💰 费用速查（人均口径） <span class="acc-badge">≈ ¥11,500</span></h3>
-      <span class="acc-arr">展开 ▾</span>
-    </button>
-    <div class="acc-body">
-      <div id="budgetrows"></div>
-    </div>
-  </section>
-
-  <!-- SECTION: tips -->
-  <section class="tips acc-sec" id="tipssec">
-    <button type="button" class="acc-head" data-acc="tipssec">
-      <h3>🎒 全程通用提醒 <span class="acc-badge">IC卡 / 退税 / 保暖</span></h3>
-      <span class="acc-arr">展开 ▾</span>
-    </button>
-    <div class="acc-body">
-      <ul id="tiprows"></ul>
-    </div>
-  </section>
-
-  <!-- SECTION: fixes -->
-  <section class="fixes acc-sec" id="fixessec">
-    <button type="button" class="acc-head" data-acc="fixessec">
-      <h3>🔍 本版修订说明 <span class="acc-badge">文档校对记录</span></h3>
-      <span class="acc-arr">展开 ▾</span>
-    </button>
-    <div class="acc-body">
-      <ul id="fixrows"></ul>
-    </div>
-  </section>
-
-  <!-- SECTION: hotel address modal -->
-  <div class="hmodal-bg" id="hmodalBg" role="dialog" aria-modal="true">
-    <div class="hmodal">
-      <button type="button" class="hmodal-close" id="hmodalClose" aria-label="关闭">×</button>
-      <div class="hmodal-tag">🚕 出示给司机 / 问路用（日文地址卡）</div>
-      <div class="hmodal-jp" id="hmJp"></div>
-      <div class="hmodal-cn" id="hmCn"></div>
-      <div class="hmodal-addr" id="hmAddr"></div>
-      <div class="hmodal-sub" id="hmSub"></div>
-      <div class="hmodal-actions">
-        <button type="button" class="hmodal-btn primary" id="hmCopy">📋 复制日文地址</button>
-        <a class="hmodal-btn" id="hmMap" target="_blank" rel="noopener">🗺 导航到酒店</a>
-        <a class="hmodal-btn" id="hmTel">📞 拨打前台</a>
+<!-- ==================== TAB 2: 工具 ==================== -->
+<div class="tab-panel" id="view-tools" role="tabpanel" aria-label="工具">
+  <div class="tab-header">
+    <div class="tab-header-in">
+      <div>
+        <h2>实用工具</h2>
+        <p>汇率免税速算 · 酒店日文地址卡 · 日语语音与大字短句</p>
       </div>
     </div>
   </div>
+  <div class="wrap">
+    <!-- SECTION: fx calc -->
+    <section class="scard" id="fxbar">
+      <div class="scard-h">
+        <h3 id="fxTitle">💴 日元汇率 &amp; 10% 免税速算</h3>
+      </div>
+      <div class="scard-body">
+        <div class="fx-row">
+          <input class="fx-input" id="fxJpy" type="number" inputmode="decimal" placeholder="输入日元金额，如 5500">
+          <span style="font-weight:700;color:var(--sub)">円 (JPY)</span>
+        </div>
+        <div class="fx-chips" id="fxChips">
+          <button type="button" class="fx-chip" data-v="500">¥500</button>
+          <button type="button" class="fx-chip" data-v="1000">¥1,000</button>
+          <button type="button" class="fx-chip" data-v="3000">¥3,000</button>
+          <button type="button" class="fx-chip" data-v="5000">¥5,000</button>
+          <button type="button" class="fx-chip" data-v="10000">¥10,000</button>
+          <button type="button" class="fx-chip" data-v="30000">¥30,000</button>
+        </div>
+        <div class="fx-res">
+          <div class="fx-box">
+            <small>含税实付约合人民币</small>
+            <b id="fxCny">¥ 0.0</b>
+          </div>
+          <div class="fx-box taxfree">
+            <small>免税 10% 后约合人民币</small>
+            <b id="fxTaxFree">¥ 0.0</b>
+          </div>
+        </div>
+        <button type="button" class="fx-fill" id="fxFillBtn">📝 把该日元金额填入记账</button>
+      </div>
+    </section>
 
-  <footer>依据桌面《日本北海道攻略.doc》整理 ｜ 时刻与票价以当日站内公示为准</footer>
-</main>
+    <!-- SECTION: hotel cards quick access -->
+    <section class="scard">
+      <div class="scard-h">
+        <h3>🏨 酒店日文地址卡 <span class="acc-badge">出租车 / 问路一键出示</span></h3>
+      </div>
+      <div class="scard-body">
+        <div class="hotel-grid" id="hotelQuickGrid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION: phrasebook upgraded -->
+    <section class="scard" id="phrase">
+      <div class="scard-h">
+        <h3>🗣 日语求助短句 <span class="acc-badge">🔊 语音朗读 · 📺 大字出示</span></h3>
+      </div>
+      <div class="phr-tabs" id="phraseTabs"></div>
+      <div id="phraseBody"></div>
+    </section>
+  </div>
+</div>
+
+<!-- ==================== TAB 3: 记账 ==================== -->
+<div class="tab-panel" id="view-expense" role="tabpanel" aria-label="记账">
+  <div class="tab-header">
+    <div class="tab-header-in">
+      <div>
+        <h2>消费记账</h2>
+        <p>单机离线存储 · 预算实时对比 · 账单导入</p>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="exp-stats" id="expstats"></div>
+
+    <section class="scard" id="expQuickCard">
+      <div class="scard-h">
+        <h3>✏️ 快速记一笔</h3>
+        <span class="acc-badge" id="expRateBadge">1元 ≈ 20.9円</span>
+      </div>
+      <div class="scard-body">
+        <div class="dexp-quick" style="margin-top:0">
+          <button type="button" class="chipbtn" id="tabIcMe">🚇 IC卡充值 · 我</button>
+          <button type="button" class="chipbtn" id="tabIcHer">🚇 IC卡充值 · 她</button>
+        </div>
+        <form class="dexp-form" id="tabExpForm">
+          <select id="tabExpDay" aria-label="选择天数"></select>
+          <select id="tabExpCat" aria-label="选择分类"></select>
+          <select id="tabExpPayer" aria-label="选择付款人"></select>
+          <input id="tabExpAmt" type="number" inputmode="decimal" min="0" step="0.01" placeholder="金额" required>
+          <select id="tabExpCur" aria-label="选择币种">
+            <option value="JPY">日元 ¥</option>
+            <option value="CNY">人民币 ￥</option>
+          </select>
+          <input id="tabExpNote" class="note-in" type="text" maxlength="40" placeholder="备注（选填，如：汤咖喱、罗森零食）">
+          <button type="submit" class="dexp-add">＋ 记一笔</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="scard">
+      <div class="scard-h">
+        <h3>📊 分类对比：实际 vs 预算（人均）</h3>
+      </div>
+      <div class="scard-body flush" id="expcmp"></div>
+    </section>
+
+    <section class="scard">
+      <div class="scard-h">
+        <h3>🧾 消费明细</h3>
+        <span class="acc-badge" id="expCountBadge">0 笔</span>
+      </div>
+      <div class="exp-filter" id="expDayFilter"></div>
+      <div class="scard-body flush" id="explist"></div>
+    </section>
+
+    <section class="scard">
+      <div class="scard-h">
+        <h3>⚙️ 汇率设置与账单导入</h3>
+      </div>
+      <div class="scard-body" style="display:flex;flex-direction:column;gap:14px">
+        <div class="exp-cfg" id="expcfg"></div>
+        <div class="exp-cfg" id="expimport" style="padding-top:12px;border-top:1px dashed var(--line)"></div>
+        <div class="exp-cfg" id="expbackup" style="padding-top:12px;border-top:1px dashed var(--line)"></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- ==================== TAB 4: 攻略 ==================== -->
+<div class="tab-panel" id="view-guide" role="tabpanel" aria-label="攻略">
+  <div class="tab-header">
+    <div class="tab-header-in">
+      <div>
+        <h2>行程攻略与说明</h2>
+        <p>人均预算 · 全程通用提醒 · PWA 离线缓存</p>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <section class="scard" id="budgetsec">
+      <div class="scard-h">
+        <h3>💰 费用速查（人均口径）</h3>
+        <span class="acc-badge">≈ ¥11,500</span>
+      </div>
+      <div class="scard-body flush" id="budgetrows"></div>
+    </section>
+
+    <section class="scard" id="tipssec">
+      <div class="scard-h">
+        <h3>🎒 全程通用提醒</h3>
+        <span class="acc-badge">IC卡 / 退税 / 保暖</span>
+      </div>
+      <div class="scard-body flush">
+        <ul class="tip-list" id="tiprows"></ul>
+      </div>
+    </section>
+
+    <section class="scard" id="pwaCard">
+      <div class="scard-h">
+        <h3>📲 离线缓存与桌面图标</h3>
+        <span class="acc-badge" id="pwaCacheBadge">检测中…</span>
+      </div>
+      <div class="scard-body" style="font-size:13px;color:#4c483f;display:flex;flex-direction:column;gap:10px">
+        <div class="pwa-status-row">
+          <div id="pwaStatusText"><span class="pwa-dot"></span>正在初始化离线缓存…</div>
+          <button type="button" class="chipbtn" id="pwaRefreshBtn">🔄 检查更新</button>
+        </div>
+        <div style="font-size:12px;color:var(--sub);line-height:1.6">
+          <b>离线可用：</b>首次联网打开后，行程、日文地址卡、日语短句、汇率速算和单机记账均自动缓存，飞机上或地铁隧道无信号也能秒开。<br>
+          <b>添加到主屏幕：</b>iPhone 用 Safari 点底部分享按钮 →「添加到主屏幕」；Android 用 Chrome 点右上角菜单 →「安装应用」。点「🗺 导航」可直接拉起手机里的 Google Maps。
+        </div>
+      </div>
+    </section>
+
+    <section class="scard fixes acc-sec" id="fixessec">
+      <button type="button" class="acc-head" data-acc="fixessec">
+        <h3>🔍 本版修订说明 <span class="acc-badge">文档校对记录</span></h3>
+        <span class="acc-arr">展开 ▾</span>
+      </button>
+      <div class="acc-body">
+        <ul id="fixrows"></ul>
+      </div>
+    </section>
+
+    <footer>依据桌面《日本北海道攻略.doc》整理 ｜ 时刻与票价以当日站内公示为准</footer>
+  </div>
+</div>
+
+<!-- ==================== GLOBAL MODALS ==================== -->
+<!-- Hotel Japanese Address Modal -->
+<div class="hmodal-bg" id="hmodalBg" role="dialog" aria-modal="true" aria-label="酒店日文地址卡">
+  <div class="hmodal">
+    <button type="button" class="hmodal-close" id="hmodalClose" aria-label="关闭">×</button>
+    <div class="hmodal-tag">🚕 出示给司机 / 问路用（日文地址卡）</div>
+    <div class="hmodal-jp" id="hmJp"></div>
+    <div class="hmodal-cn" id="hmCn"></div>
+    <div class="hmodal-addr" id="hmAddr"></div>
+    <div class="hmodal-sub" id="hmSub"></div>
+    <div class="hmodal-actions">
+      <button type="button" class="hmodal-btn primary" id="hmCopy">📋 复制日文地址</button>
+      <a class="hmodal-btn" id="hmMap" target="_blank" rel="noopener">🗺 导航到酒店</a>
+      <a class="hmodal-btn" id="hmTel">📞 拨打前台</a>
+    </div>
+  </div>
+</div>
+
+<!-- Full-screen Phrase Show-to-Staff Modal -->
+<div class="hmodal-bg" id="pmodalBg" role="dialog" aria-modal="true" aria-label="日语大字出示卡">
+  <div class="hmodal pmodal">
+    <button type="button" class="hmodal-close" id="pmodalClose" aria-label="关闭">×</button>
+    <div class="hmodal-tag">🇯🇵 请直接出示给店员 / 司机看</div>
+    <div class="pmodal-jp" id="pmJp"></div>
+    <div class="pmodal-en" id="pmEn"></div>
+    <div class="pmodal-ref">
+      <div class="cn" id="pmCn"></div>
+      <div class="rom" id="pmRom"></div>
+    </div>
+    <div class="hmodal-actions">
+      <button type="button" class="hmodal-btn primary" id="pmSpeak">🔊 语音朗读日语</button>
+      <button type="button" class="hmodal-btn" id="pmCopy">📋 复制日英双语</button>
+    </div>
+  </div>
+</div>
+
+<!-- Custom IC Card Recharge Modal -->
+<div class="hmodal-bg" id="icmodalBg" role="dialog" aria-modal="true" aria-label="IC卡充值记账">
+  <div class="hmodal">
+    <button type="button" class="hmodal-close" id="icmodalClose" aria-label="关闭">×</button>
+    <div class="hmodal-tag" id="icModalTag">🚇 IC 卡充值快捷记账</div>
+    <div style="font-size:15px;font-weight:700;margin-bottom:10px" id="icModalTitle">这次给交通卡充了多少日元？</div>
+    <div class="fx-row">
+      <input class="fx-input" id="icModalAmt" type="number" inputmode="decimal" value="5000" placeholder="输入日元金额">
+      <span style="font-weight:700;color:var(--sub)">円</span>
+    </div>
+    <div class="fx-chips" id="icChips">
+      <button type="button" class="fx-chip" data-v="1000">¥1,000</button>
+      <button type="button" class="fx-chip" data-v="2000">¥2,000</button>
+      <button type="button" class="fx-chip" data-v="3000">¥3,000</button>
+      <button type="button" class="fx-chip" data-v="5000">¥5,000</button>
+      <button type="button" class="fx-chip" data-v="10000">¥10,000</button>
+    </div>
+    <div class="hmodal-actions" style="margin-top:16px">
+      <button type="button" class="hmodal-btn" id="icModalCancel">取消</button>
+      <button type="button" class="hmodal-btn accent" id="icModalOk">确认记入交通</button>
+    </div>
+  </div>
+</div>
+
+<!-- SW Update Ready Banner -->
+<div class="sw-banner" id="swBanner" role="status">
+  <span>✨ 速查卡已有新版缓存就绪</span>
+  <button type="button" id="swReloadBtn">立即更新</button>
+</div>
+
+<!-- Global Toast -->
+<div class="phr-toast" id="appToast" role="status" aria-live="polite">已复制 ✓</div>
+
+<!-- ==================== BOTTOM TAB BAR ==================== -->
+<nav class="tabbar" role="tablist" aria-label="底部导航">
+  <div class="tabbar-in">
+    <button type="button" class="tab-btn on" data-tab="trip" role="tab" aria-selected="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 20l-5.447-2.724A1 1 0 0 1 3 16.382V5.618a1 1 0 0 1 1.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0 0 21 18.382V7.618a1 1 0 0 0-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+      <span>行程</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="tools" role="tab" aria-selected="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6V4m0 2a2 2 0 1 0 0 4m0-4a2 2 0 1 1 0 4m-6 8a2 2 0 1 0 0-4m0 4a2 2 0 1 1 0-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 1 0 0-4m0 4a2 2 0 1 1 0-4m0 4v2m0-6V4"/></svg>
+      <span>工具</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="expense" role="tab" aria-selected="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M16 14h2"/></svg>
+      <span>记账</span>
+      <span class="tab-badge" id="tabExpBadge"></span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="guide" role="tab" aria-selected="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>攻略</span>
+    </button>
+  </div>
+</nav>
 
 <script>
 "use strict";
@@ -1151,7 +1473,73 @@ function makeMapLink(query){
   return a;
 }
 
-/* SECTION: nav render（顶部选天 = 翻页，每天独立一页） */
+/* SECTION: toast & clipboard helpers */
+var _toastTimer = null;
+function showToast(msg){
+  var el = document.getElementById("appToast");
+  if(!el) return;
+  el.textContent = msg || "已复制 ✓";
+  el.classList.add("show");
+  if(_toastTimer) clearTimeout(_toastTimer);
+  _toastTimer = setTimeout(function(){ el.classList.remove("show"); }, 1800);
+}
+function copyText(text, successMsg){
+  var done = function(){ showToast(successMsg || "已复制 ✓"); };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text, done); });
+  }else{
+    fallbackCopy(text, done);
+  }
+}
+function fallbackCopy(text, onDone){
+  var ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed"; ta.style.opacity = "0"; ta.style.left = "-9999px";
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  try{
+    if(document.execCommand("copy") && onDone) onDone();
+  }catch(e){}
+  document.body.removeChild(ta);
+}
+
+/* SECTION: bottom TabBar controller */
+var CUR_TAB = "trip";
+function switchTab(tabId, skipScrollTop){
+  var valid = ["trip","tools","expense","guide"];
+  if(valid.indexOf(tabId) < 0) tabId = "trip";
+  CUR_TAB = tabId;
+  valid.forEach(function(id){
+    var p = document.getElementById("view-" + id);
+    if(p) p.classList.toggle("active", id === tabId);
+  });
+  var btns = document.querySelectorAll(".tab-btn");
+  for(var i=0;i<btns.length;i++){
+    var on = btns[i].dataset.tab === tabId;
+    btns[i].classList.toggle("on", on);
+    btns[i].setAttribute("aria-selected", on ? "true" : "false");
+  }
+  if(tabId === "expense"){
+    var selDay = document.getElementById("tabExpDay");
+    if(selDay && DAYS[CUR_PAGE]) selDay.value = DAYS[CUR_PAGE].id;
+    renderExp();
+  }
+  if(tabId === "tools" && typeof refreshFxView === "function"){
+    refreshFxView();
+  }
+  if(!skipScrollTop) window.scrollTo(0, 0);
+}
+function initTabBar(){
+  var btns = document.querySelectorAll(".tab-btn");
+  for(var i=0;i<btns.length;i++){
+    btns[i].addEventListener("click", function(){
+      switchTab(this.dataset.tab);
+    });
+  }
+}
+
+/* SECTION: nav render（顶部选天 = 翻页，每天独立一页 + 左右滑动切天） */
 var CUR_PAGE = 0;
 var TRIP_DATES = ["2027-01-16","2027-01-17","2027-01-18","2027-01-19","2027-01-20","2027-01-21","2027-01-22","2027-01-23","2027-01-24"];
 function getTodayTripIdx(){
@@ -1159,12 +1547,18 @@ function getTodayTripIdx(){
   var y = now.getFullYear(), m = String(now.getMonth()+1).padStart(2,"0"), d = String(now.getDate()).padStart(2,"0");
   return TRIP_DATES.indexOf(y + "-" + m + "-" + d);
 }
-function showPage(idx, skipScrollTop){
+function showPage(idx, skipScrollTop, swipeDir){
   CUR_PAGE = Math.max(0, Math.min(DAYS.length - 1, idx));
   try{ localStorage.setItem("jp_last_day", String(CUR_PAGE)); }catch(e){}
   var cards = document.querySelectorAll(".daycard");
   for(var j=0;j<cards.length;j++){
-    cards[j].style.display = (cards[j].dataset.day === DAYS[CUR_PAGE].id) ? "" : "none";
+    var active = (cards[j].dataset.day === DAYS[CUR_PAGE].id);
+    cards[j].style.display = active ? "" : "none";
+    cards[j].classList.remove("swipe-left", "swipe-right");
+    if(active && swipeDir){
+      void cards[j].offsetWidth;
+      cards[j].classList.add(swipeDir === "left" ? "swipe-left" : "swipe-right");
+    }
   }
   var btns = document.querySelectorAll(".daybtn");
   for(var i=0;i<btns.length;i++){
@@ -1174,7 +1568,35 @@ function showPage(idx, skipScrollTop){
       try{ btns[i].scrollIntoView({behavior:"smooth", inline:"center", block:"nearest"}); }catch(e){}
     }
   }
+  var selDay = document.getElementById("tabExpDay");
+  if(selDay) selDay.value = DAYS[CUR_PAGE].id;
   if(!skipScrollTop) window.scrollTo(0, 0);
+}
+
+function initDaySwipe(){
+  var el = document.getElementById("days");
+  if(!el) return;
+  var sx = 0, sy = 0, tracking = false;
+  el.addEventListener("touchstart", function(ev){
+    if(CUR_TAB !== "trip" || !ev.touches || ev.touches.length !== 1) return;
+    var tag = (ev.target && ev.target.tagName) ? ev.target.tagName.toLowerCase() : "";
+    if(tag === "input" || tag === "select" || tag === "textarea") return;
+    sx = ev.touches[0].clientX;
+    sy = ev.touches[0].clientY;
+    tracking = true;
+  }, {passive:true});
+  el.addEventListener("touchend", function(ev){
+    if(!tracking || !ev.changedTouches || !ev.changedTouches.length) return;
+    tracking = false;
+    var dx = ev.changedTouches[0].clientX - sx;
+    var dy = ev.changedTouches[0].clientY - sy;
+    if(Math.abs(dx) < 62 || Math.abs(dx) < Math.abs(dy) * 1.45) return;
+    if(dx < 0 && CUR_PAGE < DAYS.length - 1){
+      showPage(CUR_PAGE + 1, false, "left");
+    }else if(dx > 0 && CUR_PAGE > 0){
+      showPage(CUR_PAGE - 1, false, "right");
+    }
+  }, {passive:true});
 }
 
 function renderNav(){
@@ -1204,8 +1626,11 @@ function renderDays(){
 
     var head = h("div","dayhead");
     var row1 = h("div","row1");
-    row1.appendChild(h("span","daytag", d.nav + " · " + d.date));
-    row1.appendChild(h("h2","", d.wk + " " + d.city));
+    var row1L = h("div","row1-left");
+    row1L.appendChild(h("span","daytag", d.nav + " · " + d.date));
+    row1L.appendChild(h("h2","", d.wk + " " + d.city));
+    row1.appendChild(row1L);
+    row1.appendChild(h("span","swipe-hint","‹ 左右滑切天 ›"));
     head.appendChild(row1);
     var stay = h("p","stayline");
     stay.appendChild(document.createTextNode("🏨 入住："));
@@ -1271,6 +1696,8 @@ function renderDays(){
 
 function renderBudget(){
   var box = document.getElementById("budgetrows");
+  if(!box) return;
+  box.textContent = "";
   var sum = 0;
   BUDGET.forEach(function(r){
     var row = h("div","brow");
@@ -1291,6 +1718,8 @@ function renderBudget(){
 
 function renderTips(){
   var ul = document.getElementById("tiprows");
+  if(!ul) return;
+  ul.textContent = "";
   TIPS.forEach(function(t){
     var li = h("li");
     li.innerHTML = t;
@@ -1300,6 +1729,8 @@ function renderTips(){
 
 function renderFixes(){
   var ul = document.getElementById("fixrows");
+  if(!ul) return;
+  ul.textContent = "";
   FIXES.forEach(function(f){
     var li = h("li");
     li.innerHTML = f;
@@ -1330,7 +1761,7 @@ function renderProviders(){
     mb.dataset.mode = m.id;
     bar.appendChild(mb);
   });
-  var note = h("span","provnote","默认点「导航」直接拉起 App 从当前位置规划电车/地铁/巴士换乘路线；想看餐厅评分可切到「查地点/评价」。");
+  var note = h("span","provnote","点「导航」直接拉起地图 App 规划电车/地铁/巴士路线；想看评分可切「查地点/评价」。");
   bar.appendChild(note);
   bar.addEventListener("click", function(ev){
     var btn = ev.target.closest ? ev.target.closest(".provbtn") : null;
@@ -1353,13 +1784,15 @@ function renderProviders(){
   });
 }
 
-/* SECTION: expense module（消费记录，回来算实际花了多少） */
+/* SECTION: expense module（单机离线消费记录，支持预算对比与账单导入） */
 var XP_KEY = "jp_trip_expenses_v1";
 var XP_RATE_KEY = "jp_trip_rate";
 var XP_CATS = ["餐饮","交通","门票/玩乐","购物","住宿","其他"];
 var XP_BUDGET = {
   "餐饮":2400, "交通":840, "门票/玩乐":260, "购物":840, "住宿":2230, "其他":0
 };
+var XP_PAYERS = [["me","我付"],["her","她付"],["shared","共同"]];
+var EXP_FILTER_DAY = "all";
 
 function xpLoad(){
   try{
@@ -1373,36 +1806,16 @@ function xpSave(list){
 }
 function xpRate(){
   var r = parseFloat(localStorage.getItem(XP_RATE_KEY) || "");
-  return (isNaN(r) || r <= 0) ? 20.9 : r;   /* 1 人民币 ≈ 20.9 日元，默认值可改 */
+  return (isNaN(r) || r <= 0) ? 20.9 : r;
 }
-
-function renderExpCfg(){
-  var box = document.getElementById("expcfg");
-  if(!box) return;
-  box.textContent = "";
-  box.appendChild(h("span","","汇率（1 元 = ）"));
-  var inp = document.createElement("input");
-  inp.type = "number"; inp.inputMode = "decimal"; inp.min = "1"; inp.step = "0.1";
-  inp.value = String(xpRate());
-  inp.id = "xp-rate";
-  inp.addEventListener("change", function(){
-    var v = parseFloat(inp.value);
-    if(!isNaN(v) && v > 0){
-      try{ localStorage.setItem(XP_RATE_KEY, String(v)); }catch(e){}
-      renderExp();
-    }
-  });
-  box.appendChild(inp);
-  box.appendChild(h("span","","日元。记账存本机浏览器，换设备不共享；回来后可导出核对。"));
-}
-
 function cnyOf(item){
   return item.cur === "CNY" ? item.amt : item.amt / xpRate();
 }
-
-/* SECTION: day expense renderer（每天页内记当天，含付款人；交通用充值快捷记） */
-var XP_PAYERS = [["me","我付"],["her","她付"],["shared","共同"]];
-
+function payerName(p){
+  if(p === "her") return "她付";
+  if(p === "shared") return "共同";
+  return "我付";
+}
 function xpAdd(dayId, cat, amt, cur, note, payer){
   var list = xpLoad();
   list.push({
@@ -1412,30 +1825,84 @@ function xpAdd(dayId, cat, amt, cur, note, payer){
   });
   xpSave(list);
   renderExp();
+  showToast("已记入 " + cat + " ✓");
+}
+function xpDelete(id){
+  xpSave(xpLoad().filter(function(x){ return x.id !== id; }));
+  renderExp();
+  showToast("已删除记录");
 }
 
-function payerName(p){
-  if(p === "her") return "她付";
-  if(p === "shared") return "共同";
-  return "我付";
+/* Custom IC Recharge Modal (replaces window.prompt for smooth standalone PWA UX) */
+var _icCtx = { dayId:"d1", payer:"me", label:"我" };
+function openIcModal(dayId, payer, label){
+  _icCtx = { dayId: dayId || DAYS[CUR_PAGE].id, payer: payer || "me", label: label || "我" };
+  var dObj = DAYS.filter(function(x){ return x.id === _icCtx.dayId; })[0];
+  document.getElementById("icModalTag").textContent = "🚇 IC 卡充值 · " + (dObj ? dObj.nav : "") + " · " + _icCtx.label;
+  document.getElementById("icModalTitle").textContent = "这次「" + _icCtx.label + "」给交通卡充了多少日元？";
+  var inp = document.getElementById("icModalAmt");
+  inp.value = "5000";
+  document.getElementById("icmodalBg").classList.add("open");
+  setTimeout(function(){ inp.focus(); inp.select(); }, 60);
+}
+function initIcModal(){
+  var bg = document.getElementById("icmodalBg");
+  var cl = document.getElementById("icmodalClose");
+  var cancel = document.getElementById("icModalCancel");
+  var ok = document.getElementById("icModalOk");
+  var inp = document.getElementById("icModalAmt");
+  var chips = document.getElementById("icChips");
+  if(!bg) return;
+  function close(){ bg.classList.remove("open"); }
+  cl.addEventListener("click", close);
+  cancel.addEventListener("click", close);
+  bg.addEventListener("click", function(ev){ if(ev.target === bg) close(); });
+  chips.addEventListener("click", function(ev){
+    var b = ev.target.closest ? ev.target.closest(".fx-chip") : null;
+    if(!b) return;
+    inp.value = b.dataset.v;
+  });
+  ok.addEventListener("click", function(){
+    var amt = parseFloat(inp.value);
+    if(isNaN(amt) || amt <= 0){ showToast("请输入大于 0 的金额"); return; }
+    xpAdd(_icCtx.dayId, "交通", amt, "JPY", "IC 卡充值", _icCtx.payer);
+    close();
+  });
+}
+
+function makeDelBtn(itemId){
+  var del = h("button","exp-del","删");
+  del.type = "button";
+  del.addEventListener("click", function(){
+    if(!del.classList.contains("arm")){
+      del.classList.add("arm");
+      del.textContent = "确认删?";
+      setTimeout(function(){
+        if(del.classList.contains("arm")){ del.classList.remove("arm"); del.textContent = "删"; }
+      }, 3000);
+      return;
+    }
+    xpDelete(itemId);
+  });
+  return del;
 }
 
 function buildDayExpense(d){
   var box = h("div","dexp");
   box.id = "dexp-" + d.id;
-  box.appendChild(h("div","dexp-h","💳 记当天消费（" + d.nav + " " + d.date + " " + d.wk + "）"));
+  var hd = h("div","dexp-h");
+  hd.appendChild(h("span","","💳 记当天消费（" + d.nav + " " + d.date + " " + d.wk + "）"));
+  var toAll = h("button","dexp-link","看汇总 ›");
+  toAll.type = "button";
+  toAll.addEventListener("click", function(){ switchTab("expense"); });
+  hd.appendChild(toAll);
+  box.appendChild(hd);
 
   var quick = h("div","dexp-quick");
   [["me","我"],["her","她"]].forEach(function(p){
     var qbtn = h("button","chipbtn","🚇 IC卡充值 · " + p[1]);
     qbtn.type = "button";
-    qbtn.addEventListener("click", function(){
-      var v = window.prompt("这次" + p[1] + "给交通卡充了多少日元？（如 5000）", "5000");
-      if(v === null) return;
-      var amt = parseFloat(v);
-      if(isNaN(amt) || amt <= 0){ window.alert("金额不对，没记上。"); return; }
-      xpAdd(d.id, "交通", amt, "JPY", "IC 卡充值", p[0]);
-    });
+    qbtn.addEventListener("click", function(){ openIcModal(d.id, p[0], p[1]); });
     quick.appendChild(qbtn);
   });
   box.appendChild(quick);
@@ -1489,6 +1956,68 @@ function buildDayExpense(d){
   return box;
 }
 
+function initTabExpenseForm(){
+  var selDay = document.getElementById("tabExpDay");
+  var selCat = document.getElementById("tabExpCat");
+  var selPayer = document.getElementById("tabExpPayer");
+  var form = document.getElementById("tabExpForm");
+  if(!form || !selDay) return;
+
+  DAYS.forEach(function(d){
+    var o = document.createElement("option");
+    o.value = d.id; o.textContent = d.nav + " " + d.date;
+    selDay.appendChild(o);
+  });
+  XP_CATS.forEach(function(c){
+    var o = document.createElement("option");
+    o.value = c; o.textContent = c;
+    selCat.appendChild(o);
+  });
+  XP_PAYERS.forEach(function(p){
+    var o = document.createElement("option");
+    o.value = p[0]; o.textContent = p[1];
+    selPayer.appendChild(o);
+  });
+
+  document.getElementById("tabIcMe").addEventListener("click", function(){
+    openIcModal(selDay.value, "me", "我");
+  });
+  document.getElementById("tabIcHer").addEventListener("click", function(){
+    openIcModal(selDay.value, "her", "她");
+  });
+
+  form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var amtEl = document.getElementById("tabExpAmt");
+    var curEl = document.getElementById("tabExpCur");
+    var noteEl = document.getElementById("tabExpNote");
+    var amt = parseFloat(amtEl.value);
+    if(isNaN(amt) || amt <= 0) return;
+    xpAdd(selDay.value, selCat.value, amt, curEl.value, noteEl.value, selPayer.value);
+    amtEl.value = ""; noteEl.value = "";
+  });
+
+  /* Day filter bar */
+  var fbar = document.getElementById("expDayFilter");
+  if(fbar){
+    var items = [{id:"all", label:"全部"}].concat(DAYS.map(function(d){ return {id:d.id, label:d.nav}; }));
+    items.forEach(function(it){
+      var b = h("button","phr-tab" + (it.id === EXP_FILTER_DAY ? " on" : ""), it.label);
+      b.type = "button";
+      b.dataset.day = it.id;
+      fbar.appendChild(b);
+    });
+    fbar.addEventListener("click", function(ev){
+      var btn = ev.target.closest ? ev.target.closest(".phr-tab") : null;
+      if(!btn) return;
+      EXP_FILTER_DAY = btn.dataset.day;
+      var all = fbar.querySelectorAll(".phr-tab");
+      for(var i=0;i<all.length;i++) all[i].classList.toggle("on", all[i].dataset.day === EXP_FILTER_DAY);
+      renderExp();
+    });
+  }
+}
+
 function renderDayLists(){
   var list = xpLoad();
   DAYS.forEach(function(d){
@@ -1514,19 +2043,7 @@ function renderDayLists(){
       nm.appendChild(h("small","", (it.cur === "JPY" ? "≈ ￥" + cny.toFixed(1) : "")));
       row.appendChild(nm);
       row.appendChild(h("span","amt", (it.cur === "JPY" ? "¥" : "￥") + it.amt.toLocaleString("zh-CN")));
-      var del = h("button","exp-del","删");
-      del.type = "button";
-      del.addEventListener("click", function(){
-        if(!del.classList.contains("arm")){
-          del.classList.add("arm");
-          del.textContent = "确认删?";
-          setTimeout(function(){ if(del.classList.contains("arm")){ del.classList.remove("arm"); del.textContent = "删"; } }, 3000);
-          return;
-        }
-        xpSave(xpLoad().filter(function(x){ return x.id !== it.id; }));
-        renderExp();
-      });
-      row.appendChild(del);
+      row.appendChild(makeDelBtn(it.id));
       lst.appendChild(row);
     });
     var tot = h("div","exp-row");
@@ -1539,76 +2056,162 @@ function renderDayLists(){
   });
 }
 
+function renderExpCfg(){
+  var box = document.getElementById("expcfg");
+  if(!box) return;
+  box.textContent = "";
+  box.appendChild(h("span","","当前汇率：1 人民币 = "));
+  var inp = document.createElement("input");
+  inp.type = "number"; inp.inputMode = "decimal"; inp.min = "1"; inp.step = "0.1";
+  inp.value = String(xpRate());
+  inp.id = "xp-rate";
+  inp.addEventListener("change", function(){
+    var v = parseFloat(inp.value);
+    if(!isNaN(v) && v > 0){
+      try{ localStorage.setItem(XP_RATE_KEY, String(v)); }catch(e){}
+      renderExp();
+      if(typeof refreshFxView === "function") refreshFxView();
+      showToast("汇率已更新为 1元 = " + v + "円");
+    }
+  });
+  box.appendChild(inp);
+  box.appendChild(h("span","","日元（同步作用于汇率速算和记账换算）"));
+}
+
+function renderExpBackup(){
+  var box = document.getElementById("expbackup");
+  if(!box) return;
+  box.textContent = "";
+  box.appendChild(h("span","","💾 本机记账备份："));
+  var expBtn = h("button","chipbtn secondary","复制备份 JSON");
+  expBtn.type = "button";
+  expBtn.addEventListener("click", function(){
+    var list = xpLoad();
+    if(!list.length){ showToast("还没有可备份的记账记录"); return; }
+    copyText(JSON.stringify(list), "已复制 " + list.length + " 笔账单备份 ✓");
+  });
+  box.appendChild(expBtn);
+  var dlBtn = h("button","chipbtn secondary","导出 .json 文件");
+  dlBtn.type = "button";
+  dlBtn.addEventListener("click", function(){
+    var list = xpLoad();
+    if(!list.length){ showToast("还没有可导出的记账记录"); return; }
+    var blob = new Blob([JSON.stringify(list, null, 2)], {type:"application/json"});
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "japan-trip-expenses.json";
+    a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+    showToast("已导出账单文件 ✓");
+  });
+  box.appendChild(dlBtn);
+}
+
 function renderExp(){
   var list = xpLoad();
+  var rate = xpRate();
+  var rb = document.getElementById("expRateBadge");
+  if(rb) rb.textContent = "1元 ≈ " + rate + "円";
+
+  /* TabBar badge */
+  var tb = document.getElementById("tabExpBadge");
+  if(tb){
+    if(list.length > 0){
+      tb.textContent = list.length > 99 ? "99+" : String(list.length);
+      tb.classList.add("show");
+    }else{
+      tb.classList.remove("show");
+    }
+  }
+  var cb = document.getElementById("expCountBadge");
+  if(cb) cb.textContent = list.length + " 笔";
 
   /* 统计卡 */
   var st = document.getElementById("expstats");
-  st.textContent = "";
-  var totalCny = 0, totalJpy = 0, cnt = list.length;
-  var meCny = 0, herCny = 0, shareCny = 0;
-  list.forEach(function(it){
-    var cny = cnyOf(it);
-    totalCny += cny;
-    if(it.cur === "JPY") totalJpy += it.amt;
-    if(it.payer === "her") herCny += cny;
-    else if(it.payer === "shared") shareCny += cny;
-    else meCny += cny;
-  });
-  [
-    ["已记笔数", cnt + " 笔"],
-    ["折合人民币", "￥" + totalCny.toFixed(0)],
-    ["我付", "￥" + meCny.toFixed(0)],
-    ["她付", "￥" + herCny.toFixed(0)],
-    ["共同支出", "￥" + shareCny.toFixed(0) + "（各半 ￥" + (shareCny/2).toFixed(0) + "）"],
-    ["其中日元支出", "¥" + Math.round(totalJpy).toLocaleString("zh-CN")]
-  ].forEach(function(kv){
-    var box = h("div","exp-stat");
-    box.appendChild(h("div","k", kv[0]));
-    box.appendChild(h("div","v", kv[1]));
-    st.appendChild(box);
-  });
-
-  /* 全部明细（倒序，含天数与付款人标签） */
-  var lb = document.getElementById("explist");
-  lb.textContent = "";
-  if(!cnt){
-    lb.appendChild(h("div","exp-row","还没有记录。每天行程页底部就能记当天，交通卡充值一键记。"));
+  if(st){
+    st.textContent = "";
+    var totalCny = 0, totalJpy = 0, cnt = list.length;
+    var meCny = 0, herCny = 0, shareCny = 0;
+    list.forEach(function(it){
+      var cny = cnyOf(it);
+      totalCny += cny;
+      if(it.cur === "JPY") totalJpy += it.amt;
+      if(it.payer === "her") herCny += cny;
+      else if(it.payer === "shared") shareCny += cny;
+      else meCny += cny;
+    });
+    [
+      ["折合人民币总计", "￥" + totalCny.toFixed(0), true],
+      ["已记笔数", cnt + " 笔", false],
+      ["我付", "￥" + meCny.toFixed(0), false],
+      ["她付", "￥" + herCny.toFixed(0), false],
+      ["共同支出（各半）", "￥" + shareCny.toFixed(0) + "（¥" + (shareCny/2).toFixed(0) + "/人）", false],
+      ["其中日元支出", "¥" + Math.round(totalJpy).toLocaleString("zh-CN"), false]
+    ].forEach(function(kv){
+      var box = h("div","exp-stat" + (kv[2] ? " highlight" : ""));
+      box.appendChild(h("div","k", kv[0]));
+      box.appendChild(h("div","v", kv[1]));
+      st.appendChild(box);
+    });
   }
-  list.slice().reverse().forEach(function(it){
-    var d = null;
-    for(var i=0;i<DAYS.length;i++) if(DAYS[i].id === it.day) d = DAYS[i];
-    var row = h("div","exp-row");
-    row.appendChild(h("span","tag", (d ? d.nav : "?") + " · " + it.cat + " · " + payerName(it.payer)));
-    var nm = h("div","nm");
-    nm.appendChild(h("span","", it.note || "（无备注）"));
-    nm.appendChild(h("small","", (it.cur === "JPY" ? "¥" + it.amt.toLocaleString("zh-CN") + " ≈ ￥" + cnyOf(it).toFixed(1) : "￥" + it.amt.toFixed(1))));
-    row.appendChild(nm);
-    row.appendChild(h("span","amt", (it.cur === "JPY" ? "¥" : "￥") + it.amt.toLocaleString("zh-CN")));
-    lb.appendChild(row);
-  });
 
-  /* 分类对比 */
-  var cmp = document.getElementById("expcmp");
-  cmp.textContent = "";
-  XP_CATS.forEach(function(c){
-    var spent = 0;
-    list.forEach(function(it){ if(it.cat === c) spent += cnyOf(it); });
-    var bud = XP_BUDGET[c] || 0;
-    var row = h("div","cmp-row");
-    var left = h("div");
-    left.appendChild(h("b","", c));
-    left.appendChild(h("div","note","预算 ￥" + bud + (bud ? "" : "（未列预算）")));
-    row.appendChild(left);
-    var right = h("div");
-    right.appendChild(h("b","", "实际 ￥" + spent.toFixed(0)));
-    if(bud > 0){
-      var diff = spent - bud;
-      right.appendChild(h("div", diff > 0 ? "over" : "under", (diff > 0 ? "超 ￥" : "省 ￥") + Math.abs(diff).toFixed(0)));
+  /* 全部明细（支持按天筛选 + 删除） */
+  var lb = document.getElementById("explist");
+  if(lb){
+    lb.textContent = "";
+    var shown = (EXP_FILTER_DAY === "all") ? list : list.filter(function(it){ return it.day === EXP_FILTER_DAY; });
+    if(!shown.length){
+      lb.appendChild(h("div","exp-row","还没有记录。可直接在这里或每天行程底部记一笔。"));
     }
-    row.appendChild(right);
-    cmp.appendChild(row);
-  });
+    shown.slice().reverse().forEach(function(it){
+      var d = null;
+      for(var i=0;i<DAYS.length;i++) if(DAYS[i].id === it.day) d = DAYS[i];
+      var row = h("div","exp-row");
+      row.appendChild(h("span","tag", (d ? d.nav : "?") + " · " + it.cat + " · " + payerName(it.payer)));
+      var nm = h("div","nm");
+      nm.appendChild(h("span","", it.note || "（无备注）"));
+      nm.appendChild(h("small","", (it.cur === "JPY" ? "¥" + it.amt.toLocaleString("zh-CN") + " ≈ ￥" + cnyOf(it).toFixed(1) : "￥" + it.amt.toFixed(1))));
+      row.appendChild(nm);
+      row.appendChild(h("span","amt", (it.cur === "JPY" ? "¥" : "￥") + it.amt.toLocaleString("zh-CN")));
+      row.appendChild(makeDelBtn(it.id));
+      lb.appendChild(row);
+    });
+  }
+
+  /* 分类对比 + 进度条 */
+  var cmp = document.getElementById("expcmp");
+  if(cmp){
+    cmp.textContent = "";
+    XP_CATS.forEach(function(c){
+      var spent = 0;
+      list.forEach(function(it){ if(it.cat === c) spent += cnyOf(it); });
+      var bud = XP_BUDGET[c] || 0;
+      var row = h("div","cmp-row");
+      var top = h("div","cmp-top");
+      var left = h("div");
+      left.appendChild(h("b","", c));
+      left.appendChild(h("span","", "  预算 ￥" + bud + (bud ? "" : "（未列）")));
+      top.appendChild(left);
+      var right = h("div");
+      right.appendChild(h("b","", "实际 ￥" + spent.toFixed(0)));
+      if(bud > 0){
+        var diff = spent - bud;
+        var sp = h("span", diff > 0 ? "over" : "under", " · " + (diff > 0 ? "超 ￥" : "剩 ￥") + Math.abs(diff).toFixed(0));
+        right.appendChild(sp);
+      }
+      top.appendChild(right);
+      row.appendChild(top);
+      if(bud > 0){
+        var pct = Math.min(100, Math.round((spent / bud) * 100));
+        var barBg = h("div","cmp-bar-bg");
+        var barFill = h("div","cmp-bar-fill" + (spent > bud ? " over" : ""));
+        barFill.style.width = pct + "%";
+        barBg.appendChild(barFill);
+        row.appendChild(barBg);
+      }
+      cmp.appendChild(row);
+    });
+  }
 
   renderDayLists();
 }
@@ -1636,7 +2239,6 @@ function billDay(dateStr){
 }
 
 function parseBillCSV(text){
-  /* 兼容 UTF-8 / GBK 文本与支付宝、微信两种表头；只认「日期+金额+商品/商户」齐全的行 */
   var lines = String(text).split(/\r?\n/);
   var rows = [];
   var dateIx = -1, amtIx = -1, titleIx = -1, orderIdIx = -1;
@@ -1658,7 +2260,6 @@ function parseBillCSV(text){
     var amtRaw = clean(cols[amtIx]).replace(/[¥￥,\s]/g,"").replace(/元$/,"");
     var amt = parseFloat(amtRaw.replace(/^\+/,""));
     if(isNaN(amt)) return;
-    /* 微信账单里支出常带符号，收入为正且通常无「支出」标记；这里只收支出：金额前有 - 或 表内「收/支」列为支出 */
     var isIncome = /退款|转账收入|收益/.test(clean(cols[titleIx >= 0 ? titleIx : 0]));
     if(amt > 0 && !/-/.test(clean(cols[amtIx])) && /收入|退款/.test(line)) return;
     var dayId = billDay(dateStr);
@@ -1685,9 +2286,10 @@ function renderExpImport(){
   var selPayer = document.createElement("select");
   selPayer.id = "xp-import-payer";
   selPayer.style.minHeight = "40px";
-  selPayer.style.fontSize = "15px";
+  selPayer.style.fontSize = "14px";
   selPayer.style.border = "1px solid #cdc7ba";
   selPayer.style.borderRadius = "8px";
+  selPayer.style.padding = "0 8px";
   XP_PAYERS.forEach(function(p){
     var o = document.createElement("option");
     o.value = p[0]; o.textContent = "这账单是：" + p[1];
@@ -1698,25 +2300,25 @@ function renderExpImport(){
   file.type = "file";
   file.accept = ".csv,text/csv";
   file.id = "xp-file";
-  file.style.flex = "1";
-  file.style.minWidth = "0";
+  file.style.flex = "1 1 200px";
+  file.style.maxWidth = "100%";
   box.appendChild(file);
   var btn = h("button","chipbtn","解析并导入");
   btn.type = "button";
   btn.addEventListener("click", function(){
-    if(!file.files || !file.files[0]) return;
+    if(!file.files || !file.files[0]){ showToast("请先选择 CSV 账单文件"); return; }
     var reader = new FileReader();
     reader.onload = function(){
       var rows = parseBillCSV(reader.result);
       if(!rows.length){
-        window.alert("没在文件里找到 " + TRIP_START + " ~ " + TRIP_END + " 之间的支出记录。请确认导出的是该时间段账单。");
+        showToast("未找到 " + TRIP_START + " ~ " + TRIP_END + " 之间的支出记录");
         return;
       }
       var have = {};
       xpLoad().forEach(function(it){ if(it.src) have[it.src] = 1; });
       var fresh = rows.filter(function(r){ return !have[r.src]; });
       if(!fresh.length){
-        window.alert("这些账单记录已经导入过了，没有新增。");
+        showToast("这些账单记录已导入过，没有新增");
         return;
       }
       var list = xpLoad();
@@ -1729,12 +2331,12 @@ function renderExpImport(){
       });
       xpSave(list);
       renderExp();
-      window.alert("已导入 " + fresh.length + " 笔行程期内的支出（自动按商户归类，重复导入会自动跳过）。可在下方明细里删改。");
+      showToast("已导入 " + fresh.length + " 笔行程期支出 ✓");
     };
     reader.readAsText(file.files[0], "utf-8");
   });
   box.appendChild(btn);
-  box.appendChild(h("span","provnote","文件只在你本机浏览器里解析，不上传、不需要登录账号。"));
+  box.appendChild(h("span","provnote","文件只在本机浏览器解析，不上传、无需登录任何账号。"));
 }
 
 /* SECTION: phrasebook render（日语求助短句，点击可复制） */
@@ -1769,54 +2371,156 @@ var PHRASES = [
   ]}
 ];
 
-function renderPhrase(){
-  var body = document.getElementById("phraseBody");
-  if(!body || body.childElementCount) return;
-  var toast = h("div","phr-toast","已复制 ✓");
-  document.body.appendChild(toast);
-  var toastTimer = null;
-  function showToast(){
-    toast.classList.add("show");
-    if(toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 1500);
+/* SECTION: Japanese speech synthesis (Web Speech API) */
+var _jaVoice = null;
+var _speakingBtn = null;
+function pickJaVoice(){
+  if(typeof window.speechSynthesis === "undefined") return null;
+  var voices = window.speechSynthesis.getVoices() || [];
+  var ja = voices.filter(function(v){ return v.lang && /^ja/i.test(v.lang); });
+  if(!ja.length) return null;
+  /* Prefer natural local voices like Kyoko / Otoya / Google 日本語 */
+  var pref = ja.filter(function(v){ return /kyoko|otoya|o-ren|google|siri|enhanced/i.test(v.name || ""); });
+  return pref[0] || ja[0];
+}
+if(typeof window.speechSynthesis !== "undefined"){
+  _jaVoice = pickJaVoice();
+  if(typeof window.speechSynthesis.onvoiceschanged !== "undefined"){
+    window.speechSynthesis.onvoiceschanged = function(){ _jaVoice = pickJaVoice(); };
   }
-  function doCopy(text){
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(showToast, function(){ fallbackCopy(text); });
-    }else{
-      fallbackCopy(text);
+}
+function stopSpeakingUi(){
+  if(_speakingBtn){
+    _speakingBtn.classList.remove("speaking");
+    _speakingBtn = null;
+  }
+}
+function speakJapanese(text, btnEl){
+  if(typeof window.speechSynthesis === "undefined" || typeof window.SpeechSynthesisUtterance === "undefined"){
+    showToast("当前浏览器不支持语音朗读，可用「大字出示」给店员看");
+    return;
+  }
+  try{
+    window.speechSynthesis.cancel();
+    stopSpeakingUi();
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = "ja-JP";
+    u.rate = 0.9;
+    u.pitch = 1;
+    var v = _jaVoice || pickJaVoice();
+    if(v) u.voice = v;
+    if(btnEl){
+      _speakingBtn = btnEl;
+      btnEl.classList.add("speaking");
+    }
+    u.onend = stopSpeakingUi;
+    u.onerror = function(){
+      stopSpeakingUi();
+      showToast("语音播放受限，请检查手机静音键或使用「大字出示」");
+    };
+    window.speechSynthesis.speak(u);
+  }catch(e){
+    stopSpeakingUi();
+    showToast("当前设备暂不支持日语朗读");
+  }
+}
+
+/* Full-screen Big Text Phrase Modal */
+var _curPhraseItem = null;
+function openPhraseModal(it){
+  _curPhraseItem = it;
+  document.getElementById("pmJp").textContent = it[0];
+  document.getElementById("pmEn").textContent = it[3] || "";
+  document.getElementById("pmCn").textContent = "中文含义：" + it[2];
+  document.getElementById("pmRom").textContent = "中文谐音：" + it[1];
+  document.getElementById("pmodalBg").classList.add("open");
+}
+function initPhraseModal(){
+  var bg = document.getElementById("pmodalBg");
+  var cl = document.getElementById("pmodalClose");
+  var sp = document.getElementById("pmSpeak");
+  var cp = document.getElementById("pmCopy");
+  if(!bg) return;
+  function close(){
+    bg.classList.remove("open");
+    if(typeof window.speechSynthesis !== "undefined"){
+      try{ window.speechSynthesis.cancel(); }catch(e){}
+      stopSpeakingUi();
     }
   }
-  function fallbackCopy(text){
-    var ta = document.createElement("textarea");
-    ta.value = text;
-    ta.style.position = "fixed"; ta.style.opacity = "0";
-    document.body.appendChild(ta);
-    ta.select();
-    try{ document.execCommand("copy"); showToast(); }catch(e){}
-    document.body.removeChild(ta);
-  }
-  PHRASES.forEach(function(grp){
+  cl.addEventListener("click", close);
+  bg.addEventListener("click", function(ev){ if(ev.target === bg) close(); });
+  sp.addEventListener("click", function(){
+    if(_curPhraseItem) speakJapanese(_curPhraseItem[0], sp);
+  });
+  cp.addEventListener("click", function(){
+    if(!_curPhraseItem) return;
+    var t = _curPhraseItem[3] ? _curPhraseItem[0] + "\n" + _curPhraseItem[3] : _curPhraseItem[0];
+    copyText(t, "已复制日英短句 ✓");
+  });
+}
+
+var CUR_PHRASE_CAT = "all";
+function renderPhraseList(){
+  var body = document.getElementById("phraseBody");
+  if(!body) return;
+  body.textContent = "";
+  PHRASES.forEach(function(grp, gi){
+    if(CUR_PHRASE_CAT !== "all" && CUR_PHRASE_CAT !== String(gi)) return;
     body.appendChild(h("div","phr-group-h", grp.g));
     grp.items.forEach(function(it){
       var row = h("div","phr-item");
-      var line1 = h("div","phr-jp");
-      line1.appendChild(document.createTextNode(it[0]));
-      line1.appendChild(h("span","phr-copy","复制"));
-      row.appendChild(line1);
-      row.appendChild(h("div","phr-rom", it[1]));
+      row.appendChild(h("div","phr-jp", it[0]));
+      row.appendChild(h("div","phr-rom", "读音：" + it[1]));
       row.appendChild(h("div","phr-cn", it[2]));
       if(it[3]) row.appendChild(h("div","phr-en", "EN · " + it[3]));
-      row.addEventListener("click", function(){ doCopy(it[3] ? it[0] + "\n" + it[3] : it[0]); });
+
+      var acts = h("div","phr-actions");
+      var btnSpeak = h("button","phr-btn speak","🔊 朗读");
+      btnSpeak.type = "button";
+      btnSpeak.addEventListener("click", function(){ speakJapanese(it[0], btnSpeak); });
+
+      var btnBig = h("button","phr-btn big","📺 大字出示");
+      btnBig.type = "button";
+      btnBig.addEventListener("click", function(){ openPhraseModal(it); });
+
+      var btnCopy = h("button","phr-btn","📋 复制");
+      btnCopy.type = "button";
+      btnCopy.addEventListener("click", function(){
+        copyText(it[3] ? it[0] + "\n" + it[3] : it[0], "已复制短句 ✓");
+      });
+
+      acts.appendChild(btnSpeak);
+      acts.appendChild(btnBig);
+      acts.appendChild(btnCopy);
+      row.appendChild(acts);
       body.appendChild(row);
     });
   });
-  var tog = document.getElementById("phraseToggle");
-  var arr = document.getElementById("phraseArr");
-  tog.addEventListener("click", function(){
-    var open = body.classList.toggle("open");
-    arr.textContent = open ? "收起 ▴" : "展开 ▾";
-  });
+}
+
+function renderPhrase(){
+  var tabs = document.getElementById("phraseTabs");
+  if(tabs && !tabs.childElementCount){
+    var items = [{id:"all", label:"全部 (20)"}].concat(PHRASES.map(function(g, idx){
+      return {id:String(idx), label:g.g};
+    }));
+    items.forEach(function(it){
+      var b = h("button","phr-tab" + (it.id === CUR_PHRASE_CAT ? " on" : ""), it.label);
+      b.type = "button";
+      b.dataset.cat = it.id;
+      tabs.appendChild(b);
+    });
+    tabs.addEventListener("click", function(ev){
+      var btn = ev.target.closest ? ev.target.closest(".phr-tab") : null;
+      if(!btn) return;
+      CUR_PHRASE_CAT = btn.dataset.cat;
+      var all = tabs.querySelectorAll(".phr-tab");
+      for(var i=0;i<all.length;i++) all[i].classList.toggle("on", all[i].dataset.cat === CUR_PHRASE_CAT);
+      renderPhraseList();
+    });
+  }
+  renderPhraseList();
 }
 
 /* SECTION: snow fall（页头飘雪，纯装饰） */
@@ -1877,15 +2581,33 @@ function openHotelModal(stayName){
   document.getElementById("hmTel").href = "tel:" + info.tel;
   document.getElementById("hmCopy").onclick = function(){
     var txt = info.jp + "\n" + info.addr + "\nTEL: " + info.tel;
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(txt).then(function(){
-        var b = document.getElementById("hmCopy");
-        b.textContent = "已复制 ✓";
-        setTimeout(function(){ b.textContent = "📋 复制日文地址"; }, 1400);
-      });
-    }
+    copyText(txt, "已复制酒店日文地址 ✓");
   };
   document.getElementById("hmodalBg").classList.add("open");
+}
+
+function renderHotelQuickCards(){
+  var grid = document.getElementById("hotelQuickGrid");
+  if(!grid || grid.childElementCount) return;
+  var meta = [
+    {stay:"札幌北2条JR酒店", days:"D1–D3 · 札幌 3 晚"},
+    {stay:"旭川 JR Inn", days:"D4–D5 · 旭川 2 晚"},
+    {stay:"旅之棲浜松町酒店", days:"D6–D8 · 东京 3 晚"}
+  ];
+  meta.forEach(function(m){
+    var info = HOTEL_CARDS[m.stay];
+    if(!info) return;
+    var btn = h("button","hquick");
+    btn.type = "button";
+    var top = h("div","hquick-top");
+    top.appendChild(h("span","hquick-days", m.days));
+    top.appendChild(h("span","", "🪪 出示 ›"));
+    btn.appendChild(top);
+    btn.appendChild(h("div","hquick-jp", info.jp));
+    btn.appendChild(h("div","hquick-cn", m.stay));
+    btn.addEventListener("click", function(){ openHotelModal(m.stay); });
+    grid.appendChild(btn);
+  });
 }
 
 function initHotelModal(){
@@ -1896,18 +2618,16 @@ function initHotelModal(){
   bg.addEventListener("click", function(ev){ if(ev.target === bg) bg.classList.remove("open"); });
 }
 
+var refreshFxView = null;
 function initFxCalc(){
-  var tog = document.getElementById("fxToggle");
-  var body = document.getElementById("fxBody");
-  var arr = document.getElementById("fxArr");
   var inp = document.getElementById("fxJpy");
   var outCny = document.getElementById("fxCny");
   var outTf = document.getElementById("fxTaxFree");
   var title = document.getElementById("fxTitle");
-  if(!tog || !body) return;
+  if(!inp || !outCny || !outTf) return;
   function refreshFx(){
     var r = xpRate();
-    title.textContent = "💴 日元汇率 & 10% 免税速算（1元 ≈ " + r + "円）";
+    if(title) title.textContent = "💴 日元汇率 & 10% 免税速算（1元 ≈ " + r + "円）";
     var v = parseFloat(inp.value);
     if(isNaN(v) || v <= 0){
       outCny.textContent = "¥ 0.0";
@@ -1917,11 +2637,7 @@ function initFxCalc(){
     outCny.textContent = "¥ " + (v / r).toFixed(1);
     outTf.textContent = "¥ " + (v / 1.1 / r).toFixed(1);
   }
-  tog.addEventListener("click", function(){
-    var open = body.classList.toggle("open");
-    arr.textContent = open ? "收起 ▴" : "展开 ▾";
-    if(open){ refreshFx(); setTimeout(function(){ inp.focus(); }, 60); }
-  });
+  refreshFxView = refreshFx;
   inp.addEventListener("input", refreshFx);
   document.getElementById("fxChips").addEventListener("click", function(ev){
     var b = ev.target.closest ? ev.target.closest(".fx-chip") : null;
@@ -1931,21 +2647,17 @@ function initFxCalc(){
   });
   document.getElementById("fxFillBtn").addEventListener("click", function(){
     var v = parseFloat(inp.value);
-    if(isNaN(v) || v <= 0) return;
-    var curId = DAYS[CUR_PAGE].id;
-    var card = document.getElementById(curId);
-    if(!card) return;
-    var amtEl = card.querySelector("input[type='number']");
+    if(isNaN(v) || v <= 0){ showToast("请先输入日元金额"); return; }
+    switchTab("expense");
+    var selDay = document.getElementById("tabExpDay");
+    var amtEl = document.getElementById("tabExpAmt");
+    var curEl = document.getElementById("tabExpCur");
+    if(selDay && DAYS[CUR_PAGE]) selDay.value = DAYS[CUR_PAGE].id;
+    if(curEl) curEl.value = "JPY";
     if(amtEl){
       amtEl.value = String(v);
-      var sels = card.querySelectorAll("select");
-      for(var i=0;i<sels.length;i++){
-        for(var j=0;j<sels[i].options.length;j++){
-          if(sels[i].options[j].value === "JPY"){ sels[i].value = "JPY"; break; }
-        }
-      }
-      amtEl.scrollIntoView({behavior:"smooth", block:"center"});
       amtEl.focus();
+      showToast("已填入 ¥" + v.toLocaleString("zh-CN") + "，选分类即可记账");
     }
   });
   refreshFx();
@@ -1963,27 +2675,128 @@ function initAccordions(){
   }
 }
 
-function updateExpAccBadge(){
-  var b = document.getElementById("expAccBadge");
-  if(!b) return;
-  var list = xpLoad(), tot = 0;
-  list.forEach(function(it){ tot += cnyOf(it); });
-  b.textContent = list.length ? ("已记 " + list.length + " 笔 · ¥" + Math.round(tot)) : "尚未记账 · 点击展开";
-}
-var _origRenderExp = renderExp;
-renderExp = function(){
-  _origRenderExp();
-  updateExpAccBadge();
-};
+/* SECTION: PWA Service Worker & Offline Status */
+function initPwaOffline(){
+  var pill = document.getElementById("pwaPill");
+  var badge = document.getElementById("pwaCacheBadge");
+  var statusEl = document.getElementById("pwaStatusText");
+  var refreshBtn = document.getElementById("pwaRefreshBtn");
+  var swBanner = document.getElementById("swBanner");
+  var swReloadBtn = document.getElementById("swReloadBtn");
+  var swReg = null;
+  var waitingWorker = null;
 
+  function renderNetStatus(cachedReady){
+    var offline = !navigator.onLine;
+    if(pill){
+      pill.classList.toggle("offline", offline);
+      pill.textContent = offline ? "离线模式" : (cachedReady ? "离线就绪 ✓" : "在线模式");
+    }
+    if(badge){
+      badge.textContent = offline ? "当前断网 · 使用缓存" : (cachedReady ? "已缓存离线可用 ✓" : "等待缓存");
+    }
+    if(statusEl){
+      statusEl.innerHTML = offline
+        ? '<span class="pwa-dot warn"></span>当前无网络，已由本地缓存正常运行'
+        : (cachedReady
+            ? '<span class="pwa-dot"></span>离线缓存已就绪，断网也能完整使用'
+            : '<span class="pwa-dot warn"></span>正在准备离线缓存（HTTPS 环境下生效）');
+    }
+  }
+
+  window.addEventListener("online", function(){ renderNetStatus(!!(swReg && swReg.active)); showToast("网络已恢复"); });
+  window.addEventListener("offline", function(){ renderNetStatus(!!(swReg && swReg.active)); showToast("已切换至离线模式"); });
+
+  if("serviceWorker" in navigator){
+    navigator.serviceWorker.register("./sw.js").then(function(reg){
+      swReg = reg;
+      renderNetStatus(!!(reg.active || navigator.serviceWorker.controller));
+      if(reg.waiting){
+        waitingWorker = reg.waiting;
+        if(swBanner) swBanner.classList.add("show");
+      }
+      reg.addEventListener("updatefound", function(){
+        var nw = reg.installing;
+        if(!nw) return;
+        nw.addEventListener("statechange", function(){
+          if(nw.state === "installed"){
+            if(navigator.serviceWorker.controller){
+              waitingWorker = nw;
+              if(swBanner) swBanner.classList.add("show");
+            }else{
+              renderNetStatus(true);
+            }
+          }
+        });
+      });
+    }).catch(function(){
+      renderNetStatus(false);
+    });
+
+    var _reloading = false;
+    navigator.serviceWorker.addEventListener("controllerchange", function(){
+      if(_reloading) return;
+      _reloading = true;
+      window.location.reload();
+    });
+  }else{
+    renderNetStatus(false);
+  }
+
+  if(swReloadBtn){
+    swReloadBtn.addEventListener("click", function(){
+      if(waitingWorker) waitingWorker.postMessage({type:"SKIP_WAITING"});
+      else window.location.reload();
+    });
+  }
+  if(refreshBtn){
+    refreshBtn.addEventListener("click", function(){
+      if(!navigator.onLine){ showToast("当前处于离线状态，联网后可更新"); return; }
+      if(swReg){
+        swReg.update().then(function(){
+          if(swReg.waiting){
+            waitingWorker = swReg.waiting;
+            if(swBanner) swBanner.classList.add("show");
+            showToast("发现新版本，点底部按钮更新");
+          }else{
+            showToast("当前已是最新版本 ✓");
+          }
+        }).catch(function(){ showToast("检查更新失败，请稍后重试"); });
+      }else{
+        window.location.reload();
+      }
+    });
+  }
+}
+
+document.addEventListener("keydown", function(ev){
+  if(ev.key === "Escape"){
+    ["hmodalBg","pmodalBg","icmodalBg"].forEach(function(id){
+      var el = document.getElementById(id);
+      if(el) el.classList.remove("open");
+    });
+    if(typeof window.speechSynthesis !== "undefined"){
+      try{ window.speechSynthesis.cancel(); }catch(e){}
+      stopSpeakingUi();
+    }
+  }
+});
+
+/* SECTION: boot */
 initSnow();
+initTabBar();
 renderProviders();
+renderHotelQuickCards();
 renderPhrase();
+initPhraseModal();
 initFxCalc();
 initHotelModal();
+initIcModal();
 initAccordions();
 renderNav();
 renderDays();
+initDaySwipe();
+initTabExpenseForm();
 var _initIdx = getTodayTripIdx();
 if(_initIdx < 0){
   try{
@@ -1995,10 +2808,12 @@ if(_initIdx < 0){
 showPage(_initIdx, true);
 renderExpCfg();
 renderExpImport();
+renderExpBackup();
 renderExp();
 renderBudget();
 renderTips();
 renderFixes();
+initPwaOffline();
 </script>
 </body>
 </html>
