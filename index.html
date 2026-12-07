@@ -1536,7 +1536,7 @@ var DAYS = [
     {t:"16:35–17:00",type:"🚇 地铁",tt:"神宫 → 狸小路",d:"步行 12–15 分钟到圆山公园站，<b>东西线（橙色）往新札幌方向</b> 4 站（经西２８丁目、西１８丁目、西１１丁目）到大通；原文写「南北线往麻生方向 3 站」有误，圆山公园站不在南北线上。出站步行 5–8 分钟到狸小路；林间没有照明"},
     {t:"17:00–17:40",type:"🛍️ 采购",tt:"狸小路买伴手礼（40 分钟）",d:"只找伴手礼店选购，不闲逛拍照，时间到就去找餐厅"},
     {t:"17:40–19:10",type:"🍜 晚餐",tt:"狸小路 / 大通附近（1.5 小时）",d:"原文只给方向、未指定店名：札幌拉面、海鲜料理、汤咖喱或居酒屋，就近吃不用走远，到店按排队情况现选。"},
-    {t:"19:10–19:50",type:"🌃 夜景",tt:"大通公园拍电视塔亮灯（40 分钟）",d:"狸小路步行 5 分钟到，无交通费",photo:"夜晚全亮灯的札幌电视塔，雪地草坪当前景拍塔"},
+    {t:"19:10–19:50",type:"🌃 夜景",tt:"大通公园拍电视塔亮灯（40 分钟）",map:"さっぽろテレビ塔",d:"狸小路步行 5 分钟到，无交通费",photo:"夜晚全亮灯的札幌电视塔，雪地草坪当前景拍塔"},
     {t:"19:50",type:"🏨 回酒店",tt:"地下通道步行回",d:"拍完直接走地下通道回札幌北2条JR酒店，约 20–21 点回到"}
   ],
   warns:[]
@@ -2064,8 +2064,8 @@ function matchAll(text, limit){
 }
 
 /* 地点识别：交通段（飞机/JR/特急/地铁/巴士）与回酒店段不挂导航；仅景点、餐厅、第一次入住酒店、显式标注地点给导航 */
-function mapQueries(block){
-  if(block.map) return [block.map];
+function mapItems(block){
+  if(block.map) return [{q:block.map, label:""}];
   var ty = block.type || "";
   var transit = ty.indexOf("✈️") >= 0 || ty.indexOf("🚆") >= 0 || ty.indexOf("🚄") >= 0 || ty.indexOf("🚇") >= 0 || ty.indexOf("🚌") >= 0;
   if(transit) return [];
@@ -2073,15 +2073,21 @@ function mapQueries(block){
   var t = block.tt || "";
   if(t.indexOf("→") >= 0){
     var one = matchAll(t.split("→").pop().trim(), 1);
-    if(one.length) return [one[0][2]];
+    if(one.length) return [{q:one[0][2], label:one[0][1]}];
   }
-  var many = matchAll(t, 3).map(function(x){ return x[2]; });
-  if(many.length) return many;
+  var many = matchAll(t, 3);
+  if(many.length){
+    many.sort(function(a,b){ return a[0] - b[0]; });
+    return many.map(function(x){ return {q:x[2], label:x[1]}; });
+  }
   if(ty.indexOf("🏨") >= 0){
     var inDesc = matchAll((block.d || "").replace(/<[^>]+>/g, ""), 1);
-    if(inDesc.length) return [inDesc[0][2]];
+    if(inDesc.length) return [{q:inDesc[0][2], label:inDesc[0][1]}];
   }
   return [];
+}
+function mapQueries(block){
+  return mapItems(block).map(function(x){ return x.q; });
 }
 
 /* 单个地点名 → 导航链接 */
@@ -2171,7 +2177,7 @@ function dayRouteHref(stops){
   return url;
 }
 
-function makeMapLink(query){
+function makeMapLink(query, label){
   var a = document.createElement("a");
   a.className = "maplink";
   a.dataset.q = query;
@@ -2179,7 +2185,7 @@ function makeMapLink(query){
   a.target = "_blank";
   a.rel = "noopener noreferrer";
   a.appendChild(svgIcon("pin","sm"));
-  a.appendChild(document.createTextNode("导航"));
+  a.appendChild(document.createTextNode(label || "导航"));
   a.appendChild(svgIcon("arrowUpRight","sm"));
   return a;
 }
@@ -2478,8 +2484,9 @@ function renderDays(){
 
       var ttRow = h("div","tt-row");
       ttRow.appendChild(h("span","tt", b.tt));
-      var bq = mapQueries(b);
-      bq.forEach(function(q){ ttRow.appendChild(makeMapLink(q)); });
+      var bItems = mapItems(b);
+      var bq = bItems.map(function(x){ return x.q; });
+      bItems.forEach(function(item){ ttRow.appendChild(makeMapLink(item.q, bItems.length > 1 ? item.label : "")); });
       bd.appendChild(ttRow);
 
       if(b.d){
