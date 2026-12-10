@@ -1180,10 +1180,15 @@ footer{margin:20px 0 8px;text-align:center;font-size:11.5px;color:var(--sub)}
           <span class="ico"><svg viewBox="0 0 24 24"><path d="M6 3l6 9 6-9M12 12v9M7 14h10M7 18h10"/></svg></span>
           <span id="fxTitle">日元汇率 &amp; 10% 免税速算</span>
         </h3>
-        <button type="button" class="fx-dir-btn" id="fxDirBtn">
-          <span class="ico sm"><svg viewBox="0 0 24 24"><path d="M7 16V4M7 4L3 8M7 4l4 4M17 8v12m0 0 4-4m-4 4-4-4"/></svg></span>
-          <span id="fxDirLabel">日元 → 人民币</span>
-        </button>
+        <div style="display:flex;align-items:center;gap:6px;flex:0 0 auto">
+          <button type="button" class="fx-dir-btn" id="fxSyncBtn" title="联网同步今日实时汇率">
+            <span id="fxSyncLbl">实时</span>
+          </button>
+          <button type="button" class="fx-dir-btn" id="fxDirBtn">
+            <span class="ico sm"><svg viewBox="0 0 24 24"><path d="M7 16V4M7 4L3 8M7 4l4 4M17 8v12m0 0 4-4m-4 4-4-4"/></svg></span>
+            <span id="fxDirLabel">日元 → 人民币</span>
+          </button>
+        </div>
       </div>
       <div class="scard-body">
         <div class="fx-row">
@@ -1333,7 +1338,7 @@ footer{margin:20px 0 8px;text-align:center;font-size:11.5px;color:var(--sub)}
           <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
           <span>快速记一笔</span>
         </h3>
-        <span class="acc-badge" id="expRateBadge">1元 ≈ 20.9円</span>
+        <span class="acc-badge" id="expRateBadge">1元 ≈ 24.1円</span>
       </div>
       <div class="scard-body">
         <div class="dexp-quick" style="margin-top:0">
@@ -2823,9 +2828,66 @@ function xpLoad(){
 function xpSave(list){
   try{ localStorage.setItem(XP_KEY, JSON.stringify(list)); }catch(e){}
 }
+var XP_DEFAULT_RATE = 24.1;
+var XP_RATE_TS_KEY = "jp_trip_rate_ts";
+var XP_RATE_MANUAL_KEY = "jp_trip_rate_manual";
 function xpRate(){
   var r = parseFloat(localStorage.getItem(XP_RATE_KEY) || "");
-  return (isNaN(r) || r <= 0) ? 20.9 : r;
+  return (isNaN(r) || r <= 0) ? XP_DEFAULT_RATE : r;
+}
+function applyRate(val, isManual){
+  var v = Math.round(val * 100) / 100;
+  if(isNaN(v) || v <= 0) return;
+  try{
+    localStorage.setItem(XP_RATE_KEY, String(v));
+    if(isManual){
+      localStorage.setItem(XP_RATE_MANUAL_KEY, "1");
+    }else{
+      localStorage.removeItem(XP_RATE_MANUAL_KEY);
+      localStorage.setItem(XP_RATE_TS_KEY, String(Date.now()));
+    }
+  }catch(e){}
+  var inp = document.getElementById("xp-rate");
+  if(inp) inp.value = String(v);
+  renderExp();
+  if(typeof refreshFxView === "function") refreshFxView();
+}
+function fetchLiveRate(manual){
+  if(typeof fetch !== "function" || !navigator.onLine){
+    if(manual) showToast("当前离线，使用本地缓存汇率 1元 ≈ " + xpRate() + "円");
+    return;
+  }
+  if(!manual){
+    try{
+      if(localStorage.getItem(XP_RATE_MANUAL_KEY) === "1") return;
+      var ts = parseInt(localStorage.getItem(XP_RATE_TS_KEY) || "0", 10);
+      if(ts && (Date.now() - ts) < 6 * 3600 * 1000) return;
+    }catch(e){}
+  }
+  var syncLbl = document.getElementById("fxSyncLbl");
+  if(manual && syncLbl) syncLbl.textContent = "同步中…";
+  function doneSync(rate){
+    if(syncLbl) syncLbl.textContent = "实时";
+    if(rate && rate > 10 && rate < 50){
+      applyRate(rate, false);
+      if(manual) showToast("已同步今日实时汇率：1元 ≈ " + (Math.round(rate * 100) / 100) + "円");
+    }else if(manual){
+      showToast("汇率同步失败，请稍后重试或手动输入");
+    }
+  }
+  fetch("https://open.er-api.com/v6/latest/CNY")
+    .then(function(res){ return res.ok ? res.json() : Promise.reject(); })
+    .then(function(data){
+      var jpy = data && data.rates && data.rates.JPY;
+      if(jpy) doneSync(jpy);
+      else return Promise.reject();
+    })
+    .catch(function(){
+      return fetch("https://api.frankfurter.app/latest?from=CNY&to=JPY")
+        .then(function(res){ return res.ok ? res.json() : Promise.reject(); })
+        .then(function(data){ doneSync(data && data.rates && data.rates.JPY); })
+        .catch(function(){ doneSync(null); });
+    });
 }
 function cnyOf(item){
   return item.cur === "CNY" ? item.amt : item.amt / xpRate();
@@ -3112,20 +3174,22 @@ function renderExpCfg(){
   box.textContent = "";
   box.appendChild(h("span","","当前汇率：1 人民币 = "));
   var inp = document.createElement("input");
-  inp.type = "number"; inp.inputMode = "decimal"; inp.min = "1"; inp.step = "0.1";
+  inp.type = "number"; inp.inputMode = "decimal"; inp.min = "1"; inp.step = "0.01";
   inp.value = String(xpRate());
   inp.id = "xp-rate";
   inp.addEventListener("change", function(){
     var v = parseFloat(inp.value);
     if(!isNaN(v) && v > 0){
-      try{ localStorage.setItem(XP_RATE_KEY, String(v)); }catch(e){}
-      renderExp();
-      if(typeof refreshFxView === "function") refreshFxView();
-      showToast("汇率已更新为 1元 = " + v + "円");
+      applyRate(v, true);
+      showToast("汇率已手动设为 1元 = " + (Math.round(v * 100) / 100) + "円");
     }
   });
   box.appendChild(inp);
-  box.appendChild(h("span","","日元（同步作用于汇率速算和记账换算）"));
+  box.appendChild(h("span","","日元"));
+  var syncBtn = h("button","chipbtn","同步今日实时汇率");
+  syncBtn.type = "button";
+  syncBtn.addEventListener("click", function(){ fetchLiveRate(true); });
+  box.appendChild(syncBtn);
 }
 
 function renderExpBackup(){
@@ -3849,6 +3913,10 @@ function initFxCalc(){
       showToast("已填入含税 ¥" + jpy.toLocaleString("zh-CN") + "，填店名即可记退税单");
     });
   }
+  var syncBtn = document.getElementById("fxSyncBtn");
+  if(syncBtn){
+    syncBtn.addEventListener("click", function(){ fetchLiveRate(true); });
+  }
   renderChips();
   refreshFx();
 }
@@ -4514,6 +4582,7 @@ renderBudget();
 renderTips();
 renderFixes();
 initPwaOffline();
+fetchLiveRate(false);
 </script>
 </body>
 </html>
