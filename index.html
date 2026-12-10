@@ -1203,18 +1203,10 @@ footer{margin:20px 0 8px;text-align:center;font-size:11.5px;color:var(--sub)}
             <span class="fx-sub" id="fxBox2Sub"></span>
           </div>
         </div>
-        <div class="fx-fill-row" id="fxFillRow">
-          <button type="button" class="fx-fill" id="fxFillBtn">
-            <span class="ico sm"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg></span>
-            <span id="fxFillTxt">按含税价记账</span>
-          </button>
-          <button type="button" class="fx-fill taxfree" id="fxFillTfBtn">
-            <span class="ico sm"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span>
-            <span id="fxFillTfTxt">按免税价记账</span>
-          </button>
+        <div class="fx-fill-row single" id="fxFillRow">
           <button type="button" class="fx-fill taxnote" id="fxToTaxBtn">
             <span class="ico sm"><svg viewBox="0 0 24 24"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2z"/><path d="M13 5v2M13 17v2M13 11v2"/></svg></span>
-            <span>记入下方待退税单（2026 先付后退）</span>
+            <span id="fxToTaxTxt">记入下方待退税单 ↓</span>
           </button>
         </div>
       </div>
@@ -3773,48 +3765,45 @@ function initFxCalc(){
 
   function refreshFx(){
     var r = xpRate();
-    if(title) title.textContent = "汇率 & 10% 免税速算（1元 ≈ " + r + "円）";
+    if(title) title.textContent = "汇率 & 10% 退税速算（1元 ≈ " + r + "円）";
     var v = parseFloat(inp.value);
     var valid = (!isNaN(v) && v > 0);
+    var toTaxTxt = document.getElementById("fxToTaxTxt");
 
     if(fxDir === "jpy2cny"){
       if(dirLbl) dirLbl.textContent = "日元 → 人民币";
       if(unitEl) unitEl.textContent = "円 JPY";
       inp.placeholder = "输入日元金额，如 5500";
       if(box1Lbl) box1Lbl.textContent = "含税实付约合人民币";
-      if(box2Lbl) box2Lbl.textContent = "免税 10% 后约合人民币";
-      if(fillRow) fillRow.classList.remove("single");
-      if(fillTfBtn) fillTfBtn.style.display = "";
+      if(box2Lbl) box2Lbl.textContent = "预计退税 10% 后净价";
       if(!valid){
         outCny.textContent = "￥ 0.0";
         outTf.textContent = "￥ 0.0";
         if(box1Sub) box1Sub.textContent = "";
-        if(box2Sub) box2Sub.textContent = "免税日元：¥ 0";
-        if(fillTxt) fillTxt.textContent = "按含税价记账";
-        if(fillTfTxt) fillTfTxt.textContent = "按免税价记账";
+        if(box2Sub) box2Sub.textContent = "预计可退税额：¥ 0";
+        if(toTaxTxt) toTaxTxt.textContent = "记入下方待退税单 ↓";
         return;
       }
       var tfJpy = Math.round(v / 1.1);
+      var refundJpy = Math.round(v - tfJpy);
+      var refundCny = (refundJpy / r).toFixed(1);
       outCny.textContent = "￥ " + (v / r).toFixed(1);
       outTf.textContent = "￥ " + (v / 1.1 / r).toFixed(1);
       if(box1Sub) box1Sub.textContent = "标价 ¥" + Math.round(v).toLocaleString("zh-CN") + " 円";
-      if(box2Sub) box2Sub.textContent = "免税实付 ¥" + tfJpy.toLocaleString("zh-CN") + " 円";
-      if(fillTxt) fillTxt.textContent = "记含税 ¥" + Math.round(v).toLocaleString("zh-CN");
-      if(fillTfTxt) fillTfTxt.textContent = "记免税 ¥" + tfJpy.toLocaleString("zh-CN");
+      if(box2Sub) box2Sub.textContent = "预计可退 ¥" + refundJpy.toLocaleString("zh-CN") + " ≈ ￥" + refundCny;
+      if(toTaxTxt) toTaxTxt.textContent = "记入退税单 · 预计退 ￥" + refundCny + " ↓";
     }else{
       if(dirLbl) dirLbl.textContent = "人民币 → 日元";
       if(unitEl) unitEl.textContent = "元 CNY";
       inp.placeholder = "输入人民币金额，如 200";
       if(box1Lbl) box1Lbl.textContent = "折合日元金额";
-      if(box2Lbl) box2Lbl.textContent = "免税店对应含税标价";
-      if(fillRow) fillRow.classList.add("single");
-      if(fillTfBtn) fillTfBtn.style.display = "none";
+      if(box2Lbl) box2Lbl.textContent = "退税后对应含税标价";
       if(!valid){
         outCny.textContent = "¥ 0";
         outTf.textContent = "¥ 0";
         if(box1Sub) box1Sub.textContent = "";
         if(box2Sub) box2Sub.textContent = "含 10% 消费税标价参考";
-        if(fillTxt) fillTxt.textContent = "把该人民币金额填入记账";
+        if(toTaxTxt) toTaxTxt.textContent = "记入下方待退税单 ↓";
         return;
       }
       var jpy = Math.round(v * r);
@@ -3822,22 +3811,8 @@ function initFxCalc(){
       outCny.textContent = "¥ " + jpy.toLocaleString("zh-CN");
       outTf.textContent = "¥ " + jpyTax.toLocaleString("zh-CN");
       if(box1Sub) box1Sub.textContent = "实付 ￥" + v.toFixed(1) + " 元";
-      if(box2Sub) box2Sub.textContent = "标价约 ¥" + jpyTax.toLocaleString("zh-CN") + " 免税后即此预算";
-      if(fillTxt) fillTxt.textContent = "把 ￥" + v + " 填入记账";
-    }
-  }
-
-  function fillExpense(amount, currency, label){
-    switchTab("expense");
-    var selDay = document.getElementById("tabExpDay");
-    var amtEl = document.getElementById("tabExpAmt");
-    var curEl = document.getElementById("tabExpCur");
-    if(selDay && DAYS[CUR_PAGE]) selDay.value = DAYS[CUR_PAGE].id;
-    if(curEl) curEl.value = currency;
-    if(amtEl){
-      amtEl.value = String(amount);
-      amtEl.focus();
-      showToast("已填入 " + label + "，选分类即可记账");
+      if(box2Sub) box2Sub.textContent = "标价约 ¥" + jpyTax.toLocaleString("zh-CN") + " 退税后即此预算";
+      if(toTaxTxt) toTaxTxt.textContent = "按 ¥" + jpy.toLocaleString("zh-CN") + " 记入待退税单 ↓";
     }
   }
 
@@ -3857,22 +3832,6 @@ function initFxCalc(){
       if(!b) return;
       inp.value = b.dataset.v;
       refreshFx();
-    });
-  }
-  if(fillBtn){
-    fillBtn.addEventListener("click", function(){
-      var v = parseFloat(inp.value);
-      if(isNaN(v) || v <= 0){ showToast("请先输入金额"); return; }
-      if(fxDir === "jpy2cny") fillExpense(Math.round(v), "JPY", "含税 ¥" + Math.round(v).toLocaleString("zh-CN"));
-      else fillExpense(v, "CNY", "￥" + v);
-    });
-  }
-  if(fillTfBtn){
-    fillTfBtn.addEventListener("click", function(){
-      var v = parseFloat(inp.value);
-      if(isNaN(v) || v <= 0){ showToast("请先输入日元金额"); return; }
-      var tfJpy = Math.round(v / 1.1);
-      fillExpense(tfJpy, "JPY", "免税 ¥" + tfJpy.toLocaleString("zh-CN"));
     });
   }
   var toTaxBtn = document.getElementById("fxToTaxBtn");
