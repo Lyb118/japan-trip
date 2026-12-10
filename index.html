@@ -586,7 +586,87 @@ body{
   display:inline-flex;align-items:center;justify-content:center;gap:5px;
 }
 .fx-fill.taxfree{border-color:var(--pine-line);background:var(--pine-soft);color:var(--pine)}
+.fx-fill.taxnote{grid-column:1/-1;border-color:var(--aizome-line);background:var(--aizome-soft);color:var(--aizome);min-height:38px}
 .fx-fill:active{transform:scale(.98)}
+
+/* SECTION: Tools - Japan 2026 Tax-Free Refund Assistant */
+.tax-hero{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  padding:11px 13px;border-radius:11px;background:var(--surface-alt);border:1px solid var(--line);
+}
+.tax-hero-k{font-size:11px;color:var(--sub);font-weight:600}
+.tax-hero-v{font-family:var(--font-serif);font-size:22px;font-weight:800;color:var(--pine);line-height:1.2;font-variant-numeric:tabular-nums;margin-top:2px}
+.tax-hero-sub{font-size:11.5px;color:var(--sub);margin-top:2px;font-variant-numeric:tabular-nums}
+.tax-advice{
+  margin-top:8px;padding:7px 10px;border-radius:8px;font-size:12px;line-height:1.5;
+  background:var(--ochre-soft);border:1px solid var(--ochre-line);color:var(--ochre);font-weight:600;
+}
+.tax-advice.worth{background:var(--crimson-soft);border-color:var(--crimson-line);color:#7a1c1c}
+.tax-advice.none{background:var(--pine-soft);border-color:var(--pine-line);color:var(--pine)}
+.tax-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.tax-vjw{
+  flex:1;min-width:155px;min-height:38px;padding:6px 12px;border-radius:10px;
+  background:var(--aizome);color:#fff;border:1px solid var(--aizome);
+  font-size:12.5px;font-weight:700;text-decoration:none;
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+}
+.tax-vjw:active{transform:scale(.98)}
+.tax-guide-btn{
+  min-height:38px;padding:6px 11px;border-radius:10px;cursor:pointer;font-family:inherit;
+  background:var(--surface-alt);color:var(--ink);border:1px solid var(--line-strong);
+  font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:4px;
+}
+.tax-guide{
+  display:none;margin-top:10px;padding:11px 12px;border-radius:10px;
+  background:var(--surface-alt);border:1px dashed var(--line-strong);
+}
+.tax-guide.open{display:block;animation:tabIn .15s ease-out}
+.tax-step{display:flex;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:12px;color:var(--ink-2);line-height:1.55}
+.tax-step:last-child{border-bottom:none;padding-bottom:0}
+.tax-step:first-child{padding-top:0}
+.tax-step-n{
+  flex:0 0 20px;width:20px;height:20px;border-radius:50%;margin-top:1px;
+  background:var(--aizome);color:#fff;font-size:11px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;
+}
+.tax-step b{color:var(--ink)}
+.tax-form{
+  display:grid;grid-template-columns:1.25fr 1fr auto;gap:7px;margin-top:12px;
+  padding-top:12px;border-top:1px dashed var(--line);
+}
+@media (max-width:440px){.tax-form{grid-template-columns:1fr 1fr}}
+.tax-form input,.tax-form select{
+  width:100%;min-width:0;min-height:40px;padding:7px 9px;font-size:13.5px;
+  border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);
+  color:var(--ink);font-family:inherit;
+}
+.tax-form input:focus,.tax-form select:focus{outline:none;border-color:var(--aizome)}
+.tax-add-btn{
+  grid-column:1/-1;min-height:40px;border:none;border-radius:9px;
+  background:var(--vermilion);color:#fff;font-size:13px;font-weight:700;
+  cursor:pointer;font-family:inherit;
+}
+.tax-add-btn:active{transform:scale(.99);opacity:.92}
+.tax-list{margin-top:10px;border-top:1px solid var(--line)}
+.tax-list:empty{display:none}
+.tax-row{padding:10px 0;border-bottom:1px dashed var(--line)}
+.tax-row:last-child{border-bottom:none;padding-bottom:2px}
+.tax-row-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.tax-shop{font-size:13.5px;font-weight:800;color:var(--ink)}
+.tax-meta{font-size:11.5px;color:var(--sub);margin-top:2px;font-variant-numeric:tabular-nums}
+.tax-meta b{color:var(--pine)}
+.tax-del{
+  border:1px solid var(--crimson-line);background:var(--crimson-soft);color:var(--crimson);
+  font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px;cursor:pointer;font-family:inherit;
+}
+.tax-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tax-pill{
+  border:1px solid var(--line-strong);background:var(--surface-alt);color:var(--ink-2);
+  font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;
+  font-family:inherit;display:inline-flex;align-items:center;gap:4px;min-height:28px;
+}
+.tax-pill.on{background:var(--pine-soft);border-color:var(--pine-line);color:var(--pine)}
+.tax-pill.warn{background:var(--vermilion-soft);border-color:var(--vermilion-line);color:var(--vermilion)}
 
 /* SECTION: Tools - Ticket-style Hotel Quick Cards */
 .hotel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px}
@@ -1088,7 +1168,7 @@ footer{margin:20px 0 8px;text-align:center;font-size:11.5px;color:var(--sub)}
           <h2>旅途工具</h2>
           <span class="kicker">FIELD TOOLS</span>
         </div>
-        <p>日元免税速算 · 酒店日文地址卡 · 日语语音与大字出示</p>
+        <p>日元免税速算 · 退税新规助手 · 酒店地址卡 · 日语短句</p>
       </div>
     </div>
   </div>
@@ -1132,7 +1212,73 @@ footer{margin:20px 0 8px;text-align:center;font-size:11.5px;color:var(--sub)}
             <span class="ico sm"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span>
             <span id="fxFillTfTxt">按免税价记账</span>
           </button>
+          <button type="button" class="fx-fill taxnote" id="fxToTaxBtn">
+            <span class="ico sm"><svg viewBox="0 0 24 24"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2z"/><path d="M13 5v2M13 17v2M13 11v2"/></svg></span>
+            <span>记入下方待退税单（2026 先付后退）</span>
+          </button>
         </div>
+      </div>
+    </section>
+
+    <!-- Japan 2026.11 Tax-Free Refund Helper & Receipt Tracker -->
+    <section class="scard" id="taxCard">
+      <div class="scard-h">
+        <h3>
+          <span class="ico"><svg viewBox="0 0 24 24"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2z"/><path d="M13 5v2M13 17v2M13 11v2"/></svg></span>
+          <span>日本退税新规助手</span>
+        </h3>
+        <span class="acc-badge" id="taxBadge">2026.11 先付后退</span>
+      </div>
+      <div class="scard-body">
+        <div class="tax-hero">
+          <div>
+            <div class="tax-hero-k">预计可退税额（未核验汇总）</div>
+            <div class="tax-hero-v" id="taxTotalCny">¥ 0</div>
+            <div class="tax-hero-sub" id="taxTotalSub">0 笔待退税 · 约 0 円</div>
+          </div>
+          <span class="acc-badge" id="taxPendingBadge">全部就绪</span>
+        </div>
+        <div class="tax-advice none" id="taxAdvice">暂无待退税单 · D9 回程可安心 5:30 起床（不用 5:00 早起走退税）</div>
+
+        <div class="tax-actions">
+          <a class="tax-vjw" href="https://services.digital.go.jp/en/visit-japan-web" target="_blank" rel="noopener noreferrer">
+            <span class="ico sm"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg></span>
+            <span>打开 Visit Japan Web</span>
+          </a>
+          <button type="button" class="tax-guide-btn" id="taxGuideBtn" aria-expanded="false">
+            <span>羽田 T3 4 步流程 ▾</span>
+          </button>
+        </div>
+
+        <div class="tax-guide" id="taxGuide">
+          <div class="tax-step">
+            <span class="tax-step-n">1</span>
+            <span><b>出发前：</b>在 Visit Japan Web 注册个人信息与入境申报，生成「免税购物 QR Code」并截图备用。</span>
+          </div>
+          <div class="tax-step">
+            <span class="tax-step-n">2</span>
+            <span><b>购物时：</b>同店同日不含税满 5,000 円先付<b>含税价</b>，出示护照或 VJW 二维码；<b>当场问清并扫小票登记退款卡/支付宝</b>，商品集中装一袋（离境前勿拆封使用）。</span>
+          </div>
+          <div class="tax-step">
+            <span class="tax-step-n">3</span>
+            <span><b>D9 羽田 T3（先核验再托运！）：</b>抵达国际出发大厅后、<b>办托运前</b>，连羽田海关专用 Wi-Fi 在 VJW 手机在线核验（或刷自助机）。<b>绿屏</b>直接去托运；<b>红屏</b>带齐整单商品去海关柜台查验（少 1 件整张小票作废）。</span>
+          </div>
+          <div class="tax-step">
+            <span class="tax-step-n">4</span>
+            <span><b>省心贴士：</b>过完安检后的机场 <b>Duty-Free 免税店</b>仍是直接免税价，买伴手礼/化妆品不用走退税流程！</span>
+          </div>
+        </div>
+
+        <form class="tax-form" id="taxForm">
+          <input id="taxShop" type="text" maxlength="28" placeholder="店名（如：松本清、银座三越）" required>
+          <input id="taxAmt" type="number" inputmode="decimal" min="1" step="1" placeholder="含税日元（如 11000）" required>
+          <select id="taxRateSel" aria-label="消费税率">
+            <option value="10">10% 常规</option>
+            <option value="8">8% 食品</option>
+          </select>
+          <button type="submit" class="tax-add-btn">+ 记一笔待退税单</button>
+        </form>
+        <div class="tax-list" id="taxList"></div>
       </div>
     </section>
 
@@ -1709,12 +1855,13 @@ var DAYS = [
   id:"d9", nav:"D9", date:"1.24", wk:"周日", city:"东京 → 成都（回程）", cost:"—",
   stay:"回家",
   blocks:[
-    {t:"5:30/6:00",type:"⏰ 起床退房",tt:"5 点半起床，6 点前退房",d:"酒店→机场 35 分钟，预计 6:40 到机场；原文建议提前收拾好大部分东西。若要退税：5 点起床、5 点半退房，预计 6:10 左右到机场",badge:"要退税 5 点起",redline:"要退税就必须 5:00 起床、5:30 退房（6:10 到机场）；不退税则 5:30 起床、6:00 前退房。前一晚把行李收拾好，只留随身物。"},
+    {t:"5:30/6:00",type:"⏰ 起床退房",tt:"5 点半起床，6 点前退房",d:"酒店→机场 35 分钟，预计 6:40 到机场；原文建议提前收拾好大部分东西。若要退税：5 点起床、5 点半退房，预计 6:10 左右到机场；<b>2026.11 新制：到羽田 T3 后先在国际出发大厅连专用 Wi-Fi 用 Visit Japan Web 在线核验（或刷自助机），绿屏再去托运行李</b>",badge:"要退税 5 点起",redline:"要退税就必须 5:00 起床、5:30 退房（6:10 到机场），且务必先完成海关核验再托运行李（红屏抽检需整单查验商品）；不退税则 5:30 起床、6:00 前退房。可在「工具 → 日本退税新规助手」看预计退税总额决定是否早起。"},
     {t:"08:30–11:40",type:"✈️ 飞行",tt:"羽田 T3 → 北京",d:"停留 2 小时 15 分，行李直达；早饭在航站楼吃，飞机上提供餐食"},
     {t:"13:55–17:10",type:"✈️ 飞行",tt:"北京 → 双流 T2",d:"全程 9 小时 40 分，到家"}
   ],
   warns:[
-    "北京中转停留 2h15m，行李直达，不用取出重新托运。"
+    "北京中转停留 2h15m，行李直达，不用取出重新托运。",
+    "羽田 T3 过完安检后的机场 Duty-Free 免税店仍是直接免税价，买伴手礼不用走退税流程。"
   ]
 }
 ];
@@ -3282,8 +3429,10 @@ var PHRASES = [
     ["Wi-Fiありますか？", "哇一发一 阿里马斯 嘎", "有 WiFi 吗？", "Is there Wi-Fi?"]
   ]},
   { g: "🛍 购物 / 退税", items: [
+    ["Visit Japan Webの免税QRコードを使えますか？", "维基特 夹攀 维布 诺 门泽一 QR 阔多 哦 呲卡爱马斯嘎", "可以用 Visit Japan Web 的免税二维码吗？", "Can I use the Visit Japan Web tax-free QR code?"],
+    ["リファンドの登録方法（QRコード）を教えてください", "里方多 诺 托罗哭 霍霍（QR 阔多）哦 哦西爱忒 酷大塞", "请告诉我退税退款的登记方式／二维码", "Please show me how to register for the tax refund (QR code)."],
+    ["免税でお願いします", "门泽一 得 哦内嘎一 西马斯", "请给我办免税／退税", "Tax-free, please."],
     ["これは日本限定ですか？", "阔嘞 哇 您洪 盖内 德斯嘎", "这个是日本限定吗？", "Is this a Japan-exclusive item?"],
-    ["免税でお願いします", "门泽一 得 哦内嘎一 西马斯", "请给我办免税", "Tax-free, please."],
     ["試着してもいいですか？", "西恰哭 西忒 摩一 德斯嘎", "可以试穿吗？", "Can I try this on?"],
     ["サイズは他にありますか？", "撒一组 哇 霍嘎 你 阿里马斯 嘎", "有其他尺码吗？", "Do you have another size?"]
   ]},
@@ -3726,8 +3875,182 @@ function initFxCalc(){
       fillExpense(tfJpy, "JPY", "免税 ¥" + tfJpy.toLocaleString("zh-CN"));
     });
   }
+  var toTaxBtn = document.getElementById("fxToTaxBtn");
+  if(toTaxBtn){
+    toTaxBtn.addEventListener("click", function(){
+      var v = parseFloat(inp.value);
+      if(isNaN(v) || v <= 0){ showToast("请先输入含税日元金额"); return; }
+      var jpy = (fxDir === "jpy2cny") ? Math.round(v) : Math.round(v * xpRate());
+      var taxAmt = document.getElementById("taxAmt");
+      var taxShop = document.getElementById("taxShop");
+      var taxCard = document.getElementById("taxCard");
+      if(taxAmt) taxAmt.value = String(jpy);
+      if(taxCard) taxCard.scrollIntoView({behavior:"smooth", block:"start"});
+      if(taxShop) setTimeout(function(){ taxShop.focus(); }, 250);
+      showToast("已填入含税 ¥" + jpy.toLocaleString("zh-CN") + "，填店名即可记退税单");
+    });
+  }
   renderChips();
   refreshFx();
+}
+
+/* SECTION: Japan 2026.11 Tax-Free Refund Tracker (jp_trip_tax_v1) */
+var TAX_KEY = "jp_trip_tax_v1";
+var refreshTaxView = function(){};
+function loadTaxItems(){
+  try{
+    var arr = JSON.parse(localStorage.getItem(TAX_KEY) || "[]");
+    return Array.isArray(arr) ? arr : [];
+  }catch(e){ return []; }
+}
+function saveTaxItems(arr){
+  try{ localStorage.setItem(TAX_KEY, JSON.stringify(arr)); }catch(e){}
+}
+function initTaxRefund(){
+  var form = document.getElementById("taxForm");
+  var shopIn = document.getElementById("taxShop");
+  var amtIn = document.getElementById("taxAmt");
+  var rateSel = document.getElementById("taxRateSel");
+  var listEl = document.getElementById("taxList");
+  var totalCnyEl = document.getElementById("taxTotalCny");
+  var totalSubEl = document.getElementById("taxTotalSub");
+  var pendingBadge = document.getElementById("taxPendingBadge");
+  var adviceEl = document.getElementById("taxAdvice");
+  var guideBtn = document.getElementById("taxGuideBtn");
+  var guideBox = document.getElementById("taxGuide");
+  if(!form || !listEl) return;
+
+  if(guideBtn && guideBox){
+    guideBtn.addEventListener("click", function(){
+      var open = guideBox.classList.toggle("open");
+      guideBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      guideBtn.textContent = open ? "收起羽田 T3 流程 ▴" : "羽田 T3 4 步流程 ▾";
+    });
+  }
+
+  function calcTaxJpy(item){
+    var pct = item.pct === 8 ? 0.08 : 0.10;
+    return Math.round(item.amt - item.amt / (1 + pct));
+  }
+
+  function renderTax(){
+    var items = loadTaxItems();
+    var r = xpRate();
+    var pendingJpy = 0, pendingCnt = 0, unregCnt = 0, unpackedCnt = 0;
+    items.forEach(function(it){
+      if(!it.customs){
+        pendingCnt++;
+        pendingJpy += calcTaxJpy(it);
+        if(!it.reg) unregCnt++;
+        if(!it.packed) unpackedCnt++;
+      }
+    });
+    var pendingCny = pendingJpy / r;
+    if(totalCnyEl) totalCnyEl.textContent = "￥ " + Math.round(pendingCny).toLocaleString("zh-CN");
+    if(totalSubEl) totalSubEl.textContent = pendingCnt + " 笔待核验 · 约 " + pendingJpy.toLocaleString("zh-CN") + " 円（共 " + items.length + " 笔）";
+
+    if(pendingBadge){
+      if(items.length === 0) pendingBadge.textContent = "暂无记录";
+      else if(pendingCnt === 0) pendingBadge.textContent = "已全部核验 ✓";
+      else if(unregCnt > 0) pendingBadge.textContent = unregCnt + " 笔未登收款";
+      else if(unpackedCnt > 0) pendingBadge.textContent = unpackedCnt + " 笔未装箱";
+      else pendingBadge.textContent = "待羽田核验";
+    }
+
+    if(adviceEl){
+      adviceEl.classList.remove("worth","none");
+      if(pendingCnt === 0){
+        adviceEl.classList.add("none");
+        adviceEl.textContent = items.length
+          ? "全部退税单已完成海关核验 ✓ 等待退款到账即可"
+          : "暂无待退税单 · D9 回程可安心 5:30 起床（不用 5:00 早起走退税）";
+      }else if(pendingCny >= 150){
+        adviceEl.classList.add("worth");
+        adviceEl.textContent = "预计可退约 ￥" + Math.round(pendingCny) + " · 建议 D9 5:00 起床（6:10 到羽田 T3 先连专用 Wi-Fi 在线核验再托运）" + (unregCnt ? "，尚有 " + unregCnt + " 笔未登记收款账户！" : "");
+      }else{
+        adviceEl.textContent = "预计可退约 ￥" + Math.round(pendingCny) + " · 金额不大，D9 可按体力决定是否 5:00 早起走退税" + (unregCnt ? "（有 " + unregCnt + " 笔未登收款）" : "");
+      }
+    }
+
+    listEl.textContent = "";
+    items.forEach(function(it){
+      var tj = calcTaxJpy(it);
+      var tc = (tj / r).toFixed(1);
+      var row = h("div","tax-row");
+      var top = h("div","tax-row-top");
+      var info = h("div");
+      info.appendChild(h("div","tax-shop", it.shop));
+      var meta = h("div","tax-meta");
+      meta.innerHTML = "含税 ¥" + Math.round(it.amt).toLocaleString("zh-CN") + "（" + (it.pct || 10) + "%） · 预计退 <b>¥" + tj.toLocaleString("zh-CN") + " ≈ ￥" + tc + "</b>";
+      info.appendChild(meta);
+      top.appendChild(info);
+
+      var del = h("button","tax-del","删除");
+      del.type = "button";
+      del.addEventListener("click", function(){
+        var next = loadTaxItems().filter(function(x){ return x.id !== it.id; });
+        saveTaxItems(next);
+        renderTax();
+      });
+      top.appendChild(del);
+      row.appendChild(top);
+
+      var pills = h("div","tax-pills");
+      [
+        { key:"reg", onTxt:"已登收款 ✓", offTxt:"未登收款", warnIfOff:true },
+        { key:"packed", onTxt:"已集中装箱 ✓", offTxt:"未装箱", warnIfOff:false },
+        { key:"customs", onTxt:"羽田已核验 ✓", offTxt:"待海关核验", warnIfOff:false }
+      ].forEach(function(cfg){
+        var on = !!it[cfg.key];
+        var p = h("button","tax-pill" + (on ? " on" : (cfg.warnIfOff ? " warn" : "")), on ? cfg.onTxt : cfg.offTxt);
+        p.type = "button";
+        p.addEventListener("click", function(){
+          var arr = loadTaxItems();
+          for(var i=0;i<arr.length;i++){
+            if(arr[i].id === it.id){ arr[i][cfg.key] = !arr[i][cfg.key]; break; }
+          }
+          saveTaxItems(arr);
+          renderTax();
+        });
+        pills.appendChild(p);
+      });
+      row.appendChild(pills);
+      listEl.appendChild(row);
+    });
+  }
+
+  refreshTaxView = renderTax;
+  var origRefreshFx = refreshFxView;
+  refreshFxView = function(){
+    origRefreshFx();
+    renderTax();
+  };
+
+  form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var shop = (shopIn.value || "").trim();
+    var amt = parseFloat(amtIn.value);
+    var pct = parseInt(rateSel ? rateSel.value : "10", 10) === 8 ? 8 : 10;
+    if(!shop || isNaN(amt) || amt <= 0){ showToast("请填写店名与含税日元金额"); return; }
+    if(amt < 5400){ showToast("提示：日本免税通常需同店同日不含税满 5,000 円"); }
+    var arr = loadTaxItems();
+    arr.unshift({
+      id: "tx_" + Date.now() + "_" + Math.floor(Math.random()*1000),
+      shop: shop,
+      amt: Math.round(amt),
+      pct: pct,
+      reg: false,
+      packed: false,
+      customs: false
+    });
+    saveTaxItems(arr);
+    shopIn.value = "";
+    amtIn.value = "";
+    renderTax();
+    showToast("已记入待退税单 ✓ 记得当场登记收款方式");
+  });
+
+  renderTax();
 }
 
 function initAccordions(){
@@ -3885,7 +4208,7 @@ var FLIGHTS = [
     ],
     footType:"warn",
     footTag:"早起红线",
-    foot:"要退税 5:00 起床 / 5:30 退房（6:10 到机场）；不退税 5:30 起 / 6:00 前退房（6:40 到）。全程 9h40m。"
+    foot:"要退税 5:00 起 / 5:30 退房（6:10 到羽田 T3 先连专用 Wi-Fi 在 VJW 完成海关核验再托运）；不退税 5:30 起 / 6:00 前退房。全程 9h40m。"
   }
 ];
 
@@ -3905,6 +4228,7 @@ var PACK_GROUPS = [
     id:"app",
     title:"网络与必装 App / 确认单",
     items:[
+      { id:"p_vjw", name:"Visit Japan Web 提前注册（含入境 + 免税二维码）", tag:"红线", note:"2026.11 起新制先付后退，羽田 T3 可连专用 Wi-Fi 手机在线核验免排队（入口见「工具」页）" },
       { id:"p_sim", name:"9 天 20G 日本流量卡 / eSIM + 取卡针", note:"出发前确认激活方式与 APN 设置" },
       { id:"p_gmaps", name:"Google Maps（提前登录并收藏酒店）", note:"本速查卡点「导航 ↗」可直接拉起公交路线" },
       { id:"p_tdr", name:"Tokyo Disney Resort 官方 App", tag:"红线", note:"提前扫码绑定门票 + 绑定 Visa 卡，入园后立刻抢 DPA / PP" },
@@ -3926,6 +4250,7 @@ var PACK_GROUPS = [
     id:"carry",
     title:"随身电子与应急",
     items:[
+      { id:"p_taxbag", name:"退税商品专用收纳袋 / 行李层", note:"羽田 T3 必须先海关核验再托运，若抽中红屏需整单出示商品（少一件整张小票作废）" },
       { id:"p_power", name:"充电宝（必须随身，不可托运）", note:"低温耗电快 + 迪士尼高频刷 App 必备" },
       { id:"p_plug", name:"转换插头（日本双扁插）", note:"两孔扁插直插可用；三孔插头需自备转换头" },
       { id:"p_rain", name:"折叠伞 / 轻便雨衣", note:"迪士尼飞溅山防湿身 & 东京冬季阵雨备用" },
@@ -4204,6 +4529,7 @@ renderHotelQuickCards();
 renderPhrase();
 initPhraseModal();
 initFxCalc();
+initTaxRefund();
 initHotelModal();
 initIcModal();
 initAccordions();
