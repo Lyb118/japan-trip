@@ -548,6 +548,16 @@ body{
   font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;
   color:var(--aizome);letter-spacing:.02em;
 }
+.ttime.recalc{
+  color:var(--vermilion);
+}
+.ttime-orig{
+  font-size:10.5px;font-weight:600;color:var(--sub);
+  text-decoration:line-through;font-variant-numeric:tabular-nums;
+}
+.daycard.edit-mode .ttime{
+  cursor:pointer;border-bottom:1px dashed var(--aizome-line);padding-bottom:1px;
+}
 .ttype{
   font-size:11px;font-weight:600;color:var(--sub);
   padding:0 6px;border-radius:4px;background:var(--surface-alt);border:1px solid var(--line);
@@ -2804,6 +2814,7 @@ function planDayHasEdits(srcDay, plan){
   if(!dayCfg) return false;
   if(dayCfg.custom && Object.keys(dayCfg.custom).length > 0) return true;
   if(dayCfg.skipped && Object.keys(dayCfg.skipped).some(function(k){ return !!dayCfg.skipped[k]; })) return true;
+  if(dayCfg.times && Object.keys(dayCfg.times).length > 0) return true;
   var curOrder = planNormalizedOrder(srcDay, dayCfg);
   var defOrder = planDefaultOrder(srcDay);
   if(curOrder.length !== defOrder.length) return true;
@@ -2851,13 +2862,133 @@ function planRouteStops(srcDay, plan){
 }
 function planEnsureDayCfg(plan, srcDay){
   if(!plan.days[srcDay.id]){
-    plan.days[srcDay.id] = { order: planDefaultOrder(srcDay), skipped: {}, custom: {} };
+    plan.days[srcDay.id] = { order: planDefaultOrder(srcDay), skipped: {}, custom: {}, times: {} };
   }else{
     plan.days[srcDay.id].order = planNormalizedOrder(srcDay, plan.days[srcDay.id]);
     if(!plan.days[srcDay.id].skipped) plan.days[srcDay.id].skipped = {};
     if(!plan.days[srcDay.id].custom) plan.days[srcDay.id].custom = {};
+    if(!plan.days[srcDay.id].times) plan.days[srcDay.id].times = {};
   }
   return plan.days[srcDay.id];
+}
+function planParseMin(hhmm){
+  var m = String(hhmm || "").match(/(\d{1,2}):(\d{2})/);
+  if(!m) return null;
+  var hh = parseInt(m[1], 10), mm = parseInt(m[2], 10);
+  if(isNaN(hh) || isNaN(mm) || hh > 23 || mm > 59) return null;
+  return hh * 60 + mm;
+}
+function planFmtMin(totalMin){
+  var m = ((Math.round(totalMin) % 1440) + 1440) % 1440;
+  var hh = String(Math.floor(m / 60)).padStart(2, "0");
+  var mm = String(m % 60).padStart(2, "0");
+  return hh + ":" + mm;
+}
+function planComputeTimes(srcDay, entries, plan){
+  var out = {};
+  var p = plan || planLoad();
+  if(!planDayHasEdits(srcDay, p)) return out;
+  var dayCfg = (p.days && p.days[srcDay.id]) ? p.days[srcDay.id] : {};
+  var overrides = dayCfg.times || {};
+
+  /* Determine day's anchor start time from original schedule */
+  var curMin = null;
+  for(var i=0;i<srcDay.blocks.length;i++){
+    var rawT = String(srcDay.blocks[i].t || "");
+    var slashM = rawT.match(/^(\d{1,2}:\d{2})\s*\/\s*(\d{1,2}:\d{2})$/);
+    if(slashM){
+      curMin = planParseMin(slashM[2]);
+      break;
+    }
+    var rangeM = rawT.match(/(\d{1,2}:\d{2})\s*[–\-~]\s*(\d{1,2}:\d{2})/);
+    if(rangeM){
+      curMin = planParseMin(rangeM[1]);
+      break;
+    }
+    var singleM = rawT.match(/(\d{1,2}:\d{2})/);
+    if(singleM){
+      curMin = planParseMin(singleM[1]);
+      break;
+    }
+  }
+
+  entries.forEach(function(entry, posIdx){
+    var orig = String(entry.block.t || "");
+    if(entry.skipped){
+      out[entry.key] = { text: orig, changed: false, orig: orig };
+      return;
+    }
+    if(overrides[entry.key]){
+      var ov = String(overrides[entry.key]).trim();
+      var ovR = ov.match(/(\d{1,2}:\d{2})\s*[–\-~]\s*(\d{1,2}:\d{2})/);
+      var ovS = ov.match(/(\d{1,2}:\d{2})/);
+      if(ovR){
+        var oe = planParseMin(ovR[2]);
+        if(oe !== null) curMin = oe;
+      }else if(ovS){
+        var os = planParseMin(ovS[1]);
+        if(os !== null) curMin = os;
+      }
+      out[entry.key] = { text: ov, changed: (ov !== orig), orig: orig };
+      return;
+    }
+
+    var slash = orig.match(/^(\d{1,2}:\d{2})\s*\/\s*(\d{1,2}:\d{2})$/);
+    if(slash){
+      if(posIdx === 0){
+        curMin = planParseMin(slash[2]);
+        out[entry.key] = { text: orig, changed: false, orig: orig };
+      }else if(curMin !== null){
+        var ntSlash = planFmtMin(curMin);
+        out[entry.key] = { text: ntSlash, changed: (ntSlash !== orig), orig: orig };
+      }
+      return;
+    }
+
+    var rng = orig.match(/(\d{1,2}:\d{2})\s*[–\-~]\s*(\d{1,2}:\d{2})/);
+    if(rng && curMin !== null){
+      var sMin = planParseMin(rng[1]);
+      var eMin = planParseMin(rng[2]);
+      var dur = (sMin !== null && eMin !== null && eMin > sMin) ? (eMin - sMin) : 60;
+      var newText = planFmtMin(curMin) + "–" + planFmtMin(curMin + dur);
+      curMin += dur;
+      out[entry.key] = { text: newText, changed: (newText !== orig), orig: orig };
+      return;
+    }
+
+    var sgl = orig.match(/^(\d{1,2}:\d{2})(\s*[前后起])?$/);
+    if(sgl && curMin !== null){
+      var suf = sgl[2] || "";
+      var newSgl = planFmtMin(curMin) + suf;
+      if(entry.isCustom){
+        newSgl = planFmtMin(curMin) + "–" + planFmtMin(curMin + 45);
+        curMin += 45;
+      }
+      out[entry.key] = { text: newSgl, changed: (newSgl !== orig), orig: orig };
+      return;
+    }
+
+    if(entry.isCustom && curMin !== null && orig === "临时"){
+      var newCus = planFmtMin(curMin) + "–" + planFmtMin(curMin + 45);
+      curMin += 45;
+      out[entry.key] = { text: newCus, changed: true, orig: orig };
+      return;
+    }
+
+    out[entry.key] = { text: orig, changed: false, orig: orig };
+  });
+  return out;
+}
+function planSetTime(srcDayId, entryKey, newTimeStr){
+  var plan = planLoad();
+  var srcDay = planDayById(srcDayId);
+  var cfg = planEnsureDayCfg(plan, srcDay);
+  var v = (newTimeStr || "").trim();
+  if(!v) delete cfg.times[String(entryKey)];
+  else cfg.times[String(entryKey)] = v;
+  planSave(plan);
+  showToast(v ? ("已更新时间，后续站点自动顺延 ✓") : "已恢复该站自动时间");
+  rebuildDaysPreserveState();
 }
 function rebuildDaysPreserveState(){
   var savedY = window.scrollY || 0;
@@ -3360,6 +3491,7 @@ function renderDays(){
 
     var tl = h("div","tl");
     var entries = planDayEntries(srcDay, plan);
+    var timeMap = planComputeTimes(srcDay, entries, plan);
     var activeRefs = [];
 
     function updateDayProgress(){
@@ -3427,7 +3559,20 @@ function renderDays(){
 
       var bd = h("div","tbody");
       var meta = h("div","tmeta");
-      meta.appendChild(h("span","ttime", b.t));
+      var tmInfo = timeMap[entry.key] || { text: b.t, changed: false, orig: b.t };
+      var tmEl = h("span","ttime" + (tmInfo.changed ? " recalc" : ""), tmInfo.text);
+      tmEl.title = "调序模式下点击可微调时间";
+      tmEl.addEventListener("click", function(ev){
+        if(!card.classList.contains("edit-mode") || entry.skipped) return;
+        ev.stopPropagation();
+        var input = window.prompt("修改该站时间（如 10:30–12:00；留空恢复自动推算）：", tmInfo.text);
+        if(input === null) return;
+        planSetTime(srcDay.id, entry.key, input);
+      });
+      meta.appendChild(tmEl);
+      if(tmInfo.changed && tmInfo.orig && tmInfo.orig !== "临时"){
+        meta.appendChild(h("span","ttime-orig", tmInfo.orig));
+      }
       var cleanType = stripEmoji(b.type);
       if(cleanType) meta.appendChild(h("span","ttype", cleanType));
       if(entry.isCustom) meta.appendChild(h("span","custom-badge","临时"));
