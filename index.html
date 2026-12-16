@@ -509,6 +509,32 @@ body{
 .ictrl-btn:disabled{opacity:.35;pointer-events:none}
 .ictrl-btn.restore{border-color:var(--pine-line);background:var(--pine-soft);color:var(--pine)}
 .ictrl-btn.del{border-color:var(--crimson-line);background:var(--crimson-soft);color:var(--crimson)}
+.ictrl-btn.drag-handle{
+  border-color:var(--aizome-line);background:var(--aizome-soft);color:var(--aizome);
+  cursor:grab;touch-action:none;letter-spacing:.02em;
+}
+.ictrl-btn.drag-handle:active{cursor:grabbing}
+.titem .tmeta,.titem .tt-row,.drag-handle{
+  -webkit-touch-callout:none;user-select:none;-webkit-user-select:none;
+}
+.tl.is-dragging,.tl.is-dragging *{
+  -webkit-touch-callout:none;user-select:none;-webkit-user-select:none;
+}
+.titem.drag-active{
+  z-index:30;background:var(--surface);border-radius:12px;
+  outline:1.5px solid var(--aizome);
+  box-shadow:0 12px 28px rgba(31,28,24,.18);
+  padding:8px 8px 10px;margin:-6px -8px 6px;
+  transition:none;pointer-events:none;
+}
+.titem.drag-active::before{display:none}
+.titem.drag-active .tbody{border-bottom-color:transparent;padding-bottom:2px}
+.titem.drag-over-top::after,.titem.drag-over-bottom::after{
+  content:"";position:absolute;left:0;right:0;height:3px;border-radius:3px;
+  background:var(--vermilion);z-index:25;pointer-events:none;
+}
+.titem.drag-over-top::after{top:-3px}
+.titem.drag-over-bottom::after{bottom:2px}
 
 .tbody{
   flex:1;min-width:0;padding-bottom:14px;border-bottom:1px dashed var(--line);
@@ -2627,14 +2653,16 @@ function initDaySwipe(){
   if(!el) return;
   var sx = 0, sy = 0, tracking = false;
   el.addEventListener("touchstart", function(ev){
-    if(CUR_TAB !== "trip" || !ev.touches || ev.touches.length !== 1) return;
+    if(DRAG_REORDERING || CUR_TAB !== "trip" || !ev.touches || ev.touches.length !== 1) return;
     var tag = (ev.target && ev.target.tagName) ? ev.target.tagName.toLowerCase() : "";
     if(tag === "input" || tag === "select" || tag === "textarea") return;
+    if(ev.target && ev.target.closest && ev.target.closest(".drag-handle")) return;
     sx = ev.touches[0].clientX;
     sy = ev.touches[0].clientY;
     tracking = true;
   }, {passive:true});
   el.addEventListener("touchend", function(ev){
+    if(DRAG_REORDERING){ tracking = false; return; }
     if(!tracking || !ev.changedTouches || !ev.changedTouches.length) return;
     tracking = false;
     var dx = ev.changedTouches[0].clientX - sx;
@@ -2839,6 +2867,8 @@ function rebuildDaysPreserveState(){
   showPage(CUR_PAGE, true);
   window.scrollTo(0, savedY);
 }
+var DRAG_REORDERING = false;
+
 function planMoveBlock(srcDayId, entryKey, delta){
   var plan = planLoad();
   var srcDay = planDayById(srcDayId);
@@ -2851,6 +2881,194 @@ function planMoveBlock(srcDayId, entryKey, delta){
   cfg.order[target] = tmp;
   planSave(plan);
   rebuildDaysPreserveState();
+}
+function planMoveToIndex(srcDayId, entryKey, targetIdx){
+  var plan = planLoad();
+  var srcDay = planDayById(srcDayId);
+  var cfg = planEnsureDayCfg(plan, srcDay);
+  var k = String(entryKey);
+  var fromIdx = cfg.order.indexOf(k);
+  if(fromIdx < 0 || targetIdx < 0 || targetIdx >= cfg.order.length || fromIdx === targetIdx) return;
+  cfg.order.splice(fromIdx, 1);
+  cfg.order.splice(targetIdx, 0, k);
+  planSave(plan);
+  showToast("已拖动调整顺序 ✓");
+  rebuildDaysPreserveState();
+}
+function attachTimelineDrag(tl, srcDay){
+  var holdTimer = null;
+  var pendingItem = null;
+  var dragItem = null;
+  var fromIdx = -1;
+  var targetIdx = -1;
+  var startX = 0, startY = 0, startScrollY = 0, lastClientY = 0;
+  var autoScrollRaf = null;
+  var isMouseDrag = false;
+
+  function clearHoverMarks(){
+    var items = tl.querySelectorAll(".titem");
+    for(var i=0;i<items.length;i++){
+      items[i].classList.remove("drag-over-top", "drag-over-bottom");
+    }
+  }
+  function stopAutoScroll(){
+    if(autoScrollRaf){ cancelAnimationFrame(autoScrollRaf); autoScrollRaf = null; }
+  }
+  function cancelHold(){
+    if(holdTimer){ clearTimeout(holdTimer); holdTimer = null; }
+    pendingItem = null;
+  }
+  function updateDragPosition(clientY){
+    if(!dragItem) return;
+    lastClientY = clientY;
+    var dy = (clientY - startY) + ((window.scrollY || 0) - startScrollY);
+    dragItem.style.transform = "translateY(" + Math.round(dy) + "px) scale(1.015)";
+
+    var items = Array.prototype.slice.call(tl.querySelectorAll(".titem"));
+    clearHoverMarks();
+    var insertPos = fromIdx;
+    for(var i=0;i<items.length;i++){
+      if(items[i] === dragItem) continue;
+      var r = items[i].getBoundingClientRect();
+      if(clientY >= r.top && clientY <= r.bottom){
+        var mid = r.top + r.height / 2;
+        if(clientY < mid){
+          items[i].classList.add("drag-over-top");
+          insertPos = i;
+        }else{
+          items[i].classList.add("drag-over-bottom");
+          insertPos = i + 1;
+        }
+        break;
+      }else if(i === 0 && clientY < r.top){
+        items[0].classList.add("drag-over-top");
+        insertPos = 0;
+        break;
+      }else if(i === items.length - 1 && clientY > r.bottom){
+        items[i].classList.add("drag-over-bottom");
+        insertPos = items.length;
+        break;
+      }
+    }
+    targetIdx = (insertPos > fromIdx) ? (insertPos - 1) : insertPos;
+  }
+  function runAutoScroll(){
+    if(!dragItem){ stopAutoScroll(); return; }
+    var vh = window.innerHeight || 800;
+    var edge = 82;
+    var delta = 0;
+    if(lastClientY < edge) delta = -Math.max(3, Math.round((edge - lastClientY) / 7));
+    else if(lastClientY > vh - edge) delta = Math.max(3, Math.round((lastClientY - (vh - edge)) / 7));
+    if(delta !== 0){
+      window.scrollBy(0, delta);
+      updateDragPosition(lastClientY);
+    }
+    autoScrollRaf = requestAnimationFrame(runAutoScroll);
+  }
+  function startDrag(it, clientY){
+    var items = Array.prototype.slice.call(tl.querySelectorAll(".titem"));
+    fromIdx = items.indexOf(it);
+    if(fromIdx < 0) return;
+    targetIdx = fromIdx;
+    dragItem = it;
+    startY = clientY;
+    lastClientY = clientY;
+    startScrollY = window.scrollY || 0;
+    DRAG_REORDERING = true;
+    tl.classList.add("is-dragging");
+    dragItem.classList.add("drag-active");
+    if(navigator.vibrate){ try{ navigator.vibrate(18); }catch(e){} }
+    updateDragPosition(clientY);
+    stopAutoScroll();
+    autoScrollRaf = requestAnimationFrame(runAutoScroll);
+  }
+  function finishDrag(commit){
+    cancelHold();
+    stopAutoScroll();
+    if(!dragItem) return;
+    var key = dragItem.dataset.entryKey;
+    var finalTarget = targetIdx;
+    var origFrom = fromIdx;
+    dragItem.classList.remove("drag-active");
+    dragItem.style.transform = "";
+    clearHoverMarks();
+    tl.classList.remove("is-dragging");
+    dragItem = null;
+    fromIdx = -1;
+    targetIdx = -1;
+    isMouseDrag = false;
+    setTimeout(function(){ DRAG_REORDERING = false; }, 40);
+    if(commit && key !== undefined && finalTarget >= 0 && finalTarget !== origFrom){
+      planMoveToIndex(srcDay.id, key, finalTarget);
+    }
+  }
+
+  /* Touch: instant on .drag-handle, 340ms long-press on .titem body */
+  tl.addEventListener("touchstart", function(ev){
+    if(!ev.touches || ev.touches.length !== 1) return;
+    var it = ev.target && ev.target.closest ? ev.target.closest(".titem") : null;
+    if(!it || !tl.contains(it)) return;
+    var handle = ev.target.closest(".drag-handle");
+    var t = ev.touches[0];
+    startX = t.clientX;
+    startY = t.clientY;
+    if(handle){
+      ev.preventDefault();
+      startDrag(it, t.clientY);
+      return;
+    }
+    if(ev.target.closest("a, button, input, select, textarea, label")) return;
+    pendingItem = it;
+    holdTimer = setTimeout(function(){
+      holdTimer = null;
+      if(pendingItem === it){
+        pendingItem = null;
+        startDrag(it, startY);
+      }
+    }, 340);
+  }, {passive:false});
+
+  tl.addEventListener("touchmove", function(ev){
+    if(!ev.touches || ev.touches.length !== 1) return;
+    var t = ev.touches[0];
+    if(dragItem){
+      ev.preventDefault();
+      updateDragPosition(t.clientY);
+      return;
+    }
+    if(holdTimer){
+      if(Math.abs(t.clientX - startX) > 10 || Math.abs(t.clientY - startY) > 10){
+        cancelHold();
+      }
+    }
+  }, {passive:false});
+
+  tl.addEventListener("touchend", function(){ finishDrag(true); }, {passive:true});
+  tl.addEventListener("touchcancel", function(){ finishDrag(false); }, {passive:true});
+
+  /* Mouse: instant on .drag-handle for desktop testing/usage */
+  tl.addEventListener("mousedown", function(ev){
+    if(ev.button !== 0) return;
+    var handle = ev.target && ev.target.closest ? ev.target.closest(".drag-handle") : null;
+    if(!handle) return;
+    var it = handle.closest(".titem");
+    if(!it || !tl.contains(it)) return;
+    ev.preventDefault();
+    isMouseDrag = true;
+    startDrag(it, ev.clientY);
+    function onMove(mev){
+      if(!isMouseDrag || !dragItem) return;
+      mev.preventDefault();
+      updateDragPosition(mev.clientY);
+    }
+    function onUp(){
+      window.removeEventListener("mousemove", onMove);
+      window.removeEventListener("mouseup", onUp);
+      finishDrag(true);
+    }
+    window.addEventListener("mousemove", onMove);
+    window.addEventListener("mouseup", onUp);
+  });
 }
 function planToggleSkip(srcDayId, entryKey){
   var plan = planLoad();
@@ -2946,7 +3164,7 @@ function renderDays(){
     var head = h("div","dayhead");
     var topRow = h("div","dayhead-top");
     topRow.appendChild(h("span","daytag", "DAY 0" + (slotIdx + 1) + " · " + slotDay.date + " " + slotDay.wk));
-    topRow.appendChild(h("span","swipe-hint","左右滑切天 · 点圆点打卡"));
+    topRow.appendChild(h("span","swipe-hint","左右滑切天 · 长按站点可拖序"));
     head.appendChild(topRow);
     head.appendChild(h("h2","", srcDay.city));
 
@@ -3103,7 +3321,7 @@ function renderDays(){
       epFootL.appendChild(rstAll);
     }
     if(!dayEdited && !anyMod){
-      epFootL.appendChild(h("span","ep-tip","下方每站可 ↑↓ 调序或跳过，改动仅保存在本机"));
+      epFootL.appendChild(h("span","ep-tip","长按任意站点或按住「⋮⋮ 拖动」即可上下换序，改动仅保存在本机"));
     }
     epFoot.appendChild(epFootL);
     var doneEdit = h("button","ep-btn","完成");
@@ -3178,6 +3396,7 @@ function renderDays(){
       var itemKey = srcDay.id + "_" + entry.key;
       var isDone = !entry.skipped && !!doneMap[itemKey];
       var it = h("div","titem" + (entry.skipped ? " skipped" : (isDone ? " done" : "")));
+      it.dataset.entryKey = entry.key;
       if(!entry.skipped) activeRefs.push({ key: itemKey, el: it });
 
       var nm = nodeMetaForType(b.type);
@@ -3225,14 +3444,21 @@ function renderDays(){
 
       /* Edit-mode per-item controls (hidden outside edit-mode) */
       var ctrl = h("div","item-ctrl");
-      var upBtn = h("button","ictrl-btn","↑ 上移");
+      var dragBtn = h("button","ictrl-btn drag-handle","⋮⋮ 拖动");
+      dragBtn.type = "button";
+      dragBtn.setAttribute("aria-label","按住上下拖动换序");
+      ctrl.appendChild(dragBtn);
+
+      var upBtn = h("button","ictrl-btn","↑");
       upBtn.type = "button";
+      upBtn.setAttribute("aria-label","上移一站");
       upBtn.disabled = (posIdx === 0);
       upBtn.addEventListener("click", function(){ planMoveBlock(srcDay.id, entry.key, -1); });
       ctrl.appendChild(upBtn);
 
-      var dnBtn = h("button","ictrl-btn","↓ 下移");
+      var dnBtn = h("button","ictrl-btn","↓");
       dnBtn.type = "button";
+      dnBtn.setAttribute("aria-label","下移一站");
       dnBtn.disabled = (posIdx === entries.length - 1);
       dnBtn.addEventListener("click", function(){ planMoveBlock(srcDay.id, entry.key, 1); });
       ctrl.appendChild(dnBtn);
@@ -3297,6 +3523,7 @@ function renderDays(){
       it.appendChild(bd);
       tl.appendChild(it);
     });
+    attachTimelineDrag(tl, srcDay);
     updateDayProgress();
     card.appendChild(tl);
 
