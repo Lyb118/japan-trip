@@ -209,6 +209,11 @@ body{
   font-weight:800;padding:0 4px;border-radius:3px;line-height:1.4;
 }
 .daybtn.on .today-dot{background:#fff;color:var(--vermilion)}
+.daybtn .wx-dot{
+  display:inline-block;background:var(--crimson);color:#fff;font-size:9px;
+  font-weight:800;padding:0 3.5px;border-radius:3px;line-height:1.35;
+}
+.daybtn.on .wx-dot{background:#ffd7cf;color:var(--crimson)}
 
 /* SECTION: editorial day card */
 .days-swipe{touch-action:pan-y}
@@ -260,6 +265,101 @@ body{
 .meta-action:active{transform:scale(.96)}
 .meta-action.hotel{border-color:var(--aizome-line);background:var(--aizome-soft);color:var(--aizome)}
 .meta-action.route{border-color:var(--pine-line);background:var(--pine-soft);color:var(--pine)}
+
+/* SECTION: Minimalist Inline Editorial Weather & JMA Strip */
+.wx-strip{
+  margin-top:10px;background:var(--surface);
+  border:1px solid var(--line-strong);border-left:3px solid var(--aizome);
+  border-radius:10px;padding:8px 10px;
+  display:flex;flex-direction:column;gap:5px;
+}
+.wx-strip.wx-alert{border-left-color:var(--vermilion)}
+.wx-head{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px 8px;
+}
+.wx-main{
+  display:flex;flex-wrap:wrap;align-items:center;gap:5px;min-width:0;
+}
+.wx-cond{
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:12.5px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;
+}
+.wx-cond .ico{color:var(--aizome)}
+.wx-feel{
+  font-size:11px;font-weight:800;padding:1px 6px;border-radius:4px;
+  background:var(--aizome-soft);border:1px solid var(--aizome-line);color:var(--aizome);
+  font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+.wx-feel.extreme{background:var(--crimson-soft);border-color:var(--crimson-line);color:var(--crimson)}
+.wx-feel.mild{background:var(--pine-soft);border-color:var(--pine-line);color:var(--pine)}
+.wx-src{
+  font-size:10.5px;font-weight:600;color:var(--sub);font-variant-numeric:tabular-nums;
+}
+.wx-src.live{color:var(--pine);font-weight:700}
+.wx-light{
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:11px;font-weight:700;color:var(--ochre);
+  background:var(--ochre-soft);border:1px solid var(--ochre-line);
+  padding:1px 7px;border-radius:999px;font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+.wx-wear{
+  display:flex;align-items:flex-start;gap:5px;
+  font-size:12px;color:var(--ink-2);line-height:1.48;
+}
+.wx-wear .ico{color:var(--aizome);margin-top:2px}
+.wx-wear b{color:var(--ink)}
+.wx-tags{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.wx-tag{
+  display:inline-flex;align-items:center;gap:3px;
+  font-size:10.5px;font-weight:700;padding:1.5px 7px;border-radius:4px;
+  background:var(--surface-alt);border:1px solid var(--line-strong);color:var(--ink-2);
+  text-decoration:none;line-height:1.45;
+}
+.wx-tag.gear{background:var(--aizome-soft);border-color:var(--aizome-line);color:var(--aizome)}
+.wx-tag.warn{background:var(--vermilion-soft);border-color:var(--vermilion-line);color:var(--vermilion)}
+.wx-tag.ok{background:var(--pine-soft);border-color:var(--pine-line);color:var(--pine)}
+.wx-jma{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px 8px;
+  padding:6px 9px;border-radius:7px;font-size:11.5px;line-height:1.45;
+  background:var(--ochre-soft);border:1px solid var(--ochre-line);color:#6e4409;
+}
+.wx-jma.severe{
+  background:var(--crimson-soft);border-color:var(--crimson-line);color:#7a1c1c;font-weight:600;
+}
+.wx-jma-l{display:flex;align-items:flex-start;gap:6px;flex:1;min-width:180px}
+.wx-jma-badge{
+  flex:0 0 auto;font-size:10px;font-weight:800;padding:1px 5px;border-radius:3px;
+  background:var(--ochre);color:#fff;letter-spacing:.03em;margin-top:1px;
+}
+.wx-jma.severe .wx-jma-badge{background:var(--vermilion)}
+.wx-jma-links{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.wx-jma-a{
+  font-size:11px;font-weight:800;color:inherit;text-decoration:underline;
+  text-underline-offset:2px;white-space:nowrap;display:inline-flex;align-items:center;gap:2px;
+}
+.wx-fuji{
+  display:flex;align-items:flex-start;gap:6px;
+  padding:6px 9px;border-radius:7px;font-size:11.5px;line-height:1.48;
+  background:var(--aizome-soft);border:1px solid var(--aizome-line);color:var(--aizome);
+}
+.wx-fuji.swap{background:var(--crimson-soft);border-color:var(--crimson-line);color:#7a1c1c;font-weight:600}
+.wx-fuji.good{background:var(--pine-soft);border-color:var(--pine-line);color:var(--pine)}
+.wx-fuji .ico{margin-top:2px}
+.wx-fuji b{font-weight:800}
+
+/* Timeline node micro-climate stamp */
+.wx-stamp-slot:empty{display:none}
+.wx-stamp{
+  margin-top:5px;display:inline-flex;align-items:flex-start;gap:5px;
+  font-size:11.5px;font-weight:600;line-height:1.42;
+  padding:3.5px 8px;border-radius:6px;
+  background:var(--aizome-soft);border:1px dashed var(--aizome-line);color:var(--aizome);
+}
+.wx-stamp .ico{margin-top:1.5px}
+.wx-stamp.extreme{background:var(--crimson-soft);border-color:var(--crimson-line);color:#7a1c1c}
+.wx-stamp.light{background:var(--ochre-soft);border-color:var(--ochre-line);color:var(--ochre)}
+.wx-stamp.delta{background:var(--pine-soft);border-color:var(--pine-line);color:var(--pine)}
+
 .costline{
   margin-top:9px;display:flex;align-items:flex-start;gap:6px;
   font-size:12px;color:var(--ink-2);background:var(--surface-alt);
@@ -324,7 +424,7 @@ body{
 }
 .titem.done .tbody{opacity:.56;padding-bottom:8px}
 .titem.done .tt{text-decoration:line-through;text-decoration-color:rgba(31,28,24,.35)}
-.titem.done .td,.titem.done .td-more,.titem.done .tp,.titem.done .twarn,.titem.done .tlist,.titem.done .meal{display:none}
+.titem.done .td,.titem.done .td-more,.titem.done .tp,.titem.done .twarn,.titem.done .tlist,.titem.done .meal,.titem.done .wx-stamp-slot{display:none}
 .titem.next-flash .tbody{
   background:var(--vermilion-soft);border-radius:10px;padding:6px 8px 10px;margin:-6px -8px 4px;
   transition:background .6s ease;
@@ -1937,7 +2037,13 @@ var ICONS = {
   plus: '<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',
   arrowDown: '<line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/>',
   phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>',
-  luggage: '<rect x="6" y="7" width="12" height="14" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M10 11v6M14 11v6"/>'
+  luggage: '<rect x="6" y="7" width="12" height="14" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M10 11v6M14 11v6"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>',
+  snow: '<line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><path d="m20 16-4-4 4-4M4 8l4 4-4 4M16 4l-4 4-4-4M8 20l4-4 4 4"/>',
+  cloud: '<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>',
+  wind: '<path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/>',
+  coat: '<path d="M9 3 4 6l2 5 3-1v11h6V10l3 1 2-5-5-3-1.5 2h-3L9 3z"/>',
+  sunset: '<path d="M17 18a5 5 0 0 0-10 0"/><line x1="12" y1="9" x2="12" y2="2"/><line x1="4.22" y1="10.22" x2="5.64" y2="11.64"/><line x1="1" y1="18" x2="3" y2="18"/><line x1="21" y1="18" x2="23" y2="18"/><line x1="18.36" y1="11.64" x2="19.78" y2="10.22"/><line x1="23" y1="22" x2="1" y2="22"/><polyline points="16 5 12 9 8 5"/>'
 };
 
 function svgIcon(name, sizeCls){
@@ -2534,6 +2640,10 @@ function renderDays(){
     }
     head.appendChild(metaBar);
 
+    var wxStrip = h("div","wx-strip");
+    wxStrip.id = "wx-day-" + d.id;
+    head.appendChild(wxStrip);
+
     if(d.cost && d.cost !== "—"){
       var costEl = h("div","costline");
       costEl.appendChild(svgIcon("yen","sm"));
@@ -2632,6 +2742,10 @@ function renderDays(){
       var bq = bItems.map(function(x){ return x.q; });
       bItems.forEach(function(item){ ttRow.appendChild(makeMapLink(item.q, bItems.length > 1 ? item.label : "")); });
       bd.appendChild(ttRow);
+
+      var wxSlot = h("div","wx-stamp-slot");
+      wxSlot.dataset.wxKey = itemKey;
+      bd.appendChild(wxSlot);
 
       if(b.d){
         var plainLen = b.d.replace(/<[^>]+>/g, "").length;
@@ -4548,6 +4662,559 @@ function renderTripKit(){
   renderEmergency();
 }
 
+/* SECTION: Travel Weather, Micro-Climate Stamps & JMA Official Blizzard Warnings */
+var WX_CACHE_KEY = "jp_trip_wx_v1";
+var JMA_CACHE_KEY = "jp_trip_jma_v1";
+
+var WX_LOCS = [
+  { key:"sapporo", name:"札幌", lat:43.062, lon:141.354 },
+  { key:"otaru",   name:"小樽", lat:43.191, lon:140.994 },
+  { key:"asahi",   name:"旭川", lat:43.771, lon:142.365 },
+  { key:"biei",    name:"美瑛", lat:43.591, lon:142.469 },
+  { key:"tokyo",   name:"东京", lat:35.658, lon:139.757 },
+  { key:"disney",  name:"舞滨", lat:35.633, lon:139.880 },
+  { key:"fuji",    name:"河口湖", lat:35.501, lon:138.764 }
+];
+
+var WX_DAY_CFG = {
+  d1: { date:"2027-01-16", loc:0, jr:true, base:{ cond:"阵雪", icon:"snow", min:-7, max:-1, feel:-11, sunset:"16:28", wind:19, snow:4 },
+        jma:[{off:"016000", c20:"0122400", name:"千岁", c10:"016010"},{off:"016000", c20:"0110000", name:"札幌", c10:"016010"}] },
+  d2: { date:"2027-01-17", loc:0, jr:false, base:{ cond:"粉雪/多云", icon:"snow", min:-8, max:-2, feel:-12, sunset:"16:29", wind:16, snow:5 },
+        jma:[{off:"016000", c20:"0110000", name:"札幌", c10:"016010"}] },
+  d3: { date:"2027-01-18", loc:1, jr:true, base:{ cond:"海风阵雪", icon:"snow", min:-7, max:-2, feel:-13, sunset:"16:31", wind:26, snow:6 },
+        jma:[{off:"016000", c20:"0120300", name:"小樽", c10:"016030"},{off:"016000", c20:"0110000", name:"札幌", c10:"016010"}] },
+  d4: { date:"2027-01-19", loc:2, jr:true, base:{ cond:"内陆粉雪", icon:"snow", min:-13, max:-5, feel:-16, sunset:"16:24", wind:15, snow:6 },
+        jma:[{off:"016000", c20:"0110000", name:"札幌", c10:"016010"},{off:"012000", c20:"0120400", name:"旭川", c10:"012010"}] },
+  d5: { date:"2027-01-20", loc:3, jr:true, base:{ cond:"极寒粉雪", icon:"snow", min:-15, max:-6, feel:-18, sunset:"16:25", wind:18, snow:7 },
+        jma:[{off:"012000", c20:"0145900", name:"美瑛", c10:"012010"},{off:"012000", c20:"0120400", name:"旭川", c10:"012010"}] },
+  d6: { date:"2027-01-21", loc:4, depLoc:2, jr:true, base:{ cond:"跨城转晴", icon:"sun", min:2, max:10, feel:-1, depMin:-13, sunset:"16:56", wind:16, snow:0 },
+        jma:[{off:"012000", c20:"0120400", name:"旭川", c10:"012010"},{off:"130000", c20:"1310300", name:"东京", c10:"130010"}] },
+  d7: { date:"2027-01-22", loc:5, jr:false, fuji:true, base:{ cond:"晴朗海风", icon:"sun", min:2, max:10, feel:-1, sunset:"16:57", wind:23, snow:0 },
+        jma:[{off:"120000", c20:"1222700", name:"浦安迪士尼", c10:"120010"}] },
+  d8: { date:"2027-01-23", loc:6, jr:false, fuji:true, base:{ cond:"冬晴少云", icon:"sun", min:-5, max:5, feel:-8, sunset:"17:02", wind:15, snow:0 },
+        jma:[{off:"190000", c20:"1943000", name:"富士河口湖", c10:"190020"},{off:"190000", c20:"1920200", name:"富士吉田", c10:"190020"}] },
+  d9: { date:"2027-01-24", loc:4, jr:false, base:{ cond:"晴间多云", icon:"sun", min:2, max:10, feel:0, sunset:"16:59", wind:15, snow:0 },
+        jma:[{off:"130000", c20:"1310300", name:"东京羽田", c10:"130010"}] }
+};
+
+var JMA_WARN_DICT = {
+  "32":{ n:"暴风雪特别警报", lv:5, sw:1 },
+  "36":{ n:"大雪特别警报",   lv:5, sw:1 },
+  "35":{ n:"暴风特别警报",   lv:5, sw:1 },
+  "33":{ n:"大雨特别警报",   lv:5, sw:0 },
+  "34":{ n:"泛滥特别警报",   lv:5, sw:0 },
+  "37":{ n:"波浪特别警报",   lv:5, sw:0 },
+  "38":{ n:"风暴潮特别警报", lv:5, sw:0 },
+  "39":{ n:"地质灾害特别警报",lv:5, sw:0 },
+  "42":{ n:"暴风雪危险警报", lv:4, sw:1 },
+  "46":{ n:"大雪危险警报",   lv:4, sw:1 },
+  "45":{ n:"暴风危险警报",   lv:4, sw:1 },
+  "43":{ n:"大雨危险警报",   lv:4, sw:0 },
+  "44":{ n:"泛滥危险警报",   lv:4, sw:0 },
+  "48":{ n:"风暴潮危险警报", lv:4, sw:0 },
+  "49":{ n:"地质灾害危险警报",lv:4, sw:0 },
+  "02":{ n:"暴风雪警报",     lv:3, sw:1 },
+  "06":{ n:"大雪警报",       lv:3, sw:1 },
+  "05":{ n:"暴风警报",       lv:3, sw:1 },
+  "03":{ n:"大雨警报",       lv:3, sw:0 },
+  "04":{ n:"泛滥警报",       lv:3, sw:0 },
+  "07":{ n:"波浪警报",       lv:3, sw:0 },
+  "08":{ n:"风暴潮警报",     lv:3, sw:0 },
+  "09":{ n:"地质灾害警报",   lv:3, sw:0 },
+  "12":{ n:"大雪注意报",     lv:2, sw:1 },
+  "13":{ n:"风雪注意报",     lv:2, sw:1 },
+  "15":{ n:"强风注意报",     lv:2, sw:1 },
+  "23":{ n:"低温注意报",     lv:2, sw:1 },
+  "26":{ n:"着雪注意报",     lv:2, sw:1 },
+  "25":{ n:"结冰注意报",     lv:2, sw:1 },
+  "22":{ n:"雪崩注意报",     lv:2, sw:1 },
+  "17":{ n:"融雪注意报",     lv:2, sw:1 },
+  "20":{ n:"浓雾注意报",     lv:2, sw:0 },
+  "10":{ n:"大雨注意报",     lv:2, sw:0 },
+  "14":{ n:"雷电注意报",     lv:2, sw:0 },
+  "16":{ n:"波浪注意报",     lv:2, sw:0 },
+  "21":{ n:"干燥注意报",     lv:2, sw:0 },
+  "24":{ n:"霜冻注意报",     lv:2, sw:0 },
+  "18":{ n:"泛滥注意报",     lv:2, sw:0 },
+  "19":{ n:"风暴潮注意报",   lv:2, sw:0 },
+  "29":{ n:"地质灾害注意报", lv:2, sw:0 }
+};
+
+function loadJsonCache(key){
+  try{ return JSON.parse(localStorage.getItem(key) || "null"); }catch(e){ return null; }
+}
+function saveJsonCache(key, val){
+  try{ localStorage.setItem(key, JSON.stringify(val)); }catch(e){}
+}
+
+function wmoToMeta(code){
+  var c = Number(code);
+  if(c === 0) return { cond:"晴朗", icon:"sun" };
+  if(c === 1 || c === 2) return { cond:"晴间多云", icon:"sun" };
+  if(c === 3) return { cond:"多云/阴", icon:"cloud" };
+  if(c === 45 || c === 48) return { cond:"雾/雾凇", icon:"cloud" };
+  if((c >= 71 && c <= 77) || c === 85 || c === 86){
+    return { cond:(c === 75 || c === 86) ? "大雪/阵雪" : "降雪", icon:"snow" };
+  }
+  if((c >= 51 && c <= 67) || (c >= 80 && c <= 82)) return { cond:"雨/雨夹雪", icon:"cloud" };
+  if(c >= 95) return { cond:"风雪雷暴", icon:"wind" };
+  return { cond:"多云", icon:"cloud" };
+}
+
+function addMinutesHHMM(hhmm, addMin){
+  var m = String(hhmm || "16:30").match(/(\d{1,2}):(\d{2})/);
+  if(!m) return "17:00";
+  var tot = parseInt(m[1], 10) * 60 + parseInt(m[2], 10) + addMin;
+  var hh = String(Math.floor(tot / 60) % 24).padStart(2, "0");
+  var mm = String(tot % 60).padStart(2, "0");
+  return hh + ":" + mm;
+}
+
+function getDayWxSnapshot(dayId, wxCache){
+  var cfg = WX_DAY_CFG[dayId];
+  if(!cfg) return null;
+  var b = cfg.base;
+  var locArr = (wxCache && wxCache.locs) ? wxCache.locs : null;
+  var locData = (locArr && locArr[cfg.loc]) ? locArr[cfg.loc] : null;
+  var depData = (cfg.depLoc !== undefined && locArr && locArr[cfg.depLoc]) ? locArr[cfg.depLoc] : null;
+
+  var snap = {
+    isForecast: false,
+    cond: b.cond,
+    icon: b.icon,
+    min: b.min,
+    max: b.max,
+    feel: b.feel,
+    sunset: b.sunset,
+    wind: b.wind,
+    snow: b.snow,
+    cloud: null,
+    precipProb: 0,
+    depMin: (b.depMin !== undefined) ? b.depMin : null,
+    curTemp: null,
+    curFeel: null
+  };
+
+  if(locData && locData.current && typeof locData.current.temperature_2m === "number"){
+    snap.curTemp = Math.round(locData.current.temperature_2m);
+    snap.curFeel = Math.round(locData.current.apparent_temperature);
+  }
+
+  if(locData && locData.daily && Array.isArray(locData.daily.time)){
+    var idx = locData.daily.time.indexOf(cfg.date);
+    if(idx >= 0){
+      snap.isForecast = true;
+      var wm = wmoToMeta(locData.daily.weather_code[idx]);
+      snap.cond = wm.cond;
+      snap.icon = wm.icon;
+      snap.min = Math.round(locData.daily.temperature_2m_min[idx]);
+      snap.max = Math.round(locData.daily.temperature_2m_max[idx]);
+      snap.feel = Math.round(locData.daily.apparent_temperature_min[idx]);
+      var ss = locData.daily.sunset && locData.daily.sunset[idx];
+      if(ss && ss.length >= 5) snap.sunset = ss.slice(-5);
+      if(locData.daily.wind_speed_10m_max) snap.wind = Math.round(locData.daily.wind_speed_10m_max[idx] || 0);
+      if(locData.daily.snowfall_sum) snap.snow = Math.round((locData.daily.snowfall_sum[idx] || 0) * 10) / 10;
+      if(locData.daily.cloud_cover_mean) snap.cloud = Math.round(locData.daily.cloud_cover_mean[idx]);
+      if(locData.daily.precipitation_probability_max) snap.precipProb = Math.round(locData.daily.precipitation_probability_max[idx] || 0);
+    }
+  }
+
+  if(depData && depData.daily && Array.isArray(depData.daily.time)){
+    var dIdx = depData.daily.time.indexOf(cfg.date);
+    if(dIdx >= 0 && typeof depData.daily.temperature_2m_min[dIdx] === "number"){
+      snap.depMin = Math.round(depData.daily.temperature_2m_min[dIdx]);
+    }
+  }
+  snap.blueEnd = addMinutesHHMM(snap.sunset, 28);
+  return snap;
+}
+
+function buildWearPrescription(dayId, s){
+  var tags = [];
+  var text = "";
+  if(dayId === "d6"){
+    var asaT = (s.depMin !== null) ? s.depMin : -13;
+    var delta = Math.max(8, s.max - asaT);
+    text = "<b>跨城升温 +" + delta + "°C</b>（旭川 " + asaT + "°C → 东京 " + s.max + "°C）：洋葱穿法，登机前把厚抓绒/内胆脱进随身包";
+    tags.push({ cls:"gear", txt:"洋葱式易脱内胆" });
+    if(asaT <= -6) tags.push({ cls:"gear", txt:"上午旭川仍需防滑靴" });
+    return { html:text, tags:tags };
+  }
+
+  if(s.feel <= -13){
+    text = "<b>极寒三层焊死</b>：高领发热内衣 + 抓绒/羽绒内胆 + 长款防风羽绒（室内暖气足，外层选好穿脱款）";
+  }else if(s.feel <= -6){
+    text = "<b>雪国防风穿搭</b>：保暖打底 + 毛衣/抓绒 + 防风防水羽绒 + 保暖厚袜";
+  }else if(s.feel <= 1){
+    text = "<b>防风保暖冬装</b>：长袖打底 + 卫衣/毛衣 + 轻羽绒或防风大衣 + 围巾（早晚风冷）";
+  }else{
+    text = "<b>轻便冬装</b>：薄打底 + 毛衣 + 大衣/轻羽绒（东京地铁与商场暖气热，忌穿死厚高领）";
+  }
+
+  if(["d1","d2","d3","d4","d5"].indexOf(dayId) >= 0 || s.min <= -2 || s.snow >= 1){
+    tags.push({ cls:"gear", txt:"防滑靴 / 冰爪" });
+  }
+  if(s.feel <= -9 || dayId === "d3" || dayId === "d5"){
+    tags.push({ cls:"gear", txt:"手机贴暖宝宝防关机" });
+  }
+  if(s.wind >= 22 || dayId === "d3" || dayId === "d7"){
+    tags.push({ cls:"gear", txt: (dayId === "d7") ? "海湾夜场防风围巾" : "防风护脸 + 防水手套" });
+  }
+  if(s.snow >= 8 || (s.wind >= 35 && s.min <= 0)){
+    tags.push({ cls:"warn", txt:"风雪偏大 · 预留 JR 机动时间" });
+  }
+  return { html:text, tags:tags };
+}
+
+function fujiVisGrade(cloud, precipProb){
+  var c = (typeof cloud === "number") ? cloud : 35;
+  var p = (typeof precipProb === "number") ? precipProb : 0;
+  if(c <= 28 && p < 35) return { lv:"best", label:"见富士极佳（晴空雪顶）", score: 95 - c };
+  if(c <= 55 && p < 50) return { lv:"good", label:"见富士良好（薄云露顶）", score: 82 - c };
+  if(c <= 78 && p < 65) return { lv:"fair", label:"云层偏多（看天碰运气）", score: 65 - c };
+  return { lv:"poor", label:"大概率云雾遮挡", score: 10 };
+}
+
+function buildFujiAdvisor(wxCache){
+  var locArr = (wxCache && wxCache.locs) ? wxCache.locs : null;
+  var fujiLoc = (locArr && locArr[6]) ? locArr[6] : null;
+  if(fujiLoc && fujiLoc.daily && Array.isArray(fujiLoc.daily.time)){
+    var i7 = fujiLoc.daily.time.indexOf("2027-01-22");
+    var i8 = fujiLoc.daily.time.indexOf("2027-01-23");
+    if(i7 >= 0 && i8 >= 0){
+      var c7 = Math.round(fujiLoc.daily.cloud_cover_mean[i7]);
+      var c8 = Math.round(fujiLoc.daily.cloud_cover_mean[i8]);
+      var p7 = Math.round((fujiLoc.daily.precipitation_probability_max && fujiLoc.daily.precipitation_probability_max[i7]) || 0);
+      var p8 = Math.round((fujiLoc.daily.precipitation_probability_max && fujiLoc.daily.precipitation_probability_max[i8]) || 0);
+      var g7 = fujiVisGrade(c7, p7);
+      var g8 = fujiVisGrade(c8, p8);
+      if((g8.lv === "poor" || g8.lv === "fair") && (g7.lv === "best" || (g7.lv === "good" && g7.score - g8.score >= 20))){
+        return {
+          cls: "swap",
+          html: "<b>富士山换日建议</b>：1.22 河口湖<b>" + g7.label + "</b>（云量 " + c7 + "%），明显优于 1.23（云量 " + c8 + "%）→ 建议在 1.20 退订窗前把「迪士尼 ⇄ 富士山」对调！"
+        };
+      }
+      if(g8.lv === "best" || g8.lv === "good"){
+        return {
+          cls: "good",
+          html: "<b>富士山可见度参谋</b>：1.23 河口湖<b>" + g8.label + "</b>（云量 " + c8 + "%）· 无需换日，按原计划 D8 出发即可。"
+        };
+      }
+      return {
+        cls: "",
+        html: "<b>富士山可见度参谋</b>：1.22（云量 " + c7 + "%）与 1.23（云量 " + c8 + "%）云层均偏多，1.20 免费退订截止前再盯一次。"
+      };
+    }
+  }
+  if(fujiLoc && fujiLoc.current && typeof fujiLoc.current.cloud_cover === "number"){
+    var cc = Math.round(fujiLoc.current.cloud_cover);
+    var cg = fujiVisGrade(cc, 0);
+    return {
+      cls: (cg.lv === "best" || cg.lv === "good") ? "good" : "",
+      html: "<b>见富士 &amp; 换日参谋</b>：今日河口湖实况云量 " + cc + "% · <b>" + cg.label + "</b>（1月8日起自动对比 D7/D8 云量给出迪士尼⇄富士山换日建议）"
+    };
+  }
+  return {
+    cls: "",
+    html: "<b>见富士 &amp; 换日参谋</b>：进入 16 天预报期（1月8日）后自动对比 1.22 / 1.23 河口湖云量，在 1.20 退订窗前提示是否与迪士尼换日。"
+  };
+}
+
+function getDayJmaAlerts(dayId, jmaCache){
+  var cfg = WX_DAY_CFG[dayId];
+  if(!cfg || !cfg.jma) return null;
+  var primaryC10 = cfg.jma[0].c10;
+  var jmaUrl = "https://www.data.jma.go.jp/multi/warn/warn_detail.html?code=" + primaryC10 + "&lang=cn_zs";
+  if(!jmaCache || !jmaCache.offices) return { ready:false, maxLv:0, sw:false, items:[], url:jmaUrl };
+
+  var maxLv = 0;
+  var hasSw = false;
+  var grouped = [];
+  cfg.jma.forEach(function(t){
+    var offWarns = jmaCache.offices[t.off];
+    if(!offWarns) return;
+    var codes = offWarns[t.c20] || [];
+    if(!codes.length) return;
+    var names = [];
+    codes.forEach(function(code){
+      var info = JMA_WARN_DICT[code];
+      if(!info) return;
+      if(info.lv > maxLv) maxLv = info.lv;
+      if(info.sw) hasSw = true;
+      if(names.indexOf(info.n) < 0) names.push(info.n);
+    });
+    if(names.length){
+      grouped.push(t.name + "：" + names.join("、"));
+    }
+  });
+  return { ready:true, maxLv:maxLv, sw:hasSw, items:grouped, url:jmaUrl };
+}
+
+function buildNodeStampMeta(itemKey, wxCache){
+  var dayId = itemKey.split("_")[0];
+  var s = getDayWxSnapshot(dayId, wxCache);
+  if(!s) return null;
+  var feelDay = Math.round((s.feel + s.max) / 2);
+
+  switch(itemKey){
+    case "d1_2":
+      return { cls:"delta", icon:"coat", txt:"成都落地温差骤降 20°C+ · 出航站楼前先把羽绒服与手套穿好" };
+    case "d1_4":
+      return { cls:"", icon:"snow", txt:"夜间黑冰路段 · 晚间体感约 " + s.feel + "°C，十字路口冰面踩稳小步走" };
+    case "d2_2":
+      return { cls:"delta", icon:"coat", txt:"地下街暖气 22°C+ · 进地下拉开外套拉链，防出汗回地面吹风着凉" };
+    case "d2_7":
+      return { cls:"light", icon:"sunset", txt:"追光窗口 · 当日日落 " + s.sunset + "（蓝调至 " + s.blueEnd + "），16:00 后林间骤冷无照明" };
+    case "d3_2":
+    case "d3_4":
+      return { cls:"", icon:"wind", txt:"日本海直吹站台 · 海风体感约 " + (s.feel - 2) + "°C（比市区更冷），护耳帽戴牢" };
+    case "d3_9":
+      return { cls:"extreme", icon:"wind", txt:"山顶海拔532m强风寒 · 体感约 " + (s.feel - 4) + "°C · 黄金蓝调 " + s.sunset + "–" + s.blueEnd + " · 手机贴暖宝宝" };
+    case "d4_5":
+      return { cls:"extreme", icon:"snow", txt:"道北盆地深雪林 · 午后体感约 " + feelDay + "°C，积雪厚注意鞋口防灌雪" };
+    case "d5_1":
+      return { cls:"extreme", icon:"snow", txt:"十胜岳山麓海拔600m · 全程极寒点（体感约 " + (s.feel - 3) + "°C）· 蓝河桥口风大握稳手机" };
+    case "d5_4":
+      return { cls:"light", icon:"sunset", txt:"雪原晚霞窗口 · 日落 " + s.sunset + "（蓝调至 " + s.blueEnd + "），塔顶室内展望台可避寒追光" };
+    case "d6_2":
+      return { cls:"", icon:"snow", txt:"赶机风雪敏感段 · 若当日亮起气象厅大雪/风雪通告，优先改乘 11:54 头班 JR" };
+    case "d6_3":
+      var asaMin = (s.depMin !== null) ? s.depMin : -13;
+      return { cls:"delta", icon:"coat", txt:"2小时跨越 +" + Math.max(8, s.max - asaMin) + "°C 温差 · 羽田落地体感回升至 " + s.max + "°C 左右" };
+    case "d7_5":
+      return { cls:"", icon:"wind", txt:"东京湾舞滨海风 · 夜间站立等巡游体感约 " + s.feel + "°C（高空强风时烟花易取消）" };
+    case "d8_1":
+      var fInfo = "";
+      if(wxCache && wxCache.locs && wxCache.locs[6]){
+        var fLoc = wxCache.locs[6];
+        var dIdx = (fLoc.daily && fLoc.daily.time) ? fLoc.daily.time.indexOf("2027-01-23") : -1;
+        if(dIdx >= 0){
+          var fg = fujiVisGrade(Math.round(fLoc.daily.cloud_cover_mean[dIdx]), 0);
+          fInfo = " · 预报" + fg.label;
+        }else if(fLoc.current && typeof fLoc.current.cloud_cover === "number"){
+          fInfo = " · 今日实况云量 " + Math.round(fLoc.current.cloud_cover) + "%";
+        }
+      }
+      return { cls:"light", icon:"mountain", txt:"海拔830m比东京冷约 6°C · 清晨体感 " + s.feel + "°C" + fInfo };
+    default:
+      return null;
+  }
+}
+
+function renderAllTravelWeather(){
+  var wxCache = loadJsonCache(WX_CACHE_KEY);
+  var jmaCache = loadJsonCache(JMA_CACHE_KEY);
+  var inTrip = (getTodayTripIdx() >= 0);
+
+  DAYS.forEach(function(d){
+    var strip = document.getElementById("wx-day-" + d.id);
+    var s = getDayWxSnapshot(d.id, wxCache);
+    if(!strip || !s) return;
+
+    var jma = getDayJmaAlerts(d.id, jmaCache);
+    var cfg = WX_DAY_CFG[d.id];
+    strip.textContent = "";
+    strip.classList.toggle("wx-alert", !!(jma && jma.maxLv >= 3));
+
+    /* Update sticky top calendar button warning dot if severe JMA warning (lv >= 3) */
+    var navBtn = document.querySelector('.daybtn[data-day="' + d.id + '"] .dn-top');
+    if(navBtn){
+      var oldDot = navBtn.querySelector(".wx-dot");
+      if(oldDot) oldDot.remove();
+      if(jma && jma.maxLv >= 3){
+        navBtn.appendChild(h("span","wx-dot","警"));
+      }
+    }
+
+    /* Row 1: Weather summary + Apparent Temp */
+    var headRow = h("div","wx-head");
+    var mainL = h("div","wx-main");
+    var condEl = h("span","wx-cond");
+    condEl.appendChild(svgIcon(s.icon, "sm"));
+    condEl.appendChild(document.createTextNode(s.cond + " " + s.min + "°~" + s.max + "°C"));
+    mainL.appendChild(condEl);
+
+    var feelCls = (s.feel <= -12) ? " extreme" : (s.feel >= 1 ? " mild" : "");
+    mainL.appendChild(h("span","wx-feel" + feelCls, "体感 " + s.feel + "°C"));
+    headRow.appendChild(mainL);
+
+    var lightEl = h("span","wx-light");
+    lightEl.appendChild(svgIcon("sunset","sm"));
+    lightEl.appendChild(document.createTextNode("日落 " + s.sunset + " · 蓝调 " + s.blueEnd));
+    headRow.appendChild(lightEl);
+
+    var srcTxt = s.isForecast
+      ? "实时预报"
+      : ("1月常年" + (s.curTemp !== null ? (" · 今日 " + s.curTemp + "°C") : ""));
+    headRow.appendChild(h("span","wx-src" + (s.isForecast ? " live" : ""), srcTxt));
+    strip.appendChild(headRow);
+
+    /* Row 2: Clothing Prescription */
+    var wearInfo = buildWearPrescription(d.id, s);
+    var wearRow = h("div","wx-wear");
+    wearRow.appendChild(svgIcon("coat","sm"));
+    var wearSp = h("span");
+    wearSp.innerHTML = wearInfo.html;
+    wearRow.appendChild(wearSp);
+    strip.appendChild(wearRow);
+
+    /* Row 3: Gear tags + calm JMA/JR links when no active warning */
+    var tagsRow = h("div","wx-tags");
+    wearInfo.tags.forEach(function(tg){
+      tagsRow.appendChild(h("span","wx-tag " + tg.cls, tg.txt));
+    });
+    if(jma && jma.maxLv === 0){
+      var jmaOk = document.createElement("a");
+      jmaOk.className = "wx-tag ok";
+      jmaOk.href = jma.url;
+      jmaOk.target = "_blank";
+      jmaOk.rel = "noopener noreferrer";
+      jmaOk.textContent = jma.ready ? "气象厅无警报 ↗" : "气象厅预警 ↗";
+      tagsRow.appendChild(jmaOk);
+
+      if(cfg.jr){
+        var jrOk = document.createElement("a");
+        jrOk.className = "wx-tag";
+        jrOk.href = "https://www3.jrhokkaido.co.jp/webunkou/";
+        jrOk.target = "_blank";
+        jrOk.rel = "noopener noreferrer";
+        jrOk.textContent = "JR运行 ↗";
+        tagsRow.appendChild(jrOk);
+      }
+    }
+    if(tagsRow.children.length) strip.appendChild(tagsRow);
+
+    /* Conditional Row 4: Active JMA Blizzard / Weather Warning Notice */
+    if(jma && jma.maxLv >= 2 && jma.items.length){
+      var jmaBox = h("div","wx-jma" + (jma.maxLv >= 3 ? " severe" : ""));
+      var jl = h("div","wx-jma-l");
+      var badgeTxt = (jma.maxLv >= 4 ? "气象厅特别警报" : (jma.maxLv === 3 ? "气象厅警报" : "气象厅注意报")) + (inTrip ? "" : "·实时");
+      jl.appendChild(h("span","wx-jma-badge", badgeTxt));
+      var jmsg = jma.items.join(" ｜ ");
+      if(cfg.jr && jma.sw){
+        jmsg += (jma.maxLv >= 3) ? "（警惕 JR 停运/航班延误，务必核查运行情报）" : "（留意风雪导致 JR 慢行或班次微调）";
+      }
+      jl.appendChild(h("span","", jmsg));
+      jmaBox.appendChild(jl);
+
+      var jlinks = h("div","wx-jma-links");
+      var ja1 = document.createElement("a");
+      ja1.className = "wx-jma-a";
+      ja1.href = jma.url;
+      ja1.target = "_blank";
+      ja1.rel = "noopener noreferrer";
+      ja1.textContent = "官方中文通告 ↗";
+      jlinks.appendChild(ja1);
+
+      if(cfg.jr){
+        var ja2 = document.createElement("a");
+        ja2.className = "wx-jma-a";
+        ja2.href = "https://www3.jrhokkaido.co.jp/webunkou/";
+        ja2.target = "_blank";
+        ja2.rel = "noopener noreferrer";
+        ja2.textContent = "JR运行情报 ↗";
+        jlinks.appendChild(ja2);
+      }
+      jmaBox.appendChild(jlinks);
+      strip.appendChild(jmaBox);
+    }
+
+    /* Conditional Row 5: D7 & D8 Mt. Fuji Visibility & Swap Advisor */
+    if(cfg.fuji){
+      var adv = buildFujiAdvisor(wxCache);
+      var fBox = h("div","wx-fuji" + (adv.cls ? " " + adv.cls : ""));
+      fBox.appendChild(svgIcon("mountain","sm"));
+      var fSp = h("span");
+      fSp.innerHTML = adv.html;
+      fBox.appendChild(fSp);
+      strip.appendChild(fBox);
+    }
+  });
+
+  /* Hydrate Timeline Node Micro-Climate Stamps */
+  var slots = document.querySelectorAll(".wx-stamp-slot");
+  for(var i=0;i<slots.length;i++){
+    var slot = slots[i];
+    var key = slot.dataset.wxKey;
+    slot.textContent = "";
+    var meta = buildNodeStampMeta(key, wxCache);
+    if(meta){
+      var st = h("div","wx-stamp" + (meta.cls ? " " + meta.cls : ""));
+      st.appendChild(svgIcon(meta.icon, "sm"));
+      st.appendChild(h("span","", meta.txt));
+      slot.appendChild(st);
+    }
+  }
+}
+
+function fetchOpenMeteoBatch(){
+  var lats = WX_LOCS.map(function(x){ return x.lat; }).join(",");
+  var lons = WX_LOCS.map(function(x){ return x.lon; }).join(",");
+  var url = "https://api.open-meteo.com/v1/forecast?latitude=" + lats + "&longitude=" + lons +
+    "&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,cloud_cover" +
+    "&daily=weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_max,apparent_temperature_min,sunset,snowfall_sum,precipitation_probability_max,wind_speed_10m_max,cloud_cover_mean" +
+    "&forecast_days=16&timezone=Asia%2FTokyo";
+  return fetch(url)
+    .then(function(r){ return r.ok ? r.json() : Promise.reject(); })
+    .then(function(arr){
+      if(!Array.isArray(arr) || !arr.length) return;
+      saveJsonCache(WX_CACHE_KEY, { ts: Date.now(), locs: arr });
+      renderAllTravelWeather();
+    })
+    .catch(function(){});
+}
+
+function fetchJmaWarnings(){
+  var offices = ["016000","012000","130000","120000","190000"];
+  var tasks = offices.map(function(off){
+    return fetch("https://www.jma.go.jp/bosai/warning/data/r8/" + off + ".json")
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .catch(function(){ return null; });
+  });
+  return Promise.all(tasks).then(function(results){
+    var parsed = {};
+    var anyOk = false;
+    results.forEach(function(warns, idx){
+      var off = offices[idx];
+      if(!Array.isArray(warns)) return;
+      anyOk = true;
+      var areaMap = {};
+      warns.forEach(function(report){
+        var c20 = report && report.warning && report.warning.class20Items;
+        if(!Array.isArray(c20)) return;
+        c20.forEach(function(item){
+          var ac = item.areaCode;
+          if(!ac || !Array.isArray(item.kinds)) return;
+          item.kinds.forEach(function(k){
+            if(!k.code || k.status === "解除" || k.status === "発表警報・注意報はなし") return;
+            if(!areaMap[ac]) areaMap[ac] = [];
+            if(areaMap[ac].indexOf(k.code) < 0) areaMap[ac].push(k.code);
+          });
+        });
+      });
+      parsed[off] = areaMap;
+    });
+    if(anyOk){
+      saveJsonCache(JMA_CACHE_KEY, { ts: Date.now(), offices: parsed });
+      renderAllTravelWeather();
+    }
+  }).catch(function(){});
+}
+
+function initTravelWeather(){
+  renderAllTravelWeather();
+  if(typeof fetch !== "function" || !navigator.onLine) return;
+  var wxCache = loadJsonCache(WX_CACHE_KEY);
+  var jmaCache = loadJsonCache(JMA_CACHE_KEY);
+  var now = Date.now();
+  if(!wxCache || !wxCache.ts || (now - wxCache.ts) > 2 * 3600 * 1000){
+    fetchOpenMeteoBatch();
+  }
+  if(!jmaCache || !jmaCache.ts || (now - jmaCache.ts) > 25 * 60 * 1000){
+    fetchJmaWarnings();
+  }
+}
+
 /* SECTION: boot */
 initSnow();
 initTabBar();
@@ -4562,6 +5229,7 @@ initIcModal();
 initAccordions();
 renderNav();
 renderDays();
+initTravelWeather();
 initDaySwipe();
 initTabExpenseForm();
 var _initIdx = getTodayTripIdx();
