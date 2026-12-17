@@ -3731,7 +3731,6 @@ function renderDays(){
         card.appendChild(wbox);
       }
     }
-    card.appendChild(buildDayExpense(slotDay));
     box.appendChild(card);
   });
 }
@@ -4336,7 +4335,7 @@ function renderExp(){
     lb.textContent = "";
     var shown = (EXP_FILTER_DAY === "all") ? list : list.filter(function(it){ return it.day === EXP_FILTER_DAY; });
     if(!shown.length){
-      lb.appendChild(h("div","exp-row","还没有记录。可直接在这里或每天行程底部记一笔。"));
+      lb.appendChild(h("div","exp-row","还没有记录，直接在上方记一笔吧。"));
     }
     shown.slice().reverse().forEach(function(it){
       var d = null;
