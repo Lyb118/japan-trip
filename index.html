@@ -227,11 +227,11 @@ body{
 @keyframes swipeR{from{opacity:.55;transform:translateX(-16px)}to{opacity:1;transform:translateX(0)}}
 
 .dayhead{
-  padding:14px 16px 12px;border-bottom:1px solid var(--line);
+  padding:12px 15px 10px;border-bottom:1px solid var(--line);
   background:linear-gradient(180deg,#fffdf9 0%,#faf6ee 100%);
 }
 .dayhead-top{
-  display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px;
 }
 .daytag{
   display:inline-flex;align-items:center;gap:5px;
@@ -240,32 +240,38 @@ body{
   border:1px solid var(--vermilion-line);padding:2px 8px;border-radius:4px;
   font-variant-numeric:tabular-nums;
 }
-.swipe-hint{
-  font-size:11px;color:var(--sub);display:inline-flex;align-items:center;gap:3px;
-}
 .dayhead h2{
-  font-family:var(--font-serif);font-size:21px;font-weight:800;
-  letter-spacing:1px;color:var(--ink);line-height:1.3;
+  font-family:var(--font-serif);font-size:20px;font-weight:800;
+  letter-spacing:.8px;color:var(--ink);line-height:1.28;
 }
 .day-meta-bar{
-  margin-top:9px;display:flex;flex-wrap:wrap;align-items:center;gap:7px;
-  font-size:12.5px;color:var(--ink-2);
+  margin-top:8px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;
+  font-size:12px;color:var(--ink-2);
 }
 .stay-chip{
-  display:inline-flex;align-items:center;gap:4px;color:var(--ink-2);font-size:12.5px;
+  display:inline-flex;align-items:center;gap:4px;color:var(--ink-2);font-size:12px;min-width:0;
 }
 .stay-chip b{color:var(--ink);font-weight:700}
+.stay-btn{
+  display:inline-flex;align-items:center;gap:4px;
+  border:1px solid var(--aizome-line);background:var(--aizome-soft);color:var(--aizome);
+  font-size:11.5px;font-weight:700;padding:3.5px 9px;border-radius:999px;
+  cursor:pointer;font-family:inherit;min-height:27px;max-width:100%;
+  transition:transform .12s,background .15s;
+}
+.stay-btn:active{transform:scale(.96)}
+.stay-btn-sub{font-size:10.5px;font-weight:600;opacity:.78}
 .meta-action{
   display:inline-flex;align-items:center;gap:4px;
   border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);
-  font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;
-  cursor:pointer;text-decoration:none;font-family:inherit;min-height:28px;
+  font-size:11.5px;font-weight:700;padding:3.5px 9px;border-radius:999px;
+  cursor:pointer;text-decoration:none;font-family:inherit;min-height:27px;
   transition:transform .12s,background .15s,border-color .15s;
 }
 .meta-action:active{transform:scale(.96)}
 .meta-action.hotel{border-color:var(--aizome-line);background:var(--aizome-soft);color:var(--aizome)}
 .meta-action.route{border-color:var(--pine-line);background:var(--pine-soft);color:var(--pine)}
-.meta-action.edit{border-color:var(--line-strong);background:var(--surface);color:var(--ink-2)}
+.meta-action.edit{border-color:var(--line-strong);background:var(--surface);color:var(--ink-2);padding:2.5px 8px;min-height:25px;font-size:11px}
 .meta-action.edit.dirty{border-color:var(--ochre-line);background:var(--ochre-soft);color:var(--ochre)}
 .meta-action.edit.active{border-color:var(--ink);background:var(--ink);color:#fff}
 
@@ -281,7 +287,7 @@ body{
   font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;cursor:pointer;font-family:inherit;
 }
 .edit-panel{
-  display:none;margin-top:10px;padding:10px 11px;border-radius:10px;
+  display:none;margin-top:9px;padding:10px 11px;border-radius:10px;
   background:var(--surface-alt);border:1px dashed var(--line-strong);
   flex-direction:column;gap:9px;
 }
@@ -313,33 +319,50 @@ body{
 .ep-foot-l{display:flex;flex-wrap:wrap;gap:6px}
 .ep-tip{font-size:11px;color:var(--sub);line-height:1.45}
 
-
-/* SECTION: Minimalist Inline Editorial Weather & JMA Strip */
+/* SECTION: Minimalist Collapsible Weather & JMA Strip */
 .wx-strip{
-  margin-top:10px;background:var(--surface);
+  margin-top:8px;background:var(--surface);
   border:1px solid var(--line-strong);border-left:3px solid var(--aizome);
-  border-radius:10px;padding:8px 10px;
-  display:flex;flex-direction:column;gap:5px;
+  border-radius:9px;padding:7px 10px;
+  display:flex;flex-direction:column;
 }
 .wx-strip.wx-alert{border-left-color:var(--vermilion)}
-.wx-head{
-  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px 8px;
+.wx-summary{
+  width:100%;border:0;background:transparent;padding:0;margin:0;
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  cursor:pointer;font-family:inherit;text-align:left;color:inherit;
 }
-.wx-main{
+.wx-summary-l{
   display:flex;flex-wrap:wrap;align-items:center;gap:5px;min-width:0;
 }
+.wx-toggle{
+  flex:0 0 auto;font-size:11px;font-weight:700;color:var(--sub);white-space:nowrap;
+}
+.wx-strip.wx-open .wx-toggle{color:var(--aizome)}
+.wx-details{
+  display:none;flex-direction:column;gap:6px;
+  margin-top:7px;padding-top:7px;border-top:1px dashed var(--line);
+}
+.wx-strip.wx-open .wx-details{display:flex}
 .wx-cond{
   display:inline-flex;align-items:center;gap:4px;
-  font-size:12.5px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;
+  font-size:12px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;
 }
 .wx-cond .ico{color:var(--aizome)}
 .wx-feel{
-  font-size:11px;font-weight:800;padding:1px 6px;border-radius:4px;
+  font-size:10.5px;font-weight:800;padding:1px 5px;border-radius:4px;
   background:var(--aizome-soft);border:1px solid var(--aizome-line);color:var(--aizome);
   font-variant-numeric:tabular-nums;white-space:nowrap;
 }
 .wx-feel.extreme{background:var(--crimson-soft);border-color:var(--crimson-line);color:var(--crimson)}
 .wx-feel.mild{background:var(--pine-soft);border-color:var(--pine-line);color:var(--pine)}
+.wx-alert-pill{
+  font-size:10px;font-weight:800;padding:1px 5px;border-radius:4px;
+  background:var(--vermilion);color:#fff;white-space:nowrap;
+}
+.wx-sun-mini{
+  font-size:11px;font-weight:600;color:var(--ochre);font-variant-numeric:tabular-nums;white-space:nowrap;
+}
 .wx-src{
   font-size:10.5px;font-weight:600;color:var(--sub);font-variant-numeric:tabular-nums;
 }
@@ -398,7 +421,7 @@ body{
 /* Timeline node micro-climate stamp */
 .wx-stamp-slot:empty{display:none}
 .wx-stamp{
-  margin-top:5px;display:inline-flex;align-items:flex-start;gap:5px;
+  margin-bottom:5px;display:inline-flex;align-items:flex-start;gap:5px;
   font-size:11.5px;font-weight:600;line-height:1.42;
   padding:3.5px 8px;border-radius:6px;
   background:var(--aizome-soft);border:1px dashed var(--aizome-line);color:var(--aizome);
@@ -409,18 +432,17 @@ body{
 .wx-stamp.delta{background:var(--pine-soft);border-color:var(--pine-line);color:var(--pine)}
 
 .costline{
-  margin-top:9px;display:flex;align-items:flex-start;gap:6px;
-  font-size:12px;color:var(--ink-2);background:var(--surface-alt);
-  border:1px dashed var(--line-strong);border-radius:8px;padding:6px 10px;line-height:1.45;
+  margin-top:6px;display:flex;align-items:flex-start;gap:5px;
+  font-size:11.5px;color:var(--sub);padding:0 2px;line-height:1.4;
 }
-.costline .ico{color:var(--pine);margin-top:2px}
+.costline .ico{color:var(--pine);margin-top:1px}
 
 /* Day checklist progress strip */
 .day-prog{
-  margin-top:9px;display:flex;align-items:center;gap:9px;
+  margin-top:7px;display:flex;align-items:center;gap:8px;
 }
 .day-prog-bar{
-  flex:1;height:5px;border-radius:999px;background:var(--line);overflow:hidden;
+  flex:1;height:4px;border-radius:999px;background:var(--line);overflow:hidden;
 }
 .day-prog-fill{
   height:100%;width:0%;border-radius:999px;background:var(--pine);
@@ -439,9 +461,9 @@ body{
 .day-next-btn:active{transform:scale(.95)}
 
 /* SECTION: true left-rail vertical timeline */
-.tl{position:relative;padding:14px 16px 6px 14px}
+.tl{position:relative;padding:12px 15px 6px 13px}
 .titem{
-  position:relative;display:flex;gap:12px;padding:0 0 16px 0;
+  position:relative;display:flex;gap:11px;padding:0 0 11px 0;
   transition:opacity .18s ease;
 }
 .titem:last-child{padding-bottom:6px}
@@ -537,12 +559,12 @@ body{
 .titem.drag-over-bottom::after{bottom:2px}
 
 .tbody{
-  flex:1;min-width:0;padding-bottom:14px;border-bottom:1px dashed var(--line);
+  flex:1;min-width:0;padding-bottom:10px;border-bottom:1px dashed var(--line);
 }
 .titem:last-child .tbody{border-bottom:none;padding-bottom:4px}
 
 .tmeta{
-  display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:3px;
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:2px;
 }
 .ttime{
   font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;
@@ -560,45 +582,48 @@ body{
 }
 .ttype{
   font-size:11px;font-weight:600;color:var(--sub);
-  padding:0 6px;border-radius:4px;background:var(--surface-alt);border:1px solid var(--line);
 }
 .tbadge{
-  font-size:10.5px;font-weight:700;color:var(--vermilion);
+  font-size:10px;font-weight:700;color:var(--vermilion);
   background:var(--vermilion-soft);border:1px solid var(--vermilion-line);
-  border-radius:4px;padding:0 6px;line-height:1.6;
+  border-radius:4px;padding:0 5px;line-height:1.55;
 }
 .tt-row{
   display:flex;flex-wrap:wrap;align-items:center;gap:6px;
 }
-.tt{font-size:15px;font-weight:800;color:var(--ink);line-height:1.38}
+.tt{font-size:14.5px;font-weight:800;color:var(--ink);line-height:1.36}
+.tt.has-detail{cursor:pointer}
+.titem-toggle{
+  margin-left:auto;border:0;background:transparent;color:var(--sub);
+  font-size:11px;font-weight:700;padding:1px 4px;cursor:pointer;
+  font-family:inherit;white-space:nowrap;line-height:1.4;
+}
+.titem.expanded .titem-toggle{color:var(--aizome)}
+.titem.done .titem-toggle,.titem.skipped .titem-toggle{display:none}
+.tdetail{
+  display:none;margin-top:6px;padding-top:6px;border-top:1px dotted var(--line);
+}
+.titem.expanded .tdetail{display:block}
+.titem.done .tdetail,.titem.skipped .tdetail{display:none}
 
 /* Redesigned editorial navigation pill */
 .maplink{
   display:inline-flex;align-items:center;gap:3px;
   font-size:11px;font-weight:700;color:var(--aizome);
   background:var(--aizome-soft);border:1px solid var(--aizome-line);
-  border-radius:999px;padding:2px 8px;text-decoration:none;white-space:nowrap;
+  border-radius:999px;padding:1.5px 7px;text-decoration:none;white-space:nowrap;
   line-height:1.4;transition:transform .12s,background .15s;
 }
 .maplink:active{transform:scale(.95);background:#dce6f3}
 
-/* Smart collapsible long description */
+/* Description inside expandable detail drawer */
 .td{
-  font-size:13px;color:var(--ink-2);margin-top:4px;line-height:1.6;
-}
-.td.clamped{
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
-  cursor:pointer;
-}
-.td-more{
-  display:inline-flex;align-items:center;gap:2px;margin-top:3px;
-  border:0;background:transparent;color:var(--aizome);
-  font-size:11.5px;font-weight:700;cursor:pointer;padding:1px 0;font-family:inherit;
+  font-size:12.5px;color:var(--ink-2);line-height:1.62;
 }
 
 /* Photo spot pill */
 .tp{
-  margin-top:7px;font-size:12px;color:var(--ochre);background:var(--ochre-soft);
+  margin-top:6px;font-size:12px;color:var(--ochre);background:var(--ochre-soft);
   border:1px solid var(--ochre-line);border-radius:8px;padding:5px 9px;
   display:flex;align-items:flex-start;gap:5px;line-height:1.45;
 }
@@ -606,10 +631,10 @@ body{
 
 /* Redesigned Editorial Redline Callout */
 .twarn{
-  margin-top:8px;font-size:12.5px;font-weight:600;color:#7a1c1c;
+  margin-top:6px;font-size:12px;font-weight:600;color:#7a1c1c;
   background:var(--crimson-soft);border:1px solid var(--crimson-line);
-  border-left:3.5px solid var(--vermilion);border-radius:8px;
-  padding:8px 10px;line-height:1.55;display:flex;align-items:flex-start;gap:7px;
+  border-left:3px solid var(--vermilion);border-radius:7px;
+  padding:6px 9px;line-height:1.48;display:flex;align-items:flex-start;gap:6px;
 }
 .twarn-tag{
   flex:0 0 auto;display:inline-flex;align-items:center;gap:3px;
@@ -3295,38 +3320,6 @@ function renderDays(){
     var head = h("div","dayhead");
     var topRow = h("div","dayhead-top");
     topRow.appendChild(h("span","daytag", "DAY 0" + (slotIdx + 1) + " · " + slotDay.date + " " + slotDay.wk));
-    topRow.appendChild(h("span","swipe-hint","左右滑切天 · 长按站点可拖序"));
-    head.appendChild(topRow);
-    head.appendChild(h("h2","", srcDay.city));
-
-    var metaBar = h("div","day-meta-bar");
-    var stayChip = h("span","stay-chip");
-    stayChip.appendChild(svgIcon("hotel","sm"));
-    stayChip.appendChild(document.createTextNode("入住："));
-    stayChip.appendChild(h("b","", srcDay.stay));
-    metaBar.appendChild(stayChip);
-
-    if(HOTEL_CARDS[srcDay.stay]){
-      var hbtn = h("button","meta-action hotel");
-      hbtn.type = "button";
-      hbtn.appendChild(svgIcon("card","sm"));
-      hbtn.appendChild(document.createTextNode("日文地址卡"));
-      hbtn.addEventListener("click", function(){ openHotelModal(srcDay.stay); });
-      metaBar.appendChild(hbtn);
-    }
-    var rStops = planRouteStops(srcDay, plan);
-    if(rStops && rStops.length >= 2){
-      var rbtn = document.createElement("a");
-      rbtn.className = "meta-action route";
-      rbtn.href = dayRouteHref(rStops);
-      rbtn.target = "_blank";
-      rbtn.rel = "noopener noreferrer";
-      rbtn.appendChild(svgIcon("route","sm"));
-      var rLabel = dayEdited ? "新顺序路线" : ((srcDay.id === "d6") ? "东京段路线" : "全天路线");
-      rbtn.appendChild(document.createTextNode(rLabel));
-      rbtn.appendChild(svgIcon("arrowUpRight","sm"));
-      metaBar.appendChild(rbtn);
-    }
 
     var ebtn = h("button","meta-action edit" + (isEditOpen ? " active" : (isDirty ? " dirty" : "")));
     ebtn.type = "button";
@@ -3341,7 +3334,39 @@ function renderDays(){
       ebtn.classList.toggle("dirty", !nowOpen && isDirty);
       ebtnTxt.nodeValue = nowOpen ? "完成调序" : (isDirty ? "已调序" : "调序");
     });
-    metaBar.appendChild(ebtn);
+    topRow.appendChild(ebtn);
+    head.appendChild(topRow);
+    head.appendChild(h("h2","", srcDay.city));
+
+    var metaBar = h("div","day-meta-bar");
+    if(HOTEL_CARDS[srcDay.stay]){
+      var hbtn = h("button","stay-btn");
+      hbtn.type = "button";
+      hbtn.appendChild(svgIcon("hotel","sm"));
+      hbtn.appendChild(document.createTextNode(srcDay.stay));
+      hbtn.appendChild(h("span","stay-btn-sub","· 地址卡"));
+      hbtn.addEventListener("click", function(){ openHotelModal(srcDay.stay); });
+      metaBar.appendChild(hbtn);
+    }else{
+      var stayChip = h("span","stay-chip");
+      stayChip.appendChild(svgIcon("hotel","sm"));
+      stayChip.appendChild(h("b","", srcDay.stay));
+      metaBar.appendChild(stayChip);
+    }
+
+    var rStops = planRouteStops(srcDay, plan);
+    if(rStops && rStops.length >= 2){
+      var rbtn = document.createElement("a");
+      rbtn.className = "meta-action route";
+      rbtn.href = dayRouteHref(rStops);
+      rbtn.target = "_blank";
+      rbtn.rel = "noopener noreferrer";
+      rbtn.appendChild(svgIcon("route","sm"));
+      var rLabel = dayEdited ? "新顺序路线" : ((srcDay.id === "d6") ? "东京段路线" : "全天路线");
+      rbtn.appendChild(document.createTextNode(rLabel));
+      rbtn.appendChild(svgIcon("arrowUpRight","sm"));
+      metaBar.appendChild(rbtn);
+    }
     head.appendChild(metaBar);
 
     if(isSwapped){
@@ -3580,11 +3605,39 @@ function renderDays(){
       if(b.badge && !entry.skipped) meta.appendChild(h("span","tbadge", b.badge));
       bd.appendChild(meta);
 
+      var hasDetail = !!(b.d || b.photo || b.list || (b.opts && b.opts.length));
+      var detailLabel = (b.opts && b.opts.length) ? "选餐厅 ▾" : (b.list ? "时刻表 ▾" : "详情 ▾");
+
       var ttRow = h("div","tt-row");
-      ttRow.appendChild(h("span","tt", b.tt));
+      var ttEl = h("span","tt" + (hasDetail ? " has-detail" : ""), b.tt);
+      ttRow.appendChild(ttEl);
       var bItems = mapItems(b);
       var bq = bItems.map(function(x){ return x.q; });
       bItems.forEach(function(item){ ttRow.appendChild(makeMapLink(item.q, bItems.length > 1 ? item.label : "")); });
+
+      var toggleBtn = null;
+      function toggleItemDetail(){
+        if(entry.skipped || it.classList.contains("done")) return;
+        var open = it.classList.toggle("expanded");
+        if(toggleBtn){
+          toggleBtn.textContent = open ? "收起 ▴" : detailLabel;
+          toggleBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        }
+      }
+      if(hasDetail){
+        toggleBtn = h("button","titem-toggle", detailLabel);
+        toggleBtn.type = "button";
+        toggleBtn.setAttribute("aria-expanded","false");
+        toggleBtn.addEventListener("click", function(ev){
+          ev.stopPropagation();
+          toggleItemDetail();
+        });
+        ttEl.addEventListener("click", function(){
+          if(DRAG_REORDERING) return;
+          toggleItemDetail();
+        });
+        ttRow.appendChild(toggleBtn);
+      }
       bd.appendChild(ttRow);
 
       /* Edit-mode per-item controls (hidden outside edit-mode) */
@@ -3621,37 +3674,7 @@ function renderDays(){
       }
       bd.appendChild(ctrl);
 
-      var wxSlot = h("div","wx-stamp-slot");
-      wxSlot.dataset.wxKey = itemKey;
-      wxSlot.dataset.wxDate = TRIP_DATES[slotIdx] || "";
-      bd.appendChild(wxSlot);
-
-      if(b.d){
-        var plainLen = b.d.replace(/<[^>]+>/g, "").length;
-        var dd = h("div","td" + (plainLen > 72 ? " clamped" : ""));
-        if(entry.isCustom) dd.textContent = b.d;
-        else dd.innerHTML = b.d;
-        bd.appendChild(dd);
-        if(plainLen > 72){
-          var moreBtn = h("button","td-more","展开详情 ▾");
-          moreBtn.type = "button";
-          var toggleDesc = function(){
-            var clamped = dd.classList.toggle("clamped");
-            moreBtn.textContent = clamped ? "展开详情 ▾" : "收起 ▴";
-          };
-          moreBtn.addEventListener("click", toggleDesc);
-          dd.addEventListener("click", function(){ if(dd.classList.contains("clamped")) toggleDesc(); });
-          bd.appendChild(moreBtn);
-        }
-      }
-
-      if(b.photo){
-        var tp = h("div","tp");
-        tp.appendChild(svgIcon("camera","sm"));
-        tp.appendChild(h("span","", b.photo));
-        bd.appendChild(tp);
-      }
-
+      /* Safety-critical Redlines stay always visible */
       if(b.redline){
         var tw = h("div","twarn");
         var tag = h("span","twarn-tag");
@@ -3662,9 +3685,32 @@ function renderDays(){
         bd.appendChild(tw);
       }
 
+      /* Expandable detail drawer: micro-climate, description, photo spot, timetable, meal picker */
+      var detailBox = h("div","tdetail");
+      var wxSlot = h("div","wx-stamp-slot");
+      wxSlot.dataset.wxKey = itemKey;
+      wxSlot.dataset.wxDate = TRIP_DATES[slotIdx] || "";
+      detailBox.appendChild(wxSlot);
+
+      if(b.d){
+        var dd = h("div","td");
+        if(entry.isCustom) dd.textContent = b.d;
+        else dd.innerHTML = b.d;
+        detailBox.appendChild(dd);
+      }
+
+      if(b.photo){
+        var tp = h("div","tp");
+        tp.appendChild(svgIcon("camera","sm"));
+        tp.appendChild(h("span","", b.photo));
+        detailBox.appendChild(tp);
+      }
+
       var fbq = (bq[0] || "") + " " + srcDay.stay + " " + srcDay.city;
-      if(b.list) bd.appendChild(buildList(b.list, fbq));
-      if(b.opts && b.opts.length) bd.appendChild(buildMeal(b, fbq, itemKey));
+      if(b.list) detailBox.appendChild(buildList(b.list, fbq));
+      if(b.opts && b.opts.length) detailBox.appendChild(buildMeal(b, fbq, itemKey));
+      bd.appendChild(detailBox);
+
       it.appendChild(bd);
       tl.appendChild(it);
     });
@@ -5898,52 +5944,76 @@ function renderAllTravelWeather(){
 
     var jma = getDayJmaAlerts(srcDay.id, jmaCache);
     var cfg = WX_DAY_CFG[srcDay.id];
+    var isSevere = !!(jma && jma.maxLv >= 3);
+    var wasOpen = strip.classList.contains("wx-open");
+    var startOpen = isSevere || wasOpen;
     strip.textContent = "";
-    strip.classList.toggle("wx-alert", !!(jma && jma.maxLv >= 3));
+    strip.classList.toggle("wx-alert", isSevere);
+    strip.classList.toggle("wx-open", startOpen);
 
     /* Update sticky top calendar button warning dot if severe JMA warning (lv >= 3) */
     var navBtn = document.querySelector('.daybtn[data-day="' + slotDay.id + '"] .dn-top');
     if(navBtn){
       var oldDot = navBtn.querySelector(".wx-dot");
       if(oldDot) oldDot.remove();
-      if(jma && jma.maxLv >= 3){
+      if(isSevere){
         navBtn.appendChild(h("span","wx-dot","警"));
       }
     }
 
-    /* Row 1: Weather summary + Apparent Temp */
-    var headRow = h("div","wx-head");
-    var mainL = h("div","wx-main");
+    /* Compact 1-Line Collapsible Summary Bar */
+    var sumBtn = h("button","wx-summary");
+    sumBtn.type = "button";
+    sumBtn.setAttribute("aria-expanded", startOpen ? "true" : "false");
+
+    var sumL = h("div","wx-summary-l");
     var condEl = h("span","wx-cond");
     condEl.appendChild(svgIcon(s.icon, "sm"));
     condEl.appendChild(document.createTextNode(s.cond + " " + s.min + "°~" + s.max + "°C"));
-    mainL.appendChild(condEl);
+    sumL.appendChild(condEl);
 
     var feelCls = (s.feel <= -12) ? " extreme" : (s.feel >= 1 ? " mild" : "");
-    mainL.appendChild(h("span","wx-feel" + feelCls, "体感 " + s.feel + "°C"));
-    headRow.appendChild(mainL);
+    sumL.appendChild(h("span","wx-feel" + feelCls, "体感 " + s.feel + "°C"));
+    sumL.appendChild(h("span","wx-sun-mini", "日落 " + s.sunset));
 
+    if(isSevere){
+      sumL.appendChild(h("span","wx-alert-pill", "气象厅警报"));
+    }
+    sumBtn.appendChild(sumL);
+
+    var sumToggle = h("span","wx-toggle", startOpen ? "收起 ▴" : (cfg.fuji ? "穿衣/富士 ▾" : "穿衣/预警 ▾"));
+    sumBtn.appendChild(sumToggle);
+    sumBtn.addEventListener("click", function(){
+      var open = strip.classList.toggle("wx-open");
+      sumBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      sumToggle.textContent = open ? "收起 ▴" : (cfg.fuji ? "穿衣/富士 ▾" : "穿衣/预警 ▾");
+    });
+    strip.appendChild(sumBtn);
+
+    /* Expandable Details Drawer */
+    var det = h("div","wx-details");
+
+    var lightRow = h("div","wx-tags");
     var lightEl = h("span","wx-light");
     lightEl.appendChild(svgIcon("sunset","sm"));
     lightEl.appendChild(document.createTextNode("日落 " + s.sunset + " · 蓝调 " + s.blueEnd));
-    headRow.appendChild(lightEl);
-
+    lightRow.appendChild(lightEl);
     var srcTxt = s.isForecast
       ? "实时预报"
       : ("1月常年" + (s.curTemp !== null ? (" · 今日 " + s.curTemp + "°C") : ""));
-    headRow.appendChild(h("span","wx-src" + (s.isForecast ? " live" : ""), srcTxt));
-    strip.appendChild(headRow);
+    lightRow.appendChild(h("span","wx-src" + (s.isForecast ? " live" : ""), srcTxt));
+    det.appendChild(lightRow);
 
-    /* Row 2: Clothing Prescription */
+    /* Clothing Prescription */
     var wearInfo = buildWearPrescription(srcDay.id, s);
     var wearRow = h("div","wx-wear");
     wearRow.appendChild(svgIcon("coat","sm"));
     var wearSp = h("span");
     wearSp.innerHTML = wearInfo.html;
     wearRow.appendChild(wearSp);
-    strip.appendChild(wearRow);
+    det.appendChild(wearRow);
 
-    /* Row 3: Gear tags + calm JMA/JR links when no active warning */
+    /* Gear tags + calm JMA/JR links when no active warning */
     var tagsRow = h("div","wx-tags");
     wearInfo.tags.forEach(function(tg){
       tagsRow.appendChild(h("span","wx-tag " + tg.cls, tg.txt));
@@ -5967,9 +6037,9 @@ function renderAllTravelWeather(){
         tagsRow.appendChild(jrOk);
       }
     }
-    if(tagsRow.children.length) strip.appendChild(tagsRow);
+    if(tagsRow.children.length) det.appendChild(tagsRow);
 
-    /* Conditional Row 4: Active JMA Blizzard / Weather Warning Notice */
+    /* Conditional Active JMA Blizzard / Weather Warning Notice */
     if(jma && jma.maxLv >= 2 && jma.items.length){
       var jmaBox = h("div","wx-jma" + (jma.maxLv >= 3 ? " severe" : ""));
       var jl = h("div","wx-jma-l");
@@ -6001,10 +6071,10 @@ function renderAllTravelWeather(){
         jlinks.appendChild(ja2);
       }
       jmaBox.appendChild(jlinks);
-      strip.appendChild(jmaBox);
+      det.appendChild(jmaBox);
     }
 
-    /* Conditional Row 5: D7 & D8 Mt. Fuji Visibility & Swap Advisor */
+    /* Conditional D7 & D8 Mt. Fuji Visibility & Swap Advisor */
     if(cfg.fuji){
       var adv = buildFujiAdvisor(wxCache);
       var fBox = h("div","wx-fuji" + (adv.cls ? " " + adv.cls : ""));
@@ -6012,8 +6082,10 @@ function renderAllTravelWeather(){
       var fSp = h("span");
       fSp.innerHTML = adv.html;
       fBox.appendChild(fSp);
-      strip.appendChild(fBox);
+      det.appendChild(fBox);
     }
+
+    strip.appendChild(det);
   });
 
   /* Hydrate Timeline Node Micro-Climate Stamps */
