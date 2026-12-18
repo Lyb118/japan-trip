@@ -4430,8 +4430,12 @@ var XP_DEFAULT_RATE = 24.1;
 var XP_RATE_TS_KEY = "jp_trip_rate_ts";
 var XP_RATE_MANUAL_KEY = "jp_trip_rate_manual";
 function xpRate(){
-  var r = parseFloat(localStorage.getItem(XP_RATE_KEY) || "");
-  return (isNaN(r) || r <= 0) ? XP_DEFAULT_RATE : r;
+  try{
+    var r = parseFloat(localStorage.getItem(XP_RATE_KEY) || "");
+    return (isNaN(r) || r <= 0) ? XP_DEFAULT_RATE : r;
+  }catch(e){
+    return XP_DEFAULT_RATE;
+  }
 }
 function applyRate(val, isManual){
   var v = Math.round(val * 100) / 100;
