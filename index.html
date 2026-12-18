@@ -8,9 +8,10 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="日本行">
-<meta name="theme-color" content="#f2f2f7">
-<link rel="apple-touch-icon" href="icon-180-v2.png">
-<link rel="manifest" href="manifest.webmanifest?v=4">
+<meta name="theme-color" content="#eef5ff">
+<link rel="apple-touch-icon" href="icon-180-v3.png">
+<link rel="icon" type="image/png" href="icon-180-v3.png">
+<link rel="manifest" href="manifest.webmanifest?v=5">
 <title>日本行</title>
 <style>
 /* SECTION: base — Minimalist Modern Travel App (Apple Weather / Flighty Inspired) */
@@ -83,12 +84,11 @@ body{
   max-width:720px;margin:0 auto;
   display:flex;align-items:center;justify-content:space-between;gap:10px;
 }
-.brand{display:flex;align-items:center;gap:9px;min-width:0}
-.brand-seal{
-  width:30px;height:30px;border-radius:9px;flex:0 0 auto;
-  background:var(--ink);color:#fff;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  font-size:10px;font-weight:800;line-height:1;letter-spacing:-.02em;
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-logo{
+  width:34px;height:34px;border-radius:10px;flex:0 0 34px;display:block;object-fit:cover;
+  border:0.5px solid rgba(255,255,255,.78);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 4px 12px rgba(15,23,42,.16);
 }
 .brand-text{min-width:0}
 .brand-title-row{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
@@ -1780,7 +1780,7 @@ body{
   <header class="masthead">
     <div class="masthead-in">
       <div class="brand">
-        <div class="brand-seal" aria-hidden="true"><span>冬旅</span><span>27</span></div>
+        <img class="brand-logo" src="icon-180-v3.png" alt="日本行" width="34" height="34">
         <div class="brand-text">
           <div class="brand-title-row">
             <h1>日本行</h1>
@@ -4101,31 +4101,9 @@ function openDayToolsSheet(slotIdx){
   }
   body.appendChild(pSec);
 
-  /* Section 4: Batch Morning Alarm Export */
-  var aSec = h("div","sheet-sec");
-  aSec.appendChild(h("div","sheet-sec-h","起床闹钟提醒（写入 iPhone / 手机系统日历）"));
-  var allAlarmBtn = h("button","sheet-btn primary");
-  allAlarmBtn.type = "button";
-  allAlarmBtn.appendChild(svgIcon("bell","sm"));
-  allAlarmBtn.appendChild(document.createTextNode("一键写入全部 9 天起床提醒 (.ics)"));
-  allAlarmBtn.addEventListener("click", function(){
-    exportWakeIcs([0,1,2,3,4,5,6,7,8]);
-    closeSheets();
-  });
-  aSec.appendChild(allAlarmBtn);
-  body.appendChild(aSec);
-
   bg.classList.add("open");
 }
 
-/* SECTION: Morning Wake-Up Alarm (.ics Calendar Alarm with Asia/Tokyo & Asia/Shanghai TZ) */
-var ALARM_KEY = "jp_trip_alarm_v1";
-function alarmLoad(){
-  try{ return JSON.parse(localStorage.getItem(ALARM_KEY) || "{}") || {}; }catch(e){ return {}; }
-}
-function alarmSave(map){
-  try{ localStorage.setItem(ALARM_KEY, JSON.stringify(map)); }catch(e){}
-}
 function parseWakeParts(wakeStr){
   var raw = String(wakeStr || "");
   var m = raw.match(/(\d{1,2}):(\d{2})/);
@@ -4134,86 +4112,7 @@ function parseWakeParts(wakeStr){
   var parts = raw.split("·");
   var main = (parts[0] || raw).trim();
   var sub = parts.slice(1).join(" · ").trim();
-  return { hh: hh, mm: mm, hhmm: String(hh).padStart(2,"0") + ":" + String(mm).padStart(2,"0"), main: main, sub: sub, isEarly: (hh * 60 + mm) <= 390 };
-}
-function exportWakeIcs(slotIndices){
-  var plan = planLoad();
-  var alarmMap = alarmLoad();
-  var lines = [
-    "BEGIN:VCALENDAR",
-    "VERSION:2.0",
-    "PRODID:-//JapanTrip2027//MorningWakeAlarm//CN",
-    "CALSCALE:GREGORIAN",
-    "METHOD:PUBLISH",
-    "BEGIN:VTIMEZONE",
-    "TZID:Asia/Tokyo",
-    "BEGIN:STANDARD",
-    "DTSTART:19700101T000000",
-    "TZOFFSETFROM:+0900",
-    "TZOFFSETTO:+0900",
-    "TZNAME:JST",
-    "END:STANDARD",
-    "END:VTIMEZONE",
-    "BEGIN:VTIMEZONE",
-    "TZID:Asia/Shanghai",
-    "BEGIN:STANDARD",
-    "DTSTART:19700101T000000",
-    "TZOFFSETFROM:+0800",
-    "TZOFFSETTO:+0800",
-    "TZNAME:CST",
-    "END:STANDARD",
-    "END:VTIMEZONE"
-  ];
-  var stamp = new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d+Z$/,"Z");
-  slotIndices.forEach(function(slotIdx){
-    var slotDay = DAYS[slotIdx];
-    var srcDay = planSourceDay(slotIdx, plan);
-    if(!slotDay || !srcDay || !srcDay.wake) return;
-    var wp = parseWakeParts(srcDay.wake);
-    var ymd = (TRIP_DATES[slotIdx] || "2027-01-16").replace(/-/g,"");
-    var startMin = wp.hh * 60 + wp.mm;
-    var endMin = startMin + 30;
-    var dtStart = ymd + "T" + String(wp.hh).padStart(2,"0") + String(wp.mm).padStart(2,"0") + "00";
-    var dtEnd = ymd + "T" + String(Math.floor(endMin / 60) % 24).padStart(2,"0") + String(endMin % 60).padStart(2,"0") + "00";
-    var tz = (slotIdx === 0) ? "Asia/Shanghai" : "Asia/Tokyo";
-    lines.push("BEGIN:VEVENT");
-    lines.push("UID:jp2027-wake-" + slotDay.id + "@japan-trip");
-    lines.push("DTSTAMP:" + stamp);
-    lines.push("DTSTART;TZID=" + tz + ":" + dtStart);
-    lines.push("DTEND;TZID=" + tz + ":" + dtEnd);
-    lines.push("SUMMARY:⏰ 日本行 " + slotDay.nav + "：" + srcDay.wake);
-    lines.push("DESCRIPTION:今日行程：" + srcDay.city + "\\n入住：" + srcDay.stay);
-    lines.push("BEGIN:VALARM");
-    lines.push("TRIGGER:PT0M");
-    lines.push("ACTION:DISPLAY");
-    lines.push("DESCRIPTION:日本行 " + slotDay.nav + " 起床时间到了！");
-    lines.push("END:VALARM");
-    lines.push("BEGIN:VALARM");
-    lines.push("TRIGGER:-PT10M");
-    lines.push("ACTION:DISPLAY");
-    lines.push("DESCRIPTION:还有 10 分钟到起床时间");
-    lines.push("END:VALARM");
-    lines.push("END:VEVENT");
-    alarmMap[slotDay.id] = 1;
-  });
-  lines.push("END:VCALENDAR");
-  alarmSave(alarmMap);
-
-  try{
-    var blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement("a");
-    a.href = url;
-    a.download = (slotIndices.length > 1) ? "japan-trip-2027-all-alarms.ics" : ("japan-trip-" + DAYS[slotIndices[0]].id + "-alarm.ics");
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
-    showToast(slotIndices.length > 1 ? "已生成全部 9 天起床日历提醒 ✓" : "已生成日历闹钟提醒，请在弹窗点「添加」✓");
-  }catch(e){
-    showToast("请在手机 Safari 中打开以一键添加日历提醒");
-  }
-  rebuildDaysPreserveState();
+  return { hh: hh, mm: mm, main: main, sub: sub, isEarly: (hh * 60 + mm) <= 390 };
 }
 
 /* SECTION: day render — Modern Now/Next Hero + Slim Timeline */
@@ -4222,7 +4121,6 @@ function renderDays(){
   box.textContent = "";
   var doneMap = doneLoad();
   var plan = planLoad();
-  var alarmMap = alarmLoad();
 
   DAYS.forEach(function(slotDay, slotIdx){
     var srcDay = planSourceDay(slotIdx, plan);
@@ -4254,27 +4152,19 @@ function renderDays(){
     bar.appendChild(toolsBtn);
     card.appendChild(bar);
 
-    /* Prominent Morning Wake-Up & 1-Tap Alarm Reminder Card */
+    /* Prominent Morning Wake-Up Bar (clean, no alarm button) */
     if(srcDay.wake){
       var wp = parseWakeParts(srcDay.wake);
-      var isSet = !!alarmMap[slotDay.id];
       var wakeBar = h("div","wake-bar" + (wp.isEarly ? " early" : ""));
       var wl = h("div","wake-l");
       var wi = h("div","wake-ico");
-      wi.appendChild(svgIcon("bell","sm"));
+      wi.appendChild(svgIcon("clock","sm"));
       wl.appendChild(wi);
       var wt = h("div","wake-txt");
       wt.appendChild(h("div","wake-main", wp.main));
       if(wp.sub) wt.appendChild(h("div","wake-sub", wp.sub));
       wl.appendChild(wt);
       wakeBar.appendChild(wl);
-
-      var aBtn = h("button","wake-alarm-btn" + (isSet ? " set" : ""));
-      aBtn.type = "button";
-      aBtn.appendChild(svgIcon(isSet ? "check" : "bell", "sm"));
-      aBtn.appendChild(document.createTextNode(isSet ? "已设提醒" : "设闹钟提醒"));
-      aBtn.addEventListener("click", function(){ exportWakeIcs([slotIdx]); });
-      wakeBar.appendChild(aBtn);
       card.appendChild(wakeBar);
     }
 
