@@ -1,5 +1,5 @@
 /* Service Worker for 日本行 PWA — 离线可用 + 联网自动更新 */
-const CACHE_NAME = "japan-trip-v18";
+const CACHE_NAME = "japan-trip-v19";
 const CORE_ASSETS = [
   "./",
   "./index.html",
