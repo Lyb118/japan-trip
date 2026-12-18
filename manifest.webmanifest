@@ -6,8 +6,8 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#f7f3ec",
-  "theme_color": "#f7f3ec",
+  "background_color": "#f8f6f2",
+  "theme_color": "#f8f6f2",
   "lang": "zh-CN",
   "icons": [
     { "src": "icon-180-v3.png", "sizes": "180x180", "type": "image/png" },
