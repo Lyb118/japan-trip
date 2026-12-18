@@ -1466,6 +1466,15 @@ body{
   font-size:23px;font-weight:800;letter-spacing:-.025em;color:var(--ink);
   line-height:1.2;margin-top:1px;
 }
+.day-wake{
+  display:inline-flex;align-items:center;gap:4px;margin-top:6px;
+  font-size:11.5px;font-weight:700;color:var(--ink-2);
+  background:rgba(255,255,255,.62);border:0.5px solid rgba(255,255,255,.82);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  padding:3px 9px;border-radius:999px;font-variant-numeric:tabular-nums;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 2px 6px rgba(15,23,42,.04);
+}
+.day-wake .ico{color:var(--ochre)}
 .day-tools-btn{
   flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;
   border:1px solid rgba(255,255,255,.76);
@@ -2282,6 +2291,7 @@ body{
 var DAYS = [
 {
   id:"d1", nav:"D1", date:"1.16", wk:"周六", city:"成都 → 札幌",
+  wake:"06:30 到双流 T1 · 08:15 起飞",
   stay:"札幌北2条JR酒店",
   blocks:[
     {t:"08:15–20:00",type:"✈️ 抵达入住",tt:"双流 T1 → 札幌北2条JR酒店",map:"JRイン札幌北2条",d:"全程约 11h45m（含转机与出关），今天可不化妆，行李直挂新千岁。出关后坐 <b>JR 快速エアポート</b> 到札幌站（约 40 分钟），出站步行约 10 分钟，约 20:00 抵达酒店办首次入住。",badge:"首次入住",list:{h:"全程衔接节点",rows:[
@@ -2298,6 +2308,7 @@ var DAYS = [
 },
 {
   id:"d2", nav:"D2", date:"1.17", wk:"周日", city:"札幌市内一日游", cost:"地铁实为 4 段（中岛↔圆山需回大通换乘），大概率高于原文 630 円；1.17 是周日，Donichi-ka 周末地铁一日券约 520 円更划算（见红线）",
+  wake:"09:00 起床化妆 · 10:00 出门",
   stay:"札幌北2条JR酒店",
   blocks:[
     {t:"10:00–12:00",type:"🏛️ 游玩",tt:"北海道大学（2 小时）",d:"9 点起床化妆、10 点出门：酒店步行到 JR 札幌站北口，再走约 7–10 分钟到北大正门。冬日雪景校园、克拉克雕像，慢慢散步拍照，节奏松弛。",photo:"克拉克博士胸像、雪后林荫大道、古河纪念讲堂周边雪景"},
@@ -2311,6 +2322,7 @@ var DAYS = [
 },
 {
   id:"d3", nav:"D3", date:"1.18", wk:"周一", city:"小樽一日游", cost:"去程普通车 1,220 円 + 巴士往返约 480 円 + 返程约 800 円",
+  wake:"07:45 起床 · 08:40 出门（赶 08:55 JR）",
   stay:"札幌北2条JR酒店",
   blocks:[
     {t:"08:40–10:10",type:"📍 游玩",tt:"札幌 → 钱函站（40 分钟）",map:"銭函駅",d:"08:40 酒店步行 15 分钟到札幌 JR 站，乘 JR 函馆本线<b>普通</b>列车往小樽方向（30 分钟，680 円，刷 IC 卡）。到站看海边观景台、雪与海同框；白熊咖啡店窗边海景机位可买热饮短暂取暖。",photo:"钱函海岸（First Love 取景地）",badge:"必须普通车",redline:"去程只认「普通」且电子屏终点写「小樽」才上：快速 Airport 号跳过钱函、朝里；手稲/星置普通车也不到。",list:{h:"去程注意看电子屏",rows:[
@@ -2341,6 +2353,7 @@ var DAYS = [
 },
 {
   id:"d4", nav:"D4", date:"1.19", wk:"周二", city:"札幌 → 旭川 · 逛公园悠闲版", cost:"特急 4,910 円 + 巴士约 240 円（或步行免费）",
+  wake:"08:30 起床 · 09:30 退房出门",
   stay:"旭川 JR Inn",
   blocks:[
     {t:"09:30–12:10",type:"🚄 跨城入住",tt:"札幌 → 旭川 JR Inn（寄存行李）",map:"JRイン旭川",d:"8:30 起床收拾、09:30–10:00 退房步行 7–8 分钟到札幌站南口。乘 <b>10:20–11:45 特急 Lilac / Kamui</b>（1h25m，4,910 円，前进方向左侧雪原景色好）。抵达后酒店就在旭川站旁，前台寄存行李轻装出门。",badge:"首次入住",redline:"别买区域 4 日 JR Pass（买亏），单独购票即可；特急指定席可去窗口免费预约。"},
@@ -2364,6 +2377,7 @@ var DAYS = [
 },
 {
   id:"d5", nav:"D5", date:"1.20", wk:"周三", city:"美瑛 · 瀑布与小镇", cost:"去程约 1,630 円 + 步道券 900 円 + JR 返程 680–750 円",
+  wake:"08:00 起床 · 08:50 出门（先吃早饭）",
   stay:"旭川 JR Inn",
   blocks:[
     {t:"08:50–11:10",type:"🌊 游玩",tt:"白金不動の滝 → 蓝河",map:"白金不動の滝 美瑛",d:"8 点起床、8:50 从旭川 JR Inn 步行 5 分钟到旭川站乘车。下车过马路走雪中小路：不动之滝 → 蓝河 → 白须瀑布（步行约 30 分钟，步道券 900 円）。",redline:"一定提前在旭川吃好早饭——美瑛那边午饭不好找。",list:{h:"旭川 → 白金两种方式（约 1.5h）",rows:[
@@ -2392,6 +2406,7 @@ var DAYS = [
 },
 {
   id:"d6", nav:"D6", date:"1.21", wk:"周四", city:"旭川 → 东京 · 银座", cost:"JR 750 円 + 羽田→酒店 520 円 + 银座来回约 400 円",
+  wake:"09:00 起床 · 10:00 退房寄存",
   stay:"旅之棲浜松町酒店",
   blocks:[
     {t:"10:30–11:30",type:"🍜 午餐",tt:"汤咖喱 KingBear（退房寄存后）",d:"9 点化妆、10 点退房寄存行李，步行约 8 分钟去吃（3条通7丁目425-5 2F），11:30 回酒店拿行李赶 JR。",badge:"11:00 开门",redline:"KingBear 11:00 才开门，11:30 就要回酒店拿行李赶 JR——进店立刻点单，别拖到 11:20 还在等位。"},
@@ -2407,6 +2422,7 @@ var DAYS = [
 },
 {
   id:"d7", nav:"D7", date:"1.22", wk:"周五", city:"东京迪士尼（陆地）", cost:"门票另计 + DPA 付费项目",
+  wake:"07:30 起床化妆 · 08:30 出门（9:30 入园）",
   stay:"旅之棲浜松町酒店",
   blocks:[
     {t:"08:30–12:00",type:"🎢 入园抢票",tt:"入园 + 上午抢 DPA / 领 PP",map:"東京ディズニーランド",d:"7:30 起床、8:30 出门（约 55 分钟，建议 9:30 到）。进园立刻在官方 App 抢<b>「美女与野兽」DPA</b>、领<b>怪兽电力公司 PP</b>，直奔梦幻乐园玩白雪公主、小熊维尼。",badge:"9:30 入园",redline:"DPA 只能用 Visa 信用卡支付，务必前一晚在 Tokyo Disney Resort App 绑好门票与 Visa 卡；美女与野兽入园立刻抢。"},
@@ -2418,6 +2434,7 @@ var DAYS = [
 },
 {
   id:"d8", nav:"D8", date:"1.23", wk:"周六", city:"富士山跟团一日游", cost:"团费 252 元/人（9 人小团，自行到集合点）",
+  wake:"06:15 起床 · 07:00 出门（07:20 前集合）",
   stay:"旅之棲浜松町酒店",
   blocks:[
     {t:"07:20 前",type:"🚌 集合",tt:"到集合点等车（提前 10 分钟）",d:"下单须备注集合点（默认东京站丸之内北口，住浜松町过去最省事，建议 07:00 前出门）；同组一起下单，不能异地上下。",badge:"迟到不候",redline:"需提前 10 分钟到集合点，迟到不候——从浜松町出发务必预留步行与换乘时间。",list:{h:"集合点二选一",rows:[
@@ -2441,6 +2458,7 @@ var DAYS = [
 },
 {
   id:"d9", nav:"D9", date:"1.24", wk:"周日", city:"东京 → 成都（回程）", cost:"—",
+  wake:"05:30 起床 · 06:00 退房（要退税 05:00 起）",
   stay:"回家",
   blocks:[
     {t:"05:30–06:40",type:"⏰ 退房+退税",tt:"退房前往羽田 T3（含退税办理）",map:"羽田空港 第3ターミナル",d:"酒店→羽田 T3 约 35 分钟。<b>2026.11 退税新制</b>：到 T3 后先在国际出发大厅连专用 Wi-Fi 用 Visit Japan Web 在线核验（或刷自助机），绿屏再去托运行李；过安检后机场 Duty-Free 仍是直接免税价。",badge:"要退税 5 点起",redline:"要退税就必须 5:00 起床、5:30 退房（6:10 到机场）先核验再托运；不退税则 5:30 起床、6:00 前退房。"},
@@ -4082,6 +4100,15 @@ function renderDays(){
     toolsBtn.addEventListener("click", function(){ openDayToolsSheet(slotIdx); });
     bar.appendChild(toolsBtn);
     card.appendChild(bar);
+
+    if(srcDay.wake){
+      var wakeEl = h("div","day-wake");
+      wakeEl.style.marginTop = "0";
+      wakeEl.style.marginBottom = "12px";
+      wakeEl.appendChild(svgIcon("clock","sm"));
+      wakeEl.appendChild(h("span","", srcDay.wake));
+      card.appendChild(wakeEl);
+    }
 
     /* Conditional severe JMA weather alert strip */
     var alertBar = h("div","wx-alert-bar");
