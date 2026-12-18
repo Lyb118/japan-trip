@@ -1466,15 +1466,54 @@ body{
   font-size:23px;font-weight:800;letter-spacing:-.025em;color:var(--ink);
   line-height:1.2;margin-top:1px;
 }
-.day-wake{
-  display:inline-flex;align-items:center;gap:4px;margin-top:6px;
-  font-size:11.5px;font-weight:700;color:var(--ink-2);
-  background:rgba(255,255,255,.62);border:0.5px solid rgba(255,255,255,.82);
-  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  padding:3px 9px;border-radius:999px;font-variant-numeric:tabular-nums;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 2px 6px rgba(15,23,42,.04);
+.wake-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin-bottom:12px;padding:10px 12px 10px 14px;border-radius:18px;
+  background:linear-gradient(145deg,rgba(255,251,235,.86) 0%,rgba(255,255,255,.62) 100%);
+  backdrop-filter:blur(24px) saturate(190%);-webkit-backdrop-filter:blur(24px) saturate(190%);
+  border:1px solid rgba(217,119,6,.26);
+  box-shadow:inset 0 1.2px 0 rgba(255,255,255,.94),0 6px 18px rgba(217,119,6,.08);
 }
-.day-wake .ico{color:var(--ochre)}
+.wake-bar.early{
+  background:linear-gradient(145deg,rgba(255,241,242,.88) 0%,rgba(255,255,255,.64) 100%);
+  border-color:rgba(225,29,72,.30);
+  box-shadow:inset 0 1.2px 0 rgba(255,255,255,.94),0 6px 18px rgba(225,29,72,.09);
+}
+.wake-l{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
+.wake-ico{
+  width:32px;height:32px;border-radius:11px;flex:0 0 32px;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(217,119,6,.14);color:var(--ochre);
+}
+.wake-bar.early .wake-ico{background:rgba(225,29,72,.13);color:var(--vermilion)}
+.wake-txt{min-width:0}
+.wake-main{
+  font-size:14px;font-weight:800;color:var(--ink);line-height:1.25;
+  font-variant-numeric:tabular-nums;letter-spacing:-.01em;
+}
+.wake-bar.early .wake-main{color:var(--crimson)}
+.wake-sub{
+  font-size:11.5px;font-weight:600;color:var(--ink-2);line-height:1.35;margin-top:1px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.wake-alarm-btn{
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;
+  border:0;border-radius:999px;padding:7px 12px;min-height:34px;
+  font-size:12px;font-weight:800;cursor:pointer;font-family:inherit;white-space:nowrap;
+  background:linear-gradient(180deg,#f59e0b 0%,#d97706 100%);color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 4px 12px rgba(217,119,6,.28);
+  transition:transform .12s,opacity .15s;
+}
+.wake-bar.early .wake-alarm-btn{
+  background:linear-gradient(180deg,#f43f5e 0%,#e11d48 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 4px 12px rgba(225,29,72,.28);
+}
+.wake-alarm-btn.set{
+  background:rgba(5,150,105,.12)!important;color:var(--pine)!important;
+  border:0.5px solid rgba(5,150,105,.25)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8)!important;
+}
+.wake-alarm-btn:active{transform:scale(.95)}
 .day-tools-btn{
   flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;
   border:1px solid rgba(255,255,255,.76);
@@ -2556,7 +2595,8 @@ var ICONS = {
   coat: '<path d="M9 3 4 6l2 5 3-1v11h6V10l3 1 2-5-5-3-1.5 2h-3L9 3z"/>',
   sunset: '<path d="M17 18a5 5 0 0 0-10 0"/><line x1="12" y1="9" x2="12" y2="2"/><line x1="4.22" y1="10.22" x2="5.64" y2="11.64"/><line x1="1" y1="18" x2="3" y2="18"/><line x1="21" y1="18" x2="23" y2="18"/><line x1="18.36" y1="11.64" x2="19.78" y2="10.22"/><line x1="23" y1="22" x2="1" y2="22"/><polyline points="16 5 12 9 8 5"/>',
   sliders: '<line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="11" cy="18" r="2"/>',
-  swap: '<path d="M7 16V4m0 0L3 8m4-4 4 4M17 8v12m0 0 4-4m-4 4-4-4"/>'
+  swap: '<path d="M7 16V4m0 0L3 8m4-4 4 4M17 8v12m0 0 4-4m-4 4-4-4"/>',
+  bell: '<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>'
 };
 
 function svgIcon(name, sizeCls){
@@ -4061,7 +4101,119 @@ function openDayToolsSheet(slotIdx){
   }
   body.appendChild(pSec);
 
+  /* Section 4: Batch Morning Alarm Export */
+  var aSec = h("div","sheet-sec");
+  aSec.appendChild(h("div","sheet-sec-h","起床闹钟提醒（写入 iPhone / 手机系统日历）"));
+  var allAlarmBtn = h("button","sheet-btn primary");
+  allAlarmBtn.type = "button";
+  allAlarmBtn.appendChild(svgIcon("bell","sm"));
+  allAlarmBtn.appendChild(document.createTextNode("一键写入全部 9 天起床提醒 (.ics)"));
+  allAlarmBtn.addEventListener("click", function(){
+    exportWakeIcs([0,1,2,3,4,5,6,7,8]);
+    closeSheets();
+  });
+  aSec.appendChild(allAlarmBtn);
+  body.appendChild(aSec);
+
   bg.classList.add("open");
+}
+
+/* SECTION: Morning Wake-Up Alarm (.ics Calendar Alarm with Asia/Tokyo & Asia/Shanghai TZ) */
+var ALARM_KEY = "jp_trip_alarm_v1";
+function alarmLoad(){
+  try{ return JSON.parse(localStorage.getItem(ALARM_KEY) || "{}") || {}; }catch(e){ return {}; }
+}
+function alarmSave(map){
+  try{ localStorage.setItem(ALARM_KEY, JSON.stringify(map)); }catch(e){}
+}
+function parseWakeParts(wakeStr){
+  var raw = String(wakeStr || "");
+  var m = raw.match(/(\d{1,2}):(\d{2})/);
+  var hh = m ? parseInt(m[1], 10) : 8;
+  var mm = m ? parseInt(m[2], 10) : 0;
+  var parts = raw.split("·");
+  var main = (parts[0] || raw).trim();
+  var sub = parts.slice(1).join(" · ").trim();
+  return { hh: hh, mm: mm, hhmm: String(hh).padStart(2,"0") + ":" + String(mm).padStart(2,"0"), main: main, sub: sub, isEarly: (hh * 60 + mm) <= 390 };
+}
+function exportWakeIcs(slotIndices){
+  var plan = planLoad();
+  var alarmMap = alarmLoad();
+  var lines = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//JapanTrip2027//MorningWakeAlarm//CN",
+    "CALSCALE:GREGORIAN",
+    "METHOD:PUBLISH",
+    "BEGIN:VTIMEZONE",
+    "TZID:Asia/Tokyo",
+    "BEGIN:STANDARD",
+    "DTSTART:19700101T000000",
+    "TZOFFSETFROM:+0900",
+    "TZOFFSETTO:+0900",
+    "TZNAME:JST",
+    "END:STANDARD",
+    "END:VTIMEZONE",
+    "BEGIN:VTIMEZONE",
+    "TZID:Asia/Shanghai",
+    "BEGIN:STANDARD",
+    "DTSTART:19700101T000000",
+    "TZOFFSETFROM:+0800",
+    "TZOFFSETTO:+0800",
+    "TZNAME:CST",
+    "END:STANDARD",
+    "END:VTIMEZONE"
+  ];
+  var stamp = new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d+Z$/,"Z");
+  slotIndices.forEach(function(slotIdx){
+    var slotDay = DAYS[slotIdx];
+    var srcDay = planSourceDay(slotIdx, plan);
+    if(!slotDay || !srcDay || !srcDay.wake) return;
+    var wp = parseWakeParts(srcDay.wake);
+    var ymd = (TRIP_DATES[slotIdx] || "2027-01-16").replace(/-/g,"");
+    var startMin = wp.hh * 60 + wp.mm;
+    var endMin = startMin + 30;
+    var dtStart = ymd + "T" + String(wp.hh).padStart(2,"0") + String(wp.mm).padStart(2,"0") + "00";
+    var dtEnd = ymd + "T" + String(Math.floor(endMin / 60) % 24).padStart(2,"0") + String(endMin % 60).padStart(2,"0") + "00";
+    var tz = (slotIdx === 0) ? "Asia/Shanghai" : "Asia/Tokyo";
+    lines.push("BEGIN:VEVENT");
+    lines.push("UID:jp2027-wake-" + slotDay.id + "@japan-trip");
+    lines.push("DTSTAMP:" + stamp);
+    lines.push("DTSTART;TZID=" + tz + ":" + dtStart);
+    lines.push("DTEND;TZID=" + tz + ":" + dtEnd);
+    lines.push("SUMMARY:⏰ 日本行 " + slotDay.nav + "：" + srcDay.wake);
+    lines.push("DESCRIPTION:今日行程：" + srcDay.city + "\\n入住：" + srcDay.stay);
+    lines.push("BEGIN:VALARM");
+    lines.push("TRIGGER:PT0M");
+    lines.push("ACTION:DISPLAY");
+    lines.push("DESCRIPTION:日本行 " + slotDay.nav + " 起床时间到了！");
+    lines.push("END:VALARM");
+    lines.push("BEGIN:VALARM");
+    lines.push("TRIGGER:-PT10M");
+    lines.push("ACTION:DISPLAY");
+    lines.push("DESCRIPTION:还有 10 分钟到起床时间");
+    lines.push("END:VALARM");
+    lines.push("END:VEVENT");
+    alarmMap[slotDay.id] = 1;
+  });
+  lines.push("END:VCALENDAR");
+  alarmSave(alarmMap);
+
+  try{
+    var blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = (slotIndices.length > 1) ? "japan-trip-2027-all-alarms.ics" : ("japan-trip-" + DAYS[slotIndices[0]].id + "-alarm.ics");
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
+    showToast(slotIndices.length > 1 ? "已生成全部 9 天起床日历提醒 ✓" : "已生成日历闹钟提醒，请在弹窗点「添加」✓");
+  }catch(e){
+    showToast("请在手机 Safari 中打开以一键添加日历提醒");
+  }
+  rebuildDaysPreserveState();
 }
 
 /* SECTION: day render — Modern Now/Next Hero + Slim Timeline */
@@ -4070,6 +4222,7 @@ function renderDays(){
   box.textContent = "";
   var doneMap = doneLoad();
   var plan = planLoad();
+  var alarmMap = alarmLoad();
 
   DAYS.forEach(function(slotDay, slotIdx){
     var srcDay = planSourceDay(slotIdx, plan);
@@ -4101,13 +4254,28 @@ function renderDays(){
     bar.appendChild(toolsBtn);
     card.appendChild(bar);
 
+    /* Prominent Morning Wake-Up & 1-Tap Alarm Reminder Card */
     if(srcDay.wake){
-      var wakeEl = h("div","day-wake");
-      wakeEl.style.marginTop = "0";
-      wakeEl.style.marginBottom = "12px";
-      wakeEl.appendChild(svgIcon("clock","sm"));
-      wakeEl.appendChild(h("span","", srcDay.wake));
-      card.appendChild(wakeEl);
+      var wp = parseWakeParts(srcDay.wake);
+      var isSet = !!alarmMap[slotDay.id];
+      var wakeBar = h("div","wake-bar" + (wp.isEarly ? " early" : ""));
+      var wl = h("div","wake-l");
+      var wi = h("div","wake-ico");
+      wi.appendChild(svgIcon("bell","sm"));
+      wl.appendChild(wi);
+      var wt = h("div","wake-txt");
+      wt.appendChild(h("div","wake-main", wp.main));
+      if(wp.sub) wt.appendChild(h("div","wake-sub", wp.sub));
+      wl.appendChild(wt);
+      wakeBar.appendChild(wl);
+
+      var aBtn = h("button","wake-alarm-btn" + (isSet ? " set" : ""));
+      aBtn.type = "button";
+      aBtn.appendChild(svgIcon(isSet ? "check" : "bell", "sm"));
+      aBtn.appendChild(document.createTextNode(isSet ? "已设提醒" : "设闹钟提醒"));
+      aBtn.addEventListener("click", function(){ exportWakeIcs([slotIdx]); });
+      wakeBar.appendChild(aBtn);
+      card.appendChild(wakeBar);
     }
 
     /* Conditional severe JMA weather alert strip */
