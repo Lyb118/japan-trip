@@ -8,54 +8,54 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="日本行">
-<meta name="theme-color" content="#f5f1e8">
-<link rel="apple-touch-icon" href="icon-180-v2.png">
-<link rel="manifest" href="manifest.webmanifest?v=4">
+<meta name="theme-color" content="#eef5ff">
+<link rel="apple-touch-icon" href="icon-180-v3.png">
+<link rel="icon" type="image/png" href="icon-180-v3.png">
+<link rel="manifest" href="manifest.webmanifest?v=5">
 <title>日本行</title>
 <style>
-/* SECTION: base — Japanese Editorial Travel Magazine (Washi / Aizome / Vermilion) */
+/* SECTION: base — Minimalist Modern Travel App (Apple Weather / Flighty Inspired) */
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 :root{
-  --paper:#f5f1e8;
-  --surface:#fffdf9;
-  --surface-alt:#faf7f0;
-  --ink:#1f1c18;
-  --ink-2:#4f4940;
-  --sub:#7d7569;
-  --line:#e6dfd1;
-  --line-strong:#d4cab7;
-  --vermilion:#b83a24;
-  --vermilion-soft:#fbf0ec;
-  --vermilion-line:#ebcac0;
-  --aizome:#1e3a5f;
-  --aizome-soft:#edf2f8;
-  --aizome-line:#c8d6e8;
-  --pine:#2a6049;
-  --pine-soft:#ebf4ef;
-  --pine-line:#c4dfd1;
-  --ochre:#966016;
-  --ochre-soft:#fbf4e3;
-  --ochre-line:#e8d6af;
-  --crimson:#9d2424;
-  --crimson-soft:#fdf2f1;
-  --crimson-line:#efc9c5;
-  --shadow-sm:0 1px 3px rgba(31,28,24,.04);
-  --shadow-md:0 6px 24px rgba(31,28,24,.06);
-  --shadow-lg:0 22px 54px rgba(24,20,16,.26);
-  --font-serif:"Songti SC","STSong","Noto Serif SC","Hiragino Mincho ProN","Yu Mincho",Georgia,serif;
-  --font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-  --tab-h:62px;
+  --paper:#f2f2f7;
+  --surface:#ffffff;
+  --surface-alt:#f5f6fa;
+  --ink:#0f172a;
+  --ink-2:#475569;
+  --sub:#8e8e93;
+  --line:rgba(15,23,42,.07);
+  --line-strong:rgba(15,23,42,.13);
+  --vermilion:#e11d48;
+  --vermilion-soft:rgba(225,29,72,.08);
+  --vermilion-line:rgba(225,29,72,.22);
+  --aizome:#007aff;
+  --aizome-soft:rgba(0,122,255,.09);
+  --aizome-line:rgba(0,122,255,.22);
+  --pine:#059669;
+  --pine-soft:rgba(5,150,105,.10);
+  --pine-line:rgba(5,150,105,.24);
+  --ochre:#d97706;
+  --ochre-soft:rgba(217,119,6,.09);
+  --ochre-line:rgba(217,119,6,.22);
+  --crimson:#be123c;
+  --crimson-soft:rgba(225,29,72,.07);
+  --crimson-line:rgba(225,29,72,.20);
+  --shadow-sm:0 1px 3px rgba(15,23,42,.04);
+  --shadow-md:0 4px 20px rgba(15,23,42,.055);
+  --shadow-lg:0 20px 48px rgba(15,23,42,.22);
+  --font-serif:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","PingFang SC","Noto Sans SC",sans-serif;
+  --font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --tab-h:60px;
 }
 html{-webkit-text-size-adjust:100%;overscroll-behavior-y:none}
 body{
   font-family:var(--font-sans);
   background:var(--paper);
-  background-image:radial-gradient(circle at 85% 0%, rgba(184,58,36,.045), transparent 44%), radial-gradient(circle at 10% 12%, rgba(30,58,95,.045), transparent 42%);
-  color:var(--ink); line-height:1.62;
-  padding-bottom:calc(var(--tab-h) + 26px + env(safe-area-inset-bottom, 0px));
+  color:var(--ink); line-height:1.55;
+  padding-bottom:calc(var(--tab-h) + 28px + env(safe-area-inset-bottom, 0px));
   min-height:100vh;
 }
-.wrap{max-width:760px;margin:0 auto;padding:0 14px}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
 .num{font-variant-numeric:tabular-nums}
 .ico{
   display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
@@ -63,62 +63,62 @@ body{
 }
 .ico svg{
   width:100%;height:100%;stroke:currentColor;fill:none;
-  stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;
+  stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;
 }
 .ico.sm{width:13px;height:13px}
 .ico.lg{width:18px;height:18px}
 
 /* SECTION: tab panels */
 .tab-panel{display:none}
-.tab-panel.active{display:block;animation:tabIn .18s ease-out}
-@keyframes tabIn{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.tab-panel.active{display:block;animation:tabIn .2s cubic-bezier(.22,1,.36,1)}
+@keyframes tabIn{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 @media (prefers-reduced-motion: reduce){.tab-panel.active{animation:none}}
 
-/* SECTION: lightweight editorial masthead (Trip tab) */
+/* SECTION: modern translucent top bar (Trip tab) */
 .masthead{
-  background:var(--surface);
-  border-bottom:1px solid var(--line);
-  padding:calc(11px + env(safe-area-inset-top, 0px)) 14px 10px;
+  background:rgba(242,242,247,.88);
+  backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);
+  padding:calc(10px + env(safe-area-inset-top, 0px)) 16px 8px;
 }
 .masthead-in{
-  max-width:760px;margin:0 auto;
+  max-width:720px;margin:0 auto;
   display:flex;align-items:center;justify-content:space-between;gap:10px;
 }
-.brand{display:flex;align-items:center;gap:9px;min-width:0}
-.brand-seal{
-  width:34px;height:34px;border-radius:8px;flex:0 0 auto;
-  border:1.5px solid var(--vermilion);color:var(--vermilion);background:var(--vermilion-soft);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  font-family:var(--font-serif);font-size:11px;font-weight:800;line-height:1.05;
-  letter-spacing:1px;
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-logo{
+  width:34px;height:34px;border-radius:10px;flex:0 0 34px;display:block;object-fit:cover;
+  border:0.5px solid rgba(255,255,255,.78);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 4px 12px rgba(15,23,42,.16);
 }
 .brand-text{min-width:0}
-.brand-title-row{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+.brand-title-row{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
 .brand h1{
-  font-family:var(--font-serif);font-size:21px;font-weight:800;letter-spacing:3px;
+  font-size:18px;font-weight:800;letter-spacing:-.02em;
   color:var(--ink);line-height:1.15;
 }
 .brand-issue{
-  font-size:10.5px;font-weight:700;letter-spacing:.08em;color:var(--vermilion);
-  background:var(--vermilion-soft);border:1px solid var(--vermilion-line);
-  padding:1px 6px;border-radius:4px;font-variant-numeric:tabular-nums;
+  font-size:10.5px;font-weight:700;letter-spacing:.04em;color:var(--aizome);
+  background:var(--aizome-soft);border:0.5px solid var(--aizome-line);
+  padding:1px 6px;border-radius:6px;font-variant-numeric:tabular-nums;
 }
 .brand-sub{
-  font-size:11px;color:var(--sub);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  font-size:11px;color:var(--sub);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500;
 }
 .masthead-right{display:flex;align-items:center;gap:6px;flex:0 0 auto}
 .map-pill-btn{
-  border:1px solid var(--aizome-line);background:var(--aizome-soft);color:var(--aizome);
-  font-size:11.5px;font-weight:700;padding:5px 9px;border-radius:999px;cursor:pointer;
-  display:inline-flex;align-items:center;gap:4px;min-height:32px;font-family:inherit;
-  transition:transform .12s,background .15s;
+  border:0.5px solid var(--line-strong);background:rgba(255,255,255,.88);color:var(--ink);
+  font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:999px;cursor:pointer;
+  display:inline-flex;align-items:center;gap:4px;min-height:30px;font-family:inherit;
+  box-shadow:var(--shadow-sm);transition:transform .12s,background .15s;
 }
+.map-pill-btn .ico{color:var(--aizome)}
 .map-pill-btn:active{transform:scale(.96)}
 .map-pill-btn.open{background:var(--aizome);border-color:var(--aizome);color:#fff}
+.map-pill-btn.open .ico{color:#fff}
 .pwa-pill{
-  font-size:11px;font-weight:700;padding:5px 8px;border-radius:999px;min-height:32px;
-  border:1px solid var(--pine-line);background:var(--pine-soft);color:var(--pine);
-  display:inline-flex;align-items:center;gap:4px;white-space:nowrap;
+  font-size:11px;font-weight:700;padding:5px 8px;border-radius:999px;min-height:30px;
+  border:0.5px solid var(--pine-line);background:rgba(255,255,255,.88);color:var(--pine);
+  display:inline-flex;align-items:center;gap:4px;white-space:nowrap;box-shadow:var(--shadow-sm);
 }
 .pwa-pill .dot{width:6px;height:6px;border-radius:50%;background:currentColor}
 .pwa-pill.offline{border-color:var(--vermilion-line);background:var(--vermilion-soft);color:var(--vermilion)}
@@ -1352,11 +1352,424 @@ body{
 
 footer{margin:20px 0 8px;text-align:center;font-size:11.5px;color:var(--sub)}
 
-@media (max-width:480px){
-  .brand h1{font-size:19px;letter-spacing:2px}
-  .dayhead h2{font-size:19px}
-  .pmodal-jp{font-size:30px}
+/* SECTION: iOS 26 Liquid Glass — Luminous Winter Sky, Specular Glass & Floating Capsule Dock */
+#snow-bg{display:none!important}
+body{
+  background:
+    radial-gradient(92% 58% at 12% 4%, rgba(125,196,255,.34) 0%, rgba(125,196,255,0) 64%),
+    radial-gradient(80% 52% at 92% 14%, rgba(167,208,255,.30) 0%, rgba(167,208,255,0) 62%),
+    radial-gradient(75% 56% at 80% 82%, rgba(255,214,196,.26) 0%, rgba(255,214,196,0) 64%),
+    radial-gradient(85% 60% at 15% 88%, rgba(186,230,253,.28) 0%, rgba(186,230,253,0) 66%),
+    linear-gradient(180deg,#eef5ff 0%,#f4f7fc 48%,#edf3fb 100%)!important;
+  background-attachment:fixed!important;
+  padding-bottom:calc(var(--tab-h) + 42px + env(safe-area-inset-bottom, 0px))!important;
 }
+.masthead{
+  background:linear-gradient(180deg,rgba(255,255,255,.68) 0%,rgba(255,255,255,.42) 100%)!important;
+  backdrop-filter:blur(28px) saturate(195%)!important;-webkit-backdrop-filter:blur(28px) saturate(195%)!important;
+  border-bottom:0.5px solid rgba(255,255,255,.65)!important;
+}
+.map-pill-btn,.pwa-pill{
+  background:linear-gradient(155deg,rgba(255,255,255,.78),rgba(255,255,255,.48))!important;
+  backdrop-filter:blur(20px) saturate(180%)!important;-webkit-backdrop-filter:blur(20px) saturate(180%)!important;
+  border:1px solid rgba(255,255,255,.72)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 4px 12px rgba(15,23,42,.06)!important;
+}
+.daynav{
+  background:linear-gradient(180deg,rgba(255,255,255,.42) 0%,rgba(255,255,255,.22) 100%)!important;
+  backdrop-filter:blur(24px) saturate(190%)!important;
+  -webkit-backdrop-filter:blur(24px) saturate(190%)!important;
+  border-bottom:0.5px solid rgba(255,255,255,.55)!important;
+  padding:6px 0 10px!important;
+}
+.daynav-inner{max-width:720px;padding:0 16px!important;gap:8px!important}
+.daybtn{
+  border-radius:16px!important;
+  border:1px solid rgba(255,255,255,.70)!important;
+  background:linear-gradient(155deg,rgba(255,255,255,.72),rgba(255,255,255,.40))!important;
+  backdrop-filter:blur(20px) saturate(180%)!important;-webkit-backdrop-filter:blur(20px) saturate(180%)!important;
+  color:var(--ink-2)!important;
+  padding:6px 11px!important;min-width:56px!important;
+  box-shadow:inset 0 1.2px 0 rgba(255,255,255,.92),0 4px 12px rgba(15,23,42,.05)!important;
+  transition:transform .14s cubic-bezier(.22,1,.36,1),background .18s,color .18s,box-shadow .18s!important;
+}
+.daybtn:active{transform:scale(.94)!important}
+.daybtn.on{
+  background:linear-gradient(160deg,rgba(15,23,42,.88),rgba(30,41,59,.78))!important;
+  border:1px solid rgba(255,255,255,.28)!important;color:#fff!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 8px 20px rgba(15,23,42,.24)!important;
+}
+.daybtn.on .dn-date,.daybtn.on .dn-wk{color:rgba(255,255,255,.80)!important}
+.tab-header{
+  background:linear-gradient(180deg,rgba(255,255,255,.68),rgba(255,255,255,.40))!important;
+  backdrop-filter:blur(28px) saturate(195%)!important;-webkit-backdrop-filter:blur(28px) saturate(195%)!important;
+  border-bottom:0.5px solid rgba(255,255,255,.65)!important;
+}
+.tab-header h2{font-weight:800!important;letter-spacing:-.02em!important}
+.scard{
+  border-radius:24px!important;
+  background:linear-gradient(155deg,rgba(255,255,255,.74) 0%,rgba(255,255,255,.48) 55%,rgba(255,255,255,.64) 100%)!important;
+  backdrop-filter:blur(28px) saturate(195%) brightness(1.03)!important;
+  -webkit-backdrop-filter:blur(28px) saturate(195%) brightness(1.03)!important;
+  border:1px solid rgba(255,255,255,.72)!important;
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.94),inset 0 -1px 0 rgba(15,23,42,.04),0 10px 30px rgba(15,23,42,.07)!important;
+}
+
+/* iOS 26 Floating Liquid Glass Capsule TabBar */
+.tabbar{
+  left:14px!important;right:14px!important;
+  bottom:calc(10px + env(safe-area-inset-bottom, 0px))!important;
+  max-width:440px;margin:0 auto;
+  border-radius:999px!important;
+  background:linear-gradient(155deg,rgba(255,255,255,.72) 0%,rgba(255,255,255,.46) 100%)!important;
+  backdrop-filter:blur(32px) saturate(210%) brightness(1.05)!important;
+  -webkit-backdrop-filter:blur(32px) saturate(210%) brightness(1.05)!important;
+  border:1px solid rgba(255,255,255,.78)!important;
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.96),inset 0 -1px 0 rgba(15,23,42,.05),0 12px 34px rgba(15,23,42,.13),0 2px 6px rgba(15,23,42,.05)!important;
+  padding:4px!important;
+}
+.tabbar-in{height:54px!important;gap:2px}
+.tab-btn{
+  border-radius:999px!important;margin:0!important;
+  color:var(--ink-2)!important;transition:background .2s,color .18s,transform .12s!important;
+}
+.tab-btn:active{transform:scale(.94)}
+.tab-btn.on{
+  color:var(--aizome)!important;
+  background:linear-gradient(180deg,rgba(255,255,255,.88),rgba(255,255,255,.62))!important;
+  box-shadow:inset 0 1px 0 #fff,0 3px 12px rgba(0,122,255,.15)!important;
+}
+.tab-btn.on svg{stroke:var(--aizome)!important;transform:none!important}
+.tab-btn.on::before{display:none!important}
+.phr-toast{
+  bottom:calc(var(--tab-h) + 26px + env(safe-area-inset-bottom, 0px))!important;
+  background:rgba(15,23,42,.82)!important;
+  backdrop-filter:blur(20px) saturate(180%)!important;-webkit-backdrop-filter:blur(20px) saturate(180%)!important;
+  border:1px solid rgba(255,255,255,.18)!important;
+}
+
+/* Daycard canvas section */
+.daycard{
+  background:transparent!important;border:0!important;box-shadow:none!important;
+  border-radius:0!important;overflow:visible!important;margin:12px 0 8px!important;
+}
+.day-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:2px 2px 12px;
+}
+.day-bar-l{min-width:0}
+.day-kicker{
+  font-size:11.5px;font-weight:700;color:var(--ink-2);letter-spacing:.04em;
+  font-variant-numeric:tabular-nums;opacity:.75;
+}
+.day-title{
+  font-size:23px;font-weight:800;letter-spacing:-.025em;color:var(--ink);
+  line-height:1.2;margin-top:1px;
+}
+.wake-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin-bottom:12px;padding:10px 12px 10px 14px;border-radius:18px;
+  background:linear-gradient(145deg,rgba(255,251,235,.86) 0%,rgba(255,255,255,.62) 100%);
+  backdrop-filter:blur(24px) saturate(190%);-webkit-backdrop-filter:blur(24px) saturate(190%);
+  border:1px solid rgba(217,119,6,.26);
+  box-shadow:inset 0 1.2px 0 rgba(255,255,255,.94),0 6px 18px rgba(217,119,6,.08);
+}
+.wake-bar.early{
+  background:linear-gradient(145deg,rgba(255,241,242,.88) 0%,rgba(255,255,255,.64) 100%);
+  border-color:rgba(225,29,72,.30);
+  box-shadow:inset 0 1.2px 0 rgba(255,255,255,.94),0 6px 18px rgba(225,29,72,.09);
+}
+.wake-l{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
+.wake-ico{
+  width:32px;height:32px;border-radius:11px;flex:0 0 32px;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(217,119,6,.14);color:var(--ochre);
+}
+.wake-bar.early .wake-ico{background:rgba(225,29,72,.13);color:var(--vermilion)}
+.wake-txt{min-width:0}
+.wake-main{
+  font-size:14px;font-weight:800;color:var(--ink);line-height:1.25;
+  font-variant-numeric:tabular-nums;letter-spacing:-.01em;
+}
+.wake-bar.early .wake-main{color:var(--crimson)}
+.wake-sub{
+  font-size:11.5px;font-weight:600;color:var(--ink-2);line-height:1.35;margin-top:1px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.wake-alarm-btn{
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;
+  border:0;border-radius:999px;padding:7px 12px;min-height:34px;
+  font-size:12px;font-weight:800;cursor:pointer;font-family:inherit;white-space:nowrap;
+  background:linear-gradient(180deg,#f59e0b 0%,#d97706 100%);color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 4px 12px rgba(217,119,6,.28);
+  transition:transform .12s,opacity .15s;
+}
+.wake-bar.early .wake-alarm-btn{
+  background:linear-gradient(180deg,#f43f5e 0%,#e11d48 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 4px 12px rgba(225,29,72,.28);
+}
+.wake-alarm-btn.set{
+  background:rgba(5,150,105,.12)!important;color:var(--pine)!important;
+  border:0.5px solid rgba(5,150,105,.25)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8)!important;
+}
+.wake-alarm-btn:active{transform:scale(.95)}
+.day-tools-btn{
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;
+  border:1px solid rgba(255,255,255,.76);
+  background:linear-gradient(155deg,rgba(255,255,255,.78),rgba(255,255,255,.46));
+  backdrop-filter:blur(22px) saturate(190%);-webkit-backdrop-filter:blur(22px) saturate(190%);
+  color:var(--ink);border-radius:999px;padding:7px 13px;font-size:12px;font-weight:700;cursor:pointer;
+  font-family:inherit;min-height:36px;
+  box-shadow:inset 0 1.2px 0 rgba(255,255,255,.95),0 6px 18px rgba(15,23,42,.08);
+  transition:transform .12s,background .15s;
+}
+.day-tools-btn:active{transform:scale(.95)}
+.day-tools-btn.has-alert{border-color:var(--vermilion-line);background:rgba(254,226,226,.72);color:var(--vermilion)}
+.day-tools-btn.is-dirty{border-color:var(--ochre-line);background:rgba(254,243,199,.72);color:var(--ochre)}
+.wx-mini{display:inline-flex;align-items:center;gap:3px;font-variant-numeric:tabular-nums}
+.wx-mini .ico{color:var(--aizome)}
+.day-tools-sep{width:1px;height:12px;background:rgba(15,23,42,.14)}
+
+.wx-alert-bar{
+  display:none;margin-bottom:12px;padding:9px 13px;border-radius:16px;
+  background:rgba(255,241,242,.76);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border:1px solid rgba(225,29,72,.28);color:var(--crimson);
+  font-size:12px;font-weight:700;align-items:center;justify-content:space-between;gap:8px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 4px 14px rgba(225,29,72,.08);
+}
+.wx-alert-bar.show{display:flex}
+.wx-alert-bar a{color:var(--vermilion);text-decoration:underline;white-space:nowrap;font-weight:800}
+
+/* HERO CARD: Liquid Glass Now / Next Stop */
+.now-card{
+  position:relative;overflow:hidden;
+  background:linear-gradient(150deg,rgba(255,255,255,.78) 0%,rgba(255,255,255,.48) 52%,rgba(255,255,255,.68) 100%);
+  backdrop-filter:blur(32px) saturate(200%) brightness(1.04);
+  -webkit-backdrop-filter:blur(32px) saturate(200%) brightness(1.04);
+  border-radius:28px;padding:19px 18px 16px;
+  border:1px solid rgba(255,255,255,.78);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255,255,255,.96),
+    inset 0 -1px 0 rgba(15,23,42,.04),
+    0 14px 36px rgba(15,23,42,.09),
+    0 2px 8px rgba(15,23,42,.04);
+  margin-bottom:14px;
+}
+.now-card::before{
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(125deg,rgba(255,255,255,.52) 0%,rgba(255,255,255,0) 42%);
+}
+.now-card.all-done{
+  background:linear-gradient(145deg,rgba(236,253,245,.82) 0%,rgba(255,255,255,.62) 100%);
+  border-color:rgba(16,185,129,.34);
+}
+.now-top{
+  position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px;
+}
+.now-pill{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:11px;font-weight:800;color:var(--aizome);
+  background:rgba(0,122,255,.11);border:0.5px solid rgba(0,122,255,.20);
+  padding:3px 10px;border-radius:999px;
+  font-variant-numeric:tabular-nums;letter-spacing:.02em;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7);
+}
+.now-pill-dot{width:6px;height:6px;border-radius:50%;background:var(--aizome)}
+.now-card.all-done .now-pill{background:var(--pine-soft);color:var(--pine);border-color:var(--pine-line)}
+.now-card.all-done .now-pill-dot{background:var(--pine)}
+.now-time{
+  font-size:13px;font-weight:800;color:var(--ink-2);font-variant-numeric:tabular-nums;
+}
+.now-time.recalc{color:var(--vermilion)}
+.now-title{
+  position:relative;font-size:21px;font-weight:800;letter-spacing:-.025em;color:var(--ink);line-height:1.28;
+}
+.now-sub{
+  position:relative;font-size:13px;color:var(--ink-2);margin-top:5px;line-height:1.52;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.now-redline{
+  position:relative;margin-top:10px;padding:8px 11px;border-radius:14px;
+  background:rgba(255,241,242,.72);border:0.5px solid rgba(225,29,72,.24);
+  color:var(--crimson);font-size:12px;font-weight:700;line-height:1.45;
+  display:flex;align-items:flex-start;gap:6px;
+}
+.now-redline .ico{color:var(--vermilion);margin-top:2px}
+.now-actions{
+  position:relative;display:flex;gap:10px;margin-top:15px;
+}
+.now-btn{
+  flex:1;min-height:45px;border-radius:999px;font-size:14px;font-weight:700;
+  border:0;cursor:pointer;font-family:inherit;text-decoration:none;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  transition:transform .13s cubic-bezier(.22,1,.36,1),opacity .15s;
+}
+.now-btn:active{transform:scale(.96)}
+.now-btn.primary{
+  flex:1.25;
+  background:linear-gradient(180deg,#2590ff 0%,#007aff 100%);
+  color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 20px rgba(0,122,255,.32);
+}
+.now-btn.done{
+  background:linear-gradient(160deg,rgba(236,253,245,.82),rgba(209,250,229,.58));
+  color:var(--pine);border:1px solid rgba(5,150,105,.24);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 4px 12px rgba(5,150,105,.08);
+}
+.now-btn.ghost{
+  background:rgba(255,255,255,.65);color:var(--ink);border:1px solid rgba(255,255,255,.78);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9);
+}
+.now-foot{
+  position:relative;margin-top:12px;padding-top:10px;border-top:0.5px solid rgba(15,23,42,.08);
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+.now-more-btn{
+  border:0;background:transparent;color:var(--ink-2);font-size:12px;font-weight:600;
+  cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:3px;padding:0;opacity:.82;
+}
+.now-more-btn:active{color:var(--aizome);opacity:1}
+
+/* LIQUID GLASS SLIM TIMELINE LIST CARD */
+.slim-wrap{
+  background:linear-gradient(160deg,rgba(255,255,255,.74) 0%,rgba(255,255,255,.48) 100%);
+  backdrop-filter:blur(28px) saturate(195%) brightness(1.03);
+  -webkit-backdrop-filter:blur(28px) saturate(195%) brightness(1.03);
+  border-radius:24px;border:1px solid rgba(255,255,255,.75);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.94),0 10px 30px rgba(15,23,42,.07);
+  overflow:hidden;
+}
+.slim-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:13px 16px 10px;border-bottom:0.5px solid rgba(15,23,42,.07);
+}
+.slim-head-l{
+  display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--ink-2);
+}
+.slim-prog-pill{
+  font-size:11px;font-weight:800;color:var(--pine);background:rgba(5,150,105,.12);
+  padding:2px 8px;border-radius:999px;font-variant-numeric:tabular-nums;
+}
+.slim-edit-btn{
+  border:0;background:transparent;color:var(--aizome);font-size:12px;font-weight:700;
+  cursor:pointer;font-family:inherit;padding:2px 4px;
+}
+.slim-tl{padding:0!important}
+.slim-tl .titem{
+  padding:11px 14px!important;gap:11px!important;align-items:center;
+  border-bottom:0.5px solid rgba(15,23,42,.06);cursor:pointer;
+  transition:background .15s,opacity .15s;
+}
+.slim-tl .titem:last-child{border-bottom:none}
+.slim-tl .titem::before{display:none!important}
+.slim-tl .titem.is-current{
+  background:linear-gradient(90deg,rgba(0,122,255,.09) 0%,rgba(0,122,255,.02) 100%);
+}
+.slim-tl .titem:active{background:rgba(255,255,255,.5)}
+.slim-tl .titem .tnode{
+  flex:0 0 26px!important;width:26px!important;height:26px!important;
+  margin-top:0!important;border-width:1.5px!important;
+}
+.slim-tl .titem .tnode .ico{width:13px;height:13px}
+.slim-tl .titem.is-current .tnode{
+  border-color:var(--aizome)!important;background:rgba(0,122,255,.14)!important;color:var(--aizome)!important;
+}
+.slim-tl .titem .tbody{padding-bottom:0!important;border-bottom:none!important}
+.slim-tl .titem.done .tbody{opacity:.46;padding-bottom:0!important}
+.slim-tl .titem.skipped .tbody{opacity:.40;padding-bottom:0!important}
+.slim-row-main{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.slim-row-l{min-width:0;flex:1}
+.slim-meta{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-bottom:1px}
+.slim-title{
+  font-size:14.5px;font-weight:700;color:var(--ink);line-height:1.35;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.slim-tl .titem.done .slim-title,.slim-tl .titem.skipped .slim-title{
+  text-decoration:line-through;text-decoration-color:rgba(15,23,42,.3);
+}
+.slim-red-dot{
+  font-size:10px;font-weight:800;color:var(--vermilion);background:var(--vermilion-soft);
+  padding:0 5px;border-radius:4px;line-height:1.5;
+}
+.slim-row-r{display:flex;align-items:center;gap:4px;flex:0 0 auto;color:var(--sub)}
+.slim-pin{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:30px;height:30px;border-radius:999px;
+  background:rgba(0,122,255,.12);color:var(--aizome);text-decoration:none;
+  border:0.5px solid rgba(0,122,255,.18);
+}
+.slim-pin:active{transform:scale(.92)}
+.slim-tl .titem.done .slim-pin,.slim-tl .titem.skipped .slim-pin{display:none}
+.slim-tl .titem.drag-active{
+  background:rgba(255,255,255,.92)!important;border-radius:16px;margin:0!important;padding:11px 14px!important;
+}
+
+/* LIQUID GLASS BOTTOM SHEET */
+.sheet-bg{
+  position:fixed;inset:0;z-index:990;background:rgba(15,23,42,.32);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  display:none;align-items:flex-end;justify-content:center;
+}
+.sheet-bg.open{display:flex}
+.sheet{
+  width:100%;max-width:600px;
+  background:linear-gradient(165deg,rgba(255,255,255,.88) 0%,rgba(248,251,255,.78) 100%);
+  backdrop-filter:blur(40px) saturate(210%);-webkit-backdrop-filter:blur(40px) saturate(210%);
+  border-top:1px solid rgba(255,255,255,.85);
+  border-radius:28px 28px 0 0;max-height:85vh;display:flex;flex-direction:column;
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.96),0 -14px 42px rgba(15,23,42,.18);
+  animation:sheetUp .24s cubic-bezier(.22,1,.36,1);
+  padding-bottom:env(safe-area-inset-bottom, 0px);
+}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.sheet-grab{
+  width:38px;height:4.5px;border-radius:999px;background:rgba(15,23,42,.18);
+  margin:9px auto 4px;flex:0 0 auto;
+}
+.sheet-h{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:8px 18px 12px;border-bottom:0.5px solid rgba(15,23,42,.08);flex:0 0 auto;
+}
+.sheet-h h3{
+  font-size:17px;font-weight:800;letter-spacing:-.02em;color:var(--ink);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.sheet-x{
+  width:30px;height:30px;border-radius:50%;border:0.5px solid rgba(255,255,255,.75);
+  background:rgba(15,23,42,.06);color:var(--ink-2);font-size:18px;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+}
+.sheet-body{
+  padding:14px 18px 22px;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  display:flex;flex-direction:column;gap:12px;
+}
+.sheet-sec{
+  background:rgba(255,255,255,.64);border-radius:18px;padding:13px 14px;
+  border:0.5px solid rgba(255,255,255,.82);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 2px 10px rgba(15,23,42,.04);
+  display:flex;flex-direction:column;gap:8px;
+}
+.sheet-sec-h{
+  font-size:11.5px;font-weight:800;color:var(--sub);letter-spacing:.03em;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.sheet-actions{display:flex;flex-wrap:wrap;gap:8px;padding-top:4px}
+.sheet-btn{
+  flex:1;min-width:120px;min-height:42px;border-radius:999px;font-size:13.5px;font-weight:700;
+  border:1px solid rgba(255,255,255,.78);background:rgba(255,255,255,.72);color:var(--ink);
+  cursor:pointer;font-family:inherit;text-decoration:none;
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:0 14px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 2px 8px rgba(15,23,42,.05);
+}
+.sheet-btn:active{transform:scale(.96)}
+.sheet-btn.primary{
+  background:linear-gradient(180deg,#2590ff 0%,#007aff 100%);
+  border-color:transparent;color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 6px 16px rgba(0,122,255,.26);
+}
+.sheet-btn.pine{background:rgba(236,253,245,.82);border-color:rgba(5,150,105,.25);color:var(--pine)}
+.sheet-btn.danger{background:rgba(255,241,242,.82);border-color:rgba(225,29,72,.25);color:var(--crimson)}
 </style>
 </head>
 <body>
@@ -1367,7 +1780,7 @@ footer{margin:20px 0 8px;text-align:center;font-size:11.5px;color:var(--sub)}
   <header class="masthead">
     <div class="masthead-in">
       <div class="brand">
-        <div class="brand-seal" aria-hidden="true"><span>冬旅</span><span>27</span></div>
+        <img class="brand-logo" src="icon-180-v3.png" alt="日本行" width="34" height="34">
         <div class="brand-text">
           <div class="brand-title-row">
             <h1>日本行</h1>
@@ -1861,6 +2274,30 @@ footer{margin:20px 0 8px;text-align:center;font-size:11.5px;color:var(--sub)}
   <button type="button" id="swReloadBtn">立即更新</button>
 </div>
 
+<!-- Stop Detail Bottom Sheet -->
+<div class="sheet-bg" id="stopSheetBg" role="dialog" aria-modal="true" aria-label="站点详情">
+  <div class="sheet">
+    <div class="sheet-grab" aria-hidden="true"></div>
+    <div class="sheet-h">
+      <h3 id="stopSheetTitle">站点详情</h3>
+      <button type="button" class="sheet-x" id="stopSheetClose" aria-label="关闭">×</button>
+    </div>
+    <div class="sheet-body" id="stopSheetBody"></div>
+  </div>
+</div>
+
+<!-- Day Tools Bottom Sheet (Weather / Hotel & Route / Reorder & Swap) -->
+<div class="sheet-bg" id="toolsSheetBg" role="dialog" aria-modal="true" aria-label="当日工具">
+  <div class="sheet">
+    <div class="sheet-grab" aria-hidden="true"></div>
+    <div class="sheet-h">
+      <h3 id="toolsSheetTitle">当日工具</h3>
+      <button type="button" class="sheet-x" id="toolsSheetClose" aria-label="关闭">×</button>
+    </div>
+    <div class="sheet-body" id="toolsSheetBody"></div>
+  </div>
+</div>
+
 <!-- Global Toast -->
 <div class="phr-toast" id="appToast" role="status" aria-live="polite">已复制</div>
 
@@ -1893,13 +2330,16 @@ footer{margin:20px 0 8px;text-align:center;font-size:11.5px;color:var(--sub)}
 var DAYS = [
 {
   id:"d1", nav:"D1", date:"1.16", wk:"周六", city:"成都 → 札幌",
+  wake:"06:30 到双流 T1 · 08:15 起飞",
   stay:"札幌北2条JR酒店",
   blocks:[
-    {t:"08:15–11:00",type:"✈️ 飞行",tt:"双流T1 → 香港",d:"停留 1h25m，行李直达"},
-    {t:"12:25–17:50",type:"✈️ 飞行",tt:"香港 → 新千岁机场",d:"全程 8h35m，今天可不化妆。过关约 0.5h，18:30 出关",badge:"18:30 出关"},
-    {t:"18:30–20:00",type:"🏨 去酒店",tt:"新千岁机场 → 札幌北2条JR酒店（第一次入住）",d:"出关后 18:30 出发：机场坐 JR 快速エアポート 到札幌站（约 40 分钟），出站步行约 10 分钟到酒店；全程约 1 小时，20:00 到店",badge:"第一次入住"},
+    {t:"08:15–20:00",type:"✈️ 抵达入住",tt:"双流 T1 → 札幌北2条JR酒店",map:"JRイン札幌北2条",d:"全程约 11h45m（含转机与出关），今天可不化妆，行李直挂新千岁。出关后坐 <b>JR 快速エアポート</b> 到札幌站（约 40 分钟），出站步行约 10 分钟，约 20:00 抵达酒店办首次入住。",badge:"首次入住",list:{h:"全程衔接节点",rows:[
+      {time:"08:15–11:00",body:"双流 T1 → 香港（中转停留 1h25m，行李直达）。"},
+      {time:"12:25–17:50",body:"香港 → 新千岁机场（过关约 0.5h，预计 18:30 出关）。"},
+      {time:"18:30–20:00",body:"新千岁机场 → JR 快速エアポート → 札幌站 → 步行 10 分钟到札幌北2条JR酒店。",rec:1}
+    ]}},
     {t:"20:00 后",type:"🍜 晚餐",tt:"Soup Curry Garaku 汤咖喱",d:"狸小路附近，营业至 21:00，走路 30 分钟 / 坐车 22 分钟。原文说明：札幌美食比旭川好吃些；赶不到就直接回酒店附近吃",badge:"21:00 打烊"},
-    {t:"饭后",type:"🚶 散步",tt:"狸小路 → 大通公园 → 电视塔",d:"狸小路营业至 23:00，电视塔 24:00 关灯；散步约 20 分钟，以吃饭为主，看体力决定走不走回酒店",redline:"末班车约 23:00——落地延误要立刻改打车方案，别赌地铁。"}
+    {t:"饭后",type:"🚶 散步",tt:"狸小路 → 大通公园 → 电视塔",d:"狸小路营业至 23:00，电视塔 24:00 关灯；散步约 20 分钟，以吃饭为主，看体力决定走不走回酒店（回酒店 1.4 公里，步行约 20 分钟）",redline:"末班车约 23:00——落地延误要立刻改打车方案，别赌地铁。"}
   ],
   warns:[
     "回酒店 1.4 公里，步行约 20 分钟。"
@@ -1907,195 +2347,164 @@ var DAYS = [
 },
 {
   id:"d2", nav:"D2", date:"1.17", wk:"周日", city:"札幌市内一日游", cost:"地铁实为 4 段（中岛↔圆山需回大通换乘），大概率高于原文 630 円；1.17 是周日，Donichi-ka 周末地铁一日券约 520 円更划算（见红线）",
+  wake:"09:00 起床化妆 · 10:00 出门",
   stay:"札幌北2条JR酒店",
   blocks:[
-    {t:"9:00/10:00",type:"⏰ 起床/出门",tt:"9 点起床化妆，10 点出门",d:"酒店步行到 JR 札幌站北口，北口再步行约 7–10 分钟到北大正门，全部步行计入 10 点出发后的时间"},
-    {t:"10:00–12:00",type:"🏛️ 游玩",tt:"北海道大学（2 小时）",d:"冬日雪景校园、克拉克雕像，慢慢散步拍照，节奏松弛",photo:"克拉克博士胸像、雪后林荫大道、古河纪念讲堂周边雪景"},
-    {t:"12:00–12:10",type:"🚇 移动",tt:"北大 → 大通公园",d:"经札幌站地下商业街直达大通站，雨雪天不用上地面吹风"},
-    {t:"12:10–14:10",type:"🍱 公园+午餐",tt:"大通公园 + 午饭（2 小时）",d:"出站即公园，闲逛拍条约 30 分钟，其余 1.5h 吃饭 + 室内取暖。电视塔夜景留到晚上再拍",photo:"大通公园长条雪地草坪"},
-    {t:"14:10–14:25",type:"🚇 地铁",tt:"大通 → 中岛公园",d:"南北线（绿色）往真驹内方向，车程 3 分钟，进出站+步行合计 15 分钟，210 円",redline:"从这里起要坐 4 段（中岛↔圆山不同线需换乘），约 840 円，原文「3 段 630 円、不用买一日券」不成立。今天 1.17 是周日，买周末地铁一日券 Donichi-ka（约 520 円，以站内为准）更划算。"},
-    {t:"14:25–15:20",type:"🏞️ 游玩",tt:"中岛公园（55 分钟）",d:"停留 55 分钟",photo:"结冰湖面、日式亭子雪景、落雪林间小路"},
-    {t:"15:20–15:35",type:"🚇 地铁",tt:"中岛 → 圆山公园（需换乘）",d:"⚠ 中岛公园站在<b>南北线</b>、圆山公园站在<b>东西线</b>，不是同一条线：南北线往麻生方向 2 站（经薄野）回大通 → 大通换东西线（橙色）往宫之泽方向 4 站（经西１１丁目、西１８丁目、西２８丁目）到圆山公园。含换乘比原文 15 分钟略紧，出站步行 8 分钟到神宫"},
-    {t:"15:35–16:35",type:"⛩️ 游玩",tt:"北海道神宫（60 分钟）",d:"日落 16:27，红鸟居配白雪氛围感强。圆山公园站 3 号口→穿圆山公园→第三鸟居(最常用/雪景最好)→表参道→手水舍→第二鸟居神门(巨大稻草注连绳)→拜殿参拜(投10円·二拜二拍手一拜)→社务所御守/绘马/神签(有繁体中文,凶签绑架上不用带走)→开拓神社→御神木/神乐殿。出口新门(正门)左手即六花亭神宫茶屋,可吃福饼休息",photo:"大雪中的大鸟居、参道两旁积雪松树、本殿、手水舍",badge:"16:30 往回走",redline:"16:27 日落，16:30 务必往回走——林间没有照明，天黑后既不好拍照也不安全。"},
-    {t:"16:35–17:00",type:"🚇 地铁",tt:"神宫 → 狸小路",d:"步行 12–15 分钟到圆山公园站，<b>东西线（橙色）往新札幌方向</b> 4 站（经西２８丁目、西１８丁目、西１１丁目）到大通；原文写「南北线往麻生方向 3 站」有误，圆山公园站不在南北线上。出站步行 5–8 分钟到狸小路；林间没有照明"},
-    {t:"17:00–17:40",type:"🛍️ 采购",tt:"狸小路买伴手礼（40 分钟）",d:"只找伴手礼店选购，不闲逛拍照，时间到就去找餐厅"},
-    {t:"17:40–19:10",type:"🍜 晚餐",tt:"狸小路 / 大通附近（1.5 小时）",d:"原文只给方向、未指定店名：札幌拉面、海鲜料理、汤咖喱或居酒屋，就近吃不用走远，到店按排队情况现选。"},
-    {t:"19:10–19:50",type:"🌃 夜景",tt:"大通公园拍电视塔亮灯（40 分钟）",map:"さっぽろテレビ塔",d:"狸小路步行 5 分钟到，无交通费",photo:"夜晚全亮灯的札幌电视塔，雪地草坪当前景拍塔"},
-    {t:"19:50",type:"🏨 回酒店",tt:"地下通道步行回",d:"拍完直接走地下通道回札幌北2条JR酒店，约 20–21 点回到"}
+    {t:"10:00–12:00",type:"🏛️ 游玩",tt:"北海道大学（2 小时）",d:"9 点起床化妆、10 点出门：酒店步行到 JR 札幌站北口，再走约 7–10 分钟到北大正门。冬日雪景校园、克拉克雕像，慢慢散步拍照，节奏松弛。",photo:"克拉克博士胸像、雪后林荫大道、古河纪念讲堂周边雪景"},
+    {t:"12:10–14:10",type:"🍱 公园+午餐",tt:"大通公园 + 午饭（2 小时）",d:"<b>交通</b>：经札幌站地下商业街直达大通站（10 分钟，雨雪天不用上地面吹风）。出站即公园，闲逛拍照约 30 分钟，其余 1.5h 吃饭 + 室内取暖；电视塔夜景留到晚上再拍。",photo:"大通公园长条雪地草坪"},
+    {t:"14:25–15:20",type:"🏞️ 游玩",tt:"中岛公园（55 分钟）",d:"<b>交通</b>：大通站乘南北线（绿色）往真驹内方向 3 分钟（含进出站步行约 15 分钟，210 円）。园内停留 55 分钟。",photo:"结冰湖面、日式亭子雪景、落雪林间小路",redline:"从大通出发共坐 4 段地铁（中岛↔圆山不同线需换乘），约 840 円；今天 1.17 是周日，买周末地铁一日券 Donichi-ka（约 520 円，以站内为准）更划算。"},
+    {t:"15:35–16:35",type:"⛩️ 游玩",tt:"北海道神宫（60 分钟）",d:"<b>交通（需换乘）</b>：中岛公园站（南北线往麻生方向 2 站）→ 大通站换<b>东西线（橙色）</b>往宫之泽方向 4 站到圆山公园站，3 号口出步行 8 分钟。<br><b>动线</b>：第三鸟居 → 表参道 → 手水舍 → 神门 → 拜殿参拜（投 10 円·二拜二拍手一拜）→ 社务所御守/神签 → 开拓神社 → 出口左手即六花亭神宫茶屋吃福饼。",photo:"大雪中的大鸟居、参道两旁积雪松树、本殿、手水舍",badge:"16:30 往回走",redline:"冬季 16:00 闭馆、16:27 日落，16:30 务必往回走——林间没有照明，天黑后既不好拍照也不安全。"},
+    {t:"17:00–19:10",type:"🛍️ 逛吃",tt:"狸小路买伴手礼 + 晚餐",d:"<b>交通</b>：步行 12–15 分钟回圆山公园站，乘<b>东西线（橙色）往新札幌方向</b> 4 站到大通，步行 5–8 分钟到狸小路。<br><b>安排</b>：先用 40 分钟专心买伴手礼，17:40 起在狸小路/大通附近就近吃拉面、海鲜、汤咖喱或居酒屋，按排队情况现选。"},
+    {t:"19:10–19:50",type:"🌃 夜景",tt:"大通公园拍电视塔亮灯",map:"さっぽろテレビ塔",d:"狸小路步行 5 分钟即达，无交通费。拍完直接走地下通道步行回札幌北2条JR酒店，约 20–21 点回到。",photo:"夜晚全亮灯的札幌电视塔，雪地草坪当前景拍塔"}
   ],
   warns:[]
 },
 {
   id:"d3", nav:"D3", date:"1.18", wk:"周一", city:"小樽一日游", cost:"去程普通车 1,220 円 + 巴士往返约 480 円 + 返程约 800 円",
+  wake:"07:45 起床 · 08:40 出门（赶 08:55 JR）",
   stay:"札幌北2条JR酒店",
   blocks:[
-    {t:"08:40–08:55",type:"🚶 移动",tt:"酒店步行 → 札幌 JR 站",d:"15 分钟，直接到 JR 站台等往小樽方向的普通列车"},
-    {t:"08:55–09:30",type:"🚆 JR",tt:"札幌 → 钱函",d:"JR 函馆本线「普通」列车，车程 30 分钟，成人 680 円，刷 IC 卡直接扣费",badge:"必须普通车",redline:"只认「普通」且电子屏终点写「小樽」才上：快速 Airport 号跳过钱函、朝里；手稲/星置的普通车也不到。买票等车必看电子屏。",list:{h:"去程注意看电子屏",rows:[
-      {time:"普通 · 小樽行",body:"目的地写「<b>小樽</b>」才上车——有些普通车终点是<b>手稲 / 星置</b>，不到小樽，也不停钱函、朝里。",rec:0},
+    {t:"08:40–10:10",type:"📍 游玩",tt:"札幌 → 钱函站（40 分钟）",map:"銭函駅",d:"08:40 酒店步行 15 分钟到札幌 JR 站，乘 JR 函馆本线<b>普通</b>列车往小樽方向（30 分钟，680 円，刷 IC 卡）。到站看海边观景台、雪与海同框；白熊咖啡店窗边海景机位可买热饮短暂取暖。",photo:"钱函海岸（First Love 取景地）",badge:"必须普通车",redline:"去程只认「普通」且电子屏终点写「小樽」才上：快速 Airport 号跳过钱函、朝里；手稲/星置普通车也不到。",list:{h:"去程注意看电子屏",rows:[
+      {time:"普通 · 小樽行",body:"目的地写「<b>小樽</b>」才上车——终点为<b>手稲 / 星置</b>的普通车不停钱函、朝里。",rec:1},
       {time:"✗ 快速 Airport",body:"快速车<b>直接跳过钱函、朝里</b>，去程不能坐。"}
     ]}},
-    {t:"09:30–10:10",type:"📍 游玩",tt:"钱函站（40 分钟）",d:"车站海边观景台、雪与海同框；白熊咖啡店窗边海景机位，可买热饮短暂取暖",photo:"钱函海岸（First Love 取景地）"},
-    {t:"10:10–10:25",type:"🚆 JR",tt:"钱函 → 朝里",d:"普通列车，车程 10 分钟，约 200 円"},
-    {t:"10:30–11:00",type:"📍 游玩",tt:"朝里站（30 分钟）",d:"无人车站，不用出站也可以拍",photo:"天桥拍列车+大海、站台站牌、轨道海景（千与千寻海上列车既视感）"},
-    {t:"11:00–11:40",type:"🚆 JR",tt:"朝里 → 小樽",d:"普通列车，车程 30 分钟，约 340 円；到站后步行 10 分钟去船见坂"},
-    {t:"11:40–13:40",type:"🍱 游玩+午餐",tt:"船见坂 + 午饭（2 小时）",d:"游玩 30 分钟 + 午餐预留 80 分钟",photo:"船见坂坡道（《情书》取景地）从上往下俯拍街道+远处大海、坡道中间绿色复古邮筒",meal:"午餐二选一（具名店）",opts:[
+    {t:"10:10–11:00",type:"📍 游玩",tt:"朝里站（30 分钟）",map:"朝里駅",d:"<b>交通</b>：钱函站乘普通列车 10 分钟到朝里（约 200 円）。无人车站，不用出站也能拍。",photo:"天桥拍列车+大海、站台站牌、轨道海景（千与千寻海上列车既视感）"},
+    {t:"11:00–13:40",type:"🍱 游玩+午餐",tt:"船见坂 + 午饭（2 小时）",map:"船見坂 小樽",d:"<b>交通</b>：朝里站乘普通列车 30 分钟到小樽站（约 340 円），出站步行 10 分钟去船见坂。游玩 30 分钟 + 午餐预留 80 分钟。",photo:"船见坂坡道（《情书》取景地）从上往下俯拍街道+远处大海、坡道中间绿色复古邮筒",meal:"午餐二选一（具名店）",opts:[
       {n:"泽崎水产（海鲜盖饭）",e:"新鲜海胆鱼籽海鲜丼，适合想吃北海道海鲜的人；店面不大，饭点容易排队，建议稍微早点到。"},
       {n:"运河食堂",e:"仓库改造，选择多——拉面、螃蟹料理、成吉思汗烤肉都有；室内暖和适合冬天，不用挨冻排队。"}
     ]},
-    {t:"13:40–15:00",type:"🏞️ 游玩",tt:"船见坂 → 小樽运河（60 分钟）",d:"步行 12 分钟；散步 + 拍照 + 仓库小店简单逛，顺路八音盒堂、玻璃工房，室内可短暂取暖",photo:"运河红砖仓库建筑、运河水面雪景、旧仓库复古灯柱、运河边蒸汽钟"},
-    {t:"15:00–15:35",type:"🚌 巴士",tt:"小樽运河 → 天狗山缆车山脚",d:"小樽站 4 号乘车台（4 番のりば）只有 ⑨ 天狗山ロープウェイ線一条主线，中途停靠小樽运河ターミナル；可刷西瓜卡",list:{h:"上山班次（票价 220–240 円）",rows:[
-      {time:"15:15 → 15:32",body:"15:00 到车站坐这班，直达缆车山麓站。",rec:1},
-      {time:"15:35",body:"若 15:30 左右才到车站，就选这一班。"},
-      {time:"打车约 1,500 円",body:"备选，人多可考虑，省去等巴士时间。"}
+    {t:"13:40–15:00",type:"🏞️ 游玩",tt:"小樽运河（60 分钟）",map:"小樽運河",d:"从船见坂步行 12 分钟；散步 + 拍照 + 仓库小店简单逛，顺路八音盒堂、玻璃工房，室内可短暂取暖。",photo:"运河红砖仓库建筑、运河水面雪景、旧仓库复古灯柱、运河边蒸汽钟"},
+    {t:"15:00–18:00",type:"🏔️ 游玩",tt:"天狗山夜景（山顶 2–2.5h）",map:"天狗山ロープウェイ 小樽",d:"<b>上山</b>：小樽站 4 号乘车台（中途停运河ターミナル）乘 ⑨ 天狗山ロープウェイ線巴士（220–240 円，刷西瓜卡）；缆车单程 5 分钟，排队预留 15 分钟。白天雪景 → 蓝调 → 完整夜景，山顶 TENGUU CAFE 可室内取暖。",photo:"山顶观景台（《情书》海报取景地）、俯瞰整座小樽城市+海面、蓝调时刻华灯初上、山顶咖啡馆窗边",redline:"冬天山顶风极大，务必厚围巾手套。天狗山巴士与缆车门票均不含在 JR Pass 内。",list:{h:"上山/下山巴士班次",rows:[
+      {time:"上山 15:15 → 15:32",body:"15:00 到车站坐这班，直达缆车山麓站。",rec:1},
+      {time:"上山 15:35 / 打车",body:"15:30 左右到车站选 15:35；打车约 1,500 円省排队。"},
+      {time:"下山 18:47 → 19:07",body:"原文推荐选这班 9 路巴士回小樽站（240 円）。",rec:1}
     ]}},
-    {t:"15:35–18:00",type:"🏔️ 游玩",tt:"天狗山夜景（山顶 2–2.5h）",d:"缆车单程约 5 分钟，门票单独购买，排队预留 15 分钟；白天雪景 → 蓝调时刻 → 完整夜景；山顶 TENGUU CAFE 可买热饮室内取暖",photo:"山顶观景台（《情书》海报取景地）、俯瞰整座小樽城市+海面、蓝调时刻华灯初上、山顶咖啡馆窗边",redline:"冬天山顶风极大，务必厚围巾手套。注意今天地铁、天狗山巴士、缆车门票全部用不上区域 JR Pass，都要另外付钱。"},
-    {t:"18:00–18:40",type:"🚌 巴士",tt:"天狗山山脚 → 小樽市区",d:"9 路巴士返回小樽站，车程 20 分钟，单程 240 円/人",list:{h:"下山班次",rows:[
-      {time:"18:47 → 19:07",body:"原文推荐回程选这班巴士下山回小樽站。",rec:1}
-    ]}},
-    {t:"18:40–20:10",type:"🍜 晚餐",tt:"小樽站周边 / 运河附近（1.5 小时）",d:"吃完直接去车站",meal:"晚餐二选一（具名店）",opts:[
+    {t:"18:40–21:10",type:"🍜 晚餐+返程",tt:"小樽晚餐 → JR 返回札幌",map:"小樽駅",d:"下山后在小樽站/运河周边吃完直接乘 JR 回札幌站，步行回酒店。",redline:"末班红线：快速 Airport 末班约 22:06，普通末班 22:31 → 23:17，此后没有任何 JR 回札幌。",meal:"晚餐二选一（具名店）",opts:[
       {n:"小樽运河食堂",e:"种类丰富，吃完直接回车站，省心。"},
       {n:"小樽寿司屋通",e:"吃寿司、海鲜料理，适合想吃精致日料。"}
-    ]},
-    {t:"20:10 后",type:"🚆 返程",tt:"小樽 → 札幌",d:"回札幌站后步行回酒店",redline:"末班红线：快速 Airport 末班约 22:06，普通末班 22:31 → 23:17，此后没有任何 JR 回札幌。原文计划最晚 21:30 回程。",list:{h:"返程班次（快线每 30 分钟一班，06/36 分循环）",rows:[
-      {time:"Airport 20:06 → 20:39",body:"推荐。车程约 33–37 分钟，票价 800 円，刷 IC 卡进出站。",rec:1},
-      {time:"Airport 19:06 / 19:36 / 20:36 / 21:06",body:"其余晚间班次；再往后 21:36、22:06，<b>末班 Airport 约 22:06</b>。"},
-      {time:"普通 20:22 → 21:11",body:"推荐（原文标注）。20 点后普通车约 30 分钟一班。",rec:1},
-      {time:"普通 20:52 → 21:39",body:"备选。"},
-      {time:"普通 21:22 → 22:09",body:"备选。"},
-      {time:"普通 21:52 → 22:39",body:"备选。"},
-      {time:"普通 22:31 → 23:17",body:"<b>末班普通列车</b>；22:31 之后没有普通各站停车，Airport 也已在约 22:06 结束，<b>之后就没有 JR 回札幌了</b>。"}
+    ],list:{h:"返程札幌 JR 班次（快线 06/36 分循环，800 円）",rows:[
+      {time:"Airport 20:06 → 20:39",body:"推荐。车程约 33–37 分钟，刷 IC 卡进出站。",rec:1},
+      {time:"Airport 20:36 / 21:06 / 21:36 / 22:06",body:"其余晚间快线，<b>末班 Airport 约 22:06</b>。"},
+      {time:"普通 20:22 → 21:11",body:"推荐（原文标注）；20 点后普通车每 30 分钟一班，<b>末班 22:31</b>。",rec:1}
     ]}}
   ],
   warns:[]
 },
 {
   id:"d4", nav:"D4", date:"1.19", wk:"周二", city:"札幌 → 旭川 · 逛公园悠闲版", cost:"特急 4,910 円 + 巴士约 240 円（或步行免费）",
+  wake:"08:30 起床 · 09:30 退房出门",
   stay:"旭川 JR Inn",
   blocks:[
-    {t:"8:30 起",type:"⏰ 收拾",tt:"8 点半起床化妆，09:30–10:00 退房",d:"收好全部行李，步行 7–8 分钟到札幌站南口"},
-    {t:"10:20–11:45",type:"🚄 特急",tt:"札幌 → 旭川（Lilac / Kamui）",d:"1h25m，单程 4,910 円。<b>单独购票即可</b>——原文此处写「使用区域 JR Pass」，但 D3 已测算该 Pass 不用买，两处口径冲突，按不买处理。特急指定席可提前免费预约（不拿只能碰自由席空位，旺季不推荐）；前进方向左侧座位雪原景色好看",redline:"别买区域 4 日 JR Pass：预购 11,000 円 / 现场 12,000 円，而 D3–D6 四天实际 JR 只花约 9,180 円，买亏。特急指定席仍可去窗口免费拿。"},
-    {t:"11:50–12:10",type:"🏨 去酒店",tt:"旭川站 → 旭川 JR Inn（第一次入住）",d:"特急 11:45 抵达旭川站，酒店就在站旁，出站步行即到；前台寄存行李、轻装出门，贵重物品随身携带",badge:"第一次入住"},
-    {t:"12:10–13:40",type:"🍜 午餐",tt:"寄存后去站前吃饭",map:"旭川駅",d:"原文标题写「推荐汤咖喱」，但下面列的具体是这四家（无汤咖喱店，汤咖喱是 D6 的 KingBear）",meal:"午餐可选 4 家具名店",opts:[
-      {n:"山头火 旭川本店（盐味拉面名店）",e:"旭川站步行 2 分钟；营业 11:00–22:00，午餐档友好；招牌盐味拉面，清淡不腻，单人友好，人均约 1,000 円。"},
-      {n:"青叶拉面（あおば，酱油拉面老店）",e:"站前步行约 8 分钟；经典酱油拉面，老铺柴鱼汤底，旭川代表口味，人均约 1,000 円。"},
-      {n:"AEON MALL 旭川駅前 美食广场",e:"站直连，选择最多：铁板饭、咖喱、猪排、拉面、洋食，丰俭由人；不用排队找店，冬天暖和，赶时间首选。"},
-      {n:"Koshiro（こしろ）日式定食",e:"站前步行 10 分钟；11:30–15:00（最后点单 14:00）；刺身定食、鱼料理等正经和食，人均 1,200–1,800 円。"}
+    {t:"09:30–12:10",type:"🚄 跨城入住",tt:"札幌 → 旭川 JR Inn（寄存行李）",map:"JRイン旭川",d:"8:30 起床收拾、09:30–10:00 退房步行 7–8 分钟到札幌站南口。乘 <b>10:20–11:45 特急 Lilac / Kamui</b>（1h25m，4,910 円，前进方向左侧雪原景色好）。抵达后酒店就在旭川站旁，前台寄存行李轻装出门。",badge:"首次入住",redline:"别买区域 4 日 JR Pass（买亏），单独购票即可；特急指定席可去窗口免费预约。"},
+    {t:"12:10–13:40",type:"🍜 午餐",tt:"旭川站前午餐",map:"旭川駅",d:"寄存行李后直接在旭川站周边吃午饭（汤咖喱留到 D6 的 KingBear）。",meal:"午餐可选 4 家具名店",opts:[
+      {n:"山头火 旭川本店（盐味拉面名店）",e:"旭川站步行 2 分钟；营业 11:00–22:00，招牌盐味拉面，人均约 1,000 円。"},
+      {n:"青叶拉面（あおば，酱油拉面老店）",e:"站前步行约 8 分钟；经典酱油拉面，老铺柴鱼汤底，人均约 1,000 円。"},
+      {n:"AEON MALL 旭川駅前 美食广场",e:"站直连，选择最多；冬天暖和不用排队，赶时间首选。"},
+      {n:"Koshiro（こしろ）日式定食",e:"站前步行 10 分钟；11:30–15:00（L.O. 14:00）；刺身定食、鱼料理，人均 1,200–1,800 円。"}
     ]},
-    {t:"13:40–14:10",type:"🚶 移动",tt:"前往外国树种见本林",d:"1.4 公里",redline:"巴士间隔长、容易错过，错过就打车（单程 1,200–1,600 円、10 分钟直达）。但返程时见本林门口几乎没有空出租车——提前在旭川站观光案内所拿纸质时刻表和叫车号码，或乖乖坐巴士回市区（下车对面站台即返程方向）。",list:{h:"两种走法",rows:[
-      {time:"步行 20 分钟",body:"原文建议直接走路，单程 20 分钟 / 1.4 公里，免费。",rec:1},
-      {time:"巴士 80 / 81 番（道北巴士）",body:"「1 条 7 丁目」站（站南口步行约 3 分钟，<b>不是</b>旭川站前巴士总站）乘旭川電気軌道緑が丘線 80/81 番，单程约 240 円；下车「神楽 4 条 8 丁目」再步行 5 分钟。JR Pass 不含此巴士。<br><span style=\"color:var(--sub)\">注：原文车程一处写「大约 20 分钟」、一处写「约 15 分钟」，以当日时刻表为准。</span>"}
+    {t:"13:40–15:20",type:"🌲 游玩",tt:"外国树种见本林（65 分钟）",map:"外国樹種見本林 旭川",d:"百年人工雪林、笔直杉树，《冰点》小说舞台；步道平整人少，入口还有三浦绫子文学馆可顺路看。免费全天开放。",redline:"冬季林间很冷、步道易滑；门口几乎无空出租车，务必提前看返程巴士时刻表或存叫车电话。",list:{h:"去程两种走法（1.4 公里）",rows:[
+      {time:"步行 20 分钟",body:"原文建议直接走路，免费且可控。",rec:1},
+      {time:"巴士 80 / 81 番",body:"「1 条 7 丁目」站（站南口步行 3 分钟）乘旭川電気軌道緑が丘線，约 240 円，下车「神楽 4 条 8 丁目」步行 5 分钟。"}
     ]}},
-    {t:"14:10–15:20",type:"🌲 游玩",tt:"外国树种见本林（65 分钟）",d:"百年人工雪林、笔直杉树，《冰点》小说舞台；步道平整、白雪覆盖树林、安静人少，适合拍森林人像；入口还有三浦绫子文学馆可顺路看。免费，全天开放",redline:"冬季林间很冷，戴好帽子手套；步道积雪容易滑，慢慢走。"},
-    {t:"15:20–15:50",type:"🚶 移动",tt:"步行去神楽岡方向",d:"1.3 公里，步行 20 分钟"},
-    {t:"15:50–17:00",type:"🏞️ 游玩",tt:"神楽岡公園 + 上川神社 + 宫前公园",d:"合计游玩 70 分钟，按文档导览路线走"},
-    {t:"17:15–18:45",type:"🍖 晚餐",tt:"炭火烧肉二选一",d:"17:30 左右到；也可先回酒店办入住再来吃",meal:"晚餐二选一（具名店）",opts:[
+    {t:"15:20–17:00",type:"🏞️ 游玩",tt:"神楽岡公園 + 上川神社 + 宫前公园",d:"从见本林步行 20 分钟（1.3 公里）前往神楽岡方向，三园串联游玩约 70 分钟。"},
+    {t:"17:15–19:30",type:"🍖 晚餐+入住",tt:"炭火烧肉晚餐 → 回酒店办入住",d:"17:30 左右吃晚餐（也可先回酒店办入住再吃）。饭后返回旭川 JR Inn 取行李办入住，酒店自带大浴场泡汤放松，便利店就在楼下。",meal:"晚餐二选一（具名店）",opts:[
       {n:"成吉思汗 大黑屋（老牌烤羊肉）",e:"原文档推荐。旭川站步行约 13 分钟；羊肉专门店，成吉思汗烤法。"},
-      {n:"炭火焼肉 金花郎 一条本店（新增备选）",e:"北海道旭川市1条通4丁目2043-2，旭川站步行约 10 分钟；炭火和牛烧肉，人均约 3,000–4,500 円，支持刷卡。营业 11:30–14:30 / 17:00–22:00（L.O. 21:30，周末晚市 16:00 起，不定休）。人气高易排队，建议提前让旭川 JR Inn 前台帮忙电话订位（0166-22-8929）；若 D4 吃大黑屋，D5 晚上也能顺路去。"}
-    ]},
-    {t:"19:15 后",type:"🏨 回酒店",tt:"返回旭川 JR Inn 取行李办入住",d:"酒店自带大浴场，泡汤放松，便利店就在楼下"}
+      {n:"炭火焼肉 金花郎 一条本店（新增备选）",e:"北海道旭川市1条通4丁目2043-2，旭川站步行约 10 分钟；炭火和牛烧肉，人均约 3,000–4,500 円，支持刷卡。建议提前让酒店前台电话订位（0166-22-8929）。"}
+    ]}
   ],
   warns:[]
 },
 {
   id:"d5", nav:"D5", date:"1.20", wk:"周三", city:"美瑛 · 瀑布与小镇", cost:"去程约 1,630 円 + 步道券 900 円 + JR 返程 680–750 円",
+  wake:"08:00 起床 · 08:50 出门（先吃早饭）",
   stay:"旭川 JR Inn",
   blocks:[
-    {t:"8:00/8:50",type:"⏰ 起床/出发",tt:"8 点左右起床化妆，8:50 出发",d:"旭川 JR 酒店步行 5 分钟（300m）到旭川站",redline:"一定提前在旭川吃好早饭——美瑛那边午饭不好找。"},
-    {t:"9:10–11:10",type:"🌊 游玩",tt:"白金不動の滝（游玩 45 分钟）",d:"下车后过马路，走有人踩出来的雪中小路：不动之滝 → 蓝河 → 白须瀑布（步行约 30 分钟），步道券 900 円",list:{h:"去美瑛/白金两种方式（时间差不多 1.5h）",rows:[
-      {time:"39 路巴士 9:38/9:40 → 11:02",body:"建议 9:20 就到车站；约 1 小时 20 分钟一趟，1,630 円，会有座位。原文推荐。",rec:1},
-      {time:"JR + 42 路巴士",body:"旭川站坐 JR 到美瑛站，再在美瑛站乘 42 巴士，1,580 円。"}
+    {t:"08:50–11:10",type:"🌊 游玩",tt:"白金不動の滝 → 蓝河",map:"白金不動の滝 美瑛",d:"8 点起床、8:50 从旭川 JR Inn 步行 5 分钟到旭川站乘车。下车过马路走雪中小路：不动之滝 → 蓝河 → 白须瀑布（步行约 30 分钟，步道券 900 円）。",redline:"一定提前在旭川吃好早饭——美瑛那边午饭不好找。",list:{h:"旭川 → 白金两种方式（约 1.5h）",rows:[
+      {time:"39 路巴士 9:38/9:40 → 11:02",body:"建议 9:20 到站；1,630 円，有座位，原文推荐。",rec:1},
+      {time:"JR + 42 路巴士",body:"旭川站坐 JR 到美瑛站，再转 42 路巴士，1,580 円。"}
     ]}},
-    {t:"11:15–15:10",type:"🚌 巴士",tt:"白须瀑布 → 美瑛站（班次少，可能等很久）",d:"原文建议：等太久就走路到前一站去坐，有座位",redline:"这段巴士约 1 小时 20 分钟才一班，错过只能等下一班——宁可提前走路到前一站等车，也别卡着点。",list:{h:"可选班次（11:55–12:15 在白须瀑布拍照）",rows:[
+    {t:"11:15–14:00",type:"🚌 瀑布+移动",tt:"白须瀑布 → 美瑛站",map:"白ひげの滝 美瑛",d:"11:55–12:15 在白须瀑布拍照后乘巴士回美瑛站；原文建议等太久就走路到前一站坐车有座位。",redline:"这段巴士约 1 小时 20 分钟才一班，错过只能干等——宁可提前去前一站等车，别卡点。",list:{h:"白须瀑布 → 美瑛站班次",rows:[
       {time:"11:42 → 12:14 · 42 路",body:"最早一班。"},
-      {time:"11:58 → 12:30 · 39 路",body:"原文标注推荐，配合瀑布拍照后接这段。",rec:1},
-      {time:"13:12 → 13:44 · 42 路",body:"原文推荐这班，「看游玩时间早不」——玩得慢就等这班。",rec:1},
-      {time:"14:38 → 15:10 · 39 路",body:"最晚一班，再晚会压缩美瑛镇内游玩时间。"}
+      {time:"11:58 → 12:30 · 39 路",body:"原文推荐，拍完瀑布衔接最顺。",rec:1},
+      {time:"13:12 → 13:44 · 42 路",body:"玩得慢就坐这班。",rec:1},
+      {time:"14:38 → 15:10 · 39 路",body:"最晚一班，再晚会压缩小镇游玩时间。"}
     ]}},
-    {t:"14:00–15:00",type:"🍛 午餐",tt:"美瑛小镇吃饭（美瑛站）",d:"原文未指定店名，只写「有咖喱、天妇罗等」，到美瑛站附近现选。"},
-    {t:"15:30–16:30",type:"📸 游玩",tt:"美瑛小镇 + 四季之塔",d:"吃完开始逛耍拍照，16:30 正好赶上落日晚霞"},
-    {t:"16:24–18:37",type:"🚆 JR",tt:"美瑛 → 旭川",d:"费用 680–750 円；原文注明最晚 21:00 还有车",list:{h:"可选班次（原文推荐 17:35）",rows:[
-      {time:"16:24 · 37 分钟",body:"最快的一班，玩得早可选。"},
-      {time:"16:49 · 1 小时 7 分钟",body:"较慢，要多坐半小时。"},
-      {time:"17:35 · 44 分钟",body:"原文推荐「可以坐 17:35 那班，比较快」。",rec:1},
-      {time:"18:01 · 36 分钟",body:"最快但到旭川已 18:30 以后。"}
-    ]}},
-    {t:"18:00–18:30",type:"🏨 回旭川",tt:"抵达旭川站",d:"若 17:00 前到旭川且还有体力，可加去常磐公园（步行约 20 分钟，有上川神社和旭川美术馆，冬天雪景超美，也是看日落的绝佳地点，傍晚千鸟池景色尤其迷人）；没体力就回酒店休息"},
-    {t:"18:30 后",type:"🍜 晚餐",tt:"回旭川直接去吃",d:"原文备注：到得早就先回酒店休息，饿了出去吃饭",meal:"晚餐可选（DY 看到的连锁店）",opts:[
-      {n:"松屋",e:"烧肉、炸猪排等，连锁快餐，快且稳。"},
+    {t:"14:00–16:30",type:"📸 午餐+游玩",tt:"美瑛小镇午餐 + 四季之塔",d:"在美瑛站附近现选咖喱、天妇罗等吃午饭，饭后逛小镇拍照，16:30 登四季之塔正好赶上雪原落日晚霞。"},
+    {t:"16:24–19:30",type:"🚆 返程+晚餐",tt:"美瑛返程旭川 + 晚餐",map:"旭川駅",d:"乘 JR 回旭川（680–750 円，最晚 21:00 还有车）。若 17:00 前回到且有体力可顺路逛常磐公园看千鸟池日落；否则直接吃晚饭回酒店。",list:{h:"美瑛 → 旭川 JR 班次（原文推荐 17:35）",rows:[
+      {time:"16:24（37 分）",body:"最快的一班，玩得早可选。"},
+      {time:"17:35（44 分）",body:"原文推荐，速度适中衔接顺。",rec:1},
+      {time:"18:01（36 分）",body:"到旭川约 18:37。"}
+    ]},meal:"旭川晚餐备选",opts:[
+      {n:"松屋",e:"烧肉、炸猪排等连锁快餐，快且稳。"},
       {n:"鸟贵族",e:"烧鸟居酒屋连锁。"},
       {n:"尼泊尔咖喱 / 印度菜",e:"原文备注「地图上看印度菜好像都不会踩雷」。"},
-      {n:"炭火焼肉 金花郎 一条本店（备选）",e:"北海道旭川市1条通4丁目2043-2，旭川站步行约 10 分钟；平日晚市 17:00–22:00（L.O. 21:30），支持刷卡。若 D4 吃了大黑屋，D5 从美瑛回旭川后可来吃炭火烧肉，建议提前订位（0166-22-8929）。"}
+      {n:"炭火焼肉 金花郎 一条本店（备选）",e:"旭川站步行 10 分钟，若 D4 吃了大黑屋可今天来吃和牛烧肉（建议订位 0166-22-8929）。"}
     ]}
   ],
   warns:[]
 },
 {
   id:"d6", nav:"D6", date:"1.21", wk:"周四", city:"旭川 → 东京 · 银座", cost:"JR 750 円 + 羽田→酒店 520 円 + 银座来回约 400 円",
+  wake:"09:00 起床 · 10:00 退房寄存",
   stay:"旅之棲浜松町酒店",
   blocks:[
-    {t:"9:00/10:00",type:"⏰ 收拾",tt:"9 点化妆，10 点退房寄存行李",d:"流程：退房寄存 → 去吃饭 → 回酒店拿行李 → 坐 JR 到机场；10:30–11:30 吃饭，11:30 准备回去拿行李"},
-    {t:"10:30–11:30",type:"🍜 午餐",tt:"汤咖喱 KingBear（原文只推荐这一家）",d:"北海道旭川市3条通7丁目425−5 2F，旭川站步行约 8 分钟；不用预约但小店座位不多，饭点容易排队；营业 11:00–15:00、17:00–22:00",badge:"11:00 才开门",redline:"KingBear 11:00 才开门，但 11:30 就要回酒店拿行李赶 JR——进店先点单，别拖到 11:20 还在等位。"},
-    {t:"11:54–13:30",type:"🚆 JR",tt:"旭川 → 旭川机场",d:"JR 坐 50 分钟，750 円；预计 13:30 到机场，提前 1–1.5h 值机托运",redline:"12:28 是原文推荐区间最后一班 JR，再晚就来不及提前 1–1.5h 值机托运。",list:{h:"可选班次（原文：这几班最好）",rows:[
-      {time:"11:54",body:"最早一班，13:30 前到机场最从容。",rec:1},
+    {t:"10:30–11:30",type:"🍜 午餐",tt:"汤咖喱 KingBear（退房寄存后）",d:"9 点化妆、10 点退房寄存行李，步行约 8 分钟去吃（3条通7丁目425-5 2F），11:30 回酒店拿行李赶 JR。",badge:"11:00 开门",redline:"KingBear 11:00 才开门，11:30 就要回酒店拿行李赶 JR——进店立刻点单，别拖到 11:20 还在等位。"},
+    {t:"11:54–17:30",type:"✈️ 飞东京入住",tt:"旭川 → 羽田 T2 → 旅之棲浜松町酒店",map:"ホテルタビノス浜松町",d:"乘 JR 去旭川机场（50 分钟，750 円），搭 <b>14:30–16:15</b> 航班飞羽田 T2（1h45m）。取行李后乘单轨/京急约 30 分钟（520 円）直达浜松町，约 17:30 抵达酒店办首次入住。",badge:"首次入住",redline:"12:28 是去旭川机场最后一班推荐 JR，再晚来不及提前 1–1.5h 值机托运。",list:{h:"旭川 → 旭川机场 JR 推荐班次",rows:[
+      {time:"11:54",body:"最早一班，13:30 前到机场最从容（风雪天优先选）。",rec:1},
       {time:"12:13",body:"原文推荐区间。",rec:1},
-      {time:"12:28",body:"原文推荐区间里最晚的一班，注意别再往后。"}
+      {time:"12:28",body:"最晚推荐班次，别再往后。"}
     ]}},
-    {t:"14:30–16:15",type:"✈️ 飞行",tt:"旭川 → 羽田 T2",d:"全程 1 小时 45 分；今天赶飞机，可不化妆"},
-    {t:"16:30–17:30",type:"🏨 去酒店",tt:"羽田T2 → 旅之棲浜松町酒店（第一次入住）",d:"落地取行李后，在羽田机场 T2 坐 JR（京急线/单轨）到浜松町方向，约 30 分钟、520 円；17:30 左右抵达旅之棲浜松町酒店办入住",badge:"第一次入住"},
-    {t:"18:00–20:00",type:"🛍️ 银座",tt:"逛银座 + 吃饭喝酒",d:"酒店→银座路程 20 分钟，来回 400 円。原文口径：<b>先逛 + 吃饭喝酒</b>。关店时间：大部分 20:00–21:00；百货（银座三越、松屋银座）20:00；购物中心 20:30–22:00。原文：好多饭店也是 20:00 关门，到时候再看。未指定餐厅，到店现选",redline:"餐饮大量 20:00 打烊——晚饭建议 18:30 前坐下点单，别把时间全花在逛店上。"},
-    {t:"20:00–21:00",type:"🍮 甜点（可选）",tt:"秋叶原 · 超浓牛奶大泡芙",map:"東京ミルクチーズ工場 アトレ秋葉原",d:"东京牛奶芝士工場 CowCowKitchen <b>アトレ秋葉原1 · 1F</b>（千代田区外神田1-17-6，JR秋叶原站电器街口出来即到）。营业 <b>10:00–21:00</b>（官网+商场双源确认），现烤超浓牛奶大泡芙是招牌，还有海盐芝士饼干可当伴手礼。<b>顺路走法</b>：银座线/日比谷线银座→秋叶原约 15 分钟；吃完泡芙山手线秋叶原→浜松町约 12 分钟回酒店，全程顺路不绕远",badge:"21:00 打烊",redline:"21:00 关门——从银座出发最晚 20:20，晚了就买不到现烤泡芙；若当晚太赶，可改 D8 18:30 东京站解散后顺路去（山手线 2 站约 4 分钟即达，时间更从容）。"},
-    {t:"21:00",type:"🏨 回酒店",tt:"回酒店洗漱，结束行程",d:"JR 末班车 00:00，时间宽裕"}
+    {t:"18:00–20:00",type:"🛍️ 银座",tt:"逛银座 + 吃饭喝酒",d:"酒店→银座 20 分钟（来回 400 円）。百货（银座三越、松屋银座）及大量餐饮 20:00 打烊，购物中心 20:30–22:00。",redline:"餐饮大量 20:00 打烊——晚饭建议 18:30 前坐下点单，别把时间全花在逛店上。"},
+    {t:"20:00–21:00",type:"🍮 甜点（可选）",tt:"秋叶原 · 超浓牛奶大泡芙",map:"東京ミルクチーズ工場 アトレ秋葉原",d:"CowCowKitchen <b>アトレ秋葉原1 · 1F</b>（JR 电器街口即到，10:00–21:00）。银座过去约 15 分钟，吃完山手线 12 分钟回浜松町酒店（JR 末班 00:00）。",badge:"21:00 打烊",redline:"21:00 关门，最晚 20:20 从银座出发；若当晚太赶可改 D8 18:30 东京站解散后顺路去。"}
   ],
   warns:[]
 },
 {
   id:"d7", nav:"D7", date:"1.22", wk:"周五", city:"东京迪士尼（陆地）", cost:"门票另计 + DPA 付费项目",
+  wake:"07:30 起床化妆 · 08:30 出门（9:30 入园）",
   stay:"旅之棲浜松町酒店",
   blocks:[
-    {t:"7:30/8:30",type:"⏰ 起床/出门",tt:"7:30 起床化妆，8:30 出门，9:30 到",map:"東京ディズニーランド",d:"酒店→迪士尼路程 50–60 分钟（坐车 25 + 走路 25）；海洋 8:00 开门、陆地 9:00 开门，21:00 闭园；原文建议 9:30 到园区",badge:"9:30 入园"},
-    {t:"入园前",type:"📲 准备",tt:"App + Visa + 随身物品",d:"下载 Tokyo Disney Resort 官方 App（查地图、排队时间、买 DPA、领 PP、预约演出）；提前绑定门票二维码；<b>必须绑一张 Visa 信用卡</b>——付费 DPA 只能用 Visa 支付；带充电宝（园内可租）、雨伞/雨衣（飞溅山会湿身，也可能突然下雨）、舒适的鞋；可自带水杯，园内有免费接水点",redline:"DPA 只能用 Visa 信用卡支付，务必出发前一晚就在 App 里绑定好——美女与野兽入园立刻抢，售罄无替代。"},
-    {t:"上午 10–12",type:"🎢 抢票",tt:"进园先抢 DPA + 领 PP",d:"第一时间在 App 抢「美女与野兽」DPA（热门会很快售罄），并领取怪兽电力公司 PP；直奔梦幻乐园：白雪公主鬼屋、小熊维尼猎蜜记"},
-    {t:"中午 12–14",type:"🍗 游玩+午餐",tt:"明日乐园 + 错峰午饭",d:"玩星际之旅；用 PP 去怪兽电力公司，基本不用怎么排队；错峰吃午饭，可试园内 600 円烤鸡腿，性价比不错"},
-    {t:"下午 14–18",type:"🎢 游玩",tt:"巨雷山 DPA + 户外项目",d:"购买巨雷山 DPA；顺路玩飞溅山（原文注「好像要关」）、丛林巡航等户外项目；留意 App 上花车巡游时间，提前去占好位置"},
-    {t:"晚上 18–闭园",type:"🎆 夜场",tt:"二刷 + 巡游烟花",d:"用掉白天买的 DPA，二刷巨雷山、美女与野兽；玩幽灵公馆、大白甩车等；观看晚上电子花车巡游和城堡灯光秀/烟花秀"},
-    {t:"机制",type:"ℹ️ 玩法",tt:"DPA 与 PP 规则",d:"DPA（付费快速通行证）：入园后即可在 App 购买，买完一个 DPA 或过 1 小时后可买下一个；PP（免费优先通行证）：App 领取，先到先得，幽灵公馆、小熊维尼等项目会发放，领完一个需等 2 小时才能领下一个。原文：一定要用好 DPA 和 PP；顺序以实际为准，好玩的多玩、没人的先玩",photo:"必玩：美女与野兽（沉浸式）· 巨雷山（类似咚奇刚矿车）· 飞溅山（激流勇进，可能关闭）· 幽灵公馆（类似龟屋，3D 效果）· 小熊维尼（沉浸式）· 小小世界（2D 世界）"}
+    {t:"08:30–12:00",type:"🎢 入园抢票",tt:"入园 + 上午抢 DPA / 领 PP",map:"東京ディズニーランド",d:"7:30 起床、8:30 出门（约 55 分钟，建议 9:30 到）。进园立刻在官方 App 抢<b>「美女与野兽」DPA</b>、领<b>怪兽电力公司 PP</b>，直奔梦幻乐园玩白雪公主、小熊维尼。",badge:"9:30 入园",redline:"DPA 只能用 Visa 信用卡支付，务必前一晚在 Tokyo Disney Resort App 绑好门票与 Visa 卡；美女与野兽入园立刻抢。"},
+    {t:"12:00–14:00",type:"🍗 游玩+午餐",tt:"明日乐园 + 错峰午饭",d:"玩星际之旅；用 PP 去怪兽电力公司基本免排队；错峰吃午饭（可试园内 600 円烤鸡腿）。"},
+    {t:"14:00–18:00",type:"🎢 游玩",tt:"巨雷山 DPA + 户外项目",d:"买巨雷山 DPA；顺路玩飞溅山（注意备雨衣/可能关闭）、丛林巡航；留意 App 花车巡游时间提前占位。"},
+    {t:"18:00–闭园",type:"🎆 夜场",tt:"二刷 + 电子巡游与烟花",d:"二刷巨雷山/美女与野兽、玩幽灵公馆/大白甩车，看夜间电子花车巡游与城堡灯光烟花秀。<br><b>DPA / PP 规则</b>：DPA 付费快通（用完或隔 1h 可再买）；PP 免费快通（领完隔 2h 可再领）。",photo:"必玩：美女与野兽 · 巨雷山 · 飞溅山 · 幽灵公馆 · 小熊维尼 · 小小世界"}
   ],
   warns:[]
 },
 {
   id:"d8", nav:"D8", date:"1.23", wk:"周六", city:"富士山跟团一日游", cost:"团费 252 元/人（9 人小团，自行到集合点）",
+  wake:"06:15 起床 · 07:00 出门（07:20 前集合）",
   stay:"旅之棲浜松町酒店",
   blocks:[
-    {t:"07:20 前",type:"🚌 集合",tt:"到集合点等车（需提前 10 分钟）",d:"下单时<b>必须备注集合点</b>，无备注默认东京站出发；同组客人请一起下单，分开下单可能被安排到不同车导。不能异地上下，只能东京站或新宿站上下。",badge:"迟到不候",redline:"需提前 10 分钟到集合点，迟到不候——从浜松町出发务必预留步行与换乘时间。",list:{h:"集合点二选一",rows:[
-      {time:"07:30 东京站",place:"东京站",body:"JR 东京站<b>丸之内北口</b>出发。旅之棲浜松町酒店（地图标注 Hotel Tavinos Hamamatsucho）离东京站很近，山手线/京滨东北线几站直达，建议 07:00 前从酒店出门（含步行出站，仅供参考）。",rec:1},
-      {time:"08:00 新宿站",place:"新宿站",body:"新宿西口<b>三井住友银行</b>出发。住浜松町去新宿较远，除非顺路，否则选东京站集合更省事。"}
+    {t:"07:20 前",type:"🚌 集合",tt:"到集合点等车（提前 10 分钟）",d:"下单须备注集合点（默认东京站丸之内北口，住浜松町过去最省事，建议 07:00 前出门）；同组一起下单，不能异地上下。",badge:"迟到不候",redline:"需提前 10 分钟到集合点，迟到不候——从浜松町出发务必预留步行与换乘时间。",list:{h:"集合点二选一",rows:[
+      {time:"07:30 东京站",place:"东京站",body:"JR 东京站<b>丸之内北口</b>（离浜松町最近，强烈推荐）。",rec:1},
+      {time:"08:00 新宿站",place:"新宿站",body:"新宿西口<b>三井住友银行</b>。"}
     ]}},
-    {t:"07:30–18:00",type:"🗻 景点",tt:"全天由车导带玩（约 10.5 小时）",d:"景点顺序以当日安排为准，原文列出的停靠点与游玩时长如下。",redline:"原文免责：堵车会推迟结束时间，当日若有大交通不建议预约本团——好在 D8 当天无航班/新干线，D9 才回程。",list:{h:"景点与游玩时长",rows:[
-      {time:"山中湖 · 40分",place:"山中湖",body:"山梨县经典必去榜第4名，富士山倒影湖。"},
+    {t:"07:30–18:30",type:"🗻 跟团全天",tt:"富士山六站打卡（含返程解散）",d:"全天由车导带玩约 10.5 小时，18:00 新宿站 / 18:30 东京站解散后自行回浜松町酒店（约 20–30 分钟）。",redline:"堵车可能推迟解散时间，但明天才回程，今晚时间充裕。",list:{h:"景点停靠与游玩时长",rows:[
+      {time:"山中湖 · 40分",place:"山中湖",body:"富士山倒影湖。"},
       {time:"忍野八海 · 1h10",place:"忍野八海",body:"富士山雪融清泉，八个涌泉池。"},
-      {time:"河口湖 · 40分",place:"河口湖",body:"河口湖经典必去榜第1名，富士山倒影。"},
-      {time:"网红罗森 · 20分",place:"罗森",body:"河口湖网红罗森便利店街景机位；需架脚架到对街拍，过马路注意安全。"},
-      {time:"富士山人民公园 · 1h",place:"人民公园",body:"「摄影师要去的21个地方」之一，可一次拍下富士山+山下街景，冬雪/秋叶都好看，可俯瞰富士吉田市。"},
-      {time:"日川时计店 · 20分",place:"日川",body:"富士山街景机位，和风古钟楼打卡。"}
+      {time:"河口湖 · 40分",place:"河口湖",body:"经典富士山湖景倒影。"},
+      {time:"网红罗森 · 20分",place:"罗森",body:"河口湖駅前便利店街景机位，过马路注意安全。"},
+      {time:"新仓山浅间公园 · 1h",place:"人民公园",body:"富士山+五重塔+富士吉田全景经典机位。"},
+      {time:"日川时计店 · 20分",place:"日川",body:"富士山街景和风钟楼打卡。"}
     ]}},
-    {t:"18:00 / 18:30",type:"🔙 解散",tt:"自行返回酒店",map:"ホテルタビノス浜松町",d:"解散地点为新宿站或东京站，按集合点对应回程下车，自行返回浜松町酒店。",list:{h:"解散安排",rows:[
-      {time:"18:00 新宿站",place:"新宿站",body:"新宿集合上车的客人，此处下车返回。"},
-      {time:"18:30 东京站",place:"东京站",body:"东京集合上车的客人（多数），此处下车返回；回浜松町酒店约 20–30 分钟。"}
-    ]}},
-    {t:"18:45–20:30",type:"🍮 甜点（备选）",tt:"秋叶原 · 超浓牛奶大泡芙（若 D6 未去）",map:"東京ミルクチーズ工場 アトレ秋葉原",d:"东京牛奶芝士工坊 Cow Cow Kitchen <b>アトレ秋葉原1 · 1F</b>（千代田区外神田1-17-6，JR秋叶原站电器街口出站即达），每日营业 <b>10:00–21:00</b>。东京站解散后坐山手线/京滨东北线 2 站（约 4 分钟）即达，买完泡芙或海盐芝士饼干伴手礼再坐山手线约 12 分钟回浜松町酒店。",badge:"21:00 打烊"}
+    {t:"18:45–20:30",type:"🍮 甜点（备选）",tt:"秋叶原 · 超浓牛奶大泡芙（若 D6 未去）",map:"東京ミルクチーズ工場 アトレ秋葉原",d:"东京站解散后山手线 2 站（约 4 分钟）直达アトレ秋葉原1 · 1F（营业至 21:00），买完泡芙/海盐芝士饼干再坐山手线 12 分钟回浜松町酒店。",badge:"21:00 打烊"}
   ],
   warns:[
-    "退订窗口「提前三天」：天气出发前 2–3 天确认，超窗再退要自费。",
-    "本天与 D7 迪士尼同属「富士山一日游/迪士尼一日游」备选，可换日，先看天气再定。"
+    "退订窗口「提前三天」：出发前 2–3 天看天气，超窗再退要自费。",
+    "可与 D7 迪士尼在「工具」里一键互换，看河口湖云量决定。"
   ]
 },
 {
   id:"d9", nav:"D9", date:"1.24", wk:"周日", city:"东京 → 成都（回程）", cost:"—",
+  wake:"05:30 起床 · 06:00 退房（要退税 05:00 起）",
   stay:"回家",
   blocks:[
-    {t:"5:30/6:00",type:"⏰ 起床退房",tt:"5 点半起床，6 点前退房",d:"酒店→机场 35 分钟，预计 6:40 到机场；原文建议提前收拾好大部分东西。若要退税：5 点起床、5 点半退房，预计 6:10 左右到机场；<b>2026.11 新制：到羽田 T3 后先在国际出发大厅连专用 Wi-Fi 用 Visit Japan Web 在线核验（或刷自助机），绿屏再去托运行李</b>",badge:"要退税 5 点起",redline:"要退税就必须 5:00 起床、5:30 退房（6:10 到机场），且务必先完成海关核验再托运行李（红屏抽检需整单查验商品）；不退税则 5:30 起床、6:00 前退房。可在「工具 → 日本退税新规助手」看预计退税总额决定是否早起。"},
-    {t:"08:30–11:40",type:"✈️ 飞行",tt:"羽田 T3 → 北京",d:"停留 2 小时 15 分，行李直达；早饭在航站楼吃，飞机上提供餐食"},
-    {t:"13:55–17:10",type:"✈️ 飞行",tt:"北京 → 双流 T2",d:"全程 9 小时 40 分，到家"}
+    {t:"05:30–06:40",type:"⏰ 退房+退税",tt:"退房前往羽田 T3（含退税办理）",map:"羽田空港 第3ターミナル",d:"酒店→羽田 T3 约 35 分钟。<b>2026.11 退税新制</b>：到 T3 后先在国际出发大厅连专用 Wi-Fi 用 Visit Japan Web 在线核验（或刷自助机），绿屏再去托运行李；过安检后机场 Duty-Free 仍是直接免税价。",badge:"要退税 5 点起",redline:"要退税就必须 5:00 起床、5:30 退房（6:10 到机场）先核验再托运；不退税则 5:30 起床、6:00 前退房。"},
+    {t:"08:30–17:10",type:"✈️ 回程航班",tt:"羽田 T3 → 双流 T2（经北京中转）",d:"全程 9h40m，行李直达不用取出重托；早饭在羽田航站楼吃，机上有餐食。",list:{h:"回程两段航班",rows:[
+      {time:"08:30–11:40",body:"羽田 T3 → 北京首都国际机场（中转停留 2h15m，行李直达）。"},
+      {time:"13:55–17:10",body:"北京 → 成都双流 T2，顺利到家。",rec:1}
+    ]}}
   ],
   warns:[
     "北京中转停留 2h15m，行李直达，不用取出重新托运。",
@@ -2186,7 +2595,8 @@ var ICONS = {
   coat: '<path d="M9 3 4 6l2 5 3-1v11h6V10l3 1 2-5-5-3-1.5 2h-3L9 3z"/>',
   sunset: '<path d="M17 18a5 5 0 0 0-10 0"/><line x1="12" y1="9" x2="12" y2="2"/><line x1="4.22" y1="10.22" x2="5.64" y2="11.64"/><line x1="1" y1="18" x2="3" y2="18"/><line x1="21" y1="18" x2="23" y2="18"/><line x1="18.36" y1="11.64" x2="19.78" y2="10.22"/><line x1="23" y1="22" x2="1" y2="22"/><polyline points="16 5 12 9 8 5"/>',
   sliders: '<line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="11" cy="18" r="2"/>',
-  swap: '<path d="M7 16V4m0 0L3 8m4-4 4 4M17 8v12m0 0 4-4m-4 4-4-4"/>'
+  swap: '<path d="M7 16V4m0 0L3 8m4-4 4 4M17 8v12m0 0 4-4m-4 4-4-4"/>',
+  bell: '<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>'
 };
 
 function svgIcon(name, sizeCls){
@@ -2734,7 +3144,7 @@ function renderNav(){
 }
 
 /* SECTION: timeline checklist persistence */
-var DONE_KEY = "jp_trip_done_v1";
+var DONE_KEY = "jp_trip_done_v2";
 function doneLoad(){
   try{ return JSON.parse(localStorage.getItem(DONE_KEY) || "{}") || {}; }catch(e){ return {}; }
 }
@@ -2743,7 +3153,7 @@ function doneSave(map){
 }
 
 /* SECTION: dynamic route plan persistence (reorder / skip / custom stop / cross-day swap) */
-var PLAN_KEY = "jp_trip_plan_v1";
+var PLAN_KEY = "jp_trip_plan_v2";
 var EDIT_DAY_SLOT = -1;
 
 function planDefault(){
@@ -3298,13 +3708,419 @@ function planResetAll(){
   rebuildDaysPreserveState();
 }
 
-/* SECTION: day render */
+/* SECTION: Bottom Sheets (Stop Detail & Day Tools) */
+function closeSheets(){
+  var s1 = document.getElementById("stopSheetBg");
+  var s2 = document.getElementById("toolsSheetBg");
+  if(s1) s1.classList.remove("open");
+  if(s2) s2.classList.remove("open");
+}
+function initBottomSheets(){
+  var s1 = document.getElementById("stopSheetBg");
+  var c1 = document.getElementById("stopSheetClose");
+  var s2 = document.getElementById("toolsSheetBg");
+  var c2 = document.getElementById("toolsSheetClose");
+  if(c1) c1.addEventListener("click", closeSheets);
+  if(s1) s1.addEventListener("click", function(ev){ if(ev.target === s1) closeSheets(); });
+  if(c2) c2.addEventListener("click", closeSheets);
+  if(s2) s2.addEventListener("click", function(ev){ if(ev.target === s2) closeSheets(); });
+  document.addEventListener("keydown", function(ev){
+    if(ev.key === "Escape") closeSheets();
+  });
+}
+
+function openStopDetailSheet(slotIdx, srcDay, entry, tmInfo){
+  var bg = document.getElementById("stopSheetBg");
+  var titleEl = document.getElementById("stopSheetTitle");
+  var body = document.getElementById("stopSheetBody");
+  if(!bg || !body) return;
+  var b = entry.block;
+  var itemKey = srcDay.id + "_" + entry.key;
+  var curDone = doneLoad();
+  var isDone = !entry.skipped && !!curDone[itemKey];
+
+  titleEl.textContent = b.tt;
+  body.textContent = "";
+
+  /* Time & status row (tap time to edit) */
+  var metaSec = h("div","tmeta");
+  var tmEl = h("span","ttime" + (tmInfo.changed ? " recalc" : ""), tmInfo.text);
+  tmEl.style.cursor = "pointer";
+  tmEl.style.borderBottom = "1px dashed var(--aizome-line)";
+  tmEl.title = "点击微调时间";
+  tmEl.addEventListener("click", function(){
+    var input = window.prompt("修改该站时间（如 10:30–12:00；留空恢复自动推算）：", tmInfo.text);
+    if(input === null) return;
+    closeSheets();
+    planSetTime(srcDay.id, entry.key, input);
+  });
+  metaSec.appendChild(tmEl);
+  if(tmInfo.changed && tmInfo.orig && tmInfo.orig !== "临时"){
+    metaSec.appendChild(h("span","ttime-orig", tmInfo.orig));
+  }
+  var cleanType = stripEmoji(b.type);
+  if(cleanType) metaSec.appendChild(h("span","ttype", "· " + cleanType));
+  if(entry.isCustom) metaSec.appendChild(h("span","custom-badge","临时"));
+  if(entry.skipped) metaSec.appendChild(h("span","skip-badge","已跳过"));
+  if(b.badge) metaSec.appendChild(h("span","tbadge", b.badge));
+  body.appendChild(metaSec);
+
+  /* Map Navigation Primary Buttons */
+  var bItems = mapItems(b);
+  var bq = bItems.map(function(x){ return x.q; });
+  if(bItems.length){
+    var navRow = h("div","sheet-actions");
+    bItems.forEach(function(item){
+      var a = document.createElement("a");
+      a.className = "sheet-btn primary";
+      a.href = mapHref(item.q);
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.appendChild(svgIcon("pin","sm"));
+      a.appendChild(document.createTextNode(bItems.length > 1 ? ("导航：" + item.label) : "立即导航"));
+      a.appendChild(svgIcon("arrowUpRight","sm"));
+      navRow.appendChild(a);
+    });
+    body.appendChild(navRow);
+  }
+
+  /* Micro-climate stamp */
+  var wxMeta = buildNodeStampMeta(itemKey, loadJsonCache(WX_CACHE_KEY), TRIP_DATES[slotIdx] || "");
+  if(wxMeta){
+    var st = h("div","wx-stamp" + (wxMeta.cls ? " " + wxMeta.cls : ""));
+    st.appendChild(svgIcon(wxMeta.icon, "sm"));
+    st.appendChild(h("span","", wxMeta.txt));
+    body.appendChild(st);
+  }
+
+  /* Redline */
+  if(b.redline){
+    var tw = h("div","twarn");
+    var tag = h("span","twarn-tag");
+    tag.appendChild(svgIcon("alert","sm"));
+    tag.appendChild(document.createTextNode("红线"));
+    tw.appendChild(tag);
+    tw.appendChild(h("span","twarn-txt", b.redline));
+    body.appendChild(tw);
+  }
+
+  /* Description */
+  if(b.d){
+    var dd = h("div","td");
+    if(entry.isCustom) dd.textContent = b.d;
+    else dd.innerHTML = b.d;
+    body.appendChild(dd);
+  }
+
+  /* Photo spot */
+  if(b.photo){
+    var tp = h("div","tp");
+    tp.appendChild(svgIcon("camera","sm"));
+    tp.appendChild(h("span","", b.photo));
+    body.appendChild(tp);
+  }
+
+  var fbq = (bq[0] || "") + " " + srcDay.stay + " " + srcDay.city;
+  if(b.list) body.appendChild(buildList(b.list, fbq));
+  if(b.opts && b.opts.length) body.appendChild(buildMeal(b, fbq, itemKey));
+
+  /* Footer actions: Done / Skip / Delete */
+  var foot = h("div","sheet-actions");
+  if(!entry.skipped){
+    var doneBtn = h("button","sheet-btn " + (isDone ? "" : "pine"), isDone ? "取消打卡" : "✓ 标记完成");
+    doneBtn.type = "button";
+    doneBtn.addEventListener("click", function(){
+      var cur = doneLoad();
+      if(cur[itemKey]) delete cur[itemKey];
+      else cur[itemKey] = 1;
+      doneSave(cur);
+      closeSheets();
+      rebuildDaysPreserveState();
+    });
+    foot.appendChild(doneBtn);
+  }
+  var skBtn = h("button","sheet-btn", entry.skipped ? "恢复此站" : "跳过此站");
+  skBtn.type = "button";
+  skBtn.addEventListener("click", function(){
+    closeSheets();
+    planToggleSkip(srcDay.id, entry.key);
+  });
+  foot.appendChild(skBtn);
+
+  if(entry.isCustom){
+    var delBtn = h("button","sheet-btn danger","删除");
+    delBtn.type = "button";
+    delBtn.addEventListener("click", function(){
+      closeSheets();
+      planDeleteCustom(srcDay.id, entry.key);
+    });
+    foot.appendChild(delBtn);
+  }
+  body.appendChild(foot);
+
+  bg.classList.add("open");
+}
+
+function openDayToolsSheet(slotIdx){
+  var bg = document.getElementById("toolsSheetBg");
+  var titleEl = document.getElementById("toolsSheetTitle");
+  var body = document.getElementById("toolsSheetBody");
+  if(!bg || !body) return;
+
+  var plan = planLoad();
+  var slotDay = DAYS[slotIdx];
+  var srcDay = planSourceDay(slotIdx, plan);
+  var slotDate = TRIP_DATES[slotIdx];
+  var dayEdited = planDayHasEdits(srcDay, plan);
+  var anyMod = planAnyModified(plan);
+
+  titleEl.textContent = slotDay.nav + " · " + slotDay.date + " 当日工具";
+  body.textContent = "";
+
+  /* Section 1: Weather, Clothing & JMA Warnings */
+  var wxCache = loadJsonCache(WX_CACHE_KEY);
+  var jmaCache = loadJsonCache(JMA_CACHE_KEY);
+  var s = getDayWxSnapshot(srcDay.id, wxCache, slotDate);
+  var jma = getDayJmaAlerts(srcDay.id, jmaCache);
+  var cfg = WX_DAY_CFG[srcDay.id];
+  if(s){
+    var wSec = h("div","sheet-sec");
+    var wHead = h("div","sheet-sec-h");
+    wHead.appendChild(h("span","","天气与穿衣"));
+    var srcTxt = s.isForecast ? "实时预报" : ("1月常年" + (s.curTemp !== null ? (" · 今日 " + s.curTemp + "°C") : ""));
+    wHead.appendChild(h("span","wx-src" + (s.isForecast ? " live" : ""), srcTxt));
+    wSec.appendChild(wHead);
+
+    var sumRow = h("div","wx-tags");
+    var condEl = h("span","wx-cond");
+    condEl.appendChild(svgIcon(s.icon, "sm"));
+    condEl.appendChild(document.createTextNode(s.cond + " " + s.min + "°~" + s.max + "°C"));
+    sumRow.appendChild(condEl);
+    var feelCls = (s.feel <= -12) ? " extreme" : (s.feel >= 1 ? " mild" : "");
+    sumRow.appendChild(h("span","wx-feel" + feelCls, "体感 " + s.feel + "°C"));
+    var lightEl = h("span","wx-light");
+    lightEl.appendChild(svgIcon("sunset","sm"));
+    lightEl.appendChild(document.createTextNode("日落 " + s.sunset + " · 蓝调 " + s.blueEnd));
+    sumRow.appendChild(lightEl);
+    wSec.appendChild(sumRow);
+
+    var wearInfo = buildWearPrescription(srcDay.id, s);
+    var wearRow = h("div","wx-wear");
+    wearRow.appendChild(svgIcon("coat","sm"));
+    var wearSp = h("span");
+    wearSp.innerHTML = wearInfo.html;
+    wearRow.appendChild(wearSp);
+    wSec.appendChild(wearRow);
+
+    var tagsRow = h("div","wx-tags");
+    wearInfo.tags.forEach(function(tg){ tagsRow.appendChild(h("span","wx-tag " + tg.cls, tg.txt)); });
+    if(jma && jma.maxLv === 0){
+      var jmaOk = document.createElement("a");
+      jmaOk.className = "wx-tag ok";
+      jmaOk.href = jma.url; jmaOk.target = "_blank"; jmaOk.rel = "noopener noreferrer";
+      jmaOk.textContent = jma.ready ? "气象厅无警报 ↗" : "气象厅预警 ↗";
+      tagsRow.appendChild(jmaOk);
+      if(cfg && cfg.jr){
+        var jrOk = document.createElement("a");
+        jrOk.className = "wx-tag";
+        jrOk.href = "https://www3.jrhokkaido.co.jp/webunkou/"; jrOk.target = "_blank"; jrOk.rel = "noopener noreferrer";
+        jrOk.textContent = "JR运行 ↗";
+        tagsRow.appendChild(jrOk);
+      }
+    }
+    if(tagsRow.children.length) wSec.appendChild(tagsRow);
+
+    if(jma && jma.maxLv >= 2 && jma.items.length){
+      var inTrip = (getTodayTripIdx() >= 0);
+      var jmaBox = h("div","wx-jma" + (jma.maxLv >= 3 ? " severe" : ""));
+      var jl = h("div","wx-jma-l");
+      var badgeTxt = (jma.maxLv >= 4 ? "气象厅特别警报" : (jma.maxLv === 3 ? "气象厅警报" : "气象厅注意报")) + (inTrip ? "" : "·实时");
+      jl.appendChild(h("span","wx-jma-badge", badgeTxt));
+      jl.appendChild(h("span","", jma.items.join(" ｜ ")));
+      jmaBox.appendChild(jl);
+      var jlinks = h("div","wx-jma-links");
+      var ja1 = document.createElement("a");
+      ja1.className = "wx-jma-a"; ja1.href = jma.url; ja1.target = "_blank"; ja1.rel = "noopener noreferrer";
+      ja1.textContent = "官方中文通告 ↗";
+      jlinks.appendChild(ja1);
+      if(cfg && cfg.jr){
+        var ja2 = document.createElement("a");
+        ja2.className = "wx-jma-a"; ja2.href = "https://www3.jrhokkaido.co.jp/webunkou/"; ja2.target = "_blank"; ja2.rel = "noopener noreferrer";
+        ja2.textContent = "JR运行情报 ↗";
+        jlinks.appendChild(ja2);
+      }
+      jmaBox.appendChild(jlinks);
+      wSec.appendChild(jmaBox);
+    }
+
+    if(cfg && cfg.fuji){
+      var adv = buildFujiAdvisor(wxCache);
+      var fBox = h("div","wx-fuji" + (adv.cls ? " " + adv.cls : ""));
+      fBox.appendChild(svgIcon("mountain","sm"));
+      var fSp = h("span"); fSp.innerHTML = adv.html;
+      fBox.appendChild(fSp);
+      wSec.appendChild(fBox);
+    }
+    body.appendChild(wSec);
+  }
+
+  /* Section 2: Hotel, Full Route & Transport Cost */
+  var rSec = h("div","sheet-sec");
+  rSec.appendChild(h("div","sheet-sec-h","酒店与全天路线"));
+  var rActs = h("div","sheet-actions");
+  if(HOTEL_CARDS[srcDay.stay]){
+    var hbtn = h("button","sheet-btn");
+    hbtn.type = "button";
+    hbtn.appendChild(svgIcon("hotel","sm"));
+    hbtn.appendChild(document.createTextNode(srcDay.stay + " · 地址卡"));
+    hbtn.addEventListener("click", function(){
+      closeSheets();
+      openHotelModal(srcDay.stay);
+    });
+    rActs.appendChild(hbtn);
+  }
+  var rStops = planRouteStops(srcDay, plan);
+  if(rStops && rStops.length >= 2){
+    var rbtn = document.createElement("a");
+    rbtn.className = "sheet-btn pine";
+    rbtn.href = dayRouteHref(rStops);
+    rbtn.target = "_blank"; rbtn.rel = "noopener noreferrer";
+    rbtn.appendChild(svgIcon("route","sm"));
+    rbtn.appendChild(document.createTextNode(dayEdited ? "新顺序路线" : ((srcDay.id === "d6") ? "东京段路线" : "全天路线")));
+    rbtn.appendChild(svgIcon("arrowUpRight","sm"));
+    rActs.appendChild(rbtn);
+  }
+  if(rActs.children.length) rSec.appendChild(rActs);
+
+  if(srcDay.cost && srcDay.cost !== "—"){
+    var cLine = h("div","costline");
+    cLine.appendChild(svgIcon("yen","sm"));
+    cLine.appendChild(h("span","", "今日交通参考：" + srcDay.cost));
+    rSec.appendChild(cLine);
+  }
+  if(srcDay.warns && srcDay.warns.length){
+    srcDay.warns.filter(function(w){ return typeof w !== "object"; }).forEach(function(w){
+      var dw = h("div","dw");
+      dw.appendChild(svgIcon("info","sm"));
+      dw.appendChild(h("span","", w));
+      rSec.appendChild(dw);
+    });
+  }
+  body.appendChild(rSec);
+
+  /* Section 3: Reorder, Add Stop & Cross-Day Swap */
+  var pSec = h("div","sheet-sec");
+  pSec.appendChild(h("div","sheet-sec-h","临时改路线 · 跨天互换"));
+
+  var modeBtn = h("button","sheet-btn primary");
+  modeBtn.type = "button";
+  modeBtn.appendChild(svgIcon("sliders","sm"));
+  modeBtn.appendChild(document.createTextNode(EDIT_DAY_SLOT === slotIdx ? "退出站点调序模式" : "开启站点调序 / 拖动模式"));
+  modeBtn.addEventListener("click", function(){
+    EDIT_DAY_SLOT = (EDIT_DAY_SLOT === slotIdx) ? -1 : slotIdx;
+    closeSheets();
+    rebuildDaysPreserveState();
+  });
+  pSec.appendChild(modeBtn);
+
+  var swapRow = h("div","ep-row");
+  var swapSel = document.createElement("select");
+  swapSel.className = "ep-sel";
+  swapSel.setAttribute("aria-label","选择要互换的日期");
+  DAYS.forEach(function(otherSlot, oi){
+    if(oi === slotIdx) return;
+    var otherSrc = planSourceDay(oi, plan);
+    var opt = document.createElement("option");
+    opt.value = String(oi);
+    opt.textContent = otherSlot.nav + " " + otherSlot.date + " · " + otherSrc.city.split("·")[0].trim();
+    if((slotIdx === 6 && oi === 7) || (slotIdx === 7 && oi === 6) || (slotIdx === 1 && oi === 2) || (slotIdx === 2 && oi === 1)){
+      opt.selected = true;
+    }
+    swapSel.appendChild(opt);
+  });
+  swapRow.appendChild(swapSel);
+  var swapGo = h("button","ep-btn primary");
+  swapGo.type = "button";
+  swapGo.appendChild(svgIcon("swap","sm"));
+  swapGo.appendChild(document.createTextNode("对调这两天"));
+  swapGo.addEventListener("click", function(){
+    closeSheets();
+    planSwapDays(slotIdx, parseInt(swapSel.value, 10));
+  });
+  swapRow.appendChild(swapGo);
+  if(slotIdx === 6 || slotIdx === 7){
+    var q78 = h("button","ep-btn quick","一键 D7⇄D8 迪士尼/富士山");
+    q78.type = "button";
+    q78.addEventListener("click", function(){ closeSheets(); planSwapDays(6, 7); });
+    swapRow.appendChild(q78);
+  }else if(slotIdx === 1 || slotIdx === 2){
+    var q23 = h("button","ep-btn quick","一键 D2⇄D3 札幌/小樽");
+    q23.type = "button";
+    q23.addEventListener("click", function(){ closeSheets(); planSwapDays(1, 2); });
+    swapRow.appendChild(q23);
+  }
+  pSec.appendChild(swapRow);
+
+  var addRow = h("div","ep-row");
+  var inTime = document.createElement("input");
+  inTime.className = "ep-in time"; inTime.type = "text"; inTime.placeholder = "15:30";
+  var inTitle = document.createElement("input");
+  inTitle.className = "ep-in title"; inTitle.type = "text"; inTitle.placeholder = "临时加一站（地点/店名）";
+  var inNote = document.createElement("input");
+  inNote.className = "ep-in note"; inNote.type = "text"; inNote.placeholder = "备注（选填）";
+  var addBtn = h("button","ep-btn primary");
+  addBtn.type = "button";
+  addBtn.appendChild(svgIcon("plus","sm"));
+  addBtn.appendChild(document.createTextNode("加入今天"));
+  addBtn.addEventListener("click", function(){
+    if(planAddCustom(srcDay.id, inTime.value, inTitle.value, inNote.value)){
+      closeSheets();
+    }
+  });
+  addRow.appendChild(inTime);
+  addRow.appendChild(inTitle);
+  addRow.appendChild(inNote);
+  addRow.appendChild(addBtn);
+  pSec.appendChild(addRow);
+
+  if(dayEdited || anyMod){
+    var rstRow = h("div","sheet-actions");
+    if(dayEdited){
+      var rstDay = h("button","sheet-btn","恢复当天站点");
+      rstDay.type = "button";
+      rstDay.addEventListener("click", function(){ closeSheets(); planResetDay(slotIdx); });
+      rstRow.appendChild(rstDay);
+    }
+    if(anyMod){
+      var rstAll = h("button","sheet-btn danger","恢复全部原计划");
+      rstAll.type = "button";
+      rstAll.addEventListener("click", function(){ closeSheets(); planResetAll(); });
+      rstRow.appendChild(rstAll);
+    }
+    pSec.appendChild(rstRow);
+  }
+  body.appendChild(pSec);
+
+  bg.classList.add("open");
+}
+
+function parseWakeParts(wakeStr){
+  var raw = String(wakeStr || "");
+  var m = raw.match(/(\d{1,2}):(\d{2})/);
+  var hh = m ? parseInt(m[1], 10) : 8;
+  var mm = m ? parseInt(m[2], 10) : 0;
+  var parts = raw.split("·");
+  var main = (parts[0] || raw).trim();
+  var sub = parts.slice(1).join(" · ").trim();
+  return { hh: hh, mm: mm, main: main, sub: sub, isEarly: (hh * 60 + mm) <= 390 };
+}
+
+/* SECTION: day render — Modern Now/Next Hero + Slim Timeline */
 function renderDays(){
   var box = document.getElementById("days");
   box.textContent = "";
   var doneMap = doneLoad();
   var plan = planLoad();
-  var anyMod = planAnyModified(plan);
 
   DAYS.forEach(function(slotDay, slotIdx){
     var srcDay = planSourceDay(slotIdx, plan);
@@ -3317,63 +4133,54 @@ function renderDays(){
     card.id = slotDay.id;
     card.dataset.day = slotDay.id;
 
-    var head = h("div","dayhead");
-    var topRow = h("div","dayhead-top");
-    topRow.appendChild(h("span","daytag", "DAY 0" + (slotIdx + 1) + " · " + slotDay.date + " " + slotDay.wk));
+    /* 1. Minimal Day Title Bar + Right "当日工具" Pill */
+    var bar = h("div","day-bar");
+    var barL = h("div","day-bar-l");
+    barL.appendChild(h("div","day-kicker", "DAY 0" + (slotIdx + 1) + " · " + slotDay.date + " " + slotDay.wk));
+    barL.appendChild(h("h2","day-title", srcDay.city));
+    bar.appendChild(barL);
 
-    var ebtn = h("button","meta-action edit" + (isEditOpen ? " active" : (isDirty ? " dirty" : "")));
-    ebtn.type = "button";
-    ebtn.appendChild(svgIcon("sliders","sm"));
-    var ebtnTxt = document.createTextNode(isEditOpen ? "完成调序" : (isDirty ? "已调序" : "调序"));
-    ebtn.appendChild(ebtnTxt);
-    ebtn.addEventListener("click", function(){
-      var nowOpen = (EDIT_DAY_SLOT !== slotIdx);
-      EDIT_DAY_SLOT = nowOpen ? slotIdx : -1;
-      card.classList.toggle("edit-mode", nowOpen);
-      ebtn.classList.toggle("active", nowOpen);
-      ebtn.classList.toggle("dirty", !nowOpen && isDirty);
-      ebtnTxt.nodeValue = nowOpen ? "完成调序" : (isDirty ? "已调序" : "调序");
-    });
-    topRow.appendChild(ebtn);
-    head.appendChild(topRow);
-    head.appendChild(h("h2","", srcDay.city));
+    var toolsBtn = h("button","day-tools-btn" + (isDirty ? " is-dirty" : ""));
+    toolsBtn.type = "button";
+    toolsBtn.id = "tools-btn-" + slotDay.id;
+    var wxMini = h("span","wx-mini");
+    wxMini.id = "wx-mini-" + slotDay.id;
+    toolsBtn.appendChild(wxMini);
+    toolsBtn.appendChild(h("span","day-tools-sep"));
+    toolsBtn.appendChild(h("span","", isDirty ? "工具·已调" : "工具"));
+    toolsBtn.addEventListener("click", function(){ openDayToolsSheet(slotIdx); });
+    bar.appendChild(toolsBtn);
+    card.appendChild(bar);
 
-    var metaBar = h("div","day-meta-bar");
-    if(HOTEL_CARDS[srcDay.stay]){
-      var hbtn = h("button","stay-btn");
-      hbtn.type = "button";
-      hbtn.appendChild(svgIcon("hotel","sm"));
-      hbtn.appendChild(document.createTextNode(srcDay.stay));
-      hbtn.appendChild(h("span","stay-btn-sub","· 地址卡"));
-      hbtn.addEventListener("click", function(){ openHotelModal(srcDay.stay); });
-      metaBar.appendChild(hbtn);
-    }else{
-      var stayChip = h("span","stay-chip");
-      stayChip.appendChild(svgIcon("hotel","sm"));
-      stayChip.appendChild(h("b","", srcDay.stay));
-      metaBar.appendChild(stayChip);
+    /* Prominent Morning Wake-Up Bar (clean, no alarm button) */
+    if(srcDay.wake){
+      var wp = parseWakeParts(srcDay.wake);
+      var wakeBar = h("div","wake-bar" + (wp.isEarly ? " early" : ""));
+      var wl = h("div","wake-l");
+      var wi = h("div","wake-ico");
+      wi.appendChild(svgIcon("clock","sm"));
+      wl.appendChild(wi);
+      var wt = h("div","wake-txt");
+      wt.appendChild(h("div","wake-main", wp.main));
+      if(wp.sub) wt.appendChild(h("div","wake-sub", wp.sub));
+      wl.appendChild(wt);
+      wakeBar.appendChild(wl);
+      card.appendChild(wakeBar);
     }
 
-    var rStops = planRouteStops(srcDay, plan);
-    if(rStops && rStops.length >= 2){
-      var rbtn = document.createElement("a");
-      rbtn.className = "meta-action route";
-      rbtn.href = dayRouteHref(rStops);
-      rbtn.target = "_blank";
-      rbtn.rel = "noopener noreferrer";
-      rbtn.appendChild(svgIcon("route","sm"));
-      var rLabel = dayEdited ? "新顺序路线" : ((srcDay.id === "d6") ? "东京段路线" : "全天路线");
-      rbtn.appendChild(document.createTextNode(rLabel));
-      rbtn.appendChild(svgIcon("arrowUpRight","sm"));
-      metaBar.appendChild(rbtn);
-    }
-    head.appendChild(metaBar);
+    /* Conditional severe JMA weather alert strip */
+    var alertBar = h("div","wx-alert-bar");
+    alertBar.id = "wx-alert-" + slotDay.id;
+    card.appendChild(alertBar);
 
+    /* Conditional cross-day swap notice */
     if(isSwapped){
       var sb = h("div","swap-banner");
+      sb.style.marginBottom = "12px";
+      sb.style.marginTop = "0";
       var sbl = h("span","swap-banner-l");
       sbl.appendChild(svgIcon("swap","sm"));
-      sbl.appendChild(document.createTextNode("原 " + srcDay.nav + "（" + srcDay.date + "）行程已调至本日，天气已自动匹配 " + slotDay.date));
+      sbl.appendChild(document.createTextNode("原 " + srcDay.nav + "（" + srcDay.date + "）行程已调至本日"));
       sb.appendChild(sbl);
       var sbb = h("button","swap-banner-btn","换回原日");
       sbb.type = "button";
@@ -3383,354 +4190,237 @@ function renderDays(){
         if(origHolder >= 0 && origHolder !== slotIdx) planSwapDays(slotIdx, origHolder);
       });
       sb.appendChild(sbb);
-      head.appendChild(sb);
+      card.appendChild(sb);
     }
 
-    /* Collapsible Inline Edit Panel (shown only when 调序 is active) */
-    var ep = h("div","edit-panel");
-
-    /* Row 1: Cross-day swap */
-    var swapRow = h("div","ep-row");
-    swapRow.appendChild(h("span","ep-lbl","跨天整日互换（行程 + 当日天气联动）"));
-    var swapSel = document.createElement("select");
-    swapSel.className = "ep-sel";
-    swapSel.setAttribute("aria-label","选择要互换的日期");
-    DAYS.forEach(function(otherSlot, oi){
-      if(oi === slotIdx) return;
-      var otherSrc = planSourceDay(oi, plan);
-      var opt = document.createElement("option");
-      opt.value = String(oi);
-      opt.textContent = otherSlot.nav + " " + otherSlot.date + " · " + otherSrc.city.split("·")[0].trim();
-      if((slotIdx === 6 && oi === 7) || (slotIdx === 7 && oi === 6) || (slotIdx === 1 && oi === 2) || (slotIdx === 2 && oi === 1)){
-        opt.selected = true;
-      }
-      swapSel.appendChild(opt);
-    });
-    swapRow.appendChild(swapSel);
-    var swapGo = h("button","ep-btn primary");
-    swapGo.type = "button";
-    swapGo.appendChild(svgIcon("swap","sm"));
-    swapGo.appendChild(document.createTextNode("对调这两天"));
-    swapGo.addEventListener("click", function(){
-      planSwapDays(slotIdx, parseInt(swapSel.value, 10));
-    });
-    swapRow.appendChild(swapGo);
-
-    if(slotIdx === 6 || slotIdx === 7){
-      var q78 = h("button","ep-btn quick","一键 D7⇄D8 迪士尼/富士山");
-      q78.type = "button";
-      q78.addEventListener("click", function(){ planSwapDays(6, 7); });
-      swapRow.appendChild(q78);
-    }else if(slotIdx === 1 || slotIdx === 2){
-      var q23 = h("button","ep-btn quick","一键 D2⇄D3 札幌/小樽");
-      q23.type = "button";
-      q23.addEventListener("click", function(){ planSwapDays(1, 2); });
-      swapRow.appendChild(q23);
-    }
-    ep.appendChild(swapRow);
-
-    /* Row 2: Add custom temporary stop */
-    var addRow = h("div","ep-row");
-    addRow.appendChild(h("span","ep-lbl","临时加一站（自动生成 Google 地图导航并纳入路线）"));
-    var inTime = document.createElement("input");
-    inTime.className = "ep-in time";
-    inTime.type = "text";
-    inTime.placeholder = "15:30";
-    var inTitle = document.createElement("input");
-    inTitle.className = "ep-in title";
-    inTitle.type = "text";
-    inTitle.placeholder = "地点/店名（如 蓝瓶咖啡 银座）";
-    var inNote = document.createElement("input");
-    inNote.className = "ep-in note";
-    inNote.type = "text";
-    inNote.placeholder = "备注（选填）";
-    var addBtn = h("button","ep-btn primary");
-    addBtn.type = "button";
-    addBtn.appendChild(svgIcon("plus","sm"));
-    addBtn.appendChild(document.createTextNode("加入今天"));
-    addBtn.addEventListener("click", function(){
-      if(planAddCustom(srcDay.id, inTime.value, inTitle.value, inNote.value)){
-        inTime.value = "";
-        inTitle.value = "";
-        inNote.value = "";
-      }
-    });
-    addRow.appendChild(inTime);
-    addRow.appendChild(inTitle);
-    addRow.appendChild(inNote);
-    addRow.appendChild(addBtn);
-    ep.appendChild(addRow);
-
-    /* Row 3: Footer actions */
-    var epFoot = h("div","ep-foot");
-    var epFootL = h("div","ep-foot-l");
-    if(dayEdited){
-      var rstDay = h("button","ep-btn","恢复当天站点");
-      rstDay.type = "button";
-      rstDay.addEventListener("click", function(){ planResetDay(slotIdx); });
-      epFootL.appendChild(rstDay);
-    }
-    if(anyMod){
-      var rstAll = h("button","ep-btn danger","恢复全部原计划");
-      rstAll.type = "button";
-      rstAll.addEventListener("click", function(){ planResetAll(); });
-      epFootL.appendChild(rstAll);
-    }
-    if(!dayEdited && !anyMod){
-      epFootL.appendChild(h("span","ep-tip","长按任意站点或按住「⋮⋮ 拖动」即可上下换序，改动仅保存在本机"));
-    }
-    epFoot.appendChild(epFootL);
-    var doneEdit = h("button","ep-btn","完成");
-    doneEdit.type = "button";
-    doneEdit.addEventListener("click", function(){ ebtn.click(); });
-    epFoot.appendChild(doneEdit);
-    ep.appendChild(epFoot);
-    head.appendChild(ep);
-
-    var wxStrip = h("div","wx-strip");
-    wxStrip.id = "wx-day-" + slotDay.id;
-    head.appendChild(wxStrip);
-
-    if(srcDay.cost && srcDay.cost !== "—"){
-      var costEl = h("div","costline");
-      costEl.appendChild(svgIcon("yen","sm"));
-      costEl.appendChild(h("span","", "今日交通参考：" + srcDay.cost));
-      head.appendChild(costEl);
-    }
-
-    /* Checklist Progress Strip */
-    var prog = h("div","day-prog");
-    var progBar = h("div","day-prog-bar");
-    var progFill = h("div","day-prog-fill");
-    progBar.appendChild(progFill);
-    var progTxt = h("span","day-prog-txt");
-    var nextBtn = h("button","day-next-btn");
-    nextBtn.type = "button";
-    nextBtn.appendChild(document.createTextNode("下一站"));
-    nextBtn.appendChild(svgIcon("arrowDown","sm"));
-    prog.appendChild(progBar);
-    prog.appendChild(progTxt);
-    prog.appendChild(nextBtn);
-    head.appendChild(prog);
-    card.appendChild(head);
-
-    var tl = h("div","tl");
     var entries = planDayEntries(srcDay, plan);
     var timeMap = planComputeTimes(srcDay, entries, plan);
-    var activeRefs = [];
-
-    function updateDayProgress(){
-      var curDone = doneLoad();
-      var total = activeRefs.length;
-      var cnt = 0;
-      for(var k=0;k<total;k++){
-        if(curDone[activeRefs[k].key]) cnt++;
+    var activeEntries = entries.filter(function(e){ return !e.skipped; });
+    var doneCount = 0;
+    var curEntry = null;
+    var curOrderNum = 0;
+    for(var a=0;a<activeEntries.length;a++){
+      var ak = srcDay.id + "_" + activeEntries[a].key;
+      if(doneMap[ak]){
+        doneCount++;
+      }else if(!curEntry){
+        curEntry = activeEntries[a];
+        curOrderNum = a + 1;
       }
-      var pct = total ? Math.round((cnt / total) * 100) : 0;
-      progFill.style.width = pct + "%";
-      progTxt.textContent = (cnt === total && total > 0) ? ("全部完成 " + cnt + "/" + total) : ("已完成 " + cnt + "/" + total);
-      progTxt.classList.toggle("all", cnt === total && total > 0);
-      nextBtn.classList.toggle("show", cnt > 0 && cnt < total);
     }
 
-    nextBtn.addEventListener("click", function(){
-      var curDone = doneLoad();
-      for(var k=0;k<activeRefs.length;k++){
-        if(!curDone[activeRefs[k].key]){
-          var target = activeRefs[k].el;
-          target.scrollIntoView({behavior:"smooth", block:"center"});
-          target.classList.remove("next-flash");
-          void target.offsetWidth;
-          target.classList.add("next-flash");
-          setTimeout(function(){ target.classList.remove("next-flash"); }, 1100);
-          return;
-        }
-      }
-    });
+    /* 2. HERO CARD: 「当下进行时」Next / Current Stop */
+    var nowCard = h("div","now-card" + (!curEntry ? " all-done" : ""));
+    if(curEntry){
+      var cb = curEntry.block;
+      var cKey = srcDay.id + "_" + curEntry.key;
+      var cTm = timeMap[curEntry.key] || { text: cb.t, changed: false, orig: cb.t };
 
+      var nTop = h("div","now-top");
+      var nPill = h("span","now-pill");
+      nPill.appendChild(h("span","now-pill-dot"));
+      nPill.appendChild(document.createTextNode((doneCount === 0 ? "第一站" : "下一站") + " · " + curOrderNum + "/" + activeEntries.length));
+      nTop.appendChild(nPill);
+      nTop.appendChild(h("span","now-time" + (cTm.changed ? " recalc" : ""), cTm.text));
+      nowCard.appendChild(nTop);
+
+      nowCard.appendChild(h("div","now-title", cb.tt));
+      if(cb.d){
+        var plainDesc = cb.d.replace(/<[^>]+>/g, "");
+        nowCard.appendChild(h("div","now-sub", plainDesc));
+      }
+      if(cb.redline){
+        var nr = h("div","now-redline");
+        nr.appendChild(svgIcon("alert","sm"));
+        nr.appendChild(h("span","", "红线：" + cb.redline));
+        nowCard.appendChild(nr);
+      }
+
+      var nActs = h("div","now-actions");
+      var cItems = mapItems(cb);
+      if(cItems.length){
+        var navBtn = document.createElement("a");
+        navBtn.className = "now-btn primary";
+        navBtn.href = mapHref(cItems[0].q);
+        navBtn.target = "_blank";
+        navBtn.rel = "noopener noreferrer";
+        navBtn.appendChild(svgIcon("pin","sm"));
+        navBtn.appendChild(document.createTextNode("立即导航"));
+        navBtn.appendChild(svgIcon("arrowUpRight","sm"));
+        nActs.appendChild(navBtn);
+      }else{
+        var detBtn = h("button","now-btn primary");
+        detBtn.type = "button";
+        detBtn.appendChild(svgIcon("info","sm"));
+        detBtn.appendChild(document.createTextNode("查看攻略详情"));
+        detBtn.addEventListener("click", function(){ openStopDetailSheet(slotIdx, srcDay, curEntry, cTm); });
+        nActs.appendChild(detBtn);
+      }
+
+      var doneNowBtn = h("button","now-btn done");
+      doneNowBtn.type = "button";
+      doneNowBtn.appendChild(svgIcon("check","sm"));
+      doneNowBtn.appendChild(document.createTextNode("完成这站"));
+      doneNowBtn.addEventListener("click", function(){
+        var cur = doneLoad();
+        cur[cKey] = 1;
+        doneSave(cur);
+        showToast("已打卡，切到下一站 ✓");
+        rebuildDaysPreserveState();
+      });
+      nActs.appendChild(doneNowBtn);
+      nowCard.appendChild(nActs);
+
+      var nFoot = h("div","now-foot");
+      var moreBtn = h("button","now-more-btn");
+      moreBtn.type = "button";
+      var moreTxt = (cb.opts && cb.opts.length) ? "选餐厅 / 看备选" : (cb.list ? "看车次时刻表 / 详情" : "查看详情 / 拍照点 / 气候");
+      moreBtn.appendChild(document.createTextNode(moreTxt));
+      moreBtn.appendChild(svgIcon("chevronRight","sm"));
+      moreBtn.addEventListener("click", function(){ openStopDetailSheet(slotIdx, srcDay, curEntry, cTm); });
+      nFoot.appendChild(moreBtn);
+      if(cItems.length > 1){
+        nFoot.appendChild(h("span","now-more-btn", "共 " + cItems.length + " 个定位"));
+      }
+      nowCard.appendChild(nFoot);
+    }else{
+      var dTop = h("div","now-top");
+      var dPill = h("span","now-pill");
+      dPill.appendChild(h("span","now-pill-dot"));
+      dPill.appendChild(document.createTextNode("今日全部完成 · " + activeEntries.length + "/" + activeEntries.length));
+      dTop.appendChild(dPill);
+      nowCard.appendChild(dTop);
+      nowCard.appendChild(h("div","now-title", "今天行程圆满收官"));
+      nowCard.appendChild(h("div","now-sub", "早点回 " + srcDay.stay + " 休息，点底部「记账」可核对今天花费。"));
+      var dActs = h("div","now-actions");
+      if(HOTEL_CARDS[srcDay.stay]){
+        var backHotel = h("button","now-btn primary");
+        backHotel.type = "button";
+        backHotel.appendChild(svgIcon("hotel","sm"));
+        backHotel.appendChild(document.createTextNode("出示酒店地址卡"));
+        backHotel.addEventListener("click", function(){ openHotelModal(srcDay.stay); });
+        dActs.appendChild(backHotel);
+      }
+      nowCard.appendChild(dActs);
+    }
+    card.appendChild(nowCard);
+
+    /* 3. SLIM TIMELINE LIST CARD */
+    var slimWrap = h("div","slim-wrap");
+    var slimHead = h("div","slim-head");
+    var slimHeadL = h("div","slim-head-l");
+    slimHeadL.appendChild(h("span","","今日行程"));
+    slimHeadL.appendChild(h("span","slim-prog-pill", doneCount + "/" + activeEntries.length));
+    slimHead.appendChild(slimHeadL);
+
+    var editToggle = h("button","slim-edit-btn", isEditOpen ? "完成调序" : "调序");
+    editToggle.type = "button";
+    editToggle.addEventListener("click", function(){
+      EDIT_DAY_SLOT = (EDIT_DAY_SLOT === slotIdx) ? -1 : slotIdx;
+      rebuildDaysPreserveState();
+    });
+    slimHead.appendChild(editToggle);
+    slimWrap.appendChild(slimHead);
+
+    var tl = h("div","tl slim-tl");
     entries.forEach(function(entry, posIdx){
       var b = entry.block;
       var itemKey = srcDay.id + "_" + entry.key;
       var isDone = !entry.skipped && !!doneMap[itemKey];
-      var it = h("div","titem" + (entry.skipped ? " skipped" : (isDone ? " done" : "")));
+      var isCurrent = !!(curEntry && curEntry.key === entry.key);
+      var tmInfo = timeMap[entry.key] || { text: b.t, changed: false, orig: b.t };
+
+      var it = h("div","titem" + (entry.skipped ? " skipped" : (isDone ? " done" : "")) + (isCurrent ? " is-current" : ""));
       it.dataset.entryKey = entry.key;
-      if(!entry.skipped) activeRefs.push({ key: itemKey, el: it });
 
       var nm = nodeMetaForType(b.type);
       var node = h("button","tnode " + nm.cat);
       node.type = "button";
       node.setAttribute("aria-pressed", isDone ? "true" : "false");
       node.setAttribute("aria-label", entry.skipped ? "已跳过" : (isDone ? "取消完成标记" : "标记已完成"));
-      node.title = entry.skipped ? "已跳过（可在调序中恢复）" : "点击打卡 / 取消";
-      function renderNodeIcon(doneFlag){
-        node.textContent = "";
-        node.appendChild(svgIcon(doneFlag ? "check" : nm.icon));
-      }
-      renderNodeIcon(isDone);
-      node.addEventListener("click", function(){
+      node.appendChild(svgIcon(isDone ? "check" : nm.icon));
+      node.addEventListener("click", function(ev){
+        ev.stopPropagation();
         if(entry.skipped) return;
         var cur = doneLoad();
-        var nextState = !cur[itemKey];
-        if(nextState) cur[itemKey] = 1;
-        else delete cur[itemKey];
+        if(cur[itemKey]) delete cur[itemKey];
+        else cur[itemKey] = 1;
         doneSave(cur);
-        it.classList.toggle("done", nextState);
-        node.setAttribute("aria-pressed", nextState ? "true" : "false");
-        node.setAttribute("aria-label", nextState ? "取消完成标记" : "标记已完成");
-        renderNodeIcon(nextState);
-        updateDayProgress();
+        rebuildDaysPreserveState();
       });
       it.appendChild(node);
 
       var bd = h("div","tbody");
-      var meta = h("div","tmeta");
-      var tmInfo = timeMap[entry.key] || { text: b.t, changed: false, orig: b.t };
-      var tmEl = h("span","ttime" + (tmInfo.changed ? " recalc" : ""), tmInfo.text);
-      tmEl.title = "调序模式下点击可微调时间";
-      tmEl.addEventListener("click", function(ev){
-        if(!card.classList.contains("edit-mode") || entry.skipped) return;
-        ev.stopPropagation();
-        var input = window.prompt("修改该站时间（如 10:30–12:00；留空恢复自动推算）：", tmInfo.text);
-        if(input === null) return;
-        planSetTime(srcDay.id, entry.key, input);
-      });
-      meta.appendChild(tmEl);
-      if(tmInfo.changed && tmInfo.orig && tmInfo.orig !== "临时"){
-        meta.appendChild(h("span","ttime-orig", tmInfo.orig));
-      }
-      var cleanType = stripEmoji(b.type);
-      if(cleanType) meta.appendChild(h("span","ttype", cleanType));
+      var rowMain = h("div","slim-row-main");
+      var rowL = h("div","slim-row-l");
+
+      var meta = h("div","slim-meta");
+      meta.appendChild(h("span","ttime" + (tmInfo.changed ? " recalc" : ""), tmInfo.text));
+      if(b.redline && !entry.skipped) meta.appendChild(h("span","slim-red-dot","红线"));
       if(entry.isCustom) meta.appendChild(h("span","custom-badge","临时"));
       if(entry.skipped) meta.appendChild(h("span","skip-badge","已跳过"));
-      if(b.badge && !entry.skipped) meta.appendChild(h("span","tbadge", b.badge));
-      bd.appendChild(meta);
+      rowL.appendChild(meta);
+      rowL.appendChild(h("div","slim-title", b.tt));
+      rowMain.appendChild(rowL);
 
-      var hasDetail = !!(b.d || b.photo || b.list || (b.opts && b.opts.length));
-      var detailLabel = (b.opts && b.opts.length) ? "选餐厅 ▾" : (b.list ? "时刻表 ▾" : "详情 ▾");
-
-      var ttRow = h("div","tt-row");
-      var ttEl = h("span","tt" + (hasDetail ? " has-detail" : ""), b.tt);
-      ttRow.appendChild(ttEl);
+      var rowR = h("div","slim-row-r");
       var bItems = mapItems(b);
-      var bq = bItems.map(function(x){ return x.q; });
-      bItems.forEach(function(item){ ttRow.appendChild(makeMapLink(item.q, bItems.length > 1 ? item.label : "")); });
-
-      var toggleBtn = null;
-      function toggleItemDetail(){
-        if(entry.skipped || it.classList.contains("done")) return;
-        var open = it.classList.toggle("expanded");
-        if(toggleBtn){
-          toggleBtn.textContent = open ? "收起 ▴" : detailLabel;
-          toggleBtn.setAttribute("aria-expanded", open ? "true" : "false");
-        }
+      if(bItems.length && !entry.skipped){
+        var pinA = document.createElement("a");
+        pinA.className = "slim-pin";
+        pinA.href = mapHref(bItems[0].q);
+        pinA.target = "_blank";
+        pinA.rel = "noopener noreferrer";
+        pinA.setAttribute("aria-label", "导航至" + b.tt);
+        pinA.appendChild(svgIcon("pin","sm"));
+        pinA.addEventListener("click", function(ev){ ev.stopPropagation(); });
+        rowR.appendChild(pinA);
       }
-      if(hasDetail){
-        toggleBtn = h("button","titem-toggle", detailLabel);
-        toggleBtn.type = "button";
-        toggleBtn.setAttribute("aria-expanded","false");
-        toggleBtn.addEventListener("click", function(ev){
-          ev.stopPropagation();
-          toggleItemDetail();
-        });
-        ttEl.addEventListener("click", function(){
-          if(DRAG_REORDERING) return;
-          toggleItemDetail();
-        });
-        ttRow.appendChild(toggleBtn);
-      }
-      bd.appendChild(ttRow);
+      rowR.appendChild(svgIcon("chevronRight","sm"));
+      rowMain.appendChild(rowR);
+      bd.appendChild(rowMain);
 
-      /* Edit-mode per-item controls (hidden outside edit-mode) */
+      /* Edit-mode controls (shown only when edit-mode is active) */
       var ctrl = h("div","item-ctrl");
       var dragBtn = h("button","ictrl-btn drag-handle","⋮⋮ 拖动");
       dragBtn.type = "button";
-      dragBtn.setAttribute("aria-label","按住上下拖动换序");
+      dragBtn.addEventListener("click", function(ev){ ev.stopPropagation(); });
       ctrl.appendChild(dragBtn);
 
       var upBtn = h("button","ictrl-btn","↑");
-      upBtn.type = "button";
-      upBtn.setAttribute("aria-label","上移一站");
-      upBtn.disabled = (posIdx === 0);
-      upBtn.addEventListener("click", function(){ planMoveBlock(srcDay.id, entry.key, -1); });
+      upBtn.type = "button"; upBtn.disabled = (posIdx === 0);
+      upBtn.addEventListener("click", function(ev){ ev.stopPropagation(); planMoveBlock(srcDay.id, entry.key, -1); });
       ctrl.appendChild(upBtn);
 
       var dnBtn = h("button","ictrl-btn","↓");
-      dnBtn.type = "button";
-      dnBtn.setAttribute("aria-label","下移一站");
-      dnBtn.disabled = (posIdx === entries.length - 1);
-      dnBtn.addEventListener("click", function(){ planMoveBlock(srcDay.id, entry.key, 1); });
+      dnBtn.type = "button"; dnBtn.disabled = (posIdx === entries.length - 1);
+      dnBtn.addEventListener("click", function(ev){ ev.stopPropagation(); planMoveBlock(srcDay.id, entry.key, 1); });
       ctrl.appendChild(dnBtn);
 
-      var skBtn = h("button","ictrl-btn" + (entry.skipped ? " restore" : ""), entry.skipped ? "恢复此站" : "跳过");
+      var skBtn = h("button","ictrl-btn" + (entry.skipped ? " restore" : ""), entry.skipped ? "恢复" : "跳过");
       skBtn.type = "button";
-      skBtn.addEventListener("click", function(){ planToggleSkip(srcDay.id, entry.key); });
+      skBtn.addEventListener("click", function(ev){ ev.stopPropagation(); planToggleSkip(srcDay.id, entry.key); });
       ctrl.appendChild(skBtn);
 
       if(entry.isCustom){
         var delBtn = h("button","ictrl-btn del","删除");
         delBtn.type = "button";
-        delBtn.addEventListener("click", function(){ planDeleteCustom(srcDay.id, entry.key); });
+        delBtn.addEventListener("click", function(ev){ ev.stopPropagation(); planDeleteCustom(srcDay.id, entry.key); });
         ctrl.appendChild(delBtn);
       }
       bd.appendChild(ctrl);
 
-      /* Safety-critical Redlines stay always visible */
-      if(b.redline){
-        var tw = h("div","twarn");
-        var tag = h("span","twarn-tag");
-        tag.appendChild(svgIcon("alert","sm"));
-        tag.appendChild(document.createTextNode("红线"));
-        tw.appendChild(tag);
-        tw.appendChild(h("span","twarn-txt", b.redline));
-        bd.appendChild(tw);
-      }
-
-      /* Expandable detail drawer: micro-climate, description, photo spot, timetable, meal picker */
-      var detailBox = h("div","tdetail");
-      var wxSlot = h("div","wx-stamp-slot");
-      wxSlot.dataset.wxKey = itemKey;
-      wxSlot.dataset.wxDate = TRIP_DATES[slotIdx] || "";
-      detailBox.appendChild(wxSlot);
-
-      if(b.d){
-        var dd = h("div","td");
-        if(entry.isCustom) dd.textContent = b.d;
-        else dd.innerHTML = b.d;
-        detailBox.appendChild(dd);
-      }
-
-      if(b.photo){
-        var tp = h("div","tp");
-        tp.appendChild(svgIcon("camera","sm"));
-        tp.appendChild(h("span","", b.photo));
-        detailBox.appendChild(tp);
-      }
-
-      var fbq = (bq[0] || "") + " " + srcDay.stay + " " + srcDay.city;
-      if(b.list) detailBox.appendChild(buildList(b.list, fbq));
-      if(b.opts && b.opts.length) detailBox.appendChild(buildMeal(b, fbq, itemKey));
-      bd.appendChild(detailBox);
+      it.addEventListener("click", function(){
+        if(DRAG_REORDERING) return;
+        openStopDetailSheet(slotIdx, srcDay, entry, tmInfo);
+      });
 
       it.appendChild(bd);
       tl.appendChild(it);
     });
     attachTimelineDrag(tl, srcDay);
-    updateDayProgress();
-    card.appendChild(tl);
-
-    if(srcDay.warns && srcDay.warns.length){
-      var soft = srcDay.warns.filter(function(w){ return typeof w !== "object"; });
-      if(soft.length){
-        var wbox = h("div","dwarns");
-        soft.forEach(function(w){
-          var dw = h("div","dw");
-          dw.appendChild(svgIcon("info","sm"));
-          dw.appendChild(h("span","", w));
-          wbox.appendChild(dw);
-        });
-        card.appendChild(wbox);
-      }
-    }
+    slimWrap.appendChild(tl);
+    card.appendChild(slimWrap);
     box.appendChild(card);
   });
 }
@@ -3872,8 +4562,12 @@ var XP_DEFAULT_RATE = 24.1;
 var XP_RATE_TS_KEY = "jp_trip_rate_ts";
 var XP_RATE_MANUAL_KEY = "jp_trip_rate_manual";
 function xpRate(){
-  var r = parseFloat(localStorage.getItem(XP_RATE_KEY) || "");
-  return (isNaN(r) || r <= 0) ? XP_DEFAULT_RATE : r;
+  try{
+    var r = parseFloat(localStorage.getItem(XP_RATE_KEY) || "");
+    return (isNaN(r) || r <= 0) ? XP_DEFAULT_RATE : r;
+  }catch(e){
+    return XP_DEFAULT_RATE;
+  }
 }
 function applyRate(val, isManual){
   var v = Math.round(val * 100) / 100;
@@ -5884,31 +6578,29 @@ function buildNodeStampMeta(itemKey, wxCache, overrideDate){
   var feelDay = Math.round((s.feel + s.max) / 2);
 
   switch(itemKey){
-    case "d1_2":
+    case "d1_0":
       return { cls:"delta", icon:"coat", txt:"成都落地温差骤降 20°C+ · 出航站楼前先把羽绒服与手套穿好" };
-    case "d1_4":
+    case "d1_2":
       return { cls:"", icon:"snow", txt:"夜间黑冰路段 · 晚间体感约 " + s.feel + "°C，十字路口冰面踩稳小步走" };
-    case "d2_2":
+    case "d2_1":
       return { cls:"delta", icon:"coat", txt:"地下街暖气 22°C+ · 进地下拉开外套拉链，防出汗回地面吹风着凉" };
-    case "d2_7":
+    case "d2_3":
       return { cls:"light", icon:"sunset", txt:"追光窗口 · 当日日落 " + s.sunset + "（蓝调至 " + s.blueEnd + "），16:00 后林间骤冷无照明" };
-    case "d3_2":
-    case "d3_4":
+    case "d3_0":
+    case "d3_1":
       return { cls:"", icon:"wind", txt:"日本海直吹站台 · 海风体感约 " + (s.feel - 2) + "°C（比市区更冷），护耳帽戴牢" };
-    case "d3_9":
+    case "d3_4":
       return { cls:"extreme", icon:"wind", txt:"山顶海拔532m强风寒 · 体感约 " + (s.feel - 4) + "°C · 黄金蓝调 " + s.sunset + "–" + s.blueEnd + " · 手机贴暖宝宝" };
-    case "d4_5":
+    case "d4_2":
       return { cls:"extreme", icon:"snow", txt:"道北盆地深雪林 · 午后体感约 " + feelDay + "°C，积雪厚注意鞋口防灌雪" };
-    case "d5_1":
+    case "d5_0":
       return { cls:"extreme", icon:"snow", txt:"十胜岳山麓海拔600m · 全程极寒点（体感约 " + (s.feel - 3) + "°C）· 蓝河桥口风大握稳手机" };
-    case "d5_4":
+    case "d5_2":
       return { cls:"light", icon:"sunset", txt:"雪原晚霞窗口 · 日落 " + s.sunset + "（蓝调至 " + s.blueEnd + "），塔顶室内展望台可避寒追光" };
-    case "d6_2":
-      return { cls:"", icon:"snow", txt:"赶机风雪敏感段 · 若当日亮起气象厅大雪/风雪通告，优先改乘 11:54 头班 JR" };
-    case "d6_3":
+    case "d6_1":
       var asaMin = (s.depMin !== null) ? s.depMin : -13;
-      return { cls:"delta", icon:"coat", txt:"2小时跨越 +" + Math.max(8, s.max - asaMin) + "°C 温差 · 羽田落地体感回升至 " + s.max + "°C 左右" };
-    case "d7_5":
+      return { cls:"delta", icon:"coat", txt:"2小时跨越 +" + Math.max(8, s.max - asaMin) + "°C 温差 · 羽田落地回升至 " + s.max + "°C 左右（若当日亮起大雪通告，优先乘 11:54 头班 JR）" };
+    case "d7_3":
       return { cls:"", icon:"wind", txt:"东京湾舞滨海风 · 夜间站立等巡游体感约 " + s.feel + "°C（高空强风时烟花易取消）" };
     case "d8_1":
       var fInfo = "";
@@ -5931,24 +6623,16 @@ function buildNodeStampMeta(itemKey, wxCache, overrideDate){
 function renderAllTravelWeather(){
   var wxCache = loadJsonCache(WX_CACHE_KEY);
   var jmaCache = loadJsonCache(JMA_CACHE_KEY);
-  var inTrip = (getTodayTripIdx() >= 0);
   var plan = planLoad();
 
   DAYS.forEach(function(slotDay, slotIdx){
     var srcDay = planSourceDay(slotIdx, plan);
     var slotDate = TRIP_DATES[slotIdx];
-    var strip = document.getElementById("wx-day-" + slotDay.id);
     var s = getDayWxSnapshot(srcDay.id, wxCache, slotDate);
-    if(!strip || !s) return;
+    if(!s) return;
 
     var jma = getDayJmaAlerts(srcDay.id, jmaCache);
-    var cfg = WX_DAY_CFG[srcDay.id];
     var isSevere = !!(jma && jma.maxLv >= 3);
-    var wasOpen = strip.classList.contains("wx-open");
-    var startOpen = isSevere || wasOpen;
-    strip.textContent = "";
-    strip.classList.toggle("wx-alert", isSevere);
-    strip.classList.toggle("wx-open", startOpen);
 
     /* Update sticky top calendar button warning dot if severe JMA warning (lv >= 3) */
     var navBtn = document.querySelector('.daybtn[data-day="' + slotDay.id + '"] .dn-top');
@@ -5960,148 +6644,34 @@ function renderAllTravelWeather(){
       }
     }
 
-    /* Compact 1-Line Collapsible Summary Bar */
-    var sumBtn = h("button","wx-summary");
-    sumBtn.type = "button";
-    sumBtn.setAttribute("aria-expanded", startOpen ? "true" : "false");
-
-    var sumL = h("div","wx-summary-l");
-    var condEl = h("span","wx-cond");
-    condEl.appendChild(svgIcon(s.icon, "sm"));
-    condEl.appendChild(document.createTextNode(s.cond + " " + s.min + "°~" + s.max + "°C"));
-    sumL.appendChild(condEl);
-
-    var feelCls = (s.feel <= -12) ? " extreme" : (s.feel >= 1 ? " mild" : "");
-    sumL.appendChild(h("span","wx-feel" + feelCls, "体感 " + s.feel + "°C"));
-    sumL.appendChild(h("span","wx-sun-mini", "日落 " + s.sunset));
-
-    if(isSevere){
-      sumL.appendChild(h("span","wx-alert-pill", "气象厅警报"));
+    /* Update compact weather pill inside Day Tools button */
+    var wxMini = document.getElementById("wx-mini-" + slotDay.id);
+    if(wxMini){
+      wxMini.textContent = "";
+      wxMini.appendChild(svgIcon(s.icon, "sm"));
+      wxMini.appendChild(document.createTextNode(s.min + "°~" + s.max + "°"));
     }
-    sumBtn.appendChild(sumL);
+    var toolsBtn = document.getElementById("tools-btn-" + slotDay.id);
+    if(toolsBtn){
+      toolsBtn.classList.toggle("has-alert", isSevere);
+    }
 
-    var sumToggle = h("span","wx-toggle", startOpen ? "收起 ▴" : (cfg.fuji ? "穿衣/富士 ▾" : "穿衣/预警 ▾"));
-    sumBtn.appendChild(sumToggle);
-    sumBtn.addEventListener("click", function(){
-      var open = strip.classList.toggle("wx-open");
-      sumBtn.setAttribute("aria-expanded", open ? "true" : "false");
-      sumToggle.textContent = open ? "收起 ▴" : (cfg.fuji ? "穿衣/富士 ▾" : "穿衣/预警 ▾");
-    });
-    strip.appendChild(sumBtn);
-
-    /* Expandable Details Drawer */
-    var det = h("div","wx-details");
-
-    var lightRow = h("div","wx-tags");
-    var lightEl = h("span","wx-light");
-    lightEl.appendChild(svgIcon("sunset","sm"));
-    lightEl.appendChild(document.createTextNode("日落 " + s.sunset + " · 蓝调 " + s.blueEnd));
-    lightRow.appendChild(lightEl);
-    var srcTxt = s.isForecast
-      ? "实时预报"
-      : ("1月常年" + (s.curTemp !== null ? (" · 今日 " + s.curTemp + "°C") : ""));
-    lightRow.appendChild(h("span","wx-src" + (s.isForecast ? " live" : ""), srcTxt));
-    det.appendChild(lightRow);
-
-    /* Clothing Prescription */
-    var wearInfo = buildWearPrescription(srcDay.id, s);
-    var wearRow = h("div","wx-wear");
-    wearRow.appendChild(svgIcon("coat","sm"));
-    var wearSp = h("span");
-    wearSp.innerHTML = wearInfo.html;
-    wearRow.appendChild(wearSp);
-    det.appendChild(wearRow);
-
-    /* Gear tags + calm JMA/JR links when no active warning */
-    var tagsRow = h("div","wx-tags");
-    wearInfo.tags.forEach(function(tg){
-      tagsRow.appendChild(h("span","wx-tag " + tg.cls, tg.txt));
-    });
-    if(jma && jma.maxLv === 0){
-      var jmaOk = document.createElement("a");
-      jmaOk.className = "wx-tag ok";
-      jmaOk.href = jma.url;
-      jmaOk.target = "_blank";
-      jmaOk.rel = "noopener noreferrer";
-      jmaOk.textContent = jma.ready ? "气象厅无警报 ↗" : "气象厅预警 ↗";
-      tagsRow.appendChild(jmaOk);
-
-      if(cfg.jr){
-        var jrOk = document.createElement("a");
-        jrOk.className = "wx-tag";
-        jrOk.href = "https://www3.jrhokkaido.co.jp/webunkou/";
-        jrOk.target = "_blank";
-        jrOk.rel = "noopener noreferrer";
-        jrOk.textContent = "JR运行 ↗";
-        tagsRow.appendChild(jrOk);
+    /* Update conditional severe JMA weather alert banner */
+    var alertBar = document.getElementById("wx-alert-" + slotDay.id);
+    if(alertBar){
+      alertBar.textContent = "";
+      if(isSevere && jma.items.length){
+        alertBar.classList.add("show");
+        alertBar.appendChild(h("span","", "气象厅警报：" + jma.items.join(" ｜ ")));
+        var a = document.createElement("a");
+        a.href = jma.url; a.target = "_blank"; a.rel = "noopener noreferrer";
+        a.textContent = "详情 ↗";
+        alertBar.appendChild(a);
+      }else{
+        alertBar.classList.remove("show");
       }
     }
-    if(tagsRow.children.length) det.appendChild(tagsRow);
-
-    /* Conditional Active JMA Blizzard / Weather Warning Notice */
-    if(jma && jma.maxLv >= 2 && jma.items.length){
-      var jmaBox = h("div","wx-jma" + (jma.maxLv >= 3 ? " severe" : ""));
-      var jl = h("div","wx-jma-l");
-      var badgeTxt = (jma.maxLv >= 4 ? "气象厅特别警报" : (jma.maxLv === 3 ? "气象厅警报" : "气象厅注意报")) + (inTrip ? "" : "·实时");
-      jl.appendChild(h("span","wx-jma-badge", badgeTxt));
-      var jmsg = jma.items.join(" ｜ ");
-      if(cfg.jr && jma.sw){
-        jmsg += (jma.maxLv >= 3) ? "（警惕 JR 停运/航班延误，务必核查运行情报）" : "（留意风雪导致 JR 慢行或班次微调）";
-      }
-      jl.appendChild(h("span","", jmsg));
-      jmaBox.appendChild(jl);
-
-      var jlinks = h("div","wx-jma-links");
-      var ja1 = document.createElement("a");
-      ja1.className = "wx-jma-a";
-      ja1.href = jma.url;
-      ja1.target = "_blank";
-      ja1.rel = "noopener noreferrer";
-      ja1.textContent = "官方中文通告 ↗";
-      jlinks.appendChild(ja1);
-
-      if(cfg.jr){
-        var ja2 = document.createElement("a");
-        ja2.className = "wx-jma-a";
-        ja2.href = "https://www3.jrhokkaido.co.jp/webunkou/";
-        ja2.target = "_blank";
-        ja2.rel = "noopener noreferrer";
-        ja2.textContent = "JR运行情报 ↗";
-        jlinks.appendChild(ja2);
-      }
-      jmaBox.appendChild(jlinks);
-      det.appendChild(jmaBox);
-    }
-
-    /* Conditional D7 & D8 Mt. Fuji Visibility & Swap Advisor */
-    if(cfg.fuji){
-      var adv = buildFujiAdvisor(wxCache);
-      var fBox = h("div","wx-fuji" + (adv.cls ? " " + adv.cls : ""));
-      fBox.appendChild(svgIcon("mountain","sm"));
-      var fSp = h("span");
-      fSp.innerHTML = adv.html;
-      fBox.appendChild(fSp);
-      det.appendChild(fBox);
-    }
-
-    strip.appendChild(det);
   });
-
-  /* Hydrate Timeline Node Micro-Climate Stamps */
-  var slots = document.querySelectorAll(".wx-stamp-slot");
-  for(var i=0;i<slots.length;i++){
-    var slot = slots[i];
-    var key = slot.dataset.wxKey;
-    var sDate = slot.dataset.wxDate || "";
-    slot.textContent = "";
-    var meta = buildNodeStampMeta(key, wxCache, sDate);
-    if(meta){
-      var st = h("div","wx-stamp" + (meta.cls ? " " + meta.cls : ""));
-      st.appendChild(svgIcon(meta.icon, "sm"));
-      st.appendChild(h("span","", meta.txt));
-      slot.appendChild(st);
-    }
-  }
 }
 
 function fetchOpenMeteoBatch(){
@@ -6182,6 +6752,7 @@ initPhraseModal();
 initFxCalc();
 initTaxRefund();
 initHotelModal();
+initBottomSheets();
 initIcModal();
 initAccordions();
 renderNav();

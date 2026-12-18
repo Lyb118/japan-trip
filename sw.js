@@ -1,11 +1,11 @@
 /* Service Worker for 日本行 PWA — 离线可用 + 联网自动更新 */
-const CACHE_NAME = "japan-trip-v16";
+const CACHE_NAME = "japan-trip-v17";
 const CORE_ASSETS = [
   "./",
   "./index.html",
-  "./manifest.webmanifest?v=4",
-  "./icon-180-v2.png",
-  "./icon-512-v2.png"
+  "./manifest.webmanifest?v=5",
+  "./icon-180-v3.png",
+  "./icon-512-v3.png"
 ];
 
 self.addEventListener("install", (event) => {
