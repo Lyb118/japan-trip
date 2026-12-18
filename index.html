@@ -8,54 +8,53 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="日本行">
-<meta name="theme-color" content="#f5f1e8">
+<meta name="theme-color" content="#f2f2f7">
 <link rel="apple-touch-icon" href="icon-180-v2.png">
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <title>日本行</title>
 <style>
-/* SECTION: base — Japanese Editorial Travel Magazine (Washi / Aizome / Vermilion) */
+/* SECTION: base — Minimalist Modern Travel App (Apple Weather / Flighty Inspired) */
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 :root{
-  --paper:#f5f1e8;
-  --surface:#fffdf9;
-  --surface-alt:#faf7f0;
-  --ink:#1f1c18;
-  --ink-2:#4f4940;
-  --sub:#7d7569;
-  --line:#e6dfd1;
-  --line-strong:#d4cab7;
-  --vermilion:#b83a24;
-  --vermilion-soft:#fbf0ec;
-  --vermilion-line:#ebcac0;
-  --aizome:#1e3a5f;
-  --aizome-soft:#edf2f8;
-  --aizome-line:#c8d6e8;
-  --pine:#2a6049;
-  --pine-soft:#ebf4ef;
-  --pine-line:#c4dfd1;
-  --ochre:#966016;
-  --ochre-soft:#fbf4e3;
-  --ochre-line:#e8d6af;
-  --crimson:#9d2424;
-  --crimson-soft:#fdf2f1;
-  --crimson-line:#efc9c5;
-  --shadow-sm:0 1px 3px rgba(31,28,24,.04);
-  --shadow-md:0 6px 24px rgba(31,28,24,.06);
-  --shadow-lg:0 22px 54px rgba(24,20,16,.26);
-  --font-serif:"Songti SC","STSong","Noto Serif SC","Hiragino Mincho ProN","Yu Mincho",Georgia,serif;
-  --font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-  --tab-h:62px;
+  --paper:#f2f2f7;
+  --surface:#ffffff;
+  --surface-alt:#f5f6fa;
+  --ink:#0f172a;
+  --ink-2:#475569;
+  --sub:#8e8e93;
+  --line:rgba(15,23,42,.07);
+  --line-strong:rgba(15,23,42,.13);
+  --vermilion:#e11d48;
+  --vermilion-soft:rgba(225,29,72,.08);
+  --vermilion-line:rgba(225,29,72,.22);
+  --aizome:#007aff;
+  --aizome-soft:rgba(0,122,255,.09);
+  --aizome-line:rgba(0,122,255,.22);
+  --pine:#059669;
+  --pine-soft:rgba(5,150,105,.10);
+  --pine-line:rgba(5,150,105,.24);
+  --ochre:#d97706;
+  --ochre-soft:rgba(217,119,6,.09);
+  --ochre-line:rgba(217,119,6,.22);
+  --crimson:#be123c;
+  --crimson-soft:rgba(225,29,72,.07);
+  --crimson-line:rgba(225,29,72,.20);
+  --shadow-sm:0 1px 3px rgba(15,23,42,.04);
+  --shadow-md:0 4px 20px rgba(15,23,42,.055);
+  --shadow-lg:0 20px 48px rgba(15,23,42,.22);
+  --font-serif:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","PingFang SC","Noto Sans SC",sans-serif;
+  --font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --tab-h:60px;
 }
 html{-webkit-text-size-adjust:100%;overscroll-behavior-y:none}
 body{
   font-family:var(--font-sans);
   background:var(--paper);
-  background-image:radial-gradient(circle at 85% 0%, rgba(184,58,36,.045), transparent 44%), radial-gradient(circle at 10% 12%, rgba(30,58,95,.045), transparent 42%);
-  color:var(--ink); line-height:1.62;
-  padding-bottom:calc(var(--tab-h) + 26px + env(safe-area-inset-bottom, 0px));
+  color:var(--ink); line-height:1.55;
+  padding-bottom:calc(var(--tab-h) + 28px + env(safe-area-inset-bottom, 0px));
   min-height:100vh;
 }
-.wrap{max-width:760px;margin:0 auto;padding:0 14px}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
 .num{font-variant-numeric:tabular-nums}
 .ico{
   display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
@@ -63,62 +62,63 @@ body{
 }
 .ico svg{
   width:100%;height:100%;stroke:currentColor;fill:none;
-  stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;
+  stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;
 }
 .ico.sm{width:13px;height:13px}
 .ico.lg{width:18px;height:18px}
 
 /* SECTION: tab panels */
 .tab-panel{display:none}
-.tab-panel.active{display:block;animation:tabIn .18s ease-out}
-@keyframes tabIn{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.tab-panel.active{display:block;animation:tabIn .2s cubic-bezier(.22,1,.36,1)}
+@keyframes tabIn{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 @media (prefers-reduced-motion: reduce){.tab-panel.active{animation:none}}
 
-/* SECTION: lightweight editorial masthead (Trip tab) */
+/* SECTION: modern translucent top bar (Trip tab) */
 .masthead{
-  background:var(--surface);
-  border-bottom:1px solid var(--line);
-  padding:calc(11px + env(safe-area-inset-top, 0px)) 14px 10px;
+  background:rgba(242,242,247,.88);
+  backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);
+  padding:calc(10px + env(safe-area-inset-top, 0px)) 16px 8px;
 }
 .masthead-in{
-  max-width:760px;margin:0 auto;
+  max-width:720px;margin:0 auto;
   display:flex;align-items:center;justify-content:space-between;gap:10px;
 }
 .brand{display:flex;align-items:center;gap:9px;min-width:0}
 .brand-seal{
-  width:34px;height:34px;border-radius:8px;flex:0 0 auto;
-  border:1.5px solid var(--vermilion);color:var(--vermilion);background:var(--vermilion-soft);
+  width:30px;height:30px;border-radius:9px;flex:0 0 auto;
+  background:var(--ink);color:#fff;
   display:flex;flex-direction:column;align-items:center;justify-content:center;
-  font-family:var(--font-serif);font-size:11px;font-weight:800;line-height:1.05;
-  letter-spacing:1px;
+  font-size:10px;font-weight:800;line-height:1;letter-spacing:-.02em;
 }
 .brand-text{min-width:0}
-.brand-title-row{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+.brand-title-row{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
 .brand h1{
-  font-family:var(--font-serif);font-size:21px;font-weight:800;letter-spacing:3px;
+  font-size:18px;font-weight:800;letter-spacing:-.02em;
   color:var(--ink);line-height:1.15;
 }
 .brand-issue{
-  font-size:10.5px;font-weight:700;letter-spacing:.08em;color:var(--vermilion);
-  background:var(--vermilion-soft);border:1px solid var(--vermilion-line);
-  padding:1px 6px;border-radius:4px;font-variant-numeric:tabular-nums;
+  font-size:10.5px;font-weight:700;letter-spacing:.04em;color:var(--aizome);
+  background:var(--aizome-soft);border:0.5px solid var(--aizome-line);
+  padding:1px 6px;border-radius:6px;font-variant-numeric:tabular-nums;
 }
 .brand-sub{
-  font-size:11px;color:var(--sub);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  font-size:11px;color:var(--sub);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500;
 }
 .masthead-right{display:flex;align-items:center;gap:6px;flex:0 0 auto}
 .map-pill-btn{
-  border:1px solid var(--aizome-line);background:var(--aizome-soft);color:var(--aizome);
-  font-size:11.5px;font-weight:700;padding:5px 9px;border-radius:999px;cursor:pointer;
-  display:inline-flex;align-items:center;gap:4px;min-height:32px;font-family:inherit;
-  transition:transform .12s,background .15s;
+  border:0.5px solid var(--line-strong);background:rgba(255,255,255,.88);color:var(--ink);
+  font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:999px;cursor:pointer;
+  display:inline-flex;align-items:center;gap:4px;min-height:30px;font-family:inherit;
+  box-shadow:var(--shadow-sm);transition:transform .12s,background .15s;
 }
+.map-pill-btn .ico{color:var(--aizome)}
 .map-pill-btn:active{transform:scale(.96)}
 .map-pill-btn.open{background:var(--aizome);border-color:var(--aizome);color:#fff}
+.map-pill-btn.open .ico{color:#fff}
 .pwa-pill{
-  font-size:11px;font-weight:700;padding:5px 8px;border-radius:999px;min-height:32px;
-  border:1px solid var(--pine-line);background:var(--pine-soft);color:var(--pine);
-  display:inline-flex;align-items:center;gap:4px;white-space:nowrap;
+  font-size:11px;font-weight:700;padding:5px 8px;border-radius:999px;min-height:30px;
+  border:0.5px solid var(--pine-line);background:rgba(255,255,255,.88);color:var(--pine);
+  display:inline-flex;align-items:center;gap:4px;white-space:nowrap;box-shadow:var(--shadow-sm);
 }
 .pwa-pill .dot{width:6px;height:6px;border-radius:50%;background:currentColor}
 .pwa-pill.offline{border-color:var(--vermilion-line);background:var(--vermilion-soft);color:var(--vermilion)}
@@ -1352,11 +1352,292 @@ body{
 
 footer{margin:20px 0 8px;text-align:center;font-size:11.5px;color:var(--sub)}
 
-@media (max-width:480px){
-  .brand h1{font-size:19px;letter-spacing:2px}
-  .dayhead h2{font-size:19px}
-  .pmodal-jp{font-size:30px}
+/* SECTION: Modern Travel App v2 — Now/Next Hero, Slim Timeline & Bottom Sheets */
+#snow-bg{display:none!important}
+.daynav{
+  background:rgba(242,242,247,.88)!important;
+  backdrop-filter:saturate(180%) blur(20px)!important;
+  -webkit-backdrop-filter:saturate(180%) blur(20px)!important;
+  border-bottom:0.5px solid var(--line)!important;
+  padding:4px 0 9px!important;
 }
+.daynav-inner{max-width:720px;padding:0 16px!important;gap:7px!important}
+.daybtn{
+  border-radius:14px!important;border:0.5px solid var(--line)!important;
+  background:rgba(255,255,255,.82)!important;color:var(--ink-2)!important;
+  padding:6px 11px!important;min-width:56px!important;
+  box-shadow:0 1px 2px rgba(15,23,42,.03)!important;
+  transition:transform .12s,background .18s,color .18s,box-shadow .18s!important;
+}
+.daybtn.on{
+  background:var(--ink)!important;border-color:var(--ink)!important;color:#fff!important;
+  box-shadow:0 6px 16px rgba(15,23,42,.18)!important;
+}
+.daybtn.on .dn-date,.daybtn.on .dn-wk{color:rgba(255,255,255,.78)!important}
+.tab-header{
+  background:rgba(242,242,247,.88)!important;
+  backdrop-filter:saturate(180%) blur(20px)!important;-webkit-backdrop-filter:saturate(180%) blur(20px)!important;
+  border-bottom:0.5px solid var(--line)!important;
+}
+.tab-header h2{font-weight:800!important;letter-spacing:-.02em!important}
+.scard{
+  border-radius:20px!important;border:0.5px solid var(--line)!important;
+  background:var(--surface)!important;box-shadow:var(--shadow-md)!important;
+}
+.tabbar{
+  background:rgba(255,255,255,.86)!important;
+  backdrop-filter:saturate(180%) blur(22px)!important;-webkit-backdrop-filter:saturate(180%) blur(22px)!important;
+  border-top:0.5px solid var(--line)!important;
+  box-shadow:0 -4px 20px rgba(15,23,42,.04)!important;
+}
+.tab-btn.on{color:var(--aizome)!important}
+.tab-btn.on svg{stroke:var(--aizome)!important}
+.tab-btn.on::before{display:none!important}
+
+/* Daycard becomes a clean borderless canvas section holding Day Bar + Hero Now Card + Slim Timeline */
+.daycard{
+  background:transparent!important;border:0!important;box-shadow:none!important;
+  border-radius:0!important;overflow:visible!important;margin:12px 0 8px!important;
+}
+.day-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:2px 2px 12px;
+}
+.day-bar-l{min-width:0}
+.day-kicker{
+  font-size:11.5px;font-weight:700;color:var(--sub);letter-spacing:.03em;
+  font-variant-numeric:tabular-nums;
+}
+.day-title{
+  font-size:22px;font-weight:800;letter-spacing:-.025em;color:var(--ink);
+  line-height:1.22;margin-top:1px;
+}
+.day-tools-btn{
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;
+  border:0.5px solid var(--line-strong);background:rgba(255,255,255,.92);color:var(--ink);
+  border-radius:999px;padding:7px 12px;font-size:12px;font-weight:700;cursor:pointer;
+  font-family:inherit;box-shadow:var(--shadow-sm);min-height:36px;
+  transition:transform .12s,background .15s;
+}
+.day-tools-btn:active{transform:scale(.96)}
+.day-tools-btn.has-alert{border-color:var(--vermilion-line);background:var(--vermilion-soft);color:var(--vermilion)}
+.day-tools-btn.is-dirty{border-color:var(--ochre-line);background:var(--ochre-soft);color:var(--ochre)}
+.wx-mini{display:inline-flex;align-items:center;gap:3px;font-variant-numeric:tabular-nums}
+.wx-mini .ico{color:var(--aizome)}
+.day-tools-sep{width:1px;height:12px;background:var(--line-strong)}
+
+.wx-alert-bar{
+  display:none;margin-bottom:12px;padding:9px 13px;border-radius:14px;
+  background:var(--vermilion-soft);border:0.5px solid var(--vermilion-line);color:var(--crimson);
+  font-size:12px;font-weight:700;align-items:center;justify-content:space-between;gap:8px;
+}
+.wx-alert-bar.show{display:flex}
+.wx-alert-bar a{color:var(--vermilion);text-decoration:underline;white-space:nowrap;font-weight:800}
+
+/* HERO CARD: Now / Next Stop */
+.now-card{
+  background:var(--surface);border-radius:24px;padding:18px 18px 16px;
+  border:0.5px solid var(--line);
+  box-shadow:0 8px 28px rgba(15,23,42,.065),0 1px 3px rgba(15,23,42,.04);
+  margin-bottom:14px;
+}
+.now-card.all-done{
+  background:linear-gradient(135deg,#ecfdf5 0%,#ffffff 100%);
+  border-color:var(--pine-line);
+}
+.now-top{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;
+}
+.now-pill{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:11px;font-weight:800;color:var(--aizome);
+  background:var(--aizome-soft);padding:3px 9px;border-radius:999px;
+  font-variant-numeric:tabular-nums;letter-spacing:.02em;
+}
+.now-pill-dot{
+  width:6px;height:6px;border-radius:50%;background:var(--aizome);
+}
+.now-card.all-done .now-pill{background:var(--pine-soft);color:var(--pine)}
+.now-card.all-done .now-pill-dot{background:var(--pine)}
+.now-time{
+  font-size:13px;font-weight:800;color:var(--ink-2);font-variant-numeric:tabular-nums;
+}
+.now-time.recalc{color:var(--vermilion)}
+.now-title{
+  font-size:21px;font-weight:800;letter-spacing:-.025em;color:var(--ink);line-height:1.28;
+}
+.now-sub{
+  font-size:13px;color:var(--ink-2);margin-top:5px;line-height:1.5;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.now-redline{
+  margin-top:10px;padding:8px 11px;border-radius:12px;
+  background:var(--vermilion-soft);border:0.5px solid var(--vermilion-line);
+  color:var(--crimson);font-size:12px;font-weight:700;line-height:1.45;
+  display:flex;align-items:flex-start;gap:6px;
+}
+.now-redline .ico{color:var(--vermilion);margin-top:2px}
+.now-actions{
+  display:flex;gap:9px;margin-top:14px;
+}
+.now-btn{
+  flex:1;min-height:44px;border-radius:14px;font-size:14px;font-weight:700;
+  border:0;cursor:pointer;font-family:inherit;text-decoration:none;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  transition:transform .12s,opacity .15s;
+}
+.now-btn:active{transform:scale(.97)}
+.now-btn.primary{
+  flex:1.25;background:var(--aizome);color:#fff;
+  box-shadow:0 4px 14px rgba(0,122,255,.28);
+}
+.now-btn.done{
+  background:var(--pine-soft);color:var(--pine);border:0.5px solid var(--pine-line);
+}
+.now-btn.ghost{
+  background:var(--surface-alt);color:var(--ink);border:0.5px solid var(--line-strong);
+}
+.now-foot{
+  margin-top:11px;padding-top:10px;border-top:0.5px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+.now-more-btn{
+  border:0;background:transparent;color:var(--sub);font-size:12px;font-weight:600;
+  cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:3px;padding:0;
+}
+.now-more-btn:active{color:var(--aizome)}
+
+/* SLIM TIMELINE LIST CARD */
+.slim-wrap{
+  background:var(--surface);border-radius:20px;border:0.5px solid var(--line);
+  box-shadow:var(--shadow-md);overflow:hidden;
+}
+.slim-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:12px 16px 10px;border-bottom:0.5px solid var(--line);
+}
+.slim-head-l{
+  display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--ink-2);
+}
+.slim-prog-pill{
+  font-size:11px;font-weight:800;color:var(--pine);background:var(--pine-soft);
+  padding:2px 7px;border-radius:999px;font-variant-numeric:tabular-nums;
+}
+.slim-edit-btn{
+  border:0;background:transparent;color:var(--aizome);font-size:12px;font-weight:700;
+  cursor:pointer;font-family:inherit;padding:2px 4px;
+}
+.slim-tl{padding:0!important}
+.slim-tl .titem{
+  padding:11px 14px!important;gap:11px!important;align-items:center;
+  border-bottom:0.5px solid var(--line);cursor:pointer;
+  transition:background .15s,opacity .15s;
+}
+.slim-tl .titem:last-child{border-bottom:none}
+.slim-tl .titem::before{display:none!important}
+.slim-tl .titem.is-current{background:rgba(0,122,255,.045)}
+.slim-tl .titem:active{background:var(--surface-alt)}
+.slim-tl .titem .tnode{
+  flex:0 0 26px!important;width:26px!important;height:26px!important;
+  margin-top:0!important;border-width:1.5px!important;
+}
+.slim-tl .titem .tnode .ico{width:13px;height:13px}
+.slim-tl .titem.is-current .tnode{
+  border-color:var(--aizome)!important;background:var(--aizome-soft)!important;color:var(--aizome)!important;
+}
+.slim-tl .titem .tbody{
+  padding-bottom:0!important;border-bottom:none!important;
+}
+.slim-tl .titem.done .tbody{opacity:.48;padding-bottom:0!important}
+.slim-tl .titem.skipped .tbody{opacity:.42;padding-bottom:0!important}
+.slim-row-main{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+.slim-row-l{min-width:0;flex:1}
+.slim-meta{
+  display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-bottom:1px;
+}
+.slim-title{
+  font-size:14.5px;font-weight:700;color:var(--ink);line-height:1.35;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.slim-tl .titem.done .slim-title,.slim-tl .titem.skipped .slim-title{
+  text-decoration:line-through;text-decoration-color:rgba(15,23,42,.3);
+}
+.slim-red-dot{
+  font-size:10px;font-weight:800;color:var(--vermilion);background:var(--vermilion-soft);
+  padding:0 5px;border-radius:4px;line-height:1.5;
+}
+.slim-row-r{
+  display:flex;align-items:center;gap:4px;flex:0 0 auto;color:var(--sub);
+}
+.slim-pin{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:30px;height:30px;border-radius:999px;
+  background:var(--aizome-soft);color:var(--aizome);text-decoration:none;
+}
+.slim-pin:active{transform:scale(.92)}
+.slim-tl .titem.done .slim-pin,.slim-tl .titem.skipped .slim-pin{display:none}
+.slim-tl .titem.drag-active{
+  background:var(--surface)!important;border-radius:14px;margin:0!important;padding:11px 14px!important;
+}
+
+/* NATIVE BOTTOM SHEET (Stop Detail & Day Tools) */
+.sheet-bg{
+  position:fixed;inset:0;z-index:990;background:rgba(15,23,42,.42);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  display:none;align-items:flex-end;justify-content:center;
+}
+.sheet-bg.open{display:flex}
+.sheet{
+  width:100%;max-width:600px;background:var(--surface);
+  border-radius:24px 24px 0 0;max-height:85vh;display:flex;flex-direction:column;
+  box-shadow:0 -10px 40px rgba(15,23,42,.18);
+  animation:sheetUp .24s cubic-bezier(.22,1,.36,1);
+  padding-bottom:env(safe-area-inset-bottom, 0px);
+}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.sheet-grab{
+  width:36px;height:4px;border-radius:999px;background:rgba(15,23,42,.16);
+  margin:9px auto 4px;flex:0 0 auto;
+}
+.sheet-h{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:8px 18px 12px;border-bottom:0.5px solid var(--line);flex:0 0 auto;
+}
+.sheet-h h3{
+  font-size:17px;font-weight:800;letter-spacing:-.02em;color:var(--ink);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.sheet-x{
+  width:30px;height:30px;border-radius:50%;border:0;background:var(--surface-alt);
+  color:var(--sub);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+}
+.sheet-body{
+  padding:14px 18px 20px;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  display:flex;flex-direction:column;gap:12px;
+}
+.sheet-sec{
+  background:var(--surface-alt);border-radius:16px;padding:13px 14px;
+  border:0.5px solid var(--line);display:flex;flex-direction:column;gap:8px;
+}
+.sheet-sec-h{
+  font-size:11.5px;font-weight:800;color:var(--sub);letter-spacing:.03em;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.sheet-actions{
+  display:flex;flex-wrap:wrap;gap:8px;padding-top:4px;
+}
+.sheet-btn{
+  flex:1;min-width:120px;min-height:42px;border-radius:13px;font-size:13.5px;font-weight:700;
+  border:0.5px solid var(--line-strong);background:var(--surface-alt);color:var(--ink);
+  cursor:pointer;font-family:inherit;text-decoration:none;
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:0 12px;
+}
+.sheet-btn:active{transform:scale(.97)}
+.sheet-btn.primary{background:var(--aizome);border-color:var(--aizome);color:#fff}
+.sheet-btn.pine{background:var(--pine-soft);border-color:var(--pine-line);color:var(--pine)}
+.sheet-btn.danger{background:var(--crimson-soft);border-color:var(--crimson-line);color:var(--crimson)}
 </style>
 </head>
 <body>
@@ -1859,6 +2140,30 @@ footer{margin:20px 0 8px;text-align:center;font-size:11.5px;color:var(--sub)}
 <div class="sw-banner" id="swBanner" role="status">
   <span>速查卡已有新版缓存就绪</span>
   <button type="button" id="swReloadBtn">立即更新</button>
+</div>
+
+<!-- Stop Detail Bottom Sheet -->
+<div class="sheet-bg" id="stopSheetBg" role="dialog" aria-modal="true" aria-label="站点详情">
+  <div class="sheet">
+    <div class="sheet-grab" aria-hidden="true"></div>
+    <div class="sheet-h">
+      <h3 id="stopSheetTitle">站点详情</h3>
+      <button type="button" class="sheet-x" id="stopSheetClose" aria-label="关闭">×</button>
+    </div>
+    <div class="sheet-body" id="stopSheetBody"></div>
+  </div>
+</div>
+
+<!-- Day Tools Bottom Sheet (Weather / Hotel & Route / Reorder & Swap) -->
+<div class="sheet-bg" id="toolsSheetBg" role="dialog" aria-modal="true" aria-label="当日工具">
+  <div class="sheet">
+    <div class="sheet-grab" aria-hidden="true"></div>
+    <div class="sheet-h">
+      <h3 id="toolsSheetTitle">当日工具</h3>
+      <button type="button" class="sheet-x" id="toolsSheetClose" aria-label="关闭">×</button>
+    </div>
+    <div class="sheet-body" id="toolsSheetBody"></div>
+  </div>
 </div>
 
 <!-- Global Toast -->
@@ -3298,13 +3603,408 @@ function planResetAll(){
   rebuildDaysPreserveState();
 }
 
-/* SECTION: day render */
+/* SECTION: Bottom Sheets (Stop Detail & Day Tools) */
+function closeSheets(){
+  var s1 = document.getElementById("stopSheetBg");
+  var s2 = document.getElementById("toolsSheetBg");
+  if(s1) s1.classList.remove("open");
+  if(s2) s2.classList.remove("open");
+}
+function initBottomSheets(){
+  var s1 = document.getElementById("stopSheetBg");
+  var c1 = document.getElementById("stopSheetClose");
+  var s2 = document.getElementById("toolsSheetBg");
+  var c2 = document.getElementById("toolsSheetClose");
+  if(c1) c1.addEventListener("click", closeSheets);
+  if(s1) s1.addEventListener("click", function(ev){ if(ev.target === s1) closeSheets(); });
+  if(c2) c2.addEventListener("click", closeSheets);
+  if(s2) s2.addEventListener("click", function(ev){ if(ev.target === s2) closeSheets(); });
+  document.addEventListener("keydown", function(ev){
+    if(ev.key === "Escape") closeSheets();
+  });
+}
+
+function openStopDetailSheet(slotIdx, srcDay, entry, tmInfo){
+  var bg = document.getElementById("stopSheetBg");
+  var titleEl = document.getElementById("stopSheetTitle");
+  var body = document.getElementById("stopSheetBody");
+  if(!bg || !body) return;
+  var b = entry.block;
+  var itemKey = srcDay.id + "_" + entry.key;
+  var curDone = doneLoad();
+  var isDone = !entry.skipped && !!curDone[itemKey];
+
+  titleEl.textContent = b.tt;
+  body.textContent = "";
+
+  /* Time & status row (tap time to edit) */
+  var metaSec = h("div","tmeta");
+  var tmEl = h("span","ttime" + (tmInfo.changed ? " recalc" : ""), tmInfo.text);
+  tmEl.style.cursor = "pointer";
+  tmEl.style.borderBottom = "1px dashed var(--aizome-line)";
+  tmEl.title = "点击微调时间";
+  tmEl.addEventListener("click", function(){
+    var input = window.prompt("修改该站时间（如 10:30–12:00；留空恢复自动推算）：", tmInfo.text);
+    if(input === null) return;
+    closeSheets();
+    planSetTime(srcDay.id, entry.key, input);
+  });
+  metaSec.appendChild(tmEl);
+  if(tmInfo.changed && tmInfo.orig && tmInfo.orig !== "临时"){
+    metaSec.appendChild(h("span","ttime-orig", tmInfo.orig));
+  }
+  var cleanType = stripEmoji(b.type);
+  if(cleanType) metaSec.appendChild(h("span","ttype", "· " + cleanType));
+  if(entry.isCustom) metaSec.appendChild(h("span","custom-badge","临时"));
+  if(entry.skipped) metaSec.appendChild(h("span","skip-badge","已跳过"));
+  if(b.badge) metaSec.appendChild(h("span","tbadge", b.badge));
+  body.appendChild(metaSec);
+
+  /* Map Navigation Primary Buttons */
+  var bItems = mapItems(b);
+  var bq = bItems.map(function(x){ return x.q; });
+  if(bItems.length){
+    var navRow = h("div","sheet-actions");
+    bItems.forEach(function(item){
+      var a = document.createElement("a");
+      a.className = "sheet-btn primary";
+      a.href = mapHref(item.q);
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.appendChild(svgIcon("pin","sm"));
+      a.appendChild(document.createTextNode(bItems.length > 1 ? ("导航：" + item.label) : "立即导航"));
+      a.appendChild(svgIcon("arrowUpRight","sm"));
+      navRow.appendChild(a);
+    });
+    body.appendChild(navRow);
+  }
+
+  /* Micro-climate stamp */
+  var wxMeta = buildNodeStampMeta(itemKey, loadJsonCache(WX_CACHE_KEY), TRIP_DATES[slotIdx] || "");
+  if(wxMeta){
+    var st = h("div","wx-stamp" + (wxMeta.cls ? " " + wxMeta.cls : ""));
+    st.appendChild(svgIcon(wxMeta.icon, "sm"));
+    st.appendChild(h("span","", wxMeta.txt));
+    body.appendChild(st);
+  }
+
+  /* Redline */
+  if(b.redline){
+    var tw = h("div","twarn");
+    var tag = h("span","twarn-tag");
+    tag.appendChild(svgIcon("alert","sm"));
+    tag.appendChild(document.createTextNode("红线"));
+    tw.appendChild(tag);
+    tw.appendChild(h("span","twarn-txt", b.redline));
+    body.appendChild(tw);
+  }
+
+  /* Description */
+  if(b.d){
+    var dd = h("div","td");
+    if(entry.isCustom) dd.textContent = b.d;
+    else dd.innerHTML = b.d;
+    body.appendChild(dd);
+  }
+
+  /* Photo spot */
+  if(b.photo){
+    var tp = h("div","tp");
+    tp.appendChild(svgIcon("camera","sm"));
+    tp.appendChild(h("span","", b.photo));
+    body.appendChild(tp);
+  }
+
+  var fbq = (bq[0] || "") + " " + srcDay.stay + " " + srcDay.city;
+  if(b.list) body.appendChild(buildList(b.list, fbq));
+  if(b.opts && b.opts.length) body.appendChild(buildMeal(b, fbq, itemKey));
+
+  /* Footer actions: Done / Skip / Delete */
+  var foot = h("div","sheet-actions");
+  if(!entry.skipped){
+    var doneBtn = h("button","sheet-btn " + (isDone ? "" : "pine"), isDone ? "取消打卡" : "✓ 标记完成");
+    doneBtn.type = "button";
+    doneBtn.addEventListener("click", function(){
+      var cur = doneLoad();
+      if(cur[itemKey]) delete cur[itemKey];
+      else cur[itemKey] = 1;
+      doneSave(cur);
+      closeSheets();
+      rebuildDaysPreserveState();
+    });
+    foot.appendChild(doneBtn);
+  }
+  var skBtn = h("button","sheet-btn", entry.skipped ? "恢复此站" : "跳过此站");
+  skBtn.type = "button";
+  skBtn.addEventListener("click", function(){
+    closeSheets();
+    planToggleSkip(srcDay.id, entry.key);
+  });
+  foot.appendChild(skBtn);
+
+  if(entry.isCustom){
+    var delBtn = h("button","sheet-btn danger","删除");
+    delBtn.type = "button";
+    delBtn.addEventListener("click", function(){
+      closeSheets();
+      planDeleteCustom(srcDay.id, entry.key);
+    });
+    foot.appendChild(delBtn);
+  }
+  body.appendChild(foot);
+
+  bg.classList.add("open");
+}
+
+function openDayToolsSheet(slotIdx){
+  var bg = document.getElementById("toolsSheetBg");
+  var titleEl = document.getElementById("toolsSheetTitle");
+  var body = document.getElementById("toolsSheetBody");
+  if(!bg || !body) return;
+
+  var plan = planLoad();
+  var slotDay = DAYS[slotIdx];
+  var srcDay = planSourceDay(slotIdx, plan);
+  var slotDate = TRIP_DATES[slotIdx];
+  var dayEdited = planDayHasEdits(srcDay, plan);
+  var anyMod = planAnyModified(plan);
+
+  titleEl.textContent = slotDay.nav + " · " + slotDay.date + " 当日工具";
+  body.textContent = "";
+
+  /* Section 1: Weather, Clothing & JMA Warnings */
+  var wxCache = loadJsonCache(WX_CACHE_KEY);
+  var jmaCache = loadJsonCache(JMA_CACHE_KEY);
+  var s = getDayWxSnapshot(srcDay.id, wxCache, slotDate);
+  var jma = getDayJmaAlerts(srcDay.id, jmaCache);
+  var cfg = WX_DAY_CFG[srcDay.id];
+  if(s){
+    var wSec = h("div","sheet-sec");
+    var wHead = h("div","sheet-sec-h");
+    wHead.appendChild(h("span","","天气与穿衣"));
+    var srcTxt = s.isForecast ? "实时预报" : ("1月常年" + (s.curTemp !== null ? (" · 今日 " + s.curTemp + "°C") : ""));
+    wHead.appendChild(h("span","wx-src" + (s.isForecast ? " live" : ""), srcTxt));
+    wSec.appendChild(wHead);
+
+    var sumRow = h("div","wx-tags");
+    var condEl = h("span","wx-cond");
+    condEl.appendChild(svgIcon(s.icon, "sm"));
+    condEl.appendChild(document.createTextNode(s.cond + " " + s.min + "°~" + s.max + "°C"));
+    sumRow.appendChild(condEl);
+    var feelCls = (s.feel <= -12) ? " extreme" : (s.feel >= 1 ? " mild" : "");
+    sumRow.appendChild(h("span","wx-feel" + feelCls, "体感 " + s.feel + "°C"));
+    var lightEl = h("span","wx-light");
+    lightEl.appendChild(svgIcon("sunset","sm"));
+    lightEl.appendChild(document.createTextNode("日落 " + s.sunset + " · 蓝调 " + s.blueEnd));
+    sumRow.appendChild(lightEl);
+    wSec.appendChild(sumRow);
+
+    var wearInfo = buildWearPrescription(srcDay.id, s);
+    var wearRow = h("div","wx-wear");
+    wearRow.appendChild(svgIcon("coat","sm"));
+    var wearSp = h("span");
+    wearSp.innerHTML = wearInfo.html;
+    wearRow.appendChild(wearSp);
+    wSec.appendChild(wearRow);
+
+    var tagsRow = h("div","wx-tags");
+    wearInfo.tags.forEach(function(tg){ tagsRow.appendChild(h("span","wx-tag " + tg.cls, tg.txt)); });
+    if(jma && jma.maxLv === 0){
+      var jmaOk = document.createElement("a");
+      jmaOk.className = "wx-tag ok";
+      jmaOk.href = jma.url; jmaOk.target = "_blank"; jmaOk.rel = "noopener noreferrer";
+      jmaOk.textContent = jma.ready ? "气象厅无警报 ↗" : "气象厅预警 ↗";
+      tagsRow.appendChild(jmaOk);
+      if(cfg && cfg.jr){
+        var jrOk = document.createElement("a");
+        jrOk.className = "wx-tag";
+        jrOk.href = "https://www3.jrhokkaido.co.jp/webunkou/"; jrOk.target = "_blank"; jrOk.rel = "noopener noreferrer";
+        jrOk.textContent = "JR运行 ↗";
+        tagsRow.appendChild(jrOk);
+      }
+    }
+    if(tagsRow.children.length) wSec.appendChild(tagsRow);
+
+    if(jma && jma.maxLv >= 2 && jma.items.length){
+      var inTrip = (getTodayTripIdx() >= 0);
+      var jmaBox = h("div","wx-jma" + (jma.maxLv >= 3 ? " severe" : ""));
+      var jl = h("div","wx-jma-l");
+      var badgeTxt = (jma.maxLv >= 4 ? "气象厅特别警报" : (jma.maxLv === 3 ? "气象厅警报" : "气象厅注意报")) + (inTrip ? "" : "·实时");
+      jl.appendChild(h("span","wx-jma-badge", badgeTxt));
+      jl.appendChild(h("span","", jma.items.join(" ｜ ")));
+      jmaBox.appendChild(jl);
+      var jlinks = h("div","wx-jma-links");
+      var ja1 = document.createElement("a");
+      ja1.className = "wx-jma-a"; ja1.href = jma.url; ja1.target = "_blank"; ja1.rel = "noopener noreferrer";
+      ja1.textContent = "官方中文通告 ↗";
+      jlinks.appendChild(ja1);
+      if(cfg && cfg.jr){
+        var ja2 = document.createElement("a");
+        ja2.className = "wx-jma-a"; ja2.href = "https://www3.jrhokkaido.co.jp/webunkou/"; ja2.target = "_blank"; ja2.rel = "noopener noreferrer";
+        ja2.textContent = "JR运行情报 ↗";
+        jlinks.appendChild(ja2);
+      }
+      jmaBox.appendChild(jlinks);
+      wSec.appendChild(jmaBox);
+    }
+
+    if(cfg && cfg.fuji){
+      var adv = buildFujiAdvisor(wxCache);
+      var fBox = h("div","wx-fuji" + (adv.cls ? " " + adv.cls : ""));
+      fBox.appendChild(svgIcon("mountain","sm"));
+      var fSp = h("span"); fSp.innerHTML = adv.html;
+      fBox.appendChild(fSp);
+      wSec.appendChild(fBox);
+    }
+    body.appendChild(wSec);
+  }
+
+  /* Section 2: Hotel, Full Route & Transport Cost */
+  var rSec = h("div","sheet-sec");
+  rSec.appendChild(h("div","sheet-sec-h","酒店与全天路线"));
+  var rActs = h("div","sheet-actions");
+  if(HOTEL_CARDS[srcDay.stay]){
+    var hbtn = h("button","sheet-btn");
+    hbtn.type = "button";
+    hbtn.appendChild(svgIcon("hotel","sm"));
+    hbtn.appendChild(document.createTextNode(srcDay.stay + " · 地址卡"));
+    hbtn.addEventListener("click", function(){
+      closeSheets();
+      openHotelModal(srcDay.stay);
+    });
+    rActs.appendChild(hbtn);
+  }
+  var rStops = planRouteStops(srcDay, plan);
+  if(rStops && rStops.length >= 2){
+    var rbtn = document.createElement("a");
+    rbtn.className = "sheet-btn pine";
+    rbtn.href = dayRouteHref(rStops);
+    rbtn.target = "_blank"; rbtn.rel = "noopener noreferrer";
+    rbtn.appendChild(svgIcon("route","sm"));
+    rbtn.appendChild(document.createTextNode(dayEdited ? "新顺序路线" : ((srcDay.id === "d6") ? "东京段路线" : "全天路线")));
+    rbtn.appendChild(svgIcon("arrowUpRight","sm"));
+    rActs.appendChild(rbtn);
+  }
+  if(rActs.children.length) rSec.appendChild(rActs);
+
+  if(srcDay.cost && srcDay.cost !== "—"){
+    var cLine = h("div","costline");
+    cLine.appendChild(svgIcon("yen","sm"));
+    cLine.appendChild(h("span","", "今日交通参考：" + srcDay.cost));
+    rSec.appendChild(cLine);
+  }
+  if(srcDay.warns && srcDay.warns.length){
+    srcDay.warns.filter(function(w){ return typeof w !== "object"; }).forEach(function(w){
+      var dw = h("div","dw");
+      dw.appendChild(svgIcon("info","sm"));
+      dw.appendChild(h("span","", w));
+      rSec.appendChild(dw);
+    });
+  }
+  body.appendChild(rSec);
+
+  /* Section 3: Reorder, Add Stop & Cross-Day Swap */
+  var pSec = h("div","sheet-sec");
+  pSec.appendChild(h("div","sheet-sec-h","临时改路线 · 跨天互换"));
+
+  var modeBtn = h("button","sheet-btn primary");
+  modeBtn.type = "button";
+  modeBtn.appendChild(svgIcon("sliders","sm"));
+  modeBtn.appendChild(document.createTextNode(EDIT_DAY_SLOT === slotIdx ? "退出站点调序模式" : "开启站点调序 / 拖动模式"));
+  modeBtn.addEventListener("click", function(){
+    EDIT_DAY_SLOT = (EDIT_DAY_SLOT === slotIdx) ? -1 : slotIdx;
+    closeSheets();
+    rebuildDaysPreserveState();
+  });
+  pSec.appendChild(modeBtn);
+
+  var swapRow = h("div","ep-row");
+  var swapSel = document.createElement("select");
+  swapSel.className = "ep-sel";
+  swapSel.setAttribute("aria-label","选择要互换的日期");
+  DAYS.forEach(function(otherSlot, oi){
+    if(oi === slotIdx) return;
+    var otherSrc = planSourceDay(oi, plan);
+    var opt = document.createElement("option");
+    opt.value = String(oi);
+    opt.textContent = otherSlot.nav + " " + otherSlot.date + " · " + otherSrc.city.split("·")[0].trim();
+    if((slotIdx === 6 && oi === 7) || (slotIdx === 7 && oi === 6) || (slotIdx === 1 && oi === 2) || (slotIdx === 2 && oi === 1)){
+      opt.selected = true;
+    }
+    swapSel.appendChild(opt);
+  });
+  swapRow.appendChild(swapSel);
+  var swapGo = h("button","ep-btn primary");
+  swapGo.type = "button";
+  swapGo.appendChild(svgIcon("swap","sm"));
+  swapGo.appendChild(document.createTextNode("对调这两天"));
+  swapGo.addEventListener("click", function(){
+    closeSheets();
+    planSwapDays(slotIdx, parseInt(swapSel.value, 10));
+  });
+  swapRow.appendChild(swapGo);
+  if(slotIdx === 6 || slotIdx === 7){
+    var q78 = h("button","ep-btn quick","一键 D7⇄D8 迪士尼/富士山");
+    q78.type = "button";
+    q78.addEventListener("click", function(){ closeSheets(); planSwapDays(6, 7); });
+    swapRow.appendChild(q78);
+  }else if(slotIdx === 1 || slotIdx === 2){
+    var q23 = h("button","ep-btn quick","一键 D2⇄D3 札幌/小樽");
+    q23.type = "button";
+    q23.addEventListener("click", function(){ closeSheets(); planSwapDays(1, 2); });
+    swapRow.appendChild(q23);
+  }
+  pSec.appendChild(swapRow);
+
+  var addRow = h("div","ep-row");
+  var inTime = document.createElement("input");
+  inTime.className = "ep-in time"; inTime.type = "text"; inTime.placeholder = "15:30";
+  var inTitle = document.createElement("input");
+  inTitle.className = "ep-in title"; inTitle.type = "text"; inTitle.placeholder = "临时加一站（地点/店名）";
+  var inNote = document.createElement("input");
+  inNote.className = "ep-in note"; inNote.type = "text"; inNote.placeholder = "备注（选填）";
+  var addBtn = h("button","ep-btn primary");
+  addBtn.type = "button";
+  addBtn.appendChild(svgIcon("plus","sm"));
+  addBtn.appendChild(document.createTextNode("加入今天"));
+  addBtn.addEventListener("click", function(){
+    if(planAddCustom(srcDay.id, inTime.value, inTitle.value, inNote.value)){
+      closeSheets();
+    }
+  });
+  addRow.appendChild(inTime);
+  addRow.appendChild(inTitle);
+  addRow.appendChild(inNote);
+  addRow.appendChild(addBtn);
+  pSec.appendChild(addRow);
+
+  if(dayEdited || anyMod){
+    var rstRow = h("div","sheet-actions");
+    if(dayEdited){
+      var rstDay = h("button","sheet-btn","恢复当天站点");
+      rstDay.type = "button";
+      rstDay.addEventListener("click", function(){ closeSheets(); planResetDay(slotIdx); });
+      rstRow.appendChild(rstDay);
+    }
+    if(anyMod){
+      var rstAll = h("button","sheet-btn danger","恢复全部原计划");
+      rstAll.type = "button";
+      rstAll.addEventListener("click", function(){ closeSheets(); planResetAll(); });
+      rstRow.appendChild(rstAll);
+    }
+    pSec.appendChild(rstRow);
+  }
+  body.appendChild(pSec);
+
+  bg.classList.add("open");
+}
+
+/* SECTION: day render — Modern Now/Next Hero + Slim Timeline */
 function renderDays(){
   var box = document.getElementById("days");
   box.textContent = "";
   var doneMap = doneLoad();
   var plan = planLoad();
-  var anyMod = planAnyModified(plan);
 
   DAYS.forEach(function(slotDay, slotIdx){
     var srcDay = planSourceDay(slotIdx, plan);
@@ -3317,63 +4017,38 @@ function renderDays(){
     card.id = slotDay.id;
     card.dataset.day = slotDay.id;
 
-    var head = h("div","dayhead");
-    var topRow = h("div","dayhead-top");
-    topRow.appendChild(h("span","daytag", "DAY 0" + (slotIdx + 1) + " · " + slotDay.date + " " + slotDay.wk));
+    /* 1. Minimal Day Title Bar + Right "当日工具" Pill */
+    var bar = h("div","day-bar");
+    var barL = h("div","day-bar-l");
+    barL.appendChild(h("div","day-kicker", "DAY 0" + (slotIdx + 1) + " · " + slotDay.date + " " + slotDay.wk));
+    barL.appendChild(h("h2","day-title", srcDay.city));
+    bar.appendChild(barL);
 
-    var ebtn = h("button","meta-action edit" + (isEditOpen ? " active" : (isDirty ? " dirty" : "")));
-    ebtn.type = "button";
-    ebtn.appendChild(svgIcon("sliders","sm"));
-    var ebtnTxt = document.createTextNode(isEditOpen ? "完成调序" : (isDirty ? "已调序" : "调序"));
-    ebtn.appendChild(ebtnTxt);
-    ebtn.addEventListener("click", function(){
-      var nowOpen = (EDIT_DAY_SLOT !== slotIdx);
-      EDIT_DAY_SLOT = nowOpen ? slotIdx : -1;
-      card.classList.toggle("edit-mode", nowOpen);
-      ebtn.classList.toggle("active", nowOpen);
-      ebtn.classList.toggle("dirty", !nowOpen && isDirty);
-      ebtnTxt.nodeValue = nowOpen ? "完成调序" : (isDirty ? "已调序" : "调序");
-    });
-    topRow.appendChild(ebtn);
-    head.appendChild(topRow);
-    head.appendChild(h("h2","", srcDay.city));
+    var toolsBtn = h("button","day-tools-btn" + (isDirty ? " is-dirty" : ""));
+    toolsBtn.type = "button";
+    toolsBtn.id = "tools-btn-" + slotDay.id;
+    var wxMini = h("span","wx-mini");
+    wxMini.id = "wx-mini-" + slotDay.id;
+    toolsBtn.appendChild(wxMini);
+    toolsBtn.appendChild(h("span","day-tools-sep"));
+    toolsBtn.appendChild(h("span","", isDirty ? "工具·已调" : "工具"));
+    toolsBtn.addEventListener("click", function(){ openDayToolsSheet(slotIdx); });
+    bar.appendChild(toolsBtn);
+    card.appendChild(bar);
 
-    var metaBar = h("div","day-meta-bar");
-    if(HOTEL_CARDS[srcDay.stay]){
-      var hbtn = h("button","stay-btn");
-      hbtn.type = "button";
-      hbtn.appendChild(svgIcon("hotel","sm"));
-      hbtn.appendChild(document.createTextNode(srcDay.stay));
-      hbtn.appendChild(h("span","stay-btn-sub","· 地址卡"));
-      hbtn.addEventListener("click", function(){ openHotelModal(srcDay.stay); });
-      metaBar.appendChild(hbtn);
-    }else{
-      var stayChip = h("span","stay-chip");
-      stayChip.appendChild(svgIcon("hotel","sm"));
-      stayChip.appendChild(h("b","", srcDay.stay));
-      metaBar.appendChild(stayChip);
-    }
+    /* Conditional severe JMA weather alert strip */
+    var alertBar = h("div","wx-alert-bar");
+    alertBar.id = "wx-alert-" + slotDay.id;
+    card.appendChild(alertBar);
 
-    var rStops = planRouteStops(srcDay, plan);
-    if(rStops && rStops.length >= 2){
-      var rbtn = document.createElement("a");
-      rbtn.className = "meta-action route";
-      rbtn.href = dayRouteHref(rStops);
-      rbtn.target = "_blank";
-      rbtn.rel = "noopener noreferrer";
-      rbtn.appendChild(svgIcon("route","sm"));
-      var rLabel = dayEdited ? "新顺序路线" : ((srcDay.id === "d6") ? "东京段路线" : "全天路线");
-      rbtn.appendChild(document.createTextNode(rLabel));
-      rbtn.appendChild(svgIcon("arrowUpRight","sm"));
-      metaBar.appendChild(rbtn);
-    }
-    head.appendChild(metaBar);
-
+    /* Conditional cross-day swap notice */
     if(isSwapped){
       var sb = h("div","swap-banner");
+      sb.style.marginBottom = "12px";
+      sb.style.marginTop = "0";
       var sbl = h("span","swap-banner-l");
       sbl.appendChild(svgIcon("swap","sm"));
-      sbl.appendChild(document.createTextNode("原 " + srcDay.nav + "（" + srcDay.date + "）行程已调至本日，天气已自动匹配 " + slotDay.date));
+      sbl.appendChild(document.createTextNode("原 " + srcDay.nav + "（" + srcDay.date + "）行程已调至本日"));
       sb.appendChild(sbl);
       var sbb = h("button","swap-banner-btn","换回原日");
       sbb.type = "button";
@@ -3383,354 +4058,237 @@ function renderDays(){
         if(origHolder >= 0 && origHolder !== slotIdx) planSwapDays(slotIdx, origHolder);
       });
       sb.appendChild(sbb);
-      head.appendChild(sb);
+      card.appendChild(sb);
     }
 
-    /* Collapsible Inline Edit Panel (shown only when 调序 is active) */
-    var ep = h("div","edit-panel");
-
-    /* Row 1: Cross-day swap */
-    var swapRow = h("div","ep-row");
-    swapRow.appendChild(h("span","ep-lbl","跨天整日互换（行程 + 当日天气联动）"));
-    var swapSel = document.createElement("select");
-    swapSel.className = "ep-sel";
-    swapSel.setAttribute("aria-label","选择要互换的日期");
-    DAYS.forEach(function(otherSlot, oi){
-      if(oi === slotIdx) return;
-      var otherSrc = planSourceDay(oi, plan);
-      var opt = document.createElement("option");
-      opt.value = String(oi);
-      opt.textContent = otherSlot.nav + " " + otherSlot.date + " · " + otherSrc.city.split("·")[0].trim();
-      if((slotIdx === 6 && oi === 7) || (slotIdx === 7 && oi === 6) || (slotIdx === 1 && oi === 2) || (slotIdx === 2 && oi === 1)){
-        opt.selected = true;
-      }
-      swapSel.appendChild(opt);
-    });
-    swapRow.appendChild(swapSel);
-    var swapGo = h("button","ep-btn primary");
-    swapGo.type = "button";
-    swapGo.appendChild(svgIcon("swap","sm"));
-    swapGo.appendChild(document.createTextNode("对调这两天"));
-    swapGo.addEventListener("click", function(){
-      planSwapDays(slotIdx, parseInt(swapSel.value, 10));
-    });
-    swapRow.appendChild(swapGo);
-
-    if(slotIdx === 6 || slotIdx === 7){
-      var q78 = h("button","ep-btn quick","一键 D7⇄D8 迪士尼/富士山");
-      q78.type = "button";
-      q78.addEventListener("click", function(){ planSwapDays(6, 7); });
-      swapRow.appendChild(q78);
-    }else if(slotIdx === 1 || slotIdx === 2){
-      var q23 = h("button","ep-btn quick","一键 D2⇄D3 札幌/小樽");
-      q23.type = "button";
-      q23.addEventListener("click", function(){ planSwapDays(1, 2); });
-      swapRow.appendChild(q23);
-    }
-    ep.appendChild(swapRow);
-
-    /* Row 2: Add custom temporary stop */
-    var addRow = h("div","ep-row");
-    addRow.appendChild(h("span","ep-lbl","临时加一站（自动生成 Google 地图导航并纳入路线）"));
-    var inTime = document.createElement("input");
-    inTime.className = "ep-in time";
-    inTime.type = "text";
-    inTime.placeholder = "15:30";
-    var inTitle = document.createElement("input");
-    inTitle.className = "ep-in title";
-    inTitle.type = "text";
-    inTitle.placeholder = "地点/店名（如 蓝瓶咖啡 银座）";
-    var inNote = document.createElement("input");
-    inNote.className = "ep-in note";
-    inNote.type = "text";
-    inNote.placeholder = "备注（选填）";
-    var addBtn = h("button","ep-btn primary");
-    addBtn.type = "button";
-    addBtn.appendChild(svgIcon("plus","sm"));
-    addBtn.appendChild(document.createTextNode("加入今天"));
-    addBtn.addEventListener("click", function(){
-      if(planAddCustom(srcDay.id, inTime.value, inTitle.value, inNote.value)){
-        inTime.value = "";
-        inTitle.value = "";
-        inNote.value = "";
-      }
-    });
-    addRow.appendChild(inTime);
-    addRow.appendChild(inTitle);
-    addRow.appendChild(inNote);
-    addRow.appendChild(addBtn);
-    ep.appendChild(addRow);
-
-    /* Row 3: Footer actions */
-    var epFoot = h("div","ep-foot");
-    var epFootL = h("div","ep-foot-l");
-    if(dayEdited){
-      var rstDay = h("button","ep-btn","恢复当天站点");
-      rstDay.type = "button";
-      rstDay.addEventListener("click", function(){ planResetDay(slotIdx); });
-      epFootL.appendChild(rstDay);
-    }
-    if(anyMod){
-      var rstAll = h("button","ep-btn danger","恢复全部原计划");
-      rstAll.type = "button";
-      rstAll.addEventListener("click", function(){ planResetAll(); });
-      epFootL.appendChild(rstAll);
-    }
-    if(!dayEdited && !anyMod){
-      epFootL.appendChild(h("span","ep-tip","长按任意站点或按住「⋮⋮ 拖动」即可上下换序，改动仅保存在本机"));
-    }
-    epFoot.appendChild(epFootL);
-    var doneEdit = h("button","ep-btn","完成");
-    doneEdit.type = "button";
-    doneEdit.addEventListener("click", function(){ ebtn.click(); });
-    epFoot.appendChild(doneEdit);
-    ep.appendChild(epFoot);
-    head.appendChild(ep);
-
-    var wxStrip = h("div","wx-strip");
-    wxStrip.id = "wx-day-" + slotDay.id;
-    head.appendChild(wxStrip);
-
-    if(srcDay.cost && srcDay.cost !== "—"){
-      var costEl = h("div","costline");
-      costEl.appendChild(svgIcon("yen","sm"));
-      costEl.appendChild(h("span","", "今日交通参考：" + srcDay.cost));
-      head.appendChild(costEl);
-    }
-
-    /* Checklist Progress Strip */
-    var prog = h("div","day-prog");
-    var progBar = h("div","day-prog-bar");
-    var progFill = h("div","day-prog-fill");
-    progBar.appendChild(progFill);
-    var progTxt = h("span","day-prog-txt");
-    var nextBtn = h("button","day-next-btn");
-    nextBtn.type = "button";
-    nextBtn.appendChild(document.createTextNode("下一站"));
-    nextBtn.appendChild(svgIcon("arrowDown","sm"));
-    prog.appendChild(progBar);
-    prog.appendChild(progTxt);
-    prog.appendChild(nextBtn);
-    head.appendChild(prog);
-    card.appendChild(head);
-
-    var tl = h("div","tl");
     var entries = planDayEntries(srcDay, plan);
     var timeMap = planComputeTimes(srcDay, entries, plan);
-    var activeRefs = [];
-
-    function updateDayProgress(){
-      var curDone = doneLoad();
-      var total = activeRefs.length;
-      var cnt = 0;
-      for(var k=0;k<total;k++){
-        if(curDone[activeRefs[k].key]) cnt++;
+    var activeEntries = entries.filter(function(e){ return !e.skipped; });
+    var doneCount = 0;
+    var curEntry = null;
+    var curOrderNum = 0;
+    for(var a=0;a<activeEntries.length;a++){
+      var ak = srcDay.id + "_" + activeEntries[a].key;
+      if(doneMap[ak]){
+        doneCount++;
+      }else if(!curEntry){
+        curEntry = activeEntries[a];
+        curOrderNum = a + 1;
       }
-      var pct = total ? Math.round((cnt / total) * 100) : 0;
-      progFill.style.width = pct + "%";
-      progTxt.textContent = (cnt === total && total > 0) ? ("全部完成 " + cnt + "/" + total) : ("已完成 " + cnt + "/" + total);
-      progTxt.classList.toggle("all", cnt === total && total > 0);
-      nextBtn.classList.toggle("show", cnt > 0 && cnt < total);
     }
 
-    nextBtn.addEventListener("click", function(){
-      var curDone = doneLoad();
-      for(var k=0;k<activeRefs.length;k++){
-        if(!curDone[activeRefs[k].key]){
-          var target = activeRefs[k].el;
-          target.scrollIntoView({behavior:"smooth", block:"center"});
-          target.classList.remove("next-flash");
-          void target.offsetWidth;
-          target.classList.add("next-flash");
-          setTimeout(function(){ target.classList.remove("next-flash"); }, 1100);
-          return;
-        }
-      }
-    });
+    /* 2. HERO CARD: 「当下进行时」Next / Current Stop */
+    var nowCard = h("div","now-card" + (!curEntry ? " all-done" : ""));
+    if(curEntry){
+      var cb = curEntry.block;
+      var cKey = srcDay.id + "_" + curEntry.key;
+      var cTm = timeMap[curEntry.key] || { text: cb.t, changed: false, orig: cb.t };
 
+      var nTop = h("div","now-top");
+      var nPill = h("span","now-pill");
+      nPill.appendChild(h("span","now-pill-dot"));
+      nPill.appendChild(document.createTextNode((doneCount === 0 ? "第一站" : "下一站") + " · " + curOrderNum + "/" + activeEntries.length));
+      nTop.appendChild(nPill);
+      nTop.appendChild(h("span","now-time" + (cTm.changed ? " recalc" : ""), cTm.text));
+      nowCard.appendChild(nTop);
+
+      nowCard.appendChild(h("div","now-title", cb.tt));
+      if(cb.d){
+        var plainDesc = cb.d.replace(/<[^>]+>/g, "");
+        nowCard.appendChild(h("div","now-sub", plainDesc));
+      }
+      if(cb.redline){
+        var nr = h("div","now-redline");
+        nr.appendChild(svgIcon("alert","sm"));
+        nr.appendChild(h("span","", "红线：" + cb.redline));
+        nowCard.appendChild(nr);
+      }
+
+      var nActs = h("div","now-actions");
+      var cItems = mapItems(cb);
+      if(cItems.length){
+        var navBtn = document.createElement("a");
+        navBtn.className = "now-btn primary";
+        navBtn.href = mapHref(cItems[0].q);
+        navBtn.target = "_blank";
+        navBtn.rel = "noopener noreferrer";
+        navBtn.appendChild(svgIcon("pin","sm"));
+        navBtn.appendChild(document.createTextNode("立即导航"));
+        navBtn.appendChild(svgIcon("arrowUpRight","sm"));
+        nActs.appendChild(navBtn);
+      }else{
+        var detBtn = h("button","now-btn primary");
+        detBtn.type = "button";
+        detBtn.appendChild(svgIcon("info","sm"));
+        detBtn.appendChild(document.createTextNode("查看攻略详情"));
+        detBtn.addEventListener("click", function(){ openStopDetailSheet(slotIdx, srcDay, curEntry, cTm); });
+        nActs.appendChild(detBtn);
+      }
+
+      var doneNowBtn = h("button","now-btn done");
+      doneNowBtn.type = "button";
+      doneNowBtn.appendChild(svgIcon("check","sm"));
+      doneNowBtn.appendChild(document.createTextNode("完成这站"));
+      doneNowBtn.addEventListener("click", function(){
+        var cur = doneLoad();
+        cur[cKey] = 1;
+        doneSave(cur);
+        showToast("已打卡，切到下一站 ✓");
+        rebuildDaysPreserveState();
+      });
+      nActs.appendChild(doneNowBtn);
+      nowCard.appendChild(nActs);
+
+      var nFoot = h("div","now-foot");
+      var moreBtn = h("button","now-more-btn");
+      moreBtn.type = "button";
+      var moreTxt = (cb.opts && cb.opts.length) ? "选餐厅 / 看备选" : (cb.list ? "看车次时刻表 / 详情" : "查看详情 / 拍照点 / 气候");
+      moreBtn.appendChild(document.createTextNode(moreTxt));
+      moreBtn.appendChild(svgIcon("chevronRight","sm"));
+      moreBtn.addEventListener("click", function(){ openStopDetailSheet(slotIdx, srcDay, curEntry, cTm); });
+      nFoot.appendChild(moreBtn);
+      if(cItems.length > 1){
+        nFoot.appendChild(h("span","now-more-btn", "共 " + cItems.length + " 个定位"));
+      }
+      nowCard.appendChild(nFoot);
+    }else{
+      var dTop = h("div","now-top");
+      var dPill = h("span","now-pill");
+      dPill.appendChild(h("span","now-pill-dot"));
+      dPill.appendChild(document.createTextNode("今日全部完成 · " + activeEntries.length + "/" + activeEntries.length));
+      dTop.appendChild(dPill);
+      nowCard.appendChild(dTop);
+      nowCard.appendChild(h("div","now-title", "今天行程圆满收官"));
+      nowCard.appendChild(h("div","now-sub", "早点回 " + srcDay.stay + " 休息，点底部「记账」可核对今天花费。"));
+      var dActs = h("div","now-actions");
+      if(HOTEL_CARDS[srcDay.stay]){
+        var backHotel = h("button","now-btn primary");
+        backHotel.type = "button";
+        backHotel.appendChild(svgIcon("hotel","sm"));
+        backHotel.appendChild(document.createTextNode("出示酒店地址卡"));
+        backHotel.addEventListener("click", function(){ openHotelModal(srcDay.stay); });
+        dActs.appendChild(backHotel);
+      }
+      nowCard.appendChild(dActs);
+    }
+    card.appendChild(nowCard);
+
+    /* 3. SLIM TIMELINE LIST CARD */
+    var slimWrap = h("div","slim-wrap");
+    var slimHead = h("div","slim-head");
+    var slimHeadL = h("div","slim-head-l");
+    slimHeadL.appendChild(h("span","","今日行程"));
+    slimHeadL.appendChild(h("span","slim-prog-pill", doneCount + "/" + activeEntries.length));
+    slimHead.appendChild(slimHeadL);
+
+    var editToggle = h("button","slim-edit-btn", isEditOpen ? "完成调序" : "调序");
+    editToggle.type = "button";
+    editToggle.addEventListener("click", function(){
+      EDIT_DAY_SLOT = (EDIT_DAY_SLOT === slotIdx) ? -1 : slotIdx;
+      rebuildDaysPreserveState();
+    });
+    slimHead.appendChild(editToggle);
+    slimWrap.appendChild(slimHead);
+
+    var tl = h("div","tl slim-tl");
     entries.forEach(function(entry, posIdx){
       var b = entry.block;
       var itemKey = srcDay.id + "_" + entry.key;
       var isDone = !entry.skipped && !!doneMap[itemKey];
-      var it = h("div","titem" + (entry.skipped ? " skipped" : (isDone ? " done" : "")));
+      var isCurrent = !!(curEntry && curEntry.key === entry.key);
+      var tmInfo = timeMap[entry.key] || { text: b.t, changed: false, orig: b.t };
+
+      var it = h("div","titem" + (entry.skipped ? " skipped" : (isDone ? " done" : "")) + (isCurrent ? " is-current" : ""));
       it.dataset.entryKey = entry.key;
-      if(!entry.skipped) activeRefs.push({ key: itemKey, el: it });
 
       var nm = nodeMetaForType(b.type);
       var node = h("button","tnode " + nm.cat);
       node.type = "button";
       node.setAttribute("aria-pressed", isDone ? "true" : "false");
       node.setAttribute("aria-label", entry.skipped ? "已跳过" : (isDone ? "取消完成标记" : "标记已完成"));
-      node.title = entry.skipped ? "已跳过（可在调序中恢复）" : "点击打卡 / 取消";
-      function renderNodeIcon(doneFlag){
-        node.textContent = "";
-        node.appendChild(svgIcon(doneFlag ? "check" : nm.icon));
-      }
-      renderNodeIcon(isDone);
-      node.addEventListener("click", function(){
+      node.appendChild(svgIcon(isDone ? "check" : nm.icon));
+      node.addEventListener("click", function(ev){
+        ev.stopPropagation();
         if(entry.skipped) return;
         var cur = doneLoad();
-        var nextState = !cur[itemKey];
-        if(nextState) cur[itemKey] = 1;
-        else delete cur[itemKey];
+        if(cur[itemKey]) delete cur[itemKey];
+        else cur[itemKey] = 1;
         doneSave(cur);
-        it.classList.toggle("done", nextState);
-        node.setAttribute("aria-pressed", nextState ? "true" : "false");
-        node.setAttribute("aria-label", nextState ? "取消完成标记" : "标记已完成");
-        renderNodeIcon(nextState);
-        updateDayProgress();
+        rebuildDaysPreserveState();
       });
       it.appendChild(node);
 
       var bd = h("div","tbody");
-      var meta = h("div","tmeta");
-      var tmInfo = timeMap[entry.key] || { text: b.t, changed: false, orig: b.t };
-      var tmEl = h("span","ttime" + (tmInfo.changed ? " recalc" : ""), tmInfo.text);
-      tmEl.title = "调序模式下点击可微调时间";
-      tmEl.addEventListener("click", function(ev){
-        if(!card.classList.contains("edit-mode") || entry.skipped) return;
-        ev.stopPropagation();
-        var input = window.prompt("修改该站时间（如 10:30–12:00；留空恢复自动推算）：", tmInfo.text);
-        if(input === null) return;
-        planSetTime(srcDay.id, entry.key, input);
-      });
-      meta.appendChild(tmEl);
-      if(tmInfo.changed && tmInfo.orig && tmInfo.orig !== "临时"){
-        meta.appendChild(h("span","ttime-orig", tmInfo.orig));
-      }
-      var cleanType = stripEmoji(b.type);
-      if(cleanType) meta.appendChild(h("span","ttype", cleanType));
+      var rowMain = h("div","slim-row-main");
+      var rowL = h("div","slim-row-l");
+
+      var meta = h("div","slim-meta");
+      meta.appendChild(h("span","ttime" + (tmInfo.changed ? " recalc" : ""), tmInfo.text));
+      if(b.redline && !entry.skipped) meta.appendChild(h("span","slim-red-dot","红线"));
       if(entry.isCustom) meta.appendChild(h("span","custom-badge","临时"));
       if(entry.skipped) meta.appendChild(h("span","skip-badge","已跳过"));
-      if(b.badge && !entry.skipped) meta.appendChild(h("span","tbadge", b.badge));
-      bd.appendChild(meta);
+      rowL.appendChild(meta);
+      rowL.appendChild(h("div","slim-title", b.tt));
+      rowMain.appendChild(rowL);
 
-      var hasDetail = !!(b.d || b.photo || b.list || (b.opts && b.opts.length));
-      var detailLabel = (b.opts && b.opts.length) ? "选餐厅 ▾" : (b.list ? "时刻表 ▾" : "详情 ▾");
-
-      var ttRow = h("div","tt-row");
-      var ttEl = h("span","tt" + (hasDetail ? " has-detail" : ""), b.tt);
-      ttRow.appendChild(ttEl);
+      var rowR = h("div","slim-row-r");
       var bItems = mapItems(b);
-      var bq = bItems.map(function(x){ return x.q; });
-      bItems.forEach(function(item){ ttRow.appendChild(makeMapLink(item.q, bItems.length > 1 ? item.label : "")); });
-
-      var toggleBtn = null;
-      function toggleItemDetail(){
-        if(entry.skipped || it.classList.contains("done")) return;
-        var open = it.classList.toggle("expanded");
-        if(toggleBtn){
-          toggleBtn.textContent = open ? "收起 ▴" : detailLabel;
-          toggleBtn.setAttribute("aria-expanded", open ? "true" : "false");
-        }
+      if(bItems.length && !entry.skipped){
+        var pinA = document.createElement("a");
+        pinA.className = "slim-pin";
+        pinA.href = mapHref(bItems[0].q);
+        pinA.target = "_blank";
+        pinA.rel = "noopener noreferrer";
+        pinA.setAttribute("aria-label", "导航至" + b.tt);
+        pinA.appendChild(svgIcon("pin","sm"));
+        pinA.addEventListener("click", function(ev){ ev.stopPropagation(); });
+        rowR.appendChild(pinA);
       }
-      if(hasDetail){
-        toggleBtn = h("button","titem-toggle", detailLabel);
-        toggleBtn.type = "button";
-        toggleBtn.setAttribute("aria-expanded","false");
-        toggleBtn.addEventListener("click", function(ev){
-          ev.stopPropagation();
-          toggleItemDetail();
-        });
-        ttEl.addEventListener("click", function(){
-          if(DRAG_REORDERING) return;
-          toggleItemDetail();
-        });
-        ttRow.appendChild(toggleBtn);
-      }
-      bd.appendChild(ttRow);
+      rowR.appendChild(svgIcon("chevronRight","sm"));
+      rowMain.appendChild(rowR);
+      bd.appendChild(rowMain);
 
-      /* Edit-mode per-item controls (hidden outside edit-mode) */
+      /* Edit-mode controls (shown only when edit-mode is active) */
       var ctrl = h("div","item-ctrl");
       var dragBtn = h("button","ictrl-btn drag-handle","⋮⋮ 拖动");
       dragBtn.type = "button";
-      dragBtn.setAttribute("aria-label","按住上下拖动换序");
+      dragBtn.addEventListener("click", function(ev){ ev.stopPropagation(); });
       ctrl.appendChild(dragBtn);
 
       var upBtn = h("button","ictrl-btn","↑");
-      upBtn.type = "button";
-      upBtn.setAttribute("aria-label","上移一站");
-      upBtn.disabled = (posIdx === 0);
-      upBtn.addEventListener("click", function(){ planMoveBlock(srcDay.id, entry.key, -1); });
+      upBtn.type = "button"; upBtn.disabled = (posIdx === 0);
+      upBtn.addEventListener("click", function(ev){ ev.stopPropagation(); planMoveBlock(srcDay.id, entry.key, -1); });
       ctrl.appendChild(upBtn);
 
       var dnBtn = h("button","ictrl-btn","↓");
-      dnBtn.type = "button";
-      dnBtn.setAttribute("aria-label","下移一站");
-      dnBtn.disabled = (posIdx === entries.length - 1);
-      dnBtn.addEventListener("click", function(){ planMoveBlock(srcDay.id, entry.key, 1); });
+      dnBtn.type = "button"; dnBtn.disabled = (posIdx === entries.length - 1);
+      dnBtn.addEventListener("click", function(ev){ ev.stopPropagation(); planMoveBlock(srcDay.id, entry.key, 1); });
       ctrl.appendChild(dnBtn);
 
-      var skBtn = h("button","ictrl-btn" + (entry.skipped ? " restore" : ""), entry.skipped ? "恢复此站" : "跳过");
+      var skBtn = h("button","ictrl-btn" + (entry.skipped ? " restore" : ""), entry.skipped ? "恢复" : "跳过");
       skBtn.type = "button";
-      skBtn.addEventListener("click", function(){ planToggleSkip(srcDay.id, entry.key); });
+      skBtn.addEventListener("click", function(ev){ ev.stopPropagation(); planToggleSkip(srcDay.id, entry.key); });
       ctrl.appendChild(skBtn);
 
       if(entry.isCustom){
         var delBtn = h("button","ictrl-btn del","删除");
         delBtn.type = "button";
-        delBtn.addEventListener("click", function(){ planDeleteCustom(srcDay.id, entry.key); });
+        delBtn.addEventListener("click", function(ev){ ev.stopPropagation(); planDeleteCustom(srcDay.id, entry.key); });
         ctrl.appendChild(delBtn);
       }
       bd.appendChild(ctrl);
 
-      /* Safety-critical Redlines stay always visible */
-      if(b.redline){
-        var tw = h("div","twarn");
-        var tag = h("span","twarn-tag");
-        tag.appendChild(svgIcon("alert","sm"));
-        tag.appendChild(document.createTextNode("红线"));
-        tw.appendChild(tag);
-        tw.appendChild(h("span","twarn-txt", b.redline));
-        bd.appendChild(tw);
-      }
-
-      /* Expandable detail drawer: micro-climate, description, photo spot, timetable, meal picker */
-      var detailBox = h("div","tdetail");
-      var wxSlot = h("div","wx-stamp-slot");
-      wxSlot.dataset.wxKey = itemKey;
-      wxSlot.dataset.wxDate = TRIP_DATES[slotIdx] || "";
-      detailBox.appendChild(wxSlot);
-
-      if(b.d){
-        var dd = h("div","td");
-        if(entry.isCustom) dd.textContent = b.d;
-        else dd.innerHTML = b.d;
-        detailBox.appendChild(dd);
-      }
-
-      if(b.photo){
-        var tp = h("div","tp");
-        tp.appendChild(svgIcon("camera","sm"));
-        tp.appendChild(h("span","", b.photo));
-        detailBox.appendChild(tp);
-      }
-
-      var fbq = (bq[0] || "") + " " + srcDay.stay + " " + srcDay.city;
-      if(b.list) detailBox.appendChild(buildList(b.list, fbq));
-      if(b.opts && b.opts.length) detailBox.appendChild(buildMeal(b, fbq, itemKey));
-      bd.appendChild(detailBox);
+      it.addEventListener("click", function(){
+        if(DRAG_REORDERING) return;
+        openStopDetailSheet(slotIdx, srcDay, entry, tmInfo);
+      });
 
       it.appendChild(bd);
       tl.appendChild(it);
     });
     attachTimelineDrag(tl, srcDay);
-    updateDayProgress();
-    card.appendChild(tl);
-
-    if(srcDay.warns && srcDay.warns.length){
-      var soft = srcDay.warns.filter(function(w){ return typeof w !== "object"; });
-      if(soft.length){
-        var wbox = h("div","dwarns");
-        soft.forEach(function(w){
-          var dw = h("div","dw");
-          dw.appendChild(svgIcon("info","sm"));
-          dw.appendChild(h("span","", w));
-          wbox.appendChild(dw);
-        });
-        card.appendChild(wbox);
-      }
-    }
+    slimWrap.appendChild(tl);
+    card.appendChild(slimWrap);
     box.appendChild(card);
   });
 }
@@ -5931,24 +6489,16 @@ function buildNodeStampMeta(itemKey, wxCache, overrideDate){
 function renderAllTravelWeather(){
   var wxCache = loadJsonCache(WX_CACHE_KEY);
   var jmaCache = loadJsonCache(JMA_CACHE_KEY);
-  var inTrip = (getTodayTripIdx() >= 0);
   var plan = planLoad();
 
   DAYS.forEach(function(slotDay, slotIdx){
     var srcDay = planSourceDay(slotIdx, plan);
     var slotDate = TRIP_DATES[slotIdx];
-    var strip = document.getElementById("wx-day-" + slotDay.id);
     var s = getDayWxSnapshot(srcDay.id, wxCache, slotDate);
-    if(!strip || !s) return;
+    if(!s) return;
 
     var jma = getDayJmaAlerts(srcDay.id, jmaCache);
-    var cfg = WX_DAY_CFG[srcDay.id];
     var isSevere = !!(jma && jma.maxLv >= 3);
-    var wasOpen = strip.classList.contains("wx-open");
-    var startOpen = isSevere || wasOpen;
-    strip.textContent = "";
-    strip.classList.toggle("wx-alert", isSevere);
-    strip.classList.toggle("wx-open", startOpen);
 
     /* Update sticky top calendar button warning dot if severe JMA warning (lv >= 3) */
     var navBtn = document.querySelector('.daybtn[data-day="' + slotDay.id + '"] .dn-top');
@@ -5960,148 +6510,34 @@ function renderAllTravelWeather(){
       }
     }
 
-    /* Compact 1-Line Collapsible Summary Bar */
-    var sumBtn = h("button","wx-summary");
-    sumBtn.type = "button";
-    sumBtn.setAttribute("aria-expanded", startOpen ? "true" : "false");
-
-    var sumL = h("div","wx-summary-l");
-    var condEl = h("span","wx-cond");
-    condEl.appendChild(svgIcon(s.icon, "sm"));
-    condEl.appendChild(document.createTextNode(s.cond + " " + s.min + "°~" + s.max + "°C"));
-    sumL.appendChild(condEl);
-
-    var feelCls = (s.feel <= -12) ? " extreme" : (s.feel >= 1 ? " mild" : "");
-    sumL.appendChild(h("span","wx-feel" + feelCls, "体感 " + s.feel + "°C"));
-    sumL.appendChild(h("span","wx-sun-mini", "日落 " + s.sunset));
-
-    if(isSevere){
-      sumL.appendChild(h("span","wx-alert-pill", "气象厅警报"));
+    /* Update compact weather pill inside Day Tools button */
+    var wxMini = document.getElementById("wx-mini-" + slotDay.id);
+    if(wxMini){
+      wxMini.textContent = "";
+      wxMini.appendChild(svgIcon(s.icon, "sm"));
+      wxMini.appendChild(document.createTextNode(s.min + "°~" + s.max + "°"));
     }
-    sumBtn.appendChild(sumL);
+    var toolsBtn = document.getElementById("tools-btn-" + slotDay.id);
+    if(toolsBtn){
+      toolsBtn.classList.toggle("has-alert", isSevere);
+    }
 
-    var sumToggle = h("span","wx-toggle", startOpen ? "收起 ▴" : (cfg.fuji ? "穿衣/富士 ▾" : "穿衣/预警 ▾"));
-    sumBtn.appendChild(sumToggle);
-    sumBtn.addEventListener("click", function(){
-      var open = strip.classList.toggle("wx-open");
-      sumBtn.setAttribute("aria-expanded", open ? "true" : "false");
-      sumToggle.textContent = open ? "收起 ▴" : (cfg.fuji ? "穿衣/富士 ▾" : "穿衣/预警 ▾");
-    });
-    strip.appendChild(sumBtn);
-
-    /* Expandable Details Drawer */
-    var det = h("div","wx-details");
-
-    var lightRow = h("div","wx-tags");
-    var lightEl = h("span","wx-light");
-    lightEl.appendChild(svgIcon("sunset","sm"));
-    lightEl.appendChild(document.createTextNode("日落 " + s.sunset + " · 蓝调 " + s.blueEnd));
-    lightRow.appendChild(lightEl);
-    var srcTxt = s.isForecast
-      ? "实时预报"
-      : ("1月常年" + (s.curTemp !== null ? (" · 今日 " + s.curTemp + "°C") : ""));
-    lightRow.appendChild(h("span","wx-src" + (s.isForecast ? " live" : ""), srcTxt));
-    det.appendChild(lightRow);
-
-    /* Clothing Prescription */
-    var wearInfo = buildWearPrescription(srcDay.id, s);
-    var wearRow = h("div","wx-wear");
-    wearRow.appendChild(svgIcon("coat","sm"));
-    var wearSp = h("span");
-    wearSp.innerHTML = wearInfo.html;
-    wearRow.appendChild(wearSp);
-    det.appendChild(wearRow);
-
-    /* Gear tags + calm JMA/JR links when no active warning */
-    var tagsRow = h("div","wx-tags");
-    wearInfo.tags.forEach(function(tg){
-      tagsRow.appendChild(h("span","wx-tag " + tg.cls, tg.txt));
-    });
-    if(jma && jma.maxLv === 0){
-      var jmaOk = document.createElement("a");
-      jmaOk.className = "wx-tag ok";
-      jmaOk.href = jma.url;
-      jmaOk.target = "_blank";
-      jmaOk.rel = "noopener noreferrer";
-      jmaOk.textContent = jma.ready ? "气象厅无警报 ↗" : "气象厅预警 ↗";
-      tagsRow.appendChild(jmaOk);
-
-      if(cfg.jr){
-        var jrOk = document.createElement("a");
-        jrOk.className = "wx-tag";
-        jrOk.href = "https://www3.jrhokkaido.co.jp/webunkou/";
-        jrOk.target = "_blank";
-        jrOk.rel = "noopener noreferrer";
-        jrOk.textContent = "JR运行 ↗";
-        tagsRow.appendChild(jrOk);
+    /* Update conditional severe JMA weather alert banner */
+    var alertBar = document.getElementById("wx-alert-" + slotDay.id);
+    if(alertBar){
+      alertBar.textContent = "";
+      if(isSevere && jma.items.length){
+        alertBar.classList.add("show");
+        alertBar.appendChild(h("span","", "气象厅警报：" + jma.items.join(" ｜ ")));
+        var a = document.createElement("a");
+        a.href = jma.url; a.target = "_blank"; a.rel = "noopener noreferrer";
+        a.textContent = "详情 ↗";
+        alertBar.appendChild(a);
+      }else{
+        alertBar.classList.remove("show");
       }
     }
-    if(tagsRow.children.length) det.appendChild(tagsRow);
-
-    /* Conditional Active JMA Blizzard / Weather Warning Notice */
-    if(jma && jma.maxLv >= 2 && jma.items.length){
-      var jmaBox = h("div","wx-jma" + (jma.maxLv >= 3 ? " severe" : ""));
-      var jl = h("div","wx-jma-l");
-      var badgeTxt = (jma.maxLv >= 4 ? "气象厅特别警报" : (jma.maxLv === 3 ? "气象厅警报" : "气象厅注意报")) + (inTrip ? "" : "·实时");
-      jl.appendChild(h("span","wx-jma-badge", badgeTxt));
-      var jmsg = jma.items.join(" ｜ ");
-      if(cfg.jr && jma.sw){
-        jmsg += (jma.maxLv >= 3) ? "（警惕 JR 停运/航班延误，务必核查运行情报）" : "（留意风雪导致 JR 慢行或班次微调）";
-      }
-      jl.appendChild(h("span","", jmsg));
-      jmaBox.appendChild(jl);
-
-      var jlinks = h("div","wx-jma-links");
-      var ja1 = document.createElement("a");
-      ja1.className = "wx-jma-a";
-      ja1.href = jma.url;
-      ja1.target = "_blank";
-      ja1.rel = "noopener noreferrer";
-      ja1.textContent = "官方中文通告 ↗";
-      jlinks.appendChild(ja1);
-
-      if(cfg.jr){
-        var ja2 = document.createElement("a");
-        ja2.className = "wx-jma-a";
-        ja2.href = "https://www3.jrhokkaido.co.jp/webunkou/";
-        ja2.target = "_blank";
-        ja2.rel = "noopener noreferrer";
-        ja2.textContent = "JR运行情报 ↗";
-        jlinks.appendChild(ja2);
-      }
-      jmaBox.appendChild(jlinks);
-      det.appendChild(jmaBox);
-    }
-
-    /* Conditional D7 & D8 Mt. Fuji Visibility & Swap Advisor */
-    if(cfg.fuji){
-      var adv = buildFujiAdvisor(wxCache);
-      var fBox = h("div","wx-fuji" + (adv.cls ? " " + adv.cls : ""));
-      fBox.appendChild(svgIcon("mountain","sm"));
-      var fSp = h("span");
-      fSp.innerHTML = adv.html;
-      fBox.appendChild(fSp);
-      det.appendChild(fBox);
-    }
-
-    strip.appendChild(det);
   });
-
-  /* Hydrate Timeline Node Micro-Climate Stamps */
-  var slots = document.querySelectorAll(".wx-stamp-slot");
-  for(var i=0;i<slots.length;i++){
-    var slot = slots[i];
-    var key = slot.dataset.wxKey;
-    var sDate = slot.dataset.wxDate || "";
-    slot.textContent = "";
-    var meta = buildNodeStampMeta(key, wxCache, sDate);
-    if(meta){
-      var st = h("div","wx-stamp" + (meta.cls ? " " + meta.cls : ""));
-      st.appendChild(svgIcon(meta.icon, "sm"));
-      st.appendChild(h("span","", meta.txt));
-      slot.appendChild(st);
-    }
-  }
 }
 
 function fetchOpenMeteoBatch(){
@@ -6182,6 +6618,7 @@ initPhraseModal();
 initFxCalc();
 initTaxRefund();
 initHotelModal();
+initBottomSheets();
 initIcModal();
 initAccordions();
 renderNav();
