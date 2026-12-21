@@ -1,9 +1,9 @@
 /* Service Worker for 日本行 PWA — 离线可用 + 联网自动更新 */
-const CACHE_NAME = "japan-trip-v23";
+const CACHE_NAME = "japan-trip-v24";
 const CORE_ASSETS = [
   "./",
   "./index.html",
-  "./manifest.webmanifest?v=6",
+  "./manifest.webmanifest?v=7",
   "./icon-180-v3.png",
   "./icon-512-v3.png"
 ];
