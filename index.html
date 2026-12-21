@@ -8,52 +8,53 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="日本行">
-<meta name="theme-color" content="#f6f4f0">
+<meta name="theme-color" content="#f8f7f4">
 <link rel="apple-touch-icon" href="icon-180-v3.png">
 <link rel="icon" type="image/png" href="icon-180-v3.png">
-<link rel="manifest" href="manifest.webmanifest?v=5">
+<link rel="manifest" href="manifest.webmanifest?v=6">
 <title>日本行</title>
 <style>
-/* SECTION: base — Japanese Travel Pass & Single-Stream Live Timeline */
+/* SECTION: base — Kyoto Editorial Journal & Structured Ledger Timeline */
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}
 :root{
-  --paper:#f6f4f0;
+  --paper:#f8f7f4;
   --surface:#ffffff;
-  --surface-alt:#f1ede6;
-  --ink:#1b1917;
-  --ink-2:#57524b;
-  --sub:#8c857b;
-  --line:rgba(27,25,23,.07);
-  --line-strong:rgba(27,25,23,.13);
-  --vermilion:#c8372d;
-  --vermilion-soft:rgba(200,55,45,.08);
-  --vermilion-line:rgba(200,55,45,.20);
-  --aizome:#c8372d;
-  --aizome-soft:rgba(200,55,45,.08);
-  --aizome-line:rgba(200,55,45,.20);
-  --pine:#2a7a56;
-  --pine-soft:rgba(42,122,86,.09);
-  --pine-line:rgba(42,122,86,.20);
-  --ochre:#9e6416;
-  --ochre-soft:rgba(158,100,22,.09);
-  --ochre-line:rgba(158,100,22,.20);
-  --crimson:#b42921;
-  --crimson-soft:rgba(200,55,45,.08);
-  --crimson-line:rgba(200,55,45,.20);
-  --shadow-sm:0 1px 3px rgba(27,25,23,.04);
-  --shadow-md:0 8px 26px rgba(27,25,23,.055);
-  --shadow-lg:0 22px 50px rgba(27,25,23,.18);
+  --surface-alt:#f1efe9;
+  --ink:#171615;
+  --ink-2:#4f4c47;
+  --sub:#89847c;
+  --line:rgba(23,22,21,.075);
+  --line-strong:rgba(23,22,21,.135);
+  --vermilion:#c83c32;
+  --vermilion-soft:#fcefEE;
+  --vermilion-line:rgba(200,60,50,.22);
+  --aizome:#1f3854;
+  --aizome-soft:#eef3f8;
+  --aizome-line:rgba(31,56,84,.18);
+  --pine:#236e52;
+  --pine-soft:#ebf5f0;
+  --pine-line:rgba(35,110,82,.20);
+  --ochre:#8f5e1e;
+  --ochre-soft:#f8f2e8;
+  --ochre-line:rgba(143,94,30,.20);
+  --crimson:#b82c24;
+  --crimson-soft:#fdf0ef;
+  --crimson-line:rgba(184,44,36,.22);
+  --shadow-sm:0 1px 2px rgba(23,22,21,.035);
+  --shadow-md:0 10px 28px rgba(23,22,21,.05);
+  --shadow-lg:0 24px 54px rgba(23,22,21,.16);
   --font-serif:"Hiragino Mincho ProN","Songti SC","STSong","Noto Serif SC",Georgia,serif;
   --font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
   --font-mono:"SF Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   --tab-h:60px;
 }
-html{-webkit-text-size-adjust:100%;overscroll-behavior-y:none;background:#f6f4f0}
+html{-webkit-text-size-adjust:100%;overscroll-behavior-y:none;background:#f8f7f4}
 body{
   font-family:var(--font-sans);
   background:var(--paper);
   color:var(--ink); line-height:1.55;
-  padding-bottom:calc(var(--tab-h) + 28px + env(safe-area-inset-bottom, 0px));
+  padding-bottom:calc(var(--tab-h) + 32px + env(safe-area-inset-bottom, 0px));
   min-height:100vh;
 }
 .wrap{max-width:720px;margin:0 auto;padding:0 16px}
@@ -1353,477 +1354,538 @@ body{
 
 footer{margin:20px 0 8px;text-align:center;font-size:11.5px;color:var(--sub)}
 
-/* SECTION: Japanese Travel Pass Stub & Single-Stream Live Timeline (v22 Redesign) */
+/* SECTION: Kyoto Editorial Journal & Structured Ledger UI (v23 Redesign) */
 #snow-bg{display:none!important}
 body{
-  background:#f6f4f0!important;
-  padding-bottom:calc(var(--tab-h) + 40px + env(safe-area-inset-bottom, 0px))!important;
+  background:#f8f7f4!important;
+  padding-bottom:calc(var(--tab-h) + 26px + env(safe-area-inset-bottom, 0px))!important;
 }
-/* Seamless top bar: blends 100% invisibly into iOS #f6f4f0 status bar */
+
+/* 1. Seamless Editorial Masthead — blends 100% invisibly into iOS #f8f7f4 status bar */
 .masthead{
   background:transparent!important;
   backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
   border-bottom:0!important;
-  padding:calc(8px + env(safe-area-inset-top, 0px)) 16px 4px!important;
+  padding:calc(10px + env(safe-area-inset-top, 0px)) 16px 6px!important;
+}
+.brand{gap:11px!important}
+.brand-logo{
+  width:36px!important;height:36px!important;flex:0 0 36px!important;
+  border-radius:10px!important;
+  border:1px solid rgba(23,22,21,.08)!important;
+  box-shadow:0 3px 10px rgba(23,22,21,.10)!important;
 }
 .brand h1{
-  font-family:var(--font-sans);font-size:18px;font-weight:800;letter-spacing:-.02em;
+  font-family:var(--font-serif)!important;
+  font-size:19px!important;font-weight:800!important;letter-spacing:.04em!important;
+  color:var(--ink)!important;
+}
+.brand-sub{
+  font-size:11px!important;color:var(--sub)!important;letter-spacing:.02em!important;
 }
 .map-pill-btn,.pwa-pill{
   background:#ffffff!important;
-  border:1px solid rgba(27,25,23,.09)!important;
+  border:1px solid rgba(23,22,21,.10)!important;
   color:var(--ink)!important;
-  box-shadow:0 1px 3px rgba(27,25,23,.04)!important;
+  box-shadow:0 1px 2px rgba(23,22,21,.03)!important;
+  min-height:29px!important;
 }
+.map-pill-btn{padding:4px 10px!important;font-size:11.5px!important}
 .map-pill-btn .ico{color:var(--vermilion)!important}
-.map-pill-btn.open{background:var(--ink)!important;border-color:var(--ink)!important;color:#fff!important}
+.map-pill-btn.open{background:var(--aizome)!important;border-color:var(--aizome)!important;color:#fff!important}
 .map-pill-btn.open .ico{color:#fff!important}
-.pwa-pill{color:var(--ink-2)!important}
+.pwa-pill{padding:4px 8px!important;font-size:11px!important;color:var(--ink-2)!important}
 .pwa-pill .dot{background:var(--pine)!important}
+.prov-drawer{
+  background:#f1efe9!important;border-top:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important;
+}
 
-/* Ticket-tab Date Strip */
+/* 2. Minimalist Editorial Calendar Strip (Clean Ink & Vermilion Seal Indicator) */
 .daynav{
-  background:rgba(246,244,240,.92)!important;
-  backdrop-filter:blur(20px) saturate(160%)!important;
-  -webkit-backdrop-filter:blur(20px) saturate(160%)!important;
-  border-bottom:1px solid rgba(27,25,23,.06)!important;
-  padding:4px 0 9px!important;
+  background:rgba(248,247,244,.94)!important;
+  backdrop-filter:blur(18px) saturate(150%)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(150%)!important;
+  border-bottom:1px solid rgba(23,22,21,.08)!important;
+  padding:2px 0 0!important;
 }
-.daynav-inner{max-width:720px;padding:0 16px!important;gap:7px!important}
+.daynav-inner{
+  max-width:720px;padding:2px 14px 0!important;gap:4px!important;
+}
 .daybtn{
-  border-radius:13px!important;
-  border:1px solid rgba(27,25,23,.08)!important;
-  background:#ffffff!important;
-  color:var(--ink-2)!important;
-  padding:5px 10px!important;min-width:54px!important;
-  box-shadow:0 1px 3px rgba(27,25,23,.035)!important;
-  transition:transform .14s cubic-bezier(.22,1,.36,1),background .18s,color .18s,box-shadow .18s!important;
+  position:relative;
+  border:0!important;border-radius:10px 10px 0 0!important;
+  background:transparent!important;box-shadow:none!important;
+  color:var(--sub)!important;
+  padding:6px 10px 9px!important;min-width:52px!important;
+  transition:color .16s,background .16s,transform .12s!important;
 }
-.daybtn:active{transform:scale(.94)!important}
+.daybtn:active{transform:scale(.95)!important}
+.daybtn .dn-top{
+  font-size:10px!important;font-weight:700!important;letter-spacing:.08em!important;color:var(--sub)!important;
+}
+.daybtn .dn-date{
+  font-family:var(--font-mono)!important;
+  font-size:14px!important;font-weight:700!important;color:var(--ink-2)!important;
+  letter-spacing:-.02em!important;margin-top:1px;
+}
+.daybtn .dn-wk{font-size:10px!important;color:var(--sub)!important;margin-top:1px}
 .daybtn.on{
-  background:var(--vermilion)!important;
-  border-color:var(--vermilion)!important;color:#fff!important;
-  box-shadow:0 5px 14px rgba(200,55,45,.26)!important;
+  background:transparent!important;color:var(--ink)!important;box-shadow:none!important;
 }
-.daybtn.on::after{display:none!important}
-.daybtn.on .dn-top,.daybtn.on .dn-wk{color:rgba(255,255,255,.82)!important}
-.daybtn.on .dn-date{color:#fff!important}
+.daybtn.on .dn-top{color:var(--vermilion)!important;font-weight:800!important}
+.daybtn.on .dn-date{color:var(--ink)!important;font-weight:800!important}
+.daybtn.on .dn-wk{color:var(--ink-2)!important;font-weight:700!important}
+.daybtn.on::after{
+  display:block!important;content:""!important;
+  position:absolute!important;top:auto!important;right:10px!important;left:10px!important;bottom:0!important;
+  width:auto!important;height:2.5px!important;border-radius:2px 2px 0 0!important;
+  background:var(--vermilion)!important;box-shadow:none!important;
+}
 
-/* Sub-tab Headers & Cards (Tools / Expense / Trip Kit) */
+/* 3. Sub-tab Headers & Unified Surface Cards (Tools / Expense / Trip Kit) */
 .tab-header{
-  background:rgba(246,244,240,.94)!important;
-  backdrop-filter:blur(20px) saturate(160%)!important;-webkit-backdrop-filter:blur(20px) saturate(160%)!important;
-  border-bottom:1px solid rgba(27,25,23,.06)!important;
+  background:rgba(248,247,244,.94)!important;
+  backdrop-filter:blur(18px) saturate(150%)!important;-webkit-backdrop-filter:blur(18px) saturate(150%)!important;
+  border-bottom:1px solid rgba(23,22,21,.08)!important;
+  padding:calc(12px + env(safe-area-inset-top, 0px)) 16px 11px!important;
 }
-.tab-header h2{font-family:var(--font-sans)!important;font-weight:800!important;letter-spacing:-.02em!important}
-.tab-header .kicker{color:var(--vermilion)!important}
+.tab-header h2{
+  font-family:var(--font-serif)!important;font-size:21px!important;font-weight:800!important;
+  letter-spacing:.03em!important;color:var(--ink)!important;
+}
+.tab-header .kicker{
+  color:var(--vermilion)!important;font-family:var(--font-mono)!important;
+  font-size:10px!important;letter-spacing:.14em!important;
+}
 .scard{
-  border-radius:20px!important;
+  border-radius:16px!important;
   background:#ffffff!important;
-  border:1px solid rgba(27,25,23,.07)!important;
-  box-shadow:0 4px 18px rgba(27,25,23,.04)!important;
+  border:1px solid rgba(23,22,21,.075)!important;
+  box-shadow:0 4px 18px rgba(23,22,21,.035)!important;
 }
-.scard-h{background:#faf8f4!important;border-bottom:1px solid rgba(27,25,23,.06)!important}
+.scard-h{
+  background:#fcfbf9!important;border-bottom:1px solid rgba(23,22,21,.065)!important;
+}
+.scard-h h3 .ico{color:var(--aizome)!important}
 .exp-hero{
-  border-radius:20px!important;
-  background:linear-gradient(135deg,#24201d 0%,#3a332e 100%)!important;
-  box-shadow:0 8px 24px rgba(27,25,23,.16)!important;
+  border-radius:16px!important;
+  background:linear-gradient(135deg,#192b42 0%,#264060 100%)!important;
+  box-shadow:0 10px 26px rgba(25,43,66,.16)!important;
 }
 
-/* Floating Bottom Dock + Quick Expense FAB */
+/* 4. Clean Docked Frosted Bottom TabBar (No floating pill clutter) */
 .tabbar{
-  left:14px!important;right:14px!important;
-  bottom:calc(10px + env(safe-area-inset-bottom, 0px))!important;
-  max-width:440px;margin:0 auto;
-  border-radius:999px!important;
-  background:rgba(255,255,255,.92)!important;
-  backdrop-filter:blur(28px) saturate(180%)!important;
-  -webkit-backdrop-filter:blur(28px) saturate(180%)!important;
-  border:1px solid rgba(27,25,23,.08)!important;
-  box-shadow:0 10px 28px rgba(27,25,23,.11),0 2px 6px rgba(27,25,23,.04)!important;
-  padding:4px!important;
+  left:0!important;right:0!important;bottom:0!important;
+  max-width:none!important;border-radius:0!important;
+  background:rgba(252,251,249,.94)!important;
+  backdrop-filter:blur(22px) saturate(160%)!important;
+  -webkit-backdrop-filter:blur(22px) saturate(160%)!important;
+  border-top:1px solid rgba(23,22,21,.08)!important;
+  box-shadow:0 -4px 20px rgba(23,22,21,.04)!important;
+  padding:0 0 env(safe-area-inset-bottom, 0px)!important;
 }
-.tabbar-in{height:52px!important;gap:2px}
+.tabbar-in{max-width:720px!important;height:56px!important;gap:0!important}
 .tab-btn{
-  border-radius:999px!important;margin:0!important;
-  color:var(--sub)!important;transition:background .18s,color .18s,transform .12s!important;
+  border-radius:0!important;margin:0!important;
+  color:var(--sub)!important;font-size:11px!important;font-weight:600!important;
+  transition:color .16s!important;
 }
-.tab-btn:active{transform:scale(.94)}
 .tab-btn.on{
-  color:var(--vermilion)!important;
-  background:var(--vermilion-soft)!important;
+  color:var(--ink)!important;background:transparent!important;font-weight:800!important;
 }
 .tab-btn.on svg{stroke:var(--vermilion)!important;transform:none!important}
-.tab-btn.on::before{display:none!important}
-
-/* Quick Expense Floating Pill on Trip Tab */
-.quick-exp-fab{
-  position:fixed;right:16px;
-  bottom:calc(var(--tab-h) + 22px + env(safe-area-inset-bottom, 0px));
-  z-index:38;
-  display:none;align-items:center;gap:5px;
-  height:40px;padding:0 15px;border-radius:999px;
-  border:1px solid rgba(255,255,255,.22);
-  background:var(--ink);color:#fff;
-  font-size:12.5px;font-weight:700;font-family:inherit;cursor:pointer;
-  box-shadow:0 8px 22px rgba(27,25,23,.22);
-  transition:transform .14s cubic-bezier(.22,1,.36,1),opacity .18s;
+.tab-btn.on::before{
+  display:block!important;content:""!important;
+  position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:22px;height:2.5px;border-radius:0 0 3px 3px;background:var(--vermilion);
 }
-.quick-exp-fab.show{display:inline-flex}
-.quick-exp-fab:active{transform:scale(.94)}
-.quick-exp-fab .ico{color:#ffb4ab}
 
 .phr-toast{
-  bottom:calc(var(--tab-h) + 26px + env(safe-area-inset-bottom, 0px))!important;
-  background:rgba(27,25,23,.92)!important;
+  bottom:calc(var(--tab-h) + 18px + env(safe-area-inset-bottom, 0px))!important;
+  background:rgba(23,22,21,.92)!important;
   backdrop-filter:blur(16px)!important;-webkit-backdrop-filter:blur(16px)!important;
-  border:0.5px solid rgba(255,255,255,.15)!important;
+  border:0.5px solid rgba(255,255,255,.14)!important;
 }
 
-/* ==================== 1. DAY BOARDING PASS STUB ==================== */
+/* ==================== 5. EDITORIAL CHAPTER HERO ==================== */
 .daycard{
   background:transparent!important;border:0!important;box-shadow:none!important;
-  border-radius:0!important;overflow:visible!important;margin:10px 0 12px!important;
+  border-radius:0!important;overflow:visible!important;margin:14px 0 18px!important;
 }
-.pass-stub{
-  position:relative;background:#ffffff;border-radius:20px;
-  border:1px solid rgba(27,25,23,.08);
-  box-shadow:0 6px 22px rgba(27,25,23,.05);
-  overflow:hidden;margin-bottom:14px;
+.ed-hero{
+  padding:2px 2px 14px;
 }
-.pass-stub::before{
-  content:"";display:block;height:3.5px;
-  background:linear-gradient(90deg,var(--vermilion) 0%,#e0574c 100%);
+.ed-top{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
 }
-.pass-main{
-  padding:13px 16px 12px;
-  display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
+.ed-kicker-row{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;
 }
-.pass-l{min-width:0;flex:1}
-.pass-kicker{
-  display:flex;align-items:center;gap:7px;flex-wrap:wrap;
-  font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--vermilion);
+.ed-seal{
+  display:inline-flex;align-items:center;justify-content:center;
+  background:var(--vermilion);color:#fff;
+  font-family:var(--font-mono);font-size:10.5px;font-weight:800;letter-spacing:.08em;
+  padding:2px 7px;border-radius:4px;line-height:1.35;
+}
+.ed-date{
+  font-size:12.5px;font-weight:700;color:var(--ink-2);letter-spacing:.02em;
   font-variant-numeric:tabular-nums;
 }
-.pass-prog-tag{
-  font-size:10.5px;font-weight:700;letter-spacing:.02em;
-  color:var(--ink-2);background:var(--surface-alt);
-  padding:1px 7px;border-radius:999px;
+.ed-prog-txt{
+  font-size:11.5px;font-weight:700;color:var(--sub);font-variant-numeric:tabular-nums;
 }
-.pass-prog-tag.done{background:var(--pine-soft);color:var(--pine)}
-.pass-city{
-  font-size:21px;font-weight:800;letter-spacing:-.025em;color:var(--ink);
-  line-height:1.24;margin-top:3px;
-}
-/* Weather pill button on top-right of pass */
-.pass-wx-btn{
-  flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;
-  border:1px solid rgba(27,25,23,.09);background:#faf8f4;color:var(--ink);
-  border-radius:999px;padding:5px 10px;font-size:12px;font-weight:700;
-  cursor:pointer;font-family:inherit;min-height:31px;
-  font-variant-numeric:tabular-nums;transition:transform .12s,background .15s;
-}
-.pass-wx-btn:active{transform:scale(.95)}
-.pass-wx-btn .ico{color:var(--vermilion)}
-.pass-wx-btn.has-alert{border-color:var(--crimson-line);background:#fff3f2;color:var(--crimson)}
+.ed-prog-txt.done{color:var(--pine)}
 
-/* Ticket perforation divider with authentic side notches */
-.pass-perf{
-  position:relative;height:1px;margin:0 14px;
-  border-top:1.5px dashed rgba(27,25,23,.13);
-}
-.pass-perf::before,.pass-perf::after{
-  content:"";position:absolute;top:-8px;width:15px;height:15px;border-radius:50%;
-  background:#f6f4f0;border:1px solid rgba(27,25,23,.08);
-}
-.pass-perf::before{left:-23px}
-.pass-perf::after{right:-23px}
-
-/* Prominent Morning Wake-up Row inside Pass Stub */
-.pass-wake{
-  padding:9px 16px;display:flex;align-items:center;gap:9px;
-  background:#fdfcfa;
-}
-.pass-wake-badge{
+.ed-wx-btn{
   flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;
+  border:1px solid rgba(23,22,21,.10);background:#ffffff;color:var(--ink);
+  border-radius:999px;padding:4.5px 10px;font-size:12px;font-weight:700;
+  cursor:pointer;font-family:inherit;min-height:30px;
+  box-shadow:0 1px 2px rgba(23,22,21,.03);
+  font-variant-numeric:tabular-nums;transition:transform .12s,border-color .15s;
+}
+.ed-wx-btn:active{transform:scale(.95)}
+.ed-wx-btn .ico{color:var(--aizome)}
+.ed-wx-btn.has-alert{border-color:var(--crimson-line);background:var(--crimson-soft);color:var(--crimson)}
+.ed-wx-btn.has-alert .ico{color:var(--crimson)}
+
+.ed-city{
+  font-family:var(--font-serif);
+  font-size:25px;font-weight:800;letter-spacing:.01em;color:var(--ink);
+  line-height:1.25;margin-top:7px;
+}
+
+/* Thin editorial progress hairline */
+.ed-prog-track{
+  height:2px;background:rgba(23,22,21,.08);border-radius:999px;
+  overflow:hidden;margin-top:10px;
+}
+.ed-prog-fill{
+  height:100%;background:var(--vermilion);border-radius:999px;
+  transition:width .28s cubic-bezier(.22,1,.36,1);
+}
+.ed-prog-fill.done{background:var(--pine)}
+
+/* Prominent Morning Wake-up Callout Strip */
+.ed-wake{
+  margin-top:11px;
+  display:flex;align-items:center;gap:9px;
+  padding:8.5px 12px;border-radius:11px;
+  background:#ffffff;border:1px solid rgba(23,22,21,.08);
+  box-shadow:0 1px 3px rgba(23,22,21,.025);
+}
+.ed-wake.early{
+  background:#fff7f6;border-color:rgba(200,60,50,.22);
+}
+.ed-wake-tag{
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:3.5px;
   font-size:10.5px;font-weight:800;letter-spacing:.04em;
-  padding:2px 7px;border-radius:6px;
+  padding:2px 7px;border-radius:5px;
   background:var(--surface-alt);color:var(--ink-2);
 }
-.pass-wake.early .pass-wake-badge{
+.ed-wake.early .ed-wake-tag{
   background:var(--vermilion);color:#fff;
 }
-.pass-wake-txt{
+.ed-wake-body{
   min-width:0;flex:1;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;
 }
-.pass-wake-main{
+.ed-wake-main{
   font-size:13.5px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;
 }
-.pass-wake.early .pass-wake-main{color:var(--vermilion)}
-.pass-wake-sub{
+.ed-wake.early .ed-wake-main{color:var(--vermilion)}
+.ed-wake-sub{
   font-size:11.5px;font-weight:600;color:var(--sub);
 }
 
-/* Direct Action Strip at Bottom of Pass Stub (1-tap Hotel, Route, Reorder, Quick Expense) */
-.pass-strip{
-  display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;
-  padding:8px 11px 10px;background:#faf8f4;
-  border-top:1px solid rgba(27,25,23,.055);
+/* Unified Single-Row Quick Dock (Hotel · Route · Quick Expense · Reorder · Add/Swap) */
+.ed-bar{
+  margin-top:9px;
+  display:flex;align-items:center;gap:6px;flex-wrap:nowrap;
+  overflow-x:auto;scrollbar-width:none;
 }
-.pass-strip::-webkit-scrollbar{display:none}
-.pchip{
-  flex:1 1 auto;justify-content:center;display:inline-flex;align-items:center;gap:3px;
-  border:1px solid rgba(27,25,23,.10);background:#ffffff;color:var(--ink);
-  font-size:11px;font-weight:700;padding:4.5px 6px;border-radius:999px;
-  cursor:pointer;text-decoration:none;font-family:inherit;min-height:28px;
-  white-space:nowrap;transition:transform .12s,background .15s,border-color .15s;
+.ed-bar::-webkit-scrollbar{display:none}
+.ed-act{
+  flex:1 1 auto;justify-content:center;
+  display:inline-flex;align-items:center;gap:3.5px;
+  border:1px solid rgba(23,22,21,.095);background:#ffffff;color:var(--ink);
+  font-size:11.5px;font-weight:700;padding:5.5px 8px;border-radius:9px;
+  cursor:pointer;text-decoration:none;font-family:inherit;min-height:31px;
+  white-space:nowrap;box-shadow:0 1px 2px rgba(23,22,21,.025);
+  transition:transform .12s,background .15s,border-color .15s;
 }
-.pchip:active{transform:scale(.95)}
-.pchip .ico{color:var(--ink-2)}
-.pchip.hotel .ico{color:var(--vermilion)}
-.pchip.route .ico{color:var(--pine)}
-.pchip.exp .ico{color:var(--ochre)}
-.pchip.edit.on{background:var(--ink);border-color:var(--ink);color:#fff}
-.pchip.edit.on .ico{color:#fff}
-.pchip.more{color:var(--ink-2)}
-.pchip.more.dirty{border-color:var(--vermilion-line);background:var(--vermilion-soft);color:var(--vermilion)}
+.ed-act:active{transform:scale(.96)}
+.ed-act .ico{color:var(--ink-2)}
+.ed-act.hotel .ico{color:var(--aizome)}
+.ed-act.route .ico{color:var(--pine)}
+.ed-act.exp .ico{color:var(--vermilion)}
+.ed-act.edit.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.ed-act.edit.on .ico{color:#fff}
+.ed-act.more{color:var(--ink-2)}
+.ed-act.more.dirty{border-color:var(--vermilion-line);background:var(--vermilion-soft);color:var(--vermilion)}
 
 .wx-alert-bar{
-  display:none;margin-bottom:12px;padding:9px 13px;border-radius:14px;
-  background:#fff4f3;border:1px solid rgba(200,55,45,.24);color:var(--crimson);
+  display:none;margin-bottom:12px;padding:9px 13px;border-radius:12px;
+  background:var(--crimson-soft);border:1px solid var(--crimson-line);color:var(--crimson);
   font-size:12px;font-weight:700;align-items:center;justify-content:space-between;gap:8px;
 }
 .wx-alert-bar.show{display:flex}
 .wx-alert-bar a{color:var(--crimson);text-decoration:underline;white-space:nowrap;font-weight:800}
 
-/* ==================== 2. SINGLE-STREAM LIVE ACCORDION TIMELINE ==================== */
-.stream-tl{
-  position:relative;padding:2px 0 6px!important;
-  display:flex;flex-direction:column;gap:0;
+/* ==================== 6. STRUCTURED ITINERARY LEDGER SHEET ==================== */
+.ledger-sheet{
+  background:#ffffff;
+  border-radius:18px;
+  border:1px solid rgba(23,22,21,.08);
+  box-shadow:0 8px 26px rgba(23,22,21,.045);
+  overflow:hidden;
+  padding:0!important;
 }
-.stream-tl .titem{
-  position:relative;display:flex;align-items:stretch;gap:11px;
-  padding:0 0 11px 0!important;border:0!important;background:transparent!important;
+.ledger-tl .titem{
+  position:relative;
+  display:block!important;
+  padding:0!important;margin:0!important;
+  border-bottom:1px solid rgba(23,22,21,.065);
+  background:#ffffff;
+  transition:background .18s;
 }
-.stream-tl .titem:last-child{padding-bottom:0!important}
-/* Continuous left vertical rail connecting stops */
-.stream-tl .titem::before{
-  content:"";display:block!important;position:absolute;
-  left:13px;top:28px;bottom:0;width:1.5px;
-  background:rgba(27,25,23,.12);z-index:1;
-}
-.stream-tl .titem:last-child::before{display:none!important}
-.stream-tl .titem.done::before{background:rgba(42,122,86,.28)}
+.ledger-tl .titem:last-child{border-bottom:none}
+.ledger-tl .titem::before{display:none!important}
 
-/* Left Rail Check/Category Node */
-.stream-tl .tnode{
-  position:relative;z-index:2;
-  flex:0 0 28px!important;width:28px!important;height:28px!important;
-  border-radius:50%;margin-top:11px!important;padding:0;
-  border:1.5px solid rgba(27,25,23,.15)!important;
-  background:#ffffff!important;color:var(--ink-2)!important;
+/* Active / Current Stop Spotlight inside the Ledger */
+.ledger-tl .titem.is-current{
+  background:linear-gradient(90deg,rgba(200,60,50,.035) 0%,#ffffff 36%);
+}
+.ledger-tl .titem.is-current::after{
+  content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;
+  border-radius:0 3px 3px 0;background:var(--vermilion);
+}
+.ledger-tl .titem.done:not(.is-open){background:#fbfaf8}
+.ledger-tl .titem.skipped:not(.is-open){background:#faf9f6}
+
+/* 3-Column Structured Stop Row: [Time Column] · [Check Node] · [Title & Quick Nav] */
+.lg-row{
+  display:grid;
+  grid-template-columns:56px 26px minmax(0,1fr);
+  align-items:start;
+  gap:9px;
+  padding:13px 14px;
+  cursor:pointer;
+}
+.lg-row:active{background:rgba(23,22,21,.025)}
+
+/* Column 1: Tabular Time Margin */
+.lg-time-col{
+  padding-top:2px;
+  display:flex;flex-direction:column;align-items:flex-start;line-height:1.25;
+}
+.lg-t1{
+  font-family:var(--font-mono);font-size:13px;font-weight:700;
+  color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.02em;
+}
+.ledger-tl .titem.is-current .lg-t1{color:var(--vermilion);font-weight:800}
+.lg-t1.recalc{color:var(--vermilion)}
+.lg-t2{
+  font-family:var(--font-mono);font-size:10.5px;font-weight:600;
+  color:var(--sub);font-variant-numeric:tabular-nums;margin-top:1px;
+}
+.lg-t-orig{
+  font-size:10px;color:var(--sub);text-decoration:line-through;margin-top:1px;
+}
+.ledger-tl .titem.done .lg-t1,
+.ledger-tl .titem.skipped .lg-t1{color:var(--sub);font-weight:600}
+
+/* Column 2: Check / Category Seal Node */
+.ledger-tl .tnode{
+  flex:0 0 26px!important;width:26px!important;height:26px!important;
+  border-radius:8px!important;margin-top:0!important;padding:0;
+  border:1.5px solid rgba(23,22,21,.13)!important;
+  background:var(--surface-alt)!important;color:var(--ink-2)!important;
   display:flex;align-items:center;justify-content:center;cursor:pointer;
-  box-shadow:0 1px 3px rgba(27,25,23,.05);
   transition:transform .14s,background .18s,border-color .18s,color .18s;
 }
-.stream-tl .tnode:active{transform:scale(.88)}
-.stream-tl .tnode .ico{width:13px;height:13px}
-.stream-tl .titem.is-current .tnode{
+.ledger-tl .tnode:active{transform:scale(.88)}
+.ledger-tl .tnode .ico{width:13px;height:13px}
+.ledger-tl .tnode.cat-transit{background:var(--aizome-soft)!important;border-color:var(--aizome-line)!important;color:var(--aizome)!important}
+.ledger-tl .tnode.cat-food{background:var(--ochre-soft)!important;border-color:var(--ochre-line)!important;color:var(--ochre)!important}
+.ledger-tl .tnode.cat-sight{background:var(--pine-soft)!important;border-color:var(--pine-line)!important;color:var(--pine)!important}
+.ledger-tl .tnode.cat-hotel{background:var(--aizome-soft)!important;border-color:var(--aizome-line)!important;color:var(--aizome)!important}
+.ledger-tl .titem.is-current .tnode{
   background:var(--vermilion)!important;border-color:var(--vermilion)!important;color:#fff!important;
-  box-shadow:0 0 0 4px rgba(200,55,45,.13);
+  box-shadow:0 3px 9px rgba(200,60,50,.24);
 }
-.stream-tl .titem.done .tnode{
+.ledger-tl .titem.done .tnode{
   background:var(--pine)!important;border-color:var(--pine)!important;color:#fff!important;
 }
-.stream-tl .titem.skipped .tnode{
-  background:var(--surface-alt)!important;border-color:rgba(27,25,23,.12)!important;color:var(--sub)!important;
+.ledger-tl .titem.skipped .tnode{
+  background:var(--surface-alt)!important;border-color:rgba(23,22,21,.10)!important;color:var(--sub)!important;opacity:.6;
 }
 
-/* Right Stop Card (Compact when folded, Rich when expanded) */
-.sc-card{
-  flex:1;min-width:0;
-  background:#ffffff;border-radius:17px;
-  border:1px solid rgba(27,25,23,.07);
-  box-shadow:0 2px 8px rgba(27,25,23,.03);
-  overflow:hidden;
-  transition:border-color .18s,box-shadow .18s,background .18s,opacity .18s;
+/* Column 3: Stop Title, Tags & Right Quick Controls */
+.lg-main{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:8px;min-width:0;
 }
-.stream-tl .titem.is-current .sc-card{
-  border-color:rgba(200,55,45,.32);
-  box-shadow:0 8px 24px rgba(200,55,45,.08),0 1px 3px rgba(27,25,23,.04);
+.lg-info{min-width:0;flex:1}
+.lg-tags{
+  display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:3px;
 }
-.stream-tl .titem.is-open:not(.is-current) .sc-card{
-  border-color:rgba(27,25,23,.16);
-  box-shadow:0 6px 20px rgba(27,25,23,.06);
+.lg-tags:empty{display:none}
+.lg-now-pill{
+  display:inline-flex;align-items:center;
+  font-size:10px;font-weight:800;letter-spacing:.04em;
+  color:var(--vermilion);background:var(--vermilion-soft);
+  border:1px solid var(--vermilion-line);
+  padding:0.5px 6px;border-radius:4px;font-variant-numeric:tabular-nums;
 }
-.stream-tl .titem.done:not(.is-open) .sc-card{
-  background:rgba(255,255,255,.68);border-color:rgba(27,25,23,.05);box-shadow:none;
-}
-.stream-tl .titem.skipped:not(.is-open) .sc-card{
-  background:rgba(255,255,255,.55);border-color:rgba(27,25,23,.05);box-shadow:none;
-}
-
-/* Stop Header Row (Tap anywhere to expand/collapse inline!) */
-.sc-head{
-  padding:11px 13px;cursor:pointer;
-  display:flex;align-items:center;justify-content:space-between;gap:8px;
-}
-.sc-head:active{background:rgba(27,25,23,.025)}
-.sc-head-l{min-width:0;flex:1}
-.sc-meta{
-  display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:2px;
-}
-.sc-live-pill{
-  display:inline-flex;align-items:center;gap:4px;
-  font-size:10px;font-weight:800;letter-spacing:.03em;
-  background:var(--vermilion);color:#fff;
-  padding:1px 7px;border-radius:999px;font-variant-numeric:tabular-nums;
-}
-.sc-time{
-  font-family:var(--font-mono);font-size:12px;font-weight:700;
-  color:var(--ink-2);font-variant-numeric:tabular-nums;letter-spacing:-.01em;
-}
-.stream-tl .titem.is-current .sc-time{color:var(--vermilion);font-weight:800}
-.sc-time.recalc{color:var(--vermilion)}
-.sc-time-orig{
-  font-size:10.5px;color:var(--sub);text-decoration:line-through;font-variant-numeric:tabular-nums;
-}
-.sc-tag{
-  font-size:10px;font-weight:700;padding:0.5px 5px;border-radius:4px;line-height:1.45;
+.lg-tag{
+  font-size:10px;font-weight:700;padding:0.5px 5.5px;border-radius:4px;line-height:1.45;
   background:var(--surface-alt);color:var(--ink-2);
 }
-.sc-tag.red{background:var(--vermilion-soft);color:var(--vermilion);font-weight:800}
-.sc-tag.meal{background:var(--ochre-soft);color:var(--ochre)}
-.sc-title{
-  font-size:15px;font-weight:800;color:var(--ink);line-height:1.34;
-  letter-spacing:-.01em;
+.lg-tag.cat{color:var(--sub);background:transparent;padding:0;font-weight:600;font-size:10.5px}
+.lg-tag.red{background:var(--crimson-soft);color:var(--crimson);border:1px solid var(--crimson-line);font-weight:800}
+.lg-tag.meal{background:var(--ochre-soft);color:var(--ochre)}
+
+.lg-title{
+  font-size:15px;font-weight:800;color:var(--ink);line-height:1.36;letter-spacing:-.01em;
 }
-.stream-tl .titem.is-current .sc-title{font-size:16.5px}
-.stream-tl .titem.done .sc-title,.stream-tl .titem.skipped .sc-title{
-  color:var(--sub);text-decoration:line-through;text-decoration-color:rgba(27,25,23,.3);
-}
-.stream-tl .titem:not(.is-open) .sc-title{
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+.ledger-tl .titem.is-current .lg-title{font-size:16px}
+.ledger-tl .titem.done .lg-title,
+.ledger-tl .titem.skipped .lg-title{
+  color:var(--sub);font-weight:600;
+  text-decoration:line-through;text-decoration-color:rgba(23,22,21,.28);
 }
 
-.sc-head-r{
-  display:flex;align-items:center;gap:5px;flex:0 0 auto;color:var(--sub);
+.lg-side{
+  display:flex;align-items:center;gap:5px;flex:0 0 auto;padding-top:1px;
 }
-.sc-quick-pin{
+.lg-pin{
   display:inline-flex;align-items:center;justify-content:center;
-  width:30px;height:30px;border-radius:999px;
-  background:var(--surface-alt);color:var(--vermilion);text-decoration:none;
-  border:1px solid rgba(27,25,23,.07);
+  width:28px;height:28px;border-radius:8px;
+  background:var(--aizome-soft);color:var(--aizome);text-decoration:none;
+  border:1px solid var(--aizome-line);
 }
-.sc-quick-pin:active{transform:scale(.92)}
-.stream-tl .titem.is-open .sc-quick-pin,
-.stream-tl .titem.done .sc-quick-pin,
-.stream-tl .titem.skipped .sc-quick-pin{display:none}
-.sc-chev{
-  display:inline-flex;transition:transform .2s cubic-bezier(.22,1,.36,1);color:var(--sub);
+.lg-pin:active{transform:scale(.92)}
+.ledger-tl .titem.is-open .lg-pin,
+.ledger-tl .titem.done .lg-pin,
+.ledger-tl .titem.skipped .lg-pin{display:none}
+.lg-chev{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:20px;height:24px;color:var(--sub);
+  transition:transform .2s cubic-bezier(.22,1,.36,1),color .16s;
 }
-.stream-tl .titem.is-open .sc-chev{transform:rotate(90deg);color:var(--ink)}
+.ledger-tl .titem.is-open .lg-chev{transform:rotate(90deg);color:var(--ink)}
 
-/* Inline Expandable Drawer (No Popup Required!) */
-.sc-drawer{
-  display:none;padding:0 13px 13px;
-  border-top:1px dashed rgba(27,25,23,.08);
+/* Inline Expandable Drawer (Seamless inside Ledger Row, no nested double-card clutter) */
+.lg-drawer{
+  display:none;
+  padding:0 14px 14px 50px;
 }
-.stream-tl .titem.is-open .sc-drawer{display:block}
-.sc-drawer-in{padding-top:10px;display:flex;flex-direction:column;gap:8px}
-.sc-drawer .td{font-size:13px;color:var(--ink-2);line-height:1.6}
-.sc-drawer .twarn,.sc-drawer .tp,.sc-drawer .tlist,.sc-drawer .meal,.sc-drawer .wx-stamp{margin-top:0;margin-bottom:0}
+@media (max-width:374px){
+  .lg-drawer{padding-left:14px}
+}
+.ledger-tl .titem.is-open .lg-drawer{display:block}
+.lg-drawer-in{
+  padding-top:10px;
+  border-top:1px dashed rgba(23,22,21,.09);
+  display:flex;flex-direction:column;gap:9px;
+}
+.lg-drawer .td{font-size:13px;color:var(--ink-2);line-height:1.65}
+.lg-drawer .td b{color:var(--ink)}
+.lg-drawer .twarn,.lg-drawer .tp,.lg-drawer .tlist,.lg-drawer .meal,.lg-drawer .wx-stamp{margin-top:0;margin-bottom:0}
 
-/* Primary Action Bar Inside Expanded Stop */
-.sc-acts{
-  display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;
+/* Primary Action Buttons inside Expanded Stop */
+.lg-acts{
+  display:flex;flex-wrap:wrap;gap:8px;margin-top:3px;
 }
-.sc-btn{
-  flex:1;min-width:112px;min-height:40px;border-radius:999px;
+.lg-btn{
+  flex:1;min-width:112px;min-height:39px;border-radius:10px;
   font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;text-decoration:none;
-  border:1px solid rgba(27,25,23,.10);background:var(--surface-alt);color:var(--ink);
+  border:1px solid rgba(23,22,21,.12);background:#ffffff;color:var(--ink);
   display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:0 13px;
   transition:transform .12s,background .15s;
 }
-.sc-btn:active{transform:scale(.96)}
-.sc-btn.primary{
-  flex:1.3;background:var(--vermilion);border-color:var(--vermilion);color:#fff;
-  box-shadow:0 4px 12px rgba(200,55,45,.24);
+.lg-btn:active{transform:scale(.96)}
+.lg-btn.primary{
+  flex:1.25;background:var(--aizome);border-color:var(--aizome);color:#fff;
+  box-shadow:0 4px 12px rgba(31,56,84,.18);
 }
-.sc-btn.done-btn{
-  background:#ffffff;border-color:rgba(27,25,23,.14);color:var(--ink);
+.lg-btn.done-btn{
+  background:var(--surface-alt);border-color:rgba(23,22,21,.11);color:var(--ink);
 }
-.sc-btn.done-btn .ico{color:var(--pine)}
-.sc-btn.sub-act{
-  flex:0 0 auto;min-width:0;min-height:32px;padding:0 10px;font-size:11.5px;
-  background:transparent;border-color:rgba(27,25,23,.10);color:var(--ink-2);
+.lg-btn.done-btn .ico{color:var(--pine)}
+.lg-btn.done-primary{
+  background:var(--vermilion);border-color:var(--vermilion);color:#fff;
+  box-shadow:0 4px 12px rgba(200,60,50,.20);
 }
 
-/* Inline Sub-links row inside expanded stop (modify time / skip / delete) */
-.sc-util-row{
+/* Subtle Utility Links Row */
+.lg-util{
   display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
-  padding-top:6px;border-top:1px solid rgba(27,25,23,.05);
+  padding-top:6px;border-top:1px solid rgba(23,22,21,.055);
   font-size:11.5px;color:var(--sub);
 }
-.sc-util-l,.sc-util-r{display:flex;align-items:center;gap:10px}
-.sc-text-btn{
+.lg-util-l,.lg-util-r{display:flex;align-items:center;gap:11px}
+.lg-link-btn{
   border:0;background:transparent;color:var(--sub);font-size:11.5px;font-weight:600;
   cursor:pointer;font-family:inherit;padding:2px 0;display:inline-flex;align-items:center;gap:3px;
 }
-.sc-text-btn:active{color:var(--vermilion)}
-.sc-text-btn.danger{color:var(--crimson)}
+.lg-link-btn:active{color:var(--vermilion)}
+.lg-link-btn.danger{color:var(--crimson)}
 
-/* Edit / Drag Reorder Bar inside Stop Card */
+/* Edit / Drag Reorder Bar inside Ledger Row */
 .daycard.edit-mode .item-ctrl{
-  display:flex;flex-wrap:wrap;gap:6px;padding:0 13px 11px;
+  display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 12px 50px;margin-top:0;
 }
-.stream-tl .titem.drag-active .sc-card{
-  border-color:var(--vermilion);box-shadow:0 14px 32px rgba(27,25,23,.18);
+@media (max-width:374px){
+  .daycard.edit-mode .item-ctrl{padding-left:14px}
+}
+.ledger-tl .titem.drag-active{
+  border-radius:12px;outline:1.5px solid var(--vermilion);
+  box-shadow:0 14px 32px rgba(23,22,21,.16);
 }
 
-/* All-Done Celebration Banner at End of Stream */
+/* All-Done Celebration Card */
 .all-done-card{
-  margin-top:12px;padding:15px 16px;border-radius:18px;
+  margin-top:14px;padding:14px 16px;border-radius:16px;
   background:#ffffff;border:1px solid var(--pine-line);
   display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
-  box-shadow:0 4px 16px rgba(42,122,86,.07);
+  box-shadow:0 4px 16px rgba(35,110,82,.06);
 }
 .all-done-l{min-width:0;flex:1}
-.all-done-t{font-size:15px;font-weight:800;color:var(--pine);display:flex;align-items:center;gap:6px}
+.all-done-t{font-size:14.5px;font-weight:800;color:var(--pine);display:flex;align-items:center;gap:6px}
 .all-done-s{font-size:12px;color:var(--ink-2);margin-top:2px}
 
 /* BOTTOM SHEETS (Weather / Day Settings / Quick Expense) */
 .sheet-bg{
-  position:fixed;inset:0;z-index:990;background:rgba(27,25,23,.36);
+  position:fixed;inset:0;z-index:990;background:rgba(23,22,21,.40);
   backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
   display:none;align-items:flex-end;justify-content:center;
 }
 .sheet-bg.open{display:flex}
 .sheet{
   width:100%;max-width:600px;
-  background:#faf8f4;
+  background:#f8f7f4;
   border-top:1px solid rgba(255,255,255,.9);
-  border-radius:26px 26px 0 0;max-height:85vh;display:flex;flex-direction:column;
-  box-shadow:0 -14px 40px rgba(27,25,23,.18);
+  border-radius:24px 24px 0 0;max-height:85vh;display:flex;flex-direction:column;
+  box-shadow:0 -14px 40px rgba(23,22,21,.18);
   animation:sheetUp .22s cubic-bezier(.22,1,.36,1);
   padding-bottom:env(safe-area-inset-bottom, 0px);
 }
 @keyframes sheetUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
 .sheet-grab{
-  width:38px;height:4px;border-radius:999px;background:rgba(27,25,23,.16);
+  width:36px;height:4px;border-radius:999px;background:rgba(23,22,21,.16);
   margin:9px auto 4px;flex:0 0 auto;
 }
 .sheet-h{
   display:flex;align-items:center;justify-content:space-between;gap:10px;
-  padding:8px 18px 12px;border-bottom:1px solid rgba(27,25,23,.07);flex:0 0 auto;
+  padding:8px 18px 12px;border-bottom:1px solid rgba(23,22,21,.075);flex:0 0 auto;
 }
 .sheet-h h3{
-  font-size:17px;font-weight:800;letter-spacing:-.02em;color:var(--ink);
+  font-family:var(--font-serif);font-size:17px;font-weight:800;color:var(--ink);
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 .sheet-x{
   width:30px;height:30px;border-radius:50%;border:0;
-  background:rgba(27,25,23,.07);color:var(--ink-2);font-size:18px;
+  background:rgba(23,22,21,.07);color:var(--ink-2);font-size:18px;
   cursor:pointer;display:flex;align-items:center;justify-content:center;flex:0 0 auto;
 }
 .sheet-body{
@@ -1831,8 +1893,8 @@ body{
   display:flex;flex-direction:column;gap:12px;
 }
 .sheet-sec{
-  background:#ffffff;border-radius:18px;padding:13px 14px;
-  border:1px solid rgba(27,25,23,.06);
+  background:#ffffff;border-radius:16px;padding:13px 14px;
+  border:1px solid rgba(23,22,21,.065);
   display:flex;flex-direction:column;gap:8px;
 }
 .sheet-sec-h{
@@ -1841,15 +1903,15 @@ body{
 }
 .sheet-actions{display:flex;flex-wrap:wrap;gap:8px;padding-top:4px}
 .sheet-btn{
-  flex:1;min-width:120px;min-height:42px;border-radius:999px;font-size:13.5px;font-weight:700;
-  border:1px solid rgba(27,25,23,.10);background:var(--surface-alt);color:var(--ink);
+  flex:1;min-width:120px;min-height:42px;border-radius:11px;font-size:13.5px;font-weight:700;
+  border:1px solid rgba(23,22,21,.10);background:var(--surface-alt);color:var(--ink);
   cursor:pointer;font-family:inherit;text-decoration:none;
   display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:0 14px;
 }
 .sheet-btn:active{transform:scale(.96)}
 .sheet-btn.primary{
   background:var(--vermilion);border-color:var(--vermilion);color:#fff;
-  box-shadow:0 4px 14px rgba(200,55,45,.24);
+  box-shadow:0 4px 14px rgba(200,60,50,.22);
 }
 .sheet-btn.pine{background:var(--pine-soft);border-color:var(--pine-line);color:var(--pine)}
 .sheet-btn.danger{background:var(--crimson-soft);border-color:var(--crimson-line);color:var(--crimson)}
@@ -1857,29 +1919,29 @@ body{
 /* Quick Expense Bottom Sheet */
 .qexp-cats{display:flex;flex-wrap:wrap;gap:6px}
 .qexp-cat{
-  border:1px solid rgba(27,25,23,.11);background:#ffffff;color:var(--ink-2);
+  border:1px solid rgba(23,22,21,.11);background:#ffffff;color:var(--ink-2);
   font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;cursor:pointer;font-family:inherit;
 }
 .qexp-cat.on{background:var(--vermilion);border-color:var(--vermilion);color:#fff}
 .qexp-payers{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .qexp-payer{
-  border:1px solid rgba(27,25,23,.11);background:#ffffff;color:var(--ink-2);
+  border:1px solid rgba(23,22,21,.11);background:#ffffff;color:var(--ink-2);
   font-size:12px;font-weight:700;padding:7px 8px;border-radius:10px;cursor:pointer;font-family:inherit;text-align:center;
 }
-.qexp-payer.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.qexp-payer.on{background:var(--aizome);border-color:var(--aizome);color:#fff}
 .qexp-amt-row{display:flex;gap:8px;align-items:center}
 .qexp-amt{
-  flex:1;min-width:0;height:46px;border:1.5px solid rgba(27,25,23,.14);border-radius:12px;
+  flex:1;min-width:0;height:46px;border:1.5px solid rgba(23,22,21,.14);border-radius:11px;
   padding:0 13px;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;
   background:#ffffff;color:var(--ink);font-family:inherit;
 }
 .qexp-amt:focus{outline:none;border-color:var(--vermilion)}
 .qexp-cur{
-  height:46px;border:1px solid rgba(27,25,23,.14);border-radius:12px;padding:0 10px;
+  height:46px;border:1px solid rgba(23,22,21,.14);border-radius:11px;padding:0 10px;
   font-size:13.5px;font-weight:700;background:#ffffff;color:var(--ink);font-family:inherit;
 }
 .qexp-note{
-  width:100%;height:40px;border:1px solid rgba(27,25,23,.12);border-radius:11px;
+  width:100%;height:40px;border:1px solid rgba(23,22,21,.12);border-radius:10px;
   padding:0 12px;font-size:13.5px;background:#ffffff;color:var(--ink);font-family:inherit;
 }
 </style>
@@ -1897,7 +1959,7 @@ body{
           <div class="brand-title-row">
             <h1>日本行</h1>
           </div>
-          <div class="brand-sub">1.16–24 · 北海道 / 东京</div>
+          <div class="brand-sub">2027.01.16–24</div>
         </div>
       </div>
       <div class="masthead-right">
@@ -4217,7 +4279,19 @@ function shortStayLabel(stayName){
   return s;
 }
 
-/* SECTION: day render — Boarding Pass Stub + Single-Stream Live Accordion Timeline */
+function splitTimeDisplay(tStr){
+  var raw = String(tStr || "").trim();
+  if(!raw) return { t1:"—", t2:"" };
+  var slash = raw.match(/^(\d{1,2}:\d{2})\s*\/\s*(\d{1,2}:\d{2})$/);
+  if(slash) return { t1: slash[1], t2: "/" + slash[2] };
+  var rng = raw.match(/^(\d{1,2}:\d{2})\s*[–\-~]\s*(\d{1,2}:\d{2})$/);
+  if(rng) return { t1: rng[1], t2: "–" + rng[2] };
+  var aft = raw.match(/^(\d{1,2}:\d{2})\s*(.+)$/);
+  if(aft) return { t1: aft[1], t2: aft[2].trim() };
+  return { t1: raw, t2: "" };
+}
+
+/* SECTION: day render — Kyoto Editorial Chapter Hero + Structured Ledger Sheet Timeline */
 function renderDays(){
   var box = document.getElementById("days");
   box.textContent = "";
@@ -4248,24 +4322,23 @@ function renderDays(){
       }
     }
     var allDone = (activeEntries.length > 0 && doneCount === activeEntries.length);
+    var progPct = activeEntries.length > 0 ? Math.round((doneCount / activeEntries.length) * 100) : 0;
 
     var card = h("section","daycard" + (isEditOpen ? " edit-mode" : ""));
     card.id = slotDay.id;
     card.dataset.day = slotDay.id;
 
-    /* ==================== 1. DAY BOARDING PASS STUB ==================== */
-    var stub = h("div","pass-stub");
+    /* ==================== 1. EDITORIAL CHAPTER HERO ==================== */
+    var hero = h("div","ed-hero");
 
-    var pMain = h("div","pass-main");
-    var pLeft = h("div","pass-l");
-    var pKick = h("div","pass-kicker");
-    pKick.appendChild(h("span","", "DAY 0" + (slotIdx + 1) + " · " + slotDay.date + " " + slotDay.wk));
-    pKick.appendChild(h("span","pass-prog-tag" + (allDone ? " done" : ""), allDone ? ("✓ 全部完成 " + doneCount + "/" + activeEntries.length) : ("进度 " + doneCount + "/" + activeEntries.length)));
-    pLeft.appendChild(pKick);
-    pLeft.appendChild(h("h2","pass-city", srcDay.city));
-    pMain.appendChild(pLeft);
+    var edTop = h("div","ed-top");
+    var kickRow = h("div","ed-kicker-row");
+    kickRow.appendChild(h("span","ed-seal", "DAY 0" + (slotIdx + 1)));
+    kickRow.appendChild(h("span","ed-date", slotDay.date + " · " + slotDay.wk));
+    kickRow.appendChild(h("span","ed-prog-txt" + (allDone ? " done" : ""), allDone ? ("✓ 已完成 " + doneCount + "/" + activeEntries.length) : (doneCount + "/" + activeEntries.length + " 站")));
+    edTop.appendChild(kickRow);
 
-    var wxBtn = h("button","pass-wx-btn");
+    var wxBtn = h("button","ed-wx-btn");
     wxBtn.type = "button";
     wxBtn.id = "tools-btn-" + slotDay.id;
     wxBtn.title = "查看当日天气、穿衣建议与跨天调整";
@@ -4274,56 +4347,62 @@ function renderDays(){
     wxBtn.appendChild(wxMini);
     wxBtn.appendChild(svgIcon("chevronRight","sm"));
     wxBtn.addEventListener("click", function(){ openDayToolsSheet(slotIdx); });
-    pMain.appendChild(wxBtn);
-    stub.appendChild(pMain);
+    edTop.appendChild(wxBtn);
+    hero.appendChild(edTop);
 
-    /* Ticket perforation line with side cutouts */
-    stub.appendChild(h("div","pass-perf"));
+    hero.appendChild(h("h2","ed-city", srcDay.city));
 
-    /* Prominent Morning Wake-Up Row inside Pass Stub */
+    /* Subtle progress hairline */
+    var pTrack = h("div","ed-prog-track");
+    var pFill = h("div","ed-prog-fill" + (allDone ? " done" : ""));
+    pFill.style.width = progPct + "%";
+    pTrack.appendChild(pFill);
+    hero.appendChild(pTrack);
+
+    /* Prominent Morning Wake-Up Callout */
     if(srcDay.wake){
       var wp = parseWakeParts(srcDay.wake);
-      var pWake = h("div","pass-wake" + (wp.isEarly ? " early" : ""));
-      var wBadge = h("span","pass-wake-badge");
-      wBadge.appendChild(svgIcon("clock","sm"));
-      wBadge.appendChild(document.createTextNode(wp.isEarly ? "早起" : "晨起"));
-      pWake.appendChild(wBadge);
-      var wTxt = h("div","pass-wake-txt");
-      wTxt.appendChild(h("span","pass-wake-main", wp.main));
-      if(wp.sub) wTxt.appendChild(h("span","pass-wake-sub", "· " + wp.sub));
-      pWake.appendChild(wTxt);
-      stub.appendChild(pWake);
+      var edWake = h("div","ed-wake" + (wp.isEarly ? " early" : ""));
+      var wTag = h("span","ed-wake-tag");
+      wTag.appendChild(svgIcon("clock","sm"));
+      wTag.appendChild(document.createTextNode(wp.isEarly ? "早起" : "晨起"));
+      edWake.appendChild(wTag);
+      var wBody = h("div","ed-wake-body");
+      wBody.appendChild(h("span","ed-wake-main", wp.main));
+      if(wp.sub) wBody.appendChild(h("span","ed-wake-sub", "· " + wp.sub));
+      edWake.appendChild(wBody);
+      hero.appendChild(edWake);
     }
 
-    /* Direct 1-Tap Action Strip (Hotel · Route · Quick Expense · Reorder · Add/Swap) */
-    var strip = h("div","pass-strip");
+    /* Unified Single-Row Quick Dock (Hotel · Route · Quick Expense · Reorder · Add/Swap) */
+    var bar = h("div","ed-bar");
     if(HOTEL_CARDS[srcDay.stay]){
-      var hChip = h("button","pchip hotel");
+      var hChip = h("button","ed-act hotel");
       hChip.type = "button";
       hChip.appendChild(svgIcon("hotel","sm"));
       hChip.appendChild(document.createTextNode("酒店卡"));
       hChip.addEventListener("click", function(){ openHotelModal(srcDay.stay); });
-      strip.appendChild(hChip);
+      bar.appendChild(hChip);
     }
     var rStops = planRouteStops(srcDay, plan);
     if(rStops && rStops.length >= 2){
       var rChip = document.createElement("a");
-      rChip.className = "pchip route";
+      rChip.className = "ed-act route";
       rChip.href = dayRouteHref(rStops);
       rChip.target = "_blank";
       rChip.rel = "noopener noreferrer";
       rChip.appendChild(svgIcon("route","sm"));
       rChip.appendChild(document.createTextNode(dayEdited ? "新路线" : "路线"));
-      strip.appendChild(rChip);
+      bar.appendChild(rChip);
     }
-    var expChip = h("button","pchip exp");
+    var expChip = h("button","ed-act exp");
     expChip.type = "button";
     expChip.appendChild(svgIcon("yen","sm"));
     expChip.appendChild(document.createTextNode("记一笔"));
     expChip.addEventListener("click", function(){ openQuickExpSheet("", ""); });
-    strip.appendChild(expChip);
+    bar.appendChild(expChip);
 
-    var editChip = h("button","pchip edit" + (isEditOpen ? " on" : ""));
+    var editChip = h("button","ed-act edit" + (isEditOpen ? " on" : ""));
     editChip.type = "button";
     editChip.appendChild(svgIcon("sliders","sm"));
     editChip.appendChild(document.createTextNode(isEditOpen ? "完成" : "调序"));
@@ -4331,15 +4410,15 @@ function renderDays(){
       EDIT_DAY_SLOT = (EDIT_DAY_SLOT === slotIdx) ? -1 : slotIdx;
       rebuildDaysPreserveState();
     });
-    strip.appendChild(editChip);
+    bar.appendChild(editChip);
 
-    var moreChip = h("button","pchip more" + (isDirty ? " dirty" : ""), isDirty ? "已调 · +" : "+ 加站");
+    var moreChip = h("button","ed-act more" + (isDirty ? " dirty" : ""), isDirty ? "已调 · +" : "+ 加站");
     moreChip.type = "button";
     moreChip.addEventListener("click", function(){ openDayToolsSheet(slotIdx); });
-    strip.appendChild(moreChip);
+    bar.appendChild(moreChip);
 
-    stub.appendChild(strip);
-    card.appendChild(stub);
+    hero.appendChild(bar);
+    card.appendChild(hero);
 
     /* Conditional severe JMA weather alert strip */
     var alertBar = h("div","wx-alert-bar");
@@ -4366,16 +4445,16 @@ function renderDays(){
       card.appendChild(sb);
     }
 
-    /* ==================== 2. SINGLE-STREAM LIVE ACCORDION TIMELINE ==================== */
-    var tl = h("div","tl stream-tl");
+    /* ==================== 2. STRUCTURED ITINERARY LEDGER SHEET ==================== */
+    var tl = h("div","tl ledger-sheet ledger-tl");
     entries.forEach(function(entry, posIdx){
       var b = entry.block;
       var itemKey = srcDay.id + "_" + entry.key;
       var isDone = !entry.skipped && !!doneMap[itemKey];
       var isCurrent = !!(curEntry && curEntry.key === entry.key);
       var tmInfo = timeMap[entry.key] || { text: b.t, changed: false, orig: b.t };
+      var tParts = splitTimeDisplay(tmInfo.text);
 
-      /* Current stop auto-expands by default; user can manually expand/collapse any stop inline */
       var ov = OPEN_OVERRIDE[itemKey];
       var isOpen = (ov === "open") ? true : ((ov === "closed") ? false : isCurrent);
 
@@ -4385,7 +4464,19 @@ function renderDays(){
         (isOpen ? " is-open" : ""));
       it.dataset.entryKey = entry.key;
 
-      /* Left Rail Check / Category Node (1-tap toggle done) */
+      /* 2a. 3-Column Structured Stop Row */
+      var row = h("div","lg-row");
+
+      /* Col 1: Tabular Time Margin */
+      var tCol = h("div","lg-time-col");
+      tCol.appendChild(h("span","lg-t1" + (tmInfo.changed ? " recalc" : ""), tParts.t1));
+      if(tParts.t2) tCol.appendChild(h("span","lg-t2", tParts.t2));
+      if(tmInfo.changed && tmInfo.orig && tmInfo.orig !== "临时"){
+        tCol.appendChild(h("span","lg-t-orig", tmInfo.orig));
+      }
+      row.appendChild(tCol);
+
+      /* Col 2: Category / Check Seal Node (1-tap toggle done) */
       var nm = nodeMetaForType(b.type);
       var node = h("button","tnode " + nm.cat);
       node.type = "button";
@@ -4405,44 +4496,41 @@ function renderDays(){
         doneSave(cur);
         rebuildDaysPreserveState();
       });
-      it.appendChild(node);
+      row.appendChild(node);
 
-      /* Right Expandable Stop Card */
-      var sc = h("div","sc-card");
-
-      /* 2a. Card Header (Tap to toggle inline expansion) */
-      var head = h("div","sc-head");
-      var headL = h("div","sc-head-l");
-      var meta = h("div","sc-meta");
+      /* Col 3: Stop Info & Quick Controls */
+      var lgMain = h("div","lg-main");
+      var lgInfo = h("div","lg-info");
+      var tags = h("div","lg-tags");
 
       if(isCurrent){
-        meta.appendChild(h("span","sc-live-pill", (doneCount === 0 ? "第一站 " : "当前站 ") + curOrderNum + "/" + activeEntries.length));
+        tags.appendChild(h("span","lg-now-pill", (doneCount === 0 ? "第一站 " : "当前站 ") + curOrderNum + "/" + activeEntries.length));
       }
-      meta.appendChild(h("span","sc-time" + (tmInfo.changed ? " recalc" : ""), tmInfo.text));
-      if(tmInfo.changed && tmInfo.orig && tmInfo.orig !== "临时"){
-        meta.appendChild(h("span","sc-time-orig", tmInfo.orig));
+      var cleanCat = stripEmoji(b.type || "");
+      if(cleanCat && !entry.isCustom){
+        tags.appendChild(h("span","lg-tag cat", cleanCat));
       }
       if(b.redline && !entry.skipped && !isOpen){
-        meta.appendChild(h("span","sc-tag red","红线"));
+        tags.appendChild(h("span","lg-tag red","红线"));
       }
       if(b.badge && !entry.skipped){
-        meta.appendChild(h("span","sc-tag", b.badge));
+        tags.appendChild(h("span","lg-tag", b.badge));
       }
       if(b.opts && b.opts.length && mealPicks[itemKey] !== undefined && b.opts[mealPicks[itemKey]]){
-        meta.appendChild(h("span","sc-tag meal", "已选：" + shortMealName(b.opts[mealPicks[itemKey]].n)));
+        tags.appendChild(h("span","lg-tag meal", "已定：" + shortMealName(b.opts[mealPicks[itemKey]].n)));
       }
-      if(entry.isCustom) meta.appendChild(h("span","custom-badge","临时"));
-      if(entry.skipped) meta.appendChild(h("span","skip-badge","已跳过"));
+      if(entry.isCustom) tags.appendChild(h("span","custom-badge","临时"));
+      if(entry.skipped) tags.appendChild(h("span","skip-badge","已跳过"));
 
-      headL.appendChild(meta);
-      headL.appendChild(h("div","sc-title", b.tt));
-      head.appendChild(headL);
+      lgInfo.appendChild(tags);
+      lgInfo.appendChild(h("div","lg-title", b.tt));
+      lgMain.appendChild(lgInfo);
 
-      var headR = h("div","sc-head-r");
+      var lgSide = h("div","lg-side");
       var bItems = mapItems(b);
       if(bItems.length && !entry.skipped){
         var pinA = document.createElement("a");
-        pinA.className = "sc-quick-pin maplink";
+        pinA.className = "lg-pin maplink";
         pinA.dataset.q = bItems[0].q;
         pinA.href = mapHref(bItems[0].q);
         pinA.target = "_blank";
@@ -4450,25 +4538,25 @@ function renderDays(){
         pinA.setAttribute("aria-label", "导航至" + b.tt);
         pinA.appendChild(svgIcon("pin","sm"));
         pinA.addEventListener("click", function(ev){ ev.stopPropagation(); });
-        headR.appendChild(pinA);
+        lgSide.appendChild(pinA);
       }
-      var chev = h("span","sc-chev");
+      var chev = h("span","lg-chev");
       chev.appendChild(svgIcon("chevronRight","sm"));
-      headR.appendChild(chev);
-      head.appendChild(headR);
+      lgSide.appendChild(chev);
+      lgMain.appendChild(lgSide);
 
-      head.addEventListener("click", function(){
+      row.appendChild(lgMain);
+      row.addEventListener("click", function(){
         if(DRAG_REORDERING) return;
         var nowOpen = it.classList.toggle("is-open");
         OPEN_OVERRIDE[itemKey] = nowOpen ? "open" : "closed";
       });
-      sc.appendChild(head);
+      it.appendChild(row);
 
-      /* 2b. Inline Expandable Drawer (Description, Redline, Timetables, Meal Picker, Direct Actions) */
-      var drawer = h("div","sc-drawer");
-      var dIn = h("div","sc-drawer-in");
+      /* 2b. Inline Expandable Drawer inside Ledger Sheet */
+      var drawer = h("div","lg-drawer");
+      var dIn = h("div","lg-drawer-in");
 
-      /* Micro-climate stamp */
       var wxMeta = buildNodeStampMeta(itemKey, loadJsonCache(WX_CACHE_KEY), TRIP_DATES[slotIdx] || "");
       if(wxMeta){
         var st = h("div","wx-stamp" + (wxMeta.cls ? " " + wxMeta.cls : ""));
@@ -4477,7 +4565,6 @@ function renderDays(){
         dIn.appendChild(st);
       }
 
-      /* Redline warning */
       if(b.redline){
         var tw = h("div","twarn");
         var tag = h("span","twarn-tag");
@@ -4488,7 +4575,6 @@ function renderDays(){
         dIn.appendChild(tw);
       }
 
-      /* Rich guide description */
       if(b.d){
         var dd = h("div","td");
         if(entry.isCustom) dd.textContent = b.d;
@@ -4496,7 +4582,6 @@ function renderDays(){
         dIn.appendChild(dd);
       }
 
-      /* Photo spots */
       if(b.photo){
         var tp = h("div","tp");
         tp.appendChild(svgIcon("camera","sm"));
@@ -4504,18 +4589,16 @@ function renderDays(){
         dIn.appendChild(tp);
       }
 
-      /* Embedded timetables & restaurant switcher — directly usable inline! */
       var bq = bItems.map(function(x){ return x.q; });
       var fbq = (bq[0] || "") + " " + srcDay.stay + " " + srcDay.city;
       if(b.list) dIn.appendChild(buildList(b.list, fbq));
       if(b.opts && b.opts.length) dIn.appendChild(buildMeal(b, fbq, itemKey));
 
-      /* Primary Action Buttons inside Expanded Drawer */
-      var acts = h("div","sc-acts");
+      var acts = h("div","lg-acts");
       if(bItems.length && !entry.skipped){
         bItems.forEach(function(mItem, mIdx){
           var navA = document.createElement("a");
-          navA.className = "sc-btn maplink" + (mIdx === 0 ? " primary" : "");
+          navA.className = "lg-btn maplink" + (mIdx === 0 ? " primary" : "");
           navA.dataset.q = mItem.q;
           navA.href = mapHref(mItem.q);
           navA.target = "_blank";
@@ -4527,7 +4610,7 @@ function renderDays(){
         });
       }
       if(!entry.skipped){
-        var doneAction = h("button","sc-btn " + (bItems.length ? "done-btn" : "primary"));
+        var doneAction = h("button","lg-btn " + (bItems.length ? "done-btn" : "done-primary"));
         doneAction.type = "button";
         doneAction.appendChild(svgIcon("check","sm"));
         doneAction.appendChild(document.createTextNode(isDone ? "取消打卡" : (isCurrent ? "完成这站" : "标记完成")));
@@ -4547,10 +4630,9 @@ function renderDays(){
       }
       dIn.appendChild(acts);
 
-      /* Subtle Utility Row: Adjust Time / Quick Expense for this stop / Skip */
-      var utilRow = h("div","sc-util-row");
-      var utilL = h("div","sc-util-l");
-      var tmEditBtn = h("button","sc-text-btn");
+      var utilRow = h("div","lg-util");
+      var utilL = h("div","lg-util-l");
+      var tmEditBtn = h("button","lg-link-btn");
       tmEditBtn.type = "button";
       tmEditBtn.appendChild(svgIcon("clock","sm"));
       tmEditBtn.appendChild(document.createTextNode("微调时间"));
@@ -4561,7 +4643,7 @@ function renderDays(){
       });
       utilL.appendChild(tmEditBtn);
 
-      var expQuickBtn = h("button","sc-text-btn");
+      var expQuickBtn = h("button","lg-link-btn");
       expQuickBtn.type = "button";
       expQuickBtn.appendChild(svgIcon("yen","sm"));
       expQuickBtn.appendChild(document.createTextNode("记这站花费"));
@@ -4572,13 +4654,13 @@ function renderDays(){
       utilL.appendChild(expQuickBtn);
       utilRow.appendChild(utilL);
 
-      var utilR = h("div","sc-util-r");
-      var skTextBtn = h("button","sc-text-btn", entry.skipped ? "恢复此站" : "跳过此站");
+      var utilR = h("div","lg-util-r");
+      var skTextBtn = h("button","lg-link-btn", entry.skipped ? "恢复此站" : "跳过此站");
       skTextBtn.type = "button";
       skTextBtn.addEventListener("click", function(){ planToggleSkip(srcDay.id, entry.key); });
       utilR.appendChild(skTextBtn);
       if(entry.isCustom){
-        var delTextBtn = h("button","sc-text-btn danger","删除");
+        var delTextBtn = h("button","lg-link-btn danger","删除");
         delTextBtn.type = "button";
         delTextBtn.addEventListener("click", function(){ planDeleteCustom(srcDay.id, entry.key); });
         utilR.appendChild(delTextBtn);
@@ -4587,7 +4669,7 @@ function renderDays(){
       dIn.appendChild(utilRow);
 
       drawer.appendChild(dIn);
-      sc.appendChild(drawer);
+      it.appendChild(drawer);
 
       /* 2c. Edit-mode Reorder Controls (when 调序 is toggled) */
       var ctrl = h("div","item-ctrl");
@@ -4617,9 +4699,8 @@ function renderDays(){
         delBtn.addEventListener("click", function(ev){ ev.stopPropagation(); planDeleteCustom(srcDay.id, entry.key); });
         ctrl.appendChild(delBtn);
       }
-      sc.appendChild(ctrl);
+      it.appendChild(ctrl);
 
-      it.appendChild(sc);
       tl.appendChild(it);
     });
 
@@ -4637,7 +4718,7 @@ function renderDays(){
       dl.appendChild(h("div","all-done-s", "早点回 " + srcDay.stay + " 休息，任意站点仍可点击重新展开查看。"));
       doneBanner.appendChild(dl);
       if(slotIdx < DAYS.length - 1){
-        var nxtBtn = h("button","pchip","看明天 " + DAYS[slotIdx + 1].nav + " →");
+        var nxtBtn = h("button","ed-act","看明天 " + DAYS[slotIdx + 1].nav + " →");
         nxtBtn.type = "button";
         nxtBtn.addEventListener("click", function(){ showPage(slotIdx + 1); });
         doneBanner.appendChild(nxtBtn);
