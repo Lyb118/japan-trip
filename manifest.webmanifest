@@ -10,7 +10,7 @@
   "theme_color": "#f2f7fb",
   "lang": "zh-CN",
   "icons": [
-    { "src": "icon-180-v3.png", "sizes": "180x180", "type": "image/png" },
-    { "src": "icon-512-v3.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    { "src": "icon-180-v4.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icon-512-v4.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
   ]
 }
