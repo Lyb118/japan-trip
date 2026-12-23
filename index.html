@@ -1968,6 +1968,33 @@ body{
   width:100%;height:40px;border:1px solid rgba(16,45,78,.13);border-radius:10px;
   padding:0 12px;font-size:13.5px;background:#ffffff;color:var(--ink);font-family:inherit;
 }
+
+/* Two-Person Cloud Sync Pill & Bottom Sheet */
+.pwa-pill{cursor:pointer;font-family:inherit;transition:transform .12s,border-color .15s,background .15s}
+.pwa-pill:active{transform:scale(.95)}
+.pwa-pill.syncing .dot{background:var(--hatsukoi)!important;animation:syncPulse 1s ease-in-out infinite}
+.pwa-pill.dirty .dot{background:#d97706!important}
+.pwa-pill.err .dot{background:var(--crimson)!important}
+@keyframes syncPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.75)}}
+.sync-status-line{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  font-size:13px;font-weight:700;color:var(--ink);
+}
+.sync-time{font-size:11.5px;font-weight:600;color:var(--sub);font-variant-numeric:tabular-nums}
+.sync-scope{font-size:12px;color:var(--ink-2);line-height:1.55}
+.sync-room-row{display:flex;gap:7px;align-items:center}
+.sync-room-in{
+  flex:1;min-width:0;height:38px;border:1px solid rgba(16,45,78,.14);border-radius:10px;
+  padding:0 11px;font-size:13.5px;font-weight:700;font-family:var(--font-mono);
+  background:#ffffff;color:var(--ink);
+}
+.sync-room-in:focus{outline:none;border-color:var(--hatsukoi)}
+.sync-room-save{
+  height:38px;padding:0 14px;border-radius:10px;border:1px solid var(--hatsukoi-line);
+  background:var(--hatsukoi-soft);color:var(--hatsukoi);font-size:12.5px;font-weight:700;
+  cursor:pointer;font-family:inherit;white-space:nowrap;
+}
+.sync-room-save:active{transform:scale(.96)}
 </style>
 </head>
 <body>
@@ -1991,7 +2018,7 @@ body{
           <span class="ico sm"><svg viewBox="0 0 24 24"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg></span>
           <span id="mapPillLabel">Google · 公交</span>
         </button>
-        <span class="pwa-pill" id="pwaPill"><span class="dot"></span><span id="pwaPillText">在线</span></span>
+        <button type="button" class="pwa-pill" id="pwaPill" title="双人云端同步状态与设置"><span class="dot"></span><span id="pwaPillText">同步中</span></button>
       </div>
     </div>
   </header>
@@ -2538,6 +2565,37 @@ body{
   </div>
 </div>
 
+<!-- Two-Person Cloud Sync Bottom Sheet -->
+<div class="sheet-bg" id="syncSheetBg" role="dialog" aria-modal="true" aria-label="双人云同步">
+  <div class="sheet">
+    <div class="sheet-grab" aria-hidden="true"></div>
+    <div class="sheet-h">
+      <h3>双人云端同步</h3>
+      <button type="button" class="sheet-x" id="syncSheetClose" aria-label="关闭">×</button>
+    </div>
+    <div class="sheet-body">
+      <div class="sheet-sec">
+        <div class="sheet-sec-h"><span>当前状态</span><span class="sync-time" id="syncLastTime">尚未同步</span></div>
+        <div class="sync-status-line">
+          <span id="syncStatusDesc">已开启双人实时云同步</span>
+        </div>
+        <div class="sync-scope">自动同步：临时加站、调序/跨天对调、微调时间、打卡进度、选定餐厅、记账明细、待退税单与行前打包清单。断网时先存本地，恢复联网自动合并上传。</div>
+        <div class="sheet-actions">
+          <button type="button" class="sheet-btn primary" id="syncNowBtn">立即同步</button>
+        </div>
+      </div>
+      <div class="sheet-sec">
+        <div class="sheet-sec-h"><span>双人共享口令（两台手机一致即可）</span></div>
+        <div class="sync-room-row">
+          <input class="sync-room-in" id="syncRoomInput" type="text" maxlength="36" placeholder="默认：japan-2027-shared">
+          <button type="button" class="sync-room-save" id="syncRoomSaveBtn">切换口令</button>
+        </div>
+        <div class="sync-scope" style="font-size:11.5px;color:var(--sub)">默认已配置好同一口令，两人直接打开链接即可自动互通；如需私密隔离开房间，两人改成相同自定义口令即可。</div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- Global Toast -->
 <div class="phr-toast" id="appToast" role="status" aria-live="polite">已复制</div>
 
@@ -2903,6 +2961,7 @@ function mealPickLoad(){
 }
 function mealPickSave(map){
   try{ localStorage.setItem(MEAL_PICK_KEY, JSON.stringify(map)); }catch(e){}
+  if(typeof cloudMarkDirty === "function") cloudMarkDirty("meal");
 }
 function shortMealName(name){
   return String(name || "").replace(/[（(][^）)]*[）)]/g, "").trim() || name;
@@ -3392,6 +3451,7 @@ function doneLoad(){
 }
 function doneSave(map){
   try{ localStorage.setItem(DONE_KEY, JSON.stringify(map)); }catch(e){}
+  if(typeof cloudMarkDirty === "function") cloudMarkDirty("done");
 }
 
 /* SECTION: dynamic route plan persistence (reorder / skip / custom stop / cross-day swap) */
@@ -3427,6 +3487,7 @@ function planLoad(){
 }
 function planSave(plan){
   try{ localStorage.setItem(PLAN_KEY, JSON.stringify(plan)); }catch(e){}
+  if(typeof cloudMarkDirty === "function") cloudMarkDirty("plan");
 }
 function planDayById(dayId){
   for(var i=0;i<DAYS.length;i++){
@@ -3945,19 +4006,22 @@ function planResetDay(slotIdx){
 }
 function planResetAll(){
   try{ localStorage.removeItem(PLAN_KEY); }catch(e){}
+  if(typeof cloudMarkDirty === "function") cloudMarkDirty("plan");
   EDIT_DAY_SLOT = -1;
   showToast("已恢复全部 9 天原计划 ✓");
   rebuildDaysPreserveState();
 }
 
-/* SECTION: Bottom Sheets (Day Tools, Quick Expense & Stop Detail) */
+/* SECTION: Bottom Sheets (Day Tools, Quick Expense, Cloud Sync & Stop Detail) */
 function closeSheets(){
   var s1 = document.getElementById("stopSheetBg");
   var s2 = document.getElementById("toolsSheetBg");
   var s3 = document.getElementById("qexpSheetBg");
+  var s4 = document.getElementById("syncSheetBg");
   if(s1) s1.classList.remove("open");
   if(s2) s2.classList.remove("open");
   if(s3) s3.classList.remove("open");
+  if(s4) s4.classList.remove("open");
 }
 function initBottomSheets(){
   var s1 = document.getElementById("stopSheetBg");
@@ -3966,12 +4030,16 @@ function initBottomSheets(){
   var c2 = document.getElementById("toolsSheetClose");
   var s3 = document.getElementById("qexpSheetBg");
   var c3 = document.getElementById("qexpSheetClose");
+  var s4 = document.getElementById("syncSheetBg");
+  var c4 = document.getElementById("syncSheetClose");
   if(c1) c1.addEventListener("click", closeSheets);
   if(s1) s1.addEventListener("click", function(ev){ if(ev.target === s1) closeSheets(); });
   if(c2) c2.addEventListener("click", closeSheets);
   if(s2) s2.addEventListener("click", function(ev){ if(ev.target === s2) closeSheets(); });
   if(c3) c3.addEventListener("click", closeSheets);
   if(s3) s3.addEventListener("click", function(ev){ if(ev.target === s3) closeSheets(); });
+  if(c4) c4.addEventListener("click", closeSheets);
+  if(s4) s4.addEventListener("click", function(ev){ if(ev.target === s4) closeSheets(); });
   document.addEventListener("keydown", function(ev){
     if(ev.key === "Escape") closeSheets();
   });
@@ -4884,8 +4952,9 @@ function xpLoad(){
     return (arr && arr.length !== undefined) ? arr : [];
   }catch(e){ return []; }
 }
-function xpSave(list){
+function xpSave(list, deletedId){
   try{ localStorage.setItem(XP_KEY, JSON.stringify(list)); }catch(e){}
+  if(typeof cloudMarkDirty === "function") cloudMarkDirty("exp", deletedId);
 }
 var XP_DEFAULT_RATE = 24.1;
 var XP_RATE_TS_KEY = "jp_trip_rate_ts";
@@ -4972,7 +5041,7 @@ function xpAdd(dayId, cat, amt, cur, note, payer){
   showToast("已记入 " + cat + " ✓");
 }
 function xpDelete(id){
-  xpSave(xpLoad().filter(function(x){ return x.id !== id; }));
+  xpSave(xpLoad().filter(function(x){ return x.id !== id; }), id);
   renderExp();
   showToast("已删除记录");
 }
@@ -5993,8 +6062,9 @@ function loadTaxItems(){
     return Array.isArray(arr) ? arr : [];
   }catch(e){ return []; }
 }
-function saveTaxItems(arr){
+function saveTaxItems(arr, deletedId){
   try{ localStorage.setItem(TAX_KEY, JSON.stringify(arr)); }catch(e){}
+  if(typeof cloudMarkDirty === "function") cloudMarkDirty("tax", deletedId);
 }
 function initTaxRefund(){
   var form = document.getElementById("taxForm");
@@ -6079,7 +6149,7 @@ function initTaxRefund(){
       del.type = "button";
       del.addEventListener("click", function(){
         var next = loadTaxItems().filter(function(x){ return x.id !== it.id; });
-        saveTaxItems(next);
+        saveTaxItems(next, it.id);
         renderTax();
       });
       top.appendChild(del);
@@ -6097,7 +6167,7 @@ function initTaxRefund(){
         p.addEventListener("click", function(){
           var arr = loadTaxItems();
           for(var i=0;i<arr.length;i++){
-            if(arr[i].id === it.id){ arr[i][cfg.key] = !arr[i][cfg.key]; break; }
+            if(arr[i].id === it.id){ arr[i][cfg.key] = !arr[i][cfg.key]; arr[i].ts = Date.now(); break; }
           }
           saveTaxItems(arr);
           renderTax();
@@ -6131,7 +6201,8 @@ function initTaxRefund(){
       pct: pct,
       reg: false,
       packed: false,
-      customs: false
+      customs: false,
+      ts: Date.now()
     });
     saveTaxItems(arr);
     shopIn.value = "";
@@ -6169,8 +6240,12 @@ function initPwaOffline(){
 
   function renderNetStatus(cachedReady){
     var offline = !navigator.onLine;
-    if(pill) pill.classList.toggle("offline", offline);
-    if(pillText) pillText.textContent = offline ? "离线" : (cachedReady ? "已缓存" : "在线");
+    if(typeof updateSyncPillUI === "function"){
+      updateSyncPillUI();
+    }else{
+      if(pill) pill.classList.toggle("offline", offline);
+      if(pillText) pillText.textContent = offline ? "离线" : (cachedReady ? "已缓存" : "在线");
+    }
     if(badge){
       badge.textContent = offline ? "断网 · 本地缓存" : (cachedReady ? "离线可用" : "等待缓存");
     }
@@ -6363,12 +6438,14 @@ var EMERGENCY_CONTACTS = {
 };
 
 var PACK_KEY = "jp_trip_pack_v1";
+var refreshPackView = function(){};
 function loadPackState(){
   try{ return JSON.parse(localStorage.getItem(PACK_KEY) || "{}") || {}; }
   catch(e){ return {}; }
 }
 function savePackState(map){
   try{ localStorage.setItem(PACK_KEY, JSON.stringify(map)); }catch(e){}
+  if(typeof cloudMarkDirty === "function") cloudMarkDirty("pack");
 }
 
 function renderFlights(){
@@ -6513,6 +6590,7 @@ function initPacking(){
       body.appendChild(h("div","pack-empty", "太棒了！全部行前必带物品已备齐 ✓"));
     }
   }
+  refreshPackView = renderPack;
 
   if(filterBtn){
     filterBtn.addEventListener("click", function(){
@@ -7071,6 +7149,402 @@ function initTravelWeather(){
   }
 }
 
+/* SECTION: Two-Person Cloud Sync Engine (Supabase REST · Offline-First · Smart Merge) */
+var SYNC_URL = "https://uotpadzmffpnxlqtjwdo.supabase.co/rest/v1/trip_sync";
+var SYNC_KEY = "sb_publishable_210sb1VXE4ubXZb-0afQKw_pUMGLykh";
+var SYNC_ROOM_KEY = "jp_trip_sync_room_v1";
+var SYNC_META_KEY = "jp_trip_sync_meta_v1";
+var SYNC_DEFAULT_ROOM = "japan-2027-shared";
+
+var _cloudApplying = false;
+var _cloudSyncing = false;
+var _cloudPendingPush = false;
+var _cloudDebounceTimer = null;
+var _cloudStatus = "idle"; /* idle | syncing | ok | dirty | offline | err */
+var _cloudLastOkTs = 0;
+var _cloudLastErr = "";
+
+function cloudGetRoom(){
+  try{
+    var r = (localStorage.getItem(SYNC_ROOM_KEY) || "").trim();
+    return r || SYNC_DEFAULT_ROOM;
+  }catch(e){ return SYNC_DEFAULT_ROOM; }
+}
+function cloudSetRoom(room){
+  var clean = String(room || "").trim().replace(/[^\w\-\u4e00-\u9fa5]/g, "").slice(0, 36);
+  if(!clean) clean = SYNC_DEFAULT_ROOM;
+  try{ localStorage.setItem(SYNC_ROOM_KEY, clean); }catch(e){}
+  return clean;
+}
+function cloudLoadMeta(){
+  var def = {
+    ts: { plan:0, done:0, meal:0, pack:0, exp:0, tax:0 },
+    deleted: { exp:{}, tax:{} },
+    dirty: false
+  };
+  try{
+    var raw = JSON.parse(localStorage.getItem(SYNC_META_KEY) || "null");
+    if(!raw || typeof raw !== "object") return def;
+    return {
+      ts: Object.assign({}, def.ts, raw.ts || {}),
+      deleted: {
+        exp: (raw.deleted && raw.deleted.exp) ? raw.deleted.exp : {},
+        tax: (raw.deleted && raw.deleted.tax) ? raw.deleted.tax : {}
+      },
+      dirty: !!raw.dirty
+    };
+  }catch(e){ return def; }
+}
+function cloudSaveMeta(meta){
+  try{ localStorage.setItem(SYNC_META_KEY, JSON.stringify(meta)); }catch(e){}
+}
+function cloudFmtTime(ts){
+  if(!ts) return "尚未同步";
+  var d = new Date(ts);
+  var hh = String(d.getHours()).padStart(2, "0");
+  var mm = String(d.getMinutes()).padStart(2, "0");
+  var ss = String(d.getSeconds()).padStart(2, "0");
+  return hh + ":" + mm + ":" + ss;
+}
+
+function updateSyncPillUI(){
+  var pill = document.getElementById("pwaPill");
+  var txt = document.getElementById("pwaPillText");
+  var offline = !navigator.onLine;
+  var meta = cloudLoadMeta();
+
+  var st = _cloudStatus;
+  if(offline) st = "offline";
+  else if(_cloudSyncing) st = "syncing";
+  else if(meta.dirty && st !== "err") st = "dirty";
+
+  if(pill){
+    pill.classList.toggle("offline", st === "offline");
+    pill.classList.toggle("syncing", st === "syncing");
+    pill.classList.toggle("dirty", st === "dirty");
+    pill.classList.toggle("err", st === "err");
+  }
+  if(txt){
+    if(st === "offline") txt.textContent = meta.dirty ? "离线·待传" : "离线";
+    else if(st === "syncing") txt.textContent = "同步中";
+    else if(st === "dirty") txt.textContent = "待同步";
+    else if(st === "err") txt.textContent = "重试同步";
+    else if(st === "ok") txt.textContent = "已同步";
+    else txt.textContent = "云同步";
+  }
+
+  var desc = document.getElementById("syncStatusDesc");
+  var last = document.getElementById("syncLastTime");
+  if(last) last.textContent = _cloudLastOkTs ? ("上次同步 " + cloudFmtTime(_cloudLastOkTs)) : "等待首次同步";
+  if(desc){
+    if(st === "offline") desc.textContent = "当前离线，改动已保存在本机，联网后自动上传";
+    else if(st === "syncing") desc.textContent = "正在与云端合并双人数据…";
+    else if(st === "err") desc.textContent = "同步暂未成功（" + (_cloudLastErr || "网络波动") + "），点下方可重试";
+    else if(st === "dirty") desc.textContent = "本机有新改动等待上传，即将自动同步";
+    else desc.textContent = "双人云端同步正常 · 房间：" + cloudGetRoom();
+  }
+}
+
+function cloudMarkDirty(section, deletedId){
+  if(_cloudApplying) return;
+  var meta = cloudLoadMeta();
+  var now = Date.now();
+  if(section && meta.ts[section] !== undefined){
+    meta.ts[section] = now;
+  }
+  if(deletedId && (section === "exp" || section === "tax")){
+    meta.deleted[section][String(deletedId)] = now;
+    var keys = Object.keys(meta.deleted[section]);
+    if(keys.length > 300){
+      keys.sort(function(a, b){ return meta.deleted[section][a] - meta.deleted[section][b]; });
+      for(var i=0;i<keys.length - 300;i++) delete meta.deleted[section][keys[i]];
+    }
+  }
+  meta.dirty = true;
+  cloudSaveMeta(meta);
+  updateSyncPillUI();
+
+  if(_cloudDebounceTimer) clearTimeout(_cloudDebounceTimer);
+  _cloudDebounceTimer = setTimeout(function(){
+    _cloudDebounceTimer = null;
+    cloudSyncNow(false);
+  }, 650);
+}
+
+function cloudBuildLocalSnapshot(meta){
+  var plan = planLoad();
+  var done = doneLoad();
+  var meal = mealPickLoad();
+  var pack = loadPackState();
+  var exp = xpLoad();
+  var tax = loadTaxItems();
+
+  /* Seed ts=1 if pre-existing local edits exist before first cloud sync */
+  if(!meta.ts.plan && planAnyModified(plan)) meta.ts.plan = 1;
+  if(!meta.ts.done && Object.keys(done).length) meta.ts.done = 1;
+  if(!meta.ts.meal && Object.keys(meal).length) meta.ts.meal = 1;
+  if(!meta.ts.pack && Object.keys(pack).length) meta.ts.pack = 1;
+  if(!meta.ts.exp && exp.length) meta.ts.exp = 1;
+  if(!meta.ts.tax && tax.length) meta.ts.tax = 1;
+
+  return {
+    v: 1,
+    plan: { ts: meta.ts.plan || 0, data: plan },
+    done: { ts: meta.ts.done || 0, data: done },
+    meal: { ts: meta.ts.meal || 0, data: meal },
+    pack: { ts: meta.ts.pack || 0, data: pack },
+    exp:  { ts: meta.ts.exp  || 0, items: exp, deleted: meta.deleted.exp || {} },
+    tax:  { ts: meta.ts.tax  || 0, items: tax, deleted: meta.deleted.tax || {} }
+  };
+}
+
+function cloudMergeItemLists(localSec, remoteSec, sortDesc){
+  var lItems = Array.isArray(localSec.items) ? localSec.items : [];
+  var rItems = Array.isArray(remoteSec && remoteSec.items) ? remoteSec.items : [];
+  var lDel = (localSec.deleted && typeof localSec.deleted === "object") ? localSec.deleted : {};
+  var rDel = (remoteSec && remoteSec.deleted && typeof remoteSec.deleted === "object") ? remoteSec.deleted : {};
+
+  var mergedDel = {};
+  Object.keys(lDel).forEach(function(k){ mergedDel[k] = lDel[k]; });
+  Object.keys(rDel).forEach(function(k){
+    if(!mergedDel[k] || rDel[k] > mergedDel[k]) mergedDel[k] = rDel[k];
+  });
+
+  var byId = {};
+  function ingest(arr){
+    arr.forEach(function(it){
+      if(!it || !it.id) return;
+      var id = String(it.id);
+      var its = it.ts || 0;
+      if(mergedDel[id] && mergedDel[id] >= its) return;
+      if(!byId[id] || its >= (byId[id].ts || 0)){
+        byId[id] = it;
+      }
+    });
+  }
+  ingest(lItems);
+  ingest(rItems);
+
+  var merged = Object.keys(byId).map(function(k){ return byId[k]; });
+  merged.sort(function(a, b){
+    var ta = a.ts || 0, tb = b.ts || 0;
+    return sortDesc ? (tb - ta) : (ta - tb);
+  });
+
+  var lJson = JSON.stringify(lItems);
+  var rJson = JSON.stringify(rItems);
+  var mJson = JSON.stringify(merged);
+  var mDelJson = JSON.stringify(mergedDel);
+  var rDelJson = JSON.stringify(rDel);
+
+  return {
+    items: merged,
+    deleted: mergedDel,
+    ts: Math.max(localSec.ts || 0, (remoteSec && remoteSec.ts) || 0),
+    changedLocal: (mJson !== lJson || mDelJson !== JSON.stringify(lDel)),
+    needPush: (mJson !== rJson || mDelJson !== rDelJson)
+  };
+}
+
+function cloudSyncNow(manual){
+  if(typeof fetch !== "function") return Promise.resolve(false);
+  if(!navigator.onLine){
+    updateSyncPillUI();
+    if(manual) showToast("当前离线，恢复联网后将自动同步");
+    return Promise.resolve(false);
+  }
+  if(_cloudSyncing){
+    _cloudPendingPush = true;
+    return Promise.resolve(false);
+  }
+  _cloudSyncing = true;
+  _cloudPendingPush = false;
+  updateSyncPillUI();
+
+  var room = cloudGetRoom();
+  var headers = { "apikey": SYNC_KEY, "Accept": "application/json" };
+  var pullUrl = SYNC_URL + "?room_id=eq." + encodeURIComponent(room) + "&select=payload,updated_at";
+
+  return fetch(pullUrl, { method: "GET", headers: headers, cache: "no-store" })
+    .then(function(res){
+      if(!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    })
+    .then(function(rows){
+      var remoteRow = (Array.isArray(rows) && rows.length) ? rows[0] : null;
+      var remote = (remoteRow && remoteRow.payload && typeof remoteRow.payload === "object") ? remoteRow.payload : null;
+      var meta = cloudLoadMeta();
+      var local = cloudBuildLocalSnapshot(meta);
+      var merged = { v: 1 };
+      var changed = { trip: false, exp: false, tax: false, pack: false };
+      var needPush = !remoteRow || meta.dirty;
+
+      ["plan","done","meal","pack"].forEach(function(sec){
+        var lTs = local[sec].ts || 0;
+        var rObj = (remote && remote[sec] && typeof remote[sec] === "object") ? remote[sec] : null;
+        var rTs = rObj ? (rObj.ts || 0) : 0;
+        if(rObj && rTs > lTs){
+          merged[sec] = { ts: rTs, data: rObj.data };
+          meta.ts[sec] = rTs;
+          if(JSON.stringify(rObj.data) !== JSON.stringify(local[sec].data)){
+            if(sec === "pack") changed.pack = true;
+            else changed.trip = true;
+          }
+        }else{
+          merged[sec] = { ts: lTs, data: local[sec].data };
+          if(lTs > rTs) needPush = true;
+        }
+      });
+
+      var expM = cloudMergeItemLists(local.exp, remote && remote.exp, false);
+      merged.exp = { ts: expM.ts, items: expM.items, deleted: expM.deleted };
+      meta.ts.exp = expM.ts;
+      meta.deleted.exp = expM.deleted;
+      if(expM.changedLocal) changed.exp = true;
+      if(expM.needPush) needPush = true;
+
+      var taxM = cloudMergeItemLists(local.tax, remote && remote.tax, true);
+      merged.tax = { ts: taxM.ts, items: taxM.items, deleted: taxM.deleted };
+      meta.ts.tax = taxM.ts;
+      meta.deleted.tax = taxM.deleted;
+      if(taxM.changedLocal) changed.tax = true;
+      if(taxM.needPush) needPush = true;
+
+      /* Apply any remote updates to localStorage without re-triggering dirty */
+      if(changed.trip || changed.exp || changed.tax || changed.pack){
+        _cloudApplying = true;
+        try{
+          if(changed.trip){
+            localStorage.setItem(PLAN_KEY, JSON.stringify(merged.plan.data || planDefault()));
+            localStorage.setItem(DONE_KEY, JSON.stringify(merged.done.data || {}));
+            localStorage.setItem(MEAL_PICK_KEY, JSON.stringify(merged.meal.data || {}));
+          }
+          if(changed.pack){
+            localStorage.setItem(PACK_KEY, JSON.stringify(merged.pack.data || {}));
+          }
+          if(changed.exp){
+            localStorage.setItem(XP_KEY, JSON.stringify(merged.exp.items || []));
+          }
+          if(changed.tax){
+            localStorage.setItem(TAX_KEY, JSON.stringify(merged.tax.items || []));
+          }
+        }catch(e){}
+        _cloudApplying = false;
+
+        if(changed.trip) rebuildDaysPreserveState();
+        if(changed.exp && typeof renderExp === "function") renderExp();
+        if(changed.tax && typeof refreshTaxView === "function") refreshTaxView();
+        if(changed.pack && typeof refreshPackView === "function") refreshPackView();
+      }
+
+      var hasAnyLocalData = (merged.plan.ts || merged.done.ts || merged.meal.ts || merged.pack.ts || merged.exp.items.length || merged.tax.items.length);
+      if(needPush && (hasAnyLocalData || remoteRow)){
+        return fetch(SYNC_URL + "?on_conflict=room_id", {
+          method: "POST",
+          headers: {
+            "apikey": SYNC_KEY,
+            "Content-Type": "application/json",
+            "Prefer": "resolution=merge-duplicates,return=minimal"
+          },
+          body: JSON.stringify([{
+            room_id: room,
+            payload: merged,
+            updated_at: new Date().toISOString()
+          }])
+        }).then(function(pRes){
+          if(!pRes.ok) throw new Error("Upload HTTP " + pRes.status);
+          meta.dirty = false;
+          cloudSaveMeta(meta);
+          return changed;
+        });
+      }else{
+        meta.dirty = false;
+        cloudSaveMeta(meta);
+        return changed;
+      }
+    })
+    .then(function(changed){
+      _cloudSyncing = false;
+      _cloudStatus = "ok";
+      _cloudLastOkTs = Date.now();
+      _cloudLastErr = "";
+      updateSyncPillUI();
+      var anyRemote = !!(changed && (changed.trip || changed.exp || changed.tax || changed.pack));
+      if(manual){
+        showToast(anyRemote ? "已拉取同行人最新修改 ✓" : "已是双人最新数据 ✓");
+      }else if(anyRemote){
+        showToast("已同步同行人最新修改 ✓");
+      }
+      if(_cloudPendingPush){
+        _cloudPendingPush = false;
+        setTimeout(function(){ cloudSyncNow(false); }, 400);
+      }
+      return true;
+    })
+    .catch(function(err){
+      _cloudSyncing = false;
+      _cloudStatus = "err";
+      _cloudLastErr = (err && err.message) ? err.message : "连接失败";
+      updateSyncPillUI();
+      if(manual) showToast("同步失败：" + _cloudLastErr);
+      return false;
+    });
+}
+
+function openSyncSheet(){
+  var bg = document.getElementById("syncSheetBg");
+  var roomIn = document.getElementById("syncRoomInput");
+  if(!bg) return;
+  if(roomIn) roomIn.value = cloudGetRoom();
+  updateSyncPillUI();
+  bg.classList.add("open");
+}
+
+function initCloudSync(){
+  var pill = document.getElementById("pwaPill");
+  var nowBtn = document.getElementById("syncNowBtn");
+  var roomIn = document.getElementById("syncRoomInput");
+  var roomSave = document.getElementById("syncRoomSaveBtn");
+
+  if(pill) pill.addEventListener("click", openSyncSheet);
+  if(nowBtn) nowBtn.addEventListener("click", function(){ cloudSyncNow(true); });
+  if(roomSave && roomIn){
+    roomSave.addEventListener("click", function(){
+      var next = cloudSetRoom(roomIn.value);
+      roomIn.value = next;
+      /* Reset local section timestamps so switching rooms pulls remote cleanly */
+      var meta = cloudLoadMeta();
+      meta.ts = { plan:0, done:0, meal:0, pack:0, exp:0, tax:0 };
+      meta.dirty = false;
+      cloudSaveMeta(meta);
+      showToast("已切换双人口令：" + next);
+      cloudSyncNow(true);
+    });
+  }
+
+  window.addEventListener("online", function(){
+    updateSyncPillUI();
+    cloudSyncNow(false);
+  });
+  window.addEventListener("offline", function(){
+    updateSyncPillUI();
+  });
+  document.addEventListener("visibilitychange", function(){
+    if(!document.hidden && navigator.onLine){
+      cloudSyncNow(false);
+    }
+  });
+
+  setInterval(function(){
+    if(!document.hidden && navigator.onLine && !DRAG_REORDERING && !_cloudSyncing){
+      cloudSyncNow(false);
+    }
+  }, 15000);
+
+  updateSyncPillUI();
+  cloudSyncNow(false);
+}
+
 /* SECTION: boot */
 initSnow();
 initTabBar();
@@ -7108,6 +7582,7 @@ renderBudget();
 renderTips();
 renderFixes();
 initPwaOffline();
+initCloudSync();
 fetchLiveRate(false);
 </script>
 </body>
