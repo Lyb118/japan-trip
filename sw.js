@@ -1,5 +1,5 @@
-/* Service Worker for 日本行 PWA — 离线可用 + 联网自动更新 */
-const CACHE_NAME = "japan-trip-v26";
+/* Service Worker for 日本行 PWA — 离线可用 + 弱网 3 秒兜底 + 按需更新 */
+const CACHE_NAME = "japan-trip-v27";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -7,12 +7,12 @@ const CORE_ASSETS = [
   "./icon-180-v4.png",
   "./icon-512-v4.png"
 ];
+const HTML_NETWORK_TIMEOUT_MS = 3000;
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then((cache) => cache.addAll(CORE_ASSETS))
-      .then(() => self.skipWaiting())
   );
 });
 
@@ -32,6 +32,20 @@ self.addEventListener("message", (event) => {
   }
 });
 
+function matchHtmlCache(req) {
+  return caches.match(req, { ignoreSearch: true })
+    .then((hit) => hit || caches.match("./index.html", { ignoreSearch: true }) || caches.match("./", { ignoreSearch: true }));
+}
+
+function cacheHtmlResponse(res) {
+  if (!res || !res.ok) return;
+  const copy = res.clone();
+  caches.open(CACHE_NAME).then((cache) => {
+    cache.put("./index.html", copy.clone());
+    cache.put("./", copy);
+  });
+}
+
 self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
@@ -45,27 +59,52 @@ self.addEventListener("fetch", (event) => {
     url.pathname.endsWith("/index.html");
 
   if (isHtml) {
-    /* 页面走 Network-First：有网优先拿最新版并更新缓存，断网秒用缓存 */
+    /* 页面走 Network-First（带 3 秒弱网超时兜底）：有缓存时 3 秒未响应立即回退离线缓存防白屏 */
     event.respondWith(
-      fetch(req)
-        .then((res) => {
-          if (res && res.ok) {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then((cache) => {
-              cache.put("./index.html", copy.clone());
-              cache.put("./", copy);
+      matchHtmlCache(req).then((cached) => {
+        if (!cached) {
+          return fetch(req).then((res) => {
+            cacheHtmlResponse(res);
+            return res;
+          });
+        }
+        return new Promise((resolve) => {
+          let settled = false;
+          const ctrl = typeof AbortController === "function" ? new AbortController() : null;
+          const timer = setTimeout(() => {
+            if (settled) return;
+            settled = true;
+            if (ctrl) {
+              try { ctrl.abort(); } catch (e) {}
+            }
+            resolve(cached);
+          }, HTML_NETWORK_TIMEOUT_MS);
+
+          fetch(req, ctrl ? { signal: ctrl.signal } : undefined)
+            .then((res) => {
+              clearTimeout(timer);
+              cacheHtmlResponse(res);
+              if (!settled) {
+                settled = true;
+                resolve(res && res.ok ? res : cached);
+              }
+            })
+            .catch(() => {
+              clearTimeout(timer);
+              if (!settled) {
+                settled = true;
+                resolve(cached);
+              }
             });
-          }
-          return res;
-        })
-        .catch(() => caches.match(req).then((hit) => hit || caches.match("./index.html") || caches.match("./")))
+        });
+      })
     );
     return;
   }
 
-  /* 图标与清单走 Cache-First + 后台静默更新 */
+  /* 图标与清单走 Cache-First（忽略查询参数） + 后台静默更新 */
   event.respondWith(
-    caches.match(req).then((cached) => {
+    caches.match(req, { ignoreSearch: true }).then((cached) => {
       const networkFetch = fetch(req).then((res) => {
         if (res && res.ok) {
           const copy = res.clone();

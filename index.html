@@ -61,6 +61,7 @@ body{
   padding-bottom:calc(var(--tab-h) + 32px + env(safe-area-inset-bottom, 0px));
   min-height:100vh;
 }
+body.body-locked{overflow:hidden;touch-action:none}
 .wrap{max-width:720px;margin:0 auto;padding:0 16px}
 .num{font-variant-numeric:tabular-nums}
 .ico{
@@ -302,7 +303,7 @@ body{
 .ep-lbl{font-size:11px;font-weight:800;color:var(--sub);letter-spacing:.03em;flex:0 0 100%}
 .ep-sel,.ep-in{
   border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);
-  border-radius:8px;padding:5px 8px;font-size:12px;font-family:inherit;min-height:30px;
+  border-radius:8px;padding:6px 9px;font-size:16px;font-family:inherit;min-height:38px;
 }
 .ep-sel{flex:1;min-width:140px}
 .ep-in.time{width:70px;flex:0 0 70px;font-variant-numeric:tabular-nums}
@@ -753,7 +754,7 @@ body{
 .dexp-drawer.open{display:block;animation:tabIn .15s ease-out}
 .dexp-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(102px,1fr));gap:8px;margin-top:4px}
 .dexp-form select,.dexp-form input{
-  width:100%;font-size:14.5px;padding:8px 9px;border:1px solid var(--line-strong);border-radius:8px;
+  width:100%;font-size:16px;padding:8px 9px;border:1px solid var(--line-strong);border-radius:8px;
   background:var(--surface);color:var(--ink);min-height:42px;font-family:inherit;min-width:0;
 }
 .dexp-form select:focus,.dexp-form input:focus{outline:none;border-color:var(--aizome)}
@@ -883,7 +884,7 @@ body{
 }
 @media (max-width:440px){.tax-form{grid-template-columns:1fr 1fr}}
 .tax-form input,.tax-form select{
-  width:100%;min-width:0;min-height:40px;padding:7px 9px;font-size:13.5px;
+  width:100%;min-width:0;min-height:40px;padding:7px 9px;font-size:16px;
   border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);
   color:var(--ink);font-family:inherit;
 }
@@ -946,8 +947,8 @@ body{
   position:absolute;left:11px;color:var(--sub);pointer-events:none;
 }
 .phr-search-in{
-  width:100%;height:38px;border:1px solid var(--line-strong);border-radius:10px;
-  background:var(--surface);color:var(--ink);font-size:13.5px;
+  width:100%;height:40px;border:1px solid var(--line-strong);border-radius:10px;
+  background:var(--surface);color:var(--ink);font-size:16px;
   padding:0 34px 0 33px;font-family:inherit;
 }
 .phr-search-in:focus{outline:none;border-color:var(--aizome)}
@@ -1288,7 +1289,7 @@ body{
 .hmodal{
   width:100%;max-width:440px;background:var(--surface);border:1px solid var(--line);
   border-radius:18px;padding:22px 18px 20px;box-shadow:var(--shadow-lg);position:relative;
-  max-height:90vh;overflow-y:auto;
+  max-height:90vh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
 }
 .hmodal-tag{
   display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;
@@ -1682,6 +1683,10 @@ body{
   gap:9px;
   padding:13px 14px;
   cursor:pointer;
+  -webkit-touch-callout:none;user-select:none;-webkit-user-select:none;
+}
+.ledger-tl .titem{
+  -webkit-touch-callout:none;
 }
 .lg-row:active{background:rgba(31,111,178,.04)}
 
@@ -1913,7 +1918,7 @@ body{
   cursor:pointer;display:flex;align-items:center;justify-content:center;flex:0 0 auto;
 }
 .sheet-body{
-  padding:14px 18px 22px;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  padding:14px 18px 22px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
   display:flex;flex-direction:column;gap:12px;
 }
 .sheet-sec{
@@ -1962,18 +1967,18 @@ body{
 .qexp-amt:focus{outline:none;border-color:var(--hatsukoi)}
 .qexp-cur{
   height:46px;border:1px solid rgba(16,45,78,.15);border-radius:11px;padding:0 10px;
-  font-size:13.5px;font-weight:700;background:#ffffff;color:var(--ink);font-family:inherit;
+  font-size:16px;font-weight:700;background:#ffffff;color:var(--ink);font-family:inherit;
 }
 .qexp-note{
-  width:100%;height:40px;border:1px solid rgba(16,45,78,.13);border-radius:10px;
-  padding:0 12px;font-size:13.5px;background:#ffffff;color:var(--ink);font-family:inherit;
+  width:100%;height:42px;border:1px solid rgba(16,45,78,.13);border-radius:10px;
+  padding:0 12px;font-size:16px;background:#ffffff;color:var(--ink);font-family:inherit;
 }
 
 /* Two-Person Cloud Sync Pill & Bottom Sheet */
 .pwa-pill{cursor:pointer;font-family:inherit;transition:transform .12s,border-color .15s,background .15s}
 .pwa-pill:active{transform:scale(.95)}
 .pwa-pill.syncing .dot{background:var(--hatsukoi)!important;animation:syncPulse 1s ease-in-out infinite}
-.pwa-pill.dirty .dot{background:#d97706!important}
+.pwa-pill.dirty .dot,.pwa-pill.unconfigured .dot{background:#d97706!important}
 .pwa-pill.err .dot{background:var(--crimson)!important}
 @keyframes syncPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.75)}}
 .sync-status-line{
@@ -1984,17 +1989,20 @@ body{
 .sync-scope{font-size:12px;color:var(--ink-2);line-height:1.55}
 .sync-room-row{display:flex;gap:7px;align-items:center}
 .sync-room-in{
-  flex:1;min-width:0;height:38px;border:1px solid rgba(16,45,78,.14);border-radius:10px;
-  padding:0 11px;font-size:13.5px;font-weight:700;font-family:var(--font-mono);
+  flex:1;min-width:0;height:40px;border:1px solid rgba(16,45,78,.14);border-radius:10px;
+  padding:0 11px;font-size:16px;font-weight:700;font-family:var(--font-mono);
   background:#ffffff;color:var(--ink);
 }
 .sync-room-in:focus{outline:none;border-color:var(--hatsukoi)}
 .sync-room-save{
-  height:38px;padding:0 14px;border-radius:10px;border:1px solid var(--hatsukoi-line);
+  height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--hatsukoi-line);
   background:var(--hatsukoi-soft);color:var(--hatsukoi);font-size:12.5px;font-weight:700;
   cursor:pointer;font-family:inherit;white-space:nowrap;
 }
 .sync-room-save:active{transform:scale(.96)}
+@media (pointer: coarse){
+  input,select,textarea{font-size:16px!important}
+}
 </style>
 </head>
 <body>
@@ -2133,7 +2141,7 @@ body{
           </div>
           <div class="tax-step">
             <span class="tax-step-n">2</span>
-            <span><b>购物时：</b>同店同日不含税满 5,000 円先付<b>含税价</b>，出示护照或 VJW 二维码；<b>当场问清并扫小票登记退款卡/支付宝</b>，商品集中装一袋（离境前勿拆封使用）。</span>
+            <span><b>购物时：</b>同店同日不含税满 5,000 円先付<b>含税价</b>，出示护照或 VJW 二维码；<b>当场问清并扫小票登记退款卡/支付宝</b>。2026.11 新制已<b>取消消耗品专用密封袋</b>，但离境海关/VJW 抽检时<b>商品实物须完整在场</b>（食品/药妆等消耗品勿在境内吃掉用完；衣物鞋帽等拆标穿戴只要随身带离境即可）。</span>
           </div>
           <div class="tax-step">
             <span class="tax-step-n">3</span>
@@ -2141,7 +2149,7 @@ body{
           </div>
           <div class="tax-step">
             <span class="tax-step-n">4</span>
-            <span><b>省心贴士：</b>过完安检后的机场 <b>Duty-Free 免税店</b>仍是直接免税价，买伴手礼/化妆品不用走退税流程！</span>
+            <span><b>省心贴士：</b>过完安检后的机场 <b>Duty-Free 免税店</b>仍是直接免税价，买伴手礼/化妆品不用走退税流程！另：部分百货或第三方退税机构会扣除约 <b>1.5%–3%</b> 手续费，实际到账略低于下方理论满额估算。</span>
           </div>
         </div>
 
@@ -2203,7 +2211,7 @@ body{
           <h2>旅途账本</h2>
           <span class="kicker">EXPENSES</span>
         </div>
-        <p>单机离线记录 · 预算实时对比 · 账单导入</p>
+        <p>双人云端同步 · 离线记账 · 双人预算对比 · 账单导入</p>
       </div>
     </div>
   </div>
@@ -2249,7 +2257,7 @@ body{
       <div class="scard-h">
         <h3>
           <span class="ico"><svg viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></svg></span>
-          <span>分类对比：实际 vs 预算（人均）</span>
+          <span>分类对比：双人实际 vs 双人预算</span>
         </h3>
       </div>
       <div class="scard-body flush" id="expcmp"></div>
@@ -2493,22 +2501,27 @@ body{
   </div>
 </div>
 
+<!-- Custom Stop Time Edit Modal (replaces window.prompt for iOS PWA UX) -->
+<div class="hmodal-bg" id="tmodalBg" role="dialog" aria-modal="true" aria-label="微调站点时间">
+  <div class="hmodal">
+    <button type="button" class="hmodal-close" id="tmodalClose" aria-label="关闭">×</button>
+    <div class="hmodal-tag" id="tmModalTag">微调站点时间</div>
+    <div style="font-size:15px;font-weight:700;margin-bottom:10px" id="tmModalTitle">修改该站时间（后续站点自动顺延）</div>
+    <div class="fx-row">
+      <input class="qexp-note" id="tmModalInput" type="text" maxlength="24" placeholder="如 10:30–12:00；留空恢复自动推算" style="font-family:var(--font-mono);font-weight:700">
+    </div>
+    <div class="hmodal-actions" style="margin-top:16px">
+      <button type="button" class="hmodal-btn" id="tmModalAuto">恢复自动</button>
+      <button type="button" class="hmodal-btn" id="tmModalCancel">取消</button>
+      <button type="button" class="hmodal-btn accent" id="tmModalOk">保存顺延</button>
+    </div>
+  </div>
+</div>
+
 <!-- SW Update Ready Banner -->
 <div class="sw-banner" id="swBanner" role="status">
   <span>速查卡已有新版缓存就绪</span>
   <button type="button" id="swReloadBtn">立即更新</button>
-</div>
-
-<!-- Stop Detail Bottom Sheet -->
-<div class="sheet-bg" id="stopSheetBg" role="dialog" aria-modal="true" aria-label="站点详情">
-  <div class="sheet">
-    <div class="sheet-grab" aria-hidden="true"></div>
-    <div class="sheet-h">
-      <h3 id="stopSheetTitle">站点详情</h3>
-      <button type="button" class="sheet-x" id="stopSheetClose" aria-label="关闭">×</button>
-    </div>
-    <div class="sheet-body" id="stopSheetBody"></div>
-  </div>
 </div>
 
 <!-- Day Tools Bottom Sheet (Weather / Hotel & Route / Reorder & Swap) -->
@@ -2575,22 +2588,26 @@ body{
     </div>
     <div class="sheet-body">
       <div class="sheet-sec">
-        <div class="sheet-sec-h"><span>当前状态</span><span class="sync-time" id="syncLastTime">尚未同步</span></div>
+        <div class="sheet-sec-h"><span>当前状态</span><span class="sync-time" id="syncLastTime">尚未配置</span></div>
         <div class="sync-status-line">
-          <span id="syncStatusDesc">已开启双人实时云同步</span>
+          <span id="syncStatusDesc">点击下方设置你们两人的专属私密同步口令</span>
         </div>
-        <div class="sync-scope">自动同步：临时加站、调序/跨天对调、微调时间、打卡进度、选定餐厅、记账明细、待退税单与行前打包清单。断网时先存本地，恢复联网自动合并上传。</div>
+        <div class="sync-scope">自动细粒度合并：临时加站、按天调序/跨天对调、微调时间、逐站打卡、选定餐厅、记账明细、待退税单与逐项行前清单。断网时先存本地，恢复联网自动合并上传。</div>
         <div class="sheet-actions">
           <button type="button" class="sheet-btn primary" id="syncNowBtn">立即同步</button>
+          <button type="button" class="sheet-btn" id="syncCopyLinkBtn">复制同行人绑定链接</button>
         </div>
       </div>
       <div class="sheet-sec">
-        <div class="sheet-sec-h"><span>双人共享口令（两台手机一致即可）</span></div>
+        <div class="sheet-sec-h"><span>专属私密口令（两台手机一致即可互通）</span></div>
         <div class="sync-room-row">
-          <input class="sync-room-in" id="syncRoomInput" type="text" maxlength="36" placeholder="默认：japan-2027-shared">
-          <button type="button" class="sync-room-save" id="syncRoomSaveBtn">切换口令</button>
+          <input class="sync-room-in" id="syncRoomInput" type="text" maxlength="36" placeholder="如：lyb-hokkaido-8921">
+          <button type="button" class="sync-room-save" id="syncRoomSaveBtn">保存并同步</button>
         </div>
-        <div class="sync-scope" style="font-size:11.5px;color:var(--sub)">默认已配置好同一口令，两人直接打开链接即可自动互通；如需私密隔离开房间，两人改成相同自定义口令即可。</div>
+        <div class="sheet-actions" style="padding-top:2px">
+          <button type="button" class="sheet-btn pine" id="syncGenRoomBtn">一键生成随机私密口令并上传本地数据</button>
+        </div>
+        <div class="sync-scope" style="font-size:11.5px;color:var(--sub)">为防止公开访问者误写串房，已停用公开默认房间。可点上方生成专属私密口令，并把绑定链接（含 #room=口令）发给同行人，对方点开即自动绑定互通。</div>
       </div>
     </div>
   </div>
@@ -2742,15 +2759,16 @@ var DAYS = [
   warns:[]
 },
 {
-  id:"d6", nav:"D6", date:"1.21", wk:"周四", city:"旭川 → 东京 · 银座", cost:"JR 750 円 + 羽田→酒店 520 円 + 银座来回约 400 円",
+  id:"d6", nav:"D6", date:"1.21", wk:"周四", city:"旭川 → 东京 · 银座", cost:"机场巴士 1,000 円 + 羽田→酒店 520 円 + 银座来回约 400 円",
   wake:"09:00 起床 · 10:00 退房寄存",
   stay:"旅之棲浜松町酒店",
   blocks:[
-    {t:"10:30–11:30",type:"🍜 午餐",tt:"汤咖喱 KingBear（退房寄存后）",d:"9 点化妆、10 点退房寄存行李，步行约 8 分钟去吃（3条通7丁目425-5 2F），11:30 回酒店拿行李赶 JR。",badge:"11:00 开门",redline:"KingBear 11:00 才开门，11:30 就要回酒店拿行李赶 JR——进店立刻点单，别拖到 11:20 还在等位。"},
-    {t:"11:54–17:30",type:"✈️ 飞东京入住",tt:"旭川 → 羽田 T2 → 旅之棲浜松町酒店",map:"ホテルタビノス浜松町",d:"乘 JR 去旭川机场（50 分钟，750 円），搭 <b>14:30–16:15</b> 航班飞羽田 T2（1h45m）。取行李后乘单轨/京急约 30 分钟（520 円）直达浜松町，约 17:30 抵达酒店办首次入住。",badge:"首次入住",redline:"12:28 是去旭川机场最后一班推荐 JR，再晚来不及提前 1–1.5h 值机托运。",list:{h:"旭川 → 旭川机场 JR 推荐班次",rows:[
-      {time:"11:54",body:"最早一班，13:30 前到机场最从容（风雪天优先选）。",rec:1},
-      {time:"12:13",body:"原文推荐区间。",rec:1},
-      {time:"12:28",body:"最晚推荐班次，别再往后。"}
+    {t:"10:30–11:30",type:"🍜 午餐",tt:"汤咖喱 KingBear（退房寄存后）",d:"9 点化妆、10 点退房寄存行李，步行约 8 分钟去吃（3条通7丁目425-5 2F），11:30 回酒店拿行李下楼去旭川站前 9 号巴士站台赶 11:56 机场大巴。",badge:"11:00 开门",redline:"KingBear 11:00 才开门，11:30 就要回酒店拿行李赶 11:56 机场大巴（12:00 后 70 分钟无车）——进店立刻点单，别拖到 11:20 还在等位。"},
+    {t:"11:56–17:30",type:"✈️ 飞东京入住",tt:"旭川 → 羽田 T2 → 旅之棲浜松町酒店",map:"ホテルタビノス浜松町",d:"从 <b>JR Inn Asahikawa</b> 下楼出旭川站北口至<b>「旭川駅前バスタッチ ⑨ 番のりば（9号站台）」</b>乘机场联络大巴直达旭川空港（车程约 35–45 分钟，单程 <b>1,000 円/人</b>，旭川机场不通 JR 火车），搭 <b>14:30–16:15</b> 航班飞羽田 T2（1h45m）。取行李后乘单轨/京急约 30 分钟（520 円）直达浜松町，约 17:30 抵达酒店办首次入住。",badge:"首次入住",redline:"12:00～13:11 之间整整 70 分钟无机场大巴（切勿按旧的 12:28 下楼，否则只能约 4,500 円打车）；且机场大巴不支持 Suica / Kitaca 等全国交通 IC 卡，请备好 1,000 円现金或支持接触式拍卡（タッチ決済）的 Visa/JCB 实体信用卡。",list:{h:"旭川站前 → 旭川空港 冬季机场大巴（1,000 円 · 不通 JR）",rows:[
+      {time:"11:16 → 12:00",body:"旭川站前(9号口) → 旭川空港（旭川电气轨道 77 番，接 13:20 航班，风雪天保底可选）。"},
+      {time:"11:56 → 12:40",body:"旭川站前(9号口) → 旭川空港（旭川电气轨道 77 番，接 14:30 AIRDO84/ANA4784，衔接最从容）。",rec:1},
+      {time:"12:00 → 12:45",body:"旭川站前 → 旭川空港（富良野巴士 快速ラベンダー号，备选；此班后 70 分钟无车）。"},
+      {time:"13:11 → 13:55",body:"旭川站前(9号口) → 旭川空港（对 14:30 航班偏紧，仅作兜底；错过 12:00 建议直接打车约 4,500 円）。"}
     ]}},
     {t:"18:00–20:00",type:"🛍️ 银座",tt:"逛银座 + 吃饭喝酒",d:"酒店→银座 20 分钟（来回 400 円）。百货（银座三越、松屋银座）及大量餐饮 20:00 打烊，购物中心 20:30–22:00。",redline:"餐饮大量 20:00 打烊——晚饭建议 18:30 前坐下点单，别把时间全花在逛店上。"},
     {t:"20:00–21:00",type:"🍮 甜点（可选）",tt:"秋叶原 · 超浓牛奶大泡芙",map:"東京ミルクチーズ工場 アトレ秋葉原",d:"CowCowKitchen <b>アトレ秋葉原1 · 1F</b>（JR 电器街口即到，10:00–21:00）。银座过去约 15 分钟，吃完山手线 12 分钟回浜松町酒店（JR 末班 00:00）。",badge:"21:00 打烊",redline:"21:00 关门，最晚 20:20 从银座出发；若当晚太赶可改 D8 18:30 东京站解散后顺路去。"}
@@ -2831,6 +2849,7 @@ var TIPS = [
 ];
 
 var FIXES = [
+  "<b>v27 体检与真机体验全面升级</b>：① 全面订正 D6 旭川赴机场为站前 9 号站台机场联络大巴（1,000 円、不通 JR、不支持 Suica、12:00–13:11 间 70 分钟无车）；② 云同步新增专属私密口令引导与 #room= 链接绑定、10 秒弱网超时防锁死、逐键/按天细粒度离线合并及退税渲染 XSS 修复；③ 全天多点路线兼容 Google/Apple Maps（<=3 途经点、%7C 编码、去除 transit 冲突）、补齐 D6 旭川/东京双段路线并修正美瑛蓝河定位；④ 支付宝/微信 CSV 账单支持 GBK/UTF-8 自动解码、双引号逗号解析与 JSON 恢复导入，双人预算口径统一并锁定记账汇率快照；⑤ SW 弱网 3 秒超时兜底且按需更新不强刷表单，iOS 输入框防缩放、弹层锁滚动并替换原生微调时间弹窗。",
   "<b>记账支持两人分开算</b>：每笔新增「付款人」选项（我付/她付/共同），IC 卡充值按钮拆成「我/她」两个；当天合计与各人小计、汇总区按付款人分开统计，回来对账时两人的账直接分得清。",
   "<b>新增日语求助短句卡</b>：折叠区覆盖点餐/购物退税/求助应急/礼貌用语 4 组 20 句（问路交通已按需求移除）；发音用中文谐音标注，好跟读；带英语对照，点一句复制日语+英语两行。",
   "<b>本版调整</b>：① 去掉上/下一页翻页条，顶部点某天即看当天那一页；② 记账表单挪进每天页面底部，默认只记当天（分类、金额、币种、备注），不再需要选日期；③ 交通不逐笔记——每天页内提供「🚇 记一笔交通卡充值（IC 卡）」按钮，充多少记多少，自动归入交通类，便于算交通总消费；④ 汇总区只保留统计卡、全部明细与分类对比。",
@@ -2852,6 +2871,49 @@ function h(tag, cls, text){
   if(cls) el.className = cls;
   if(text !== undefined && text !== null) el.textContent = text;
   return el;
+}
+
+function fetchWithTimeout(url, opts, timeoutMs){
+  var ms = timeoutMs || 10000;
+  var o = Object.assign({}, opts || {});
+  if(typeof AbortController === "function"){
+    var ctrl = new AbortController();
+    o.signal = ctrl.signal;
+    var timer = setTimeout(function(){
+      try{ ctrl.abort(); }catch(e){}
+    }, ms);
+    return fetch(url, o).then(function(res){
+      clearTimeout(timer);
+      return res;
+    }, function(err){
+      clearTimeout(timer);
+      if(err && err.name === "AbortError") throw new Error("请求超时");
+      throw err;
+    });
+  }
+  return new Promise(function(resolve, reject){
+    var settled = false;
+    var t = setTimeout(function(){
+      if(!settled){ settled = true; reject(new Error("请求超时")); }
+    }, ms);
+    fetch(url, o).then(function(res){
+      if(!settled){ settled = true; clearTimeout(t); resolve(res); }
+    }, function(err){
+      if(!settled){ settled = true; clearTimeout(t); reject(err); }
+    });
+  });
+}
+
+function parsePositiveAmount(raw){
+  var s = String(raw === undefined || raw === null ? "" : raw).trim().replace(/[,，\s¥￥]/g, "");
+  if(!/^\d+(\.\d+)?$/.test(s)) return NaN;
+  var v = parseFloat(s);
+  return (!isNaN(v) && isFinite(v) && v > 0) ? v : NaN;
+}
+
+function syncBodyLock(){
+  var anyOpen = !!document.querySelector(".sheet-bg.open, .hmodal-bg.open");
+  if(document.body) document.body.classList.toggle("body-locked", anyOpen);
 }
 
 var ICONS = {
@@ -2959,9 +3021,9 @@ var MEAL_PICK_KEY = "jp_trip_meal_pick_v1";
 function mealPickLoad(){
   try{ return JSON.parse(localStorage.getItem(MEAL_PICK_KEY) || "{}") || {}; }catch(e){ return {}; }
 }
-function mealPickSave(map){
+function mealPickSave(map, changedKeys){
   try{ localStorage.setItem(MEAL_PICK_KEY, JSON.stringify(map)); }catch(e){}
-  if(typeof cloudMarkDirty === "function") cloudMarkDirty("meal");
+  if(typeof cloudMarkDirty === "function") cloudMarkDirty("meal", null, changedKeys);
 }
 function shortMealName(name){
   return String(name || "").replace(/[（(][^）)]*[）)]/g, "").trim() || name;
@@ -3030,7 +3092,7 @@ function buildMeal(b, fallback, slotKey){
           pickedIdx = activeIdx;
           showToast("已选定：" + shortMealName(cur.n));
         }
-        mealPickSave(map);
+        mealPickSave(map, [slotKey]);
         renderPillsAndDetail();
       });
       acts.appendChild(pbtn);
@@ -3095,7 +3157,7 @@ var MAP_PLACES = [
   ["宫前公园","宮前公園 旭川"],
   ["常磐公园","常盤公園 旭川"],
   ["白金不動","白金不動の滝 美瑛"],
-  ["蓝河","青い池 美瑛"],
+  ["蓝河","ブルーリバー橋 美瑛"],
   ["白须瀑布","白ひげの滝 美瑛"],
   ["美瑛小镇","美瑛駅"],
   ["美瑛站","美瑛駅"],
@@ -3131,7 +3193,7 @@ var MAP_PLACES = [
   ["中岛公园站","中島公園駅"],
   ["大通站","大通駅"],
   ["浜松町","浜松町駅"],
-  ["克拉克","克拉克博士像 北海道大学"],
+  ["克拉克","クラーク博士像 北海道大学"],
   ["金花郎","炭火焼肉 金花郎 一条店 旭川"],
   ["秋叶原","アトレ秋葉原1"],
   ["泡芙","東京ミルクチーズ工場 アトレ秋葉原"],
@@ -3263,18 +3325,53 @@ var DAY_ROUTES = {
   d7: ["ホテルタビノス浜松町", "東京ディズニーランド"],
   d8: ["東京駅 丸の内北口", "山中湖", "忍野八海", "河口湖", "ローソン 河口湖駅前店", "新倉山浅間公園 富士吉田", "日川時計店 富士吉田"]
 };
-function dayRouteHref(stops){
-  if(!stops || stops.length < 2) return "";
-  var o0 = stops[0], d0 = stops[stops.length - 1];
+function compressRouteStops(stops, maxStops){
+  var limit = Math.max(2, maxStops || 5);
+  var dedup = [];
+  (stops || []).forEach(function(s){
+    var v = String(s || "").trim();
+    if(!v) return;
+    if(!dedup.length || dedup[dedup.length - 1] !== v) dedup.push(v);
+  });
+  if(dedup.length <= limit) return dedup;
+  var out = [dedup[0]];
+  var innerSlots = limit - 2;
+  var lastIdx = dedup.length - 1;
+  for(var k=1;k<=innerSlots;k++){
+    var pickIdx = Math.round((k * lastIdx) / (innerSlots + 1));
+    if(pickIdx > 0 && pickIdx < lastIdx && out.indexOf(dedup[pickIdx]) < 0){
+      out.push(dedup[pickIdx]);
+    }
+  }
+  if(out[out.length - 1] !== dedup[lastIdx]) out.push(dedup[lastIdx]);
+  return out;
+}
+
+function dayRouteHref(stops, travelMode){
+  var compact = compressRouteStops(stops, 5);
+  if(!compact || compact.length < 2) return "";
+  var o0 = compact[0], d0 = compact[compact.length - 1];
   var ox = EXACT_PLACES[o0], dx = EXACT_PLACES[d0];
+
+  if(MAP_PROVIDER === "apple"){
+    var ao = encodeURIComponent(ox ? ox.appleQ : o0);
+    var ad = encodeURIComponent(dx ? dx.appleQ : d0);
+    var flag = (compact.length === 2) ? "r" : "d";
+    return "https://maps.apple.com/?saddr=" + ao + "&daddr=" + ad + "&dirflg=" + flag;
+  }
+
   var url = "https://www.google.com/maps/dir/?api=1&origin=" + encodeURIComponent(ox ? ox.gname : o0);
   if(ox) url += "&origin_place_id=" + ox.pid;
   url += "&destination=" + encodeURIComponent(dx ? dx.gname : d0);
   if(dx) url += "&destination_place_id=" + dx.pid;
-  url += "&travelmode=transit";
-  if(stops.length > 2){
-    var wps = stops.slice(1, -1).map(function(s){ return EXACT_PLACES[s] ? EXACT_PLACES[s].gname : s; });
-    url += "&waypoints=" + wps.map(encodeURIComponent).join("|");
+
+  if(compact.length > 2){
+    var wps = compact.slice(1, -1).map(function(s){ return EXACT_PLACES[s] ? EXACT_PLACES[s].gname : s; });
+    url += "&waypoints=" + wps.map(encodeURIComponent).join("%7C");
+    /* Google Maps URLs do not support waypoints with travelmode=transit; use driving/walking for overview */
+    url += "&travelmode=" + (travelMode === "walking" ? "walking" : "driving");
+  }else{
+    url += "&travelmode=" + (travelMode || "transit");
   }
   return url;
 }
@@ -3339,8 +3436,6 @@ function switchTab(tabId, skipScrollTop){
     btns[i].classList.toggle("on", on);
     btns[i].setAttribute("aria-selected", on ? "true" : "false");
   }
-  var fab = document.getElementById("quickExpFab");
-  if(fab) fab.classList.toggle("show", tabId === "trip");
   if(tabId === "expense"){
     var selDay = document.getElementById("tabExpDay");
     if(selDay && DAYS[CUR_PAGE]) selDay.value = DAYS[CUR_PAGE].id;
@@ -3449,9 +3544,9 @@ var DONE_KEY = "jp_trip_done_v2";
 function doneLoad(){
   try{ return JSON.parse(localStorage.getItem(DONE_KEY) || "{}") || {}; }catch(e){ return {}; }
 }
-function doneSave(map){
+function doneSave(map, changedKeys){
   try{ localStorage.setItem(DONE_KEY, JSON.stringify(map)); }catch(e){}
-  if(typeof cloudMarkDirty === "function") cloudMarkDirty("done");
+  if(typeof cloudMarkDirty === "function") cloudMarkDirty("done", null, changedKeys);
 }
 
 /* SECTION: dynamic route plan persistence (reorder / skip / custom stop / cross-day swap) */
@@ -3485,9 +3580,9 @@ function planLoad(){
     return def;
   }
 }
-function planSave(plan){
+function planSave(plan, metaOpts){
   try{ localStorage.setItem(PLAN_KEY, JSON.stringify(plan)); }catch(e){}
-  if(typeof cloudMarkDirty === "function") cloudMarkDirty("plan");
+  if(typeof cloudMarkDirty === "function") cloudMarkDirty("plan", null, metaOpts || null);
 }
 function planDayById(dayId){
   for(var i=0;i<DAYS.length;i++){
@@ -3572,7 +3667,7 @@ function planAnyModified(plan){
 function planRouteStops(srcDay, plan){
   var p = plan || planLoad();
   var origRoute = (srcDay.id === "d6") ? DAY_ROUTES.d6_tokyo : DAY_ROUTES[srcDay.id];
-  if(!planDayHasEdits(srcDay, p)) return origRoute;
+  if(!planDayHasEdits(srcDay, p)) return compressRouteStops(origRoute, 5);
   var stops = [];
   if(origRoute && origRoute.length && EXACT_PLACES[origRoute[0]]){
     stops.push(origRoute[0]);
@@ -3588,15 +3683,22 @@ function planRouteStops(srcDay, plan){
       items.forEach(function(m){ if(m.q) stops.push(m.q); });
     }
   });
-  var dedup = [];
-  stops.forEach(function(s){
-    if(!s) return;
-    if(!dedup.length || dedup[dedup.length - 1] !== s) dedup.push(s);
-  });
-  if(dedup.length > 10){
-    dedup = dedup.slice(0, 9).concat([dedup[dedup.length - 1]]);
+  return compressRouteStops(stops, 5);
+}
+
+function planRouteGroups(srcDay, plan){
+  var p = plan || planLoad();
+  var edited = planDayHasEdits(srcDay, p);
+  if(srcDay.id === "d6"){
+    var groups = [
+      { label:"旭川段路线", stops: compressRouteStops(DAY_ROUTES.d6, 5) },
+      { label: edited ? "东京新路线" : "东京段路线", stops: edited ? planRouteStops(srcDay, p) : compressRouteStops(DAY_ROUTES.d6_tokyo, 5) }
+    ];
+    return groups.filter(function(g){ return g.stops && g.stops.length >= 2; });
   }
-  return dedup;
+  var stops = planRouteStops(srcDay, p);
+  if(!stops || stops.length < 2) return [];
+  return [{ label: edited ? "新路线" : "路线", stops: stops }];
 }
 function planEnsureDayCfg(plan, srcDay){
   if(!plan.days[srcDay.id]){
@@ -3724,7 +3826,7 @@ function planSetTime(srcDayId, entryKey, newTimeStr){
   var v = (newTimeStr || "").trim();
   if(!v) delete cfg.times[String(entryKey)];
   else cfg.times[String(entryKey)] = v;
-  planSave(plan);
+  planSave(plan, { dayId: srcDay.id });
   showToast(v ? ("已更新时间，后续站点自动顺延 ✓") : "已恢复该站自动时间");
   rebuildDaysPreserveState();
 }
@@ -3732,6 +3834,7 @@ function rebuildDaysPreserveState(){
   var savedY = window.scrollY || 0;
   renderDays();
   if(typeof renderAllTravelWeather === "function") renderAllTravelWeather();
+  if(typeof renderFlights === "function") renderFlights();
   if(typeof renderExp === "function") renderExp();
   showPage(CUR_PAGE, true);
   window.scrollTo(0, savedY);
@@ -3748,7 +3851,7 @@ function planMoveBlock(srcDayId, entryKey, delta){
   var tmp = cfg.order[idx];
   cfg.order[idx] = cfg.order[target];
   cfg.order[target] = tmp;
-  planSave(plan);
+  planSave(plan, { dayId: srcDay.id });
   rebuildDaysPreserveState();
 }
 function planMoveToIndex(srcDayId, entryKey, targetIdx){
@@ -3760,7 +3863,7 @@ function planMoveToIndex(srcDayId, entryKey, targetIdx){
   if(fromIdx < 0 || targetIdx < 0 || targetIdx >= cfg.order.length || fromIdx === targetIdx) return;
   cfg.order.splice(fromIdx, 1);
   cfg.order.splice(targetIdx, 0, k);
-  planSave(plan);
+  planSave(plan, { dayId: srcDay.id });
   showToast("已拖动调整顺序 ✓");
   rebuildDaysPreserveState();
 }
@@ -3946,7 +4049,7 @@ function planToggleSkip(srcDayId, entryKey){
   var k = String(entryKey);
   if(cfg.skipped[k]) delete cfg.skipped[k];
   else cfg.skipped[k] = 1;
-  planSave(plan);
+  planSave(plan, { dayId: srcDay.id });
   rebuildDaysPreserveState();
 }
 function planAddCustom(srcDayId, timeStr, titleStr, noteStr){
@@ -3967,10 +4070,11 @@ function planAddCustom(srcDayId, timeStr, titleStr, noteStr){
     type: "📍 临时加站",
     tt: tt,
     d: note,
-    map: tt
+    map: tt,
+    ts: Date.now()
   };
   cfg.order.push(cid);
-  planSave(plan);
+  planSave(plan, { dayId: srcDay.id, customId: cid });
   showToast("已加入当天行程 ✓");
   rebuildDaysPreserveState();
   return true;
@@ -3981,8 +4085,15 @@ function planDeleteCustom(srcDayId, customId){
   var cfg = planEnsureDayCfg(plan, srcDay);
   delete cfg.custom[customId];
   delete cfg.skipped[customId];
+  if(cfg.times) delete cfg.times[customId];
   cfg.order = cfg.order.filter(function(k){ return k !== customId; });
-  planSave(plan);
+  planSave(plan, { dayId: srcDay.id, deletedCustomId: customId });
+  var doneMap = doneLoad();
+  var dk = srcDay.id + "_" + customId;
+  if(doneMap[dk]){
+    delete doneMap[dk];
+    doneSave(doneMap, [dk]);
+  }
   showToast("已删除临时站点");
   rebuildDaysPreserveState();
 }
@@ -3992,48 +4103,50 @@ function planSwapDays(slotA, slotB){
   var tmp = plan.dayMap[slotA];
   plan.dayMap[slotA] = plan.dayMap[slotB];
   plan.dayMap[slotB] = tmp;
-  planSave(plan);
+  planSave(plan, { dayMapChanged: true });
   showToast("已互换 " + DAYS[slotA].nav + " ⇄ " + DAYS[slotB].nav + " 行程与天气");
   rebuildDaysPreserveState();
 }
 function planResetDay(slotIdx){
   var plan = planLoad();
   var srcDay = planSourceDay(slotIdx, plan);
+  var oldCustomIds = (plan.days[srcDay.id] && plan.days[srcDay.id].custom) ? Object.keys(plan.days[srcDay.id].custom) : [];
   delete plan.days[srcDay.id];
-  planSave(plan);
+  planSave(plan, { dayId: srcDay.id, deletedCustomIds: oldCustomIds });
   showToast("已恢复当日站点顺序");
   rebuildDaysPreserveState();
 }
 function planResetAll(){
+  var oldPlan = planLoad();
+  var allCustomIds = [];
+  Object.keys(oldPlan.days || {}).forEach(function(did){
+    var cus = oldPlan.days[did] && oldPlan.days[did].custom;
+    if(cus) allCustomIds = allCustomIds.concat(Object.keys(cus));
+  });
   try{ localStorage.removeItem(PLAN_KEY); }catch(e){}
-  if(typeof cloudMarkDirty === "function") cloudMarkDirty("plan");
+  if(typeof cloudMarkDirty === "function") cloudMarkDirty("plan", null, { resetAll: true, deletedCustomIds: allCustomIds });
   EDIT_DAY_SLOT = -1;
   showToast("已恢复全部 9 天原计划 ✓");
   rebuildDaysPreserveState();
 }
 
-/* SECTION: Bottom Sheets (Day Tools, Quick Expense, Cloud Sync & Stop Detail) */
+/* SECTION: Bottom Sheets (Day Tools, Quick Expense & Cloud Sync) & Time Modal */
 function closeSheets(){
-  var s1 = document.getElementById("stopSheetBg");
   var s2 = document.getElementById("toolsSheetBg");
   var s3 = document.getElementById("qexpSheetBg");
   var s4 = document.getElementById("syncSheetBg");
-  if(s1) s1.classList.remove("open");
   if(s2) s2.classList.remove("open");
   if(s3) s3.classList.remove("open");
   if(s4) s4.classList.remove("open");
+  syncBodyLock();
 }
 function initBottomSheets(){
-  var s1 = document.getElementById("stopSheetBg");
-  var c1 = document.getElementById("stopSheetClose");
   var s2 = document.getElementById("toolsSheetBg");
   var c2 = document.getElementById("toolsSheetClose");
   var s3 = document.getElementById("qexpSheetBg");
   var c3 = document.getElementById("qexpSheetClose");
   var s4 = document.getElementById("syncSheetBg");
   var c4 = document.getElementById("syncSheetClose");
-  if(c1) c1.addEventListener("click", closeSheets);
-  if(s1) s1.addEventListener("click", function(ev){ if(ev.target === s1) closeSheets(); });
   if(c2) c2.addEventListener("click", closeSheets);
   if(s2) s2.addEventListener("click", function(ev){ if(ev.target === s2) closeSheets(); });
   if(c3) c3.addEventListener("click", closeSheets);
@@ -4042,6 +4155,50 @@ function initBottomSheets(){
   if(s4) s4.addEventListener("click", function(ev){ if(ev.target === s4) closeSheets(); });
   document.addEventListener("keydown", function(ev){
     if(ev.key === "Escape") closeSheets();
+  });
+}
+
+var _tmCtx = { srcDayId: "", entryKey: "" };
+function openTimeModal(srcDayId, entryKey, stopTitle, curText){
+  var bg = document.getElementById("tmodalBg");
+  var inp = document.getElementById("tmModalInput");
+  if(!bg || !inp) return;
+  _tmCtx = { srcDayId: srcDayId, entryKey: entryKey };
+  var tag = document.getElementById("tmModalTag");
+  var ttl = document.getElementById("tmModalTitle");
+  if(tag) tag.textContent = "微调时间 · " + (stopTitle || "").slice(0, 18);
+  if(ttl) ttl.textContent = "输入新时间段（后续站点自动顺延）";
+  inp.value = curText || "";
+  bg.classList.add("open");
+  syncBodyLock();
+  setTimeout(function(){ inp.focus(); inp.select(); }, 60);
+}
+function initTimeModal(){
+  var bg = document.getElementById("tmodalBg");
+  var cl = document.getElementById("tmodalClose");
+  var cancel = document.getElementById("tmModalCancel");
+  var autoBtn = document.getElementById("tmModalAuto");
+  var ok = document.getElementById("tmModalOk");
+  var inp = document.getElementById("tmModalInput");
+  if(!bg || !inp) return;
+  function close(){ bg.classList.remove("open"); syncBodyLock(); }
+  cl.addEventListener("click", close);
+  cancel.addEventListener("click", close);
+  bg.addEventListener("click", function(ev){ if(ev.target === bg) close(); });
+  autoBtn.addEventListener("click", function(){
+    planSetTime(_tmCtx.srcDayId, _tmCtx.entryKey, "");
+    close();
+  });
+  ok.addEventListener("click", function(){
+    planSetTime(_tmCtx.srcDayId, _tmCtx.entryKey, inp.value);
+    close();
+  });
+  inp.addEventListener("keydown", function(ev){
+    if(ev.key === "Enter"){
+      ev.preventDefault();
+      planSetTime(_tmCtx.srcDayId, _tmCtx.entryKey, inp.value);
+      close();
+    }
   });
 }
 
@@ -4064,6 +4221,7 @@ function openQuickExpSheet(prefillNote, prefillCat){
   if(hint) hint.textContent = "1元 ≈ " + xpRate() + "円";
   renderQuickExpSelectors();
   bg.classList.add("open");
+  syncBodyLock();
   setTimeout(function(){ if(amtIn) amtIn.focus(); }, 60);
 }
 function renderQuickExpSelectors(){
@@ -4095,20 +4253,16 @@ function renderQuickExpSelectors(){
   }
 }
 function initQuickExpSheet(){
-  var fab = document.getElementById("quickExpFab");
   var form = document.getElementById("qexpForm");
   var amtIn = document.getElementById("qexpAmt");
   var curSel = document.getElementById("qexpCur");
   var noteIn = document.getElementById("qexpNote");
   var chips = document.getElementById("qexpChips");
   var hint = document.getElementById("qexpCnyHint");
-  if(fab){
-    fab.addEventListener("click", function(){ openQuickExpSheet("", ""); });
-  }
   function updateHint(){
     if(!amtIn || !curSel || !hint) return;
-    var v = parseFloat(amtIn.value);
-    if(isNaN(v) || v <= 0){
+    var v = parsePositiveAmount(amtIn.value);
+    if(isNaN(v)){
       hint.textContent = "1元 ≈ " + xpRate() + "円";
       return;
     }
@@ -4131,8 +4285,8 @@ function initQuickExpSheet(){
   if(form){
     form.addEventListener("submit", function(ev){
       ev.preventDefault();
-      var amt = parseFloat(amtIn ? amtIn.value : "");
-      if(isNaN(amt) || amt <= 0){ showToast("请输入大于 0 的金额"); return; }
+      var amt = parsePositiveAmount(amtIn ? amtIn.value : "");
+      if(isNaN(amt)){ showToast("请输入大于 0 的合法金额"); return; }
       var d = DAYS[CUR_PAGE] || DAYS[0];
       xpAdd(d.id, _qexpState.cat, amt, curSel ? curSel.value : "JPY", noteIn ? noteIn.value : "", _qexpState.payer);
       closeSheets();
@@ -4233,7 +4387,7 @@ function openDayToolsSheet(slotIdx){
     }
 
     if(cfg && cfg.fuji){
-      var adv = buildFujiAdvisor(wxCache);
+      var adv = buildFujiAdvisor(wxCache, plan);
       var fBox = h("div","wx-fuji" + (adv.cls ? " " + adv.cls : ""));
       fBox.appendChild(svgIcon("mountain","sm"));
       var fSp = h("span"); fSp.innerHTML = adv.html;
@@ -4347,6 +4501,7 @@ function openDayToolsSheet(slotIdx){
   body.appendChild(pSec);
 
   bg.classList.add("open");
+  syncBodyLock();
 }
 
 function parseWakeParts(wakeStr){
@@ -4476,17 +4631,18 @@ function renderDays(){
       hChip.addEventListener("click", function(){ openHotelModal(srcDay.stay); });
       bar.appendChild(hChip);
     }
-    var rStops = planRouteStops(srcDay, plan);
-    if(rStops && rStops.length >= 2){
+    var rGroups = planRouteGroups(srcDay, plan);
+    rGroups.forEach(function(rg){
       var rChip = document.createElement("a");
-      rChip.className = "ed-act route";
-      rChip.href = dayRouteHref(rStops);
+      rChip.className = "ed-act route day-route-link";
+      rChip.dataset.stops = JSON.stringify(rg.stops);
+      rChip.href = dayRouteHref(rg.stops);
       rChip.target = "_blank";
       rChip.rel = "noopener noreferrer";
       rChip.appendChild(svgIcon("route","sm"));
-      rChip.appendChild(document.createTextNode(dayEdited ? "新路线" : "路线"));
+      rChip.appendChild(document.createTextNode(rg.label));
       bar.appendChild(rChip);
-    }
+    });
     var expChip = h("button","ed-act exp");
     expChip.type = "button";
     expChip.appendChild(svgIcon("yen","sm"));
@@ -4585,7 +4741,7 @@ function renderDays(){
           cur[itemKey] = 1;
           delete OPEN_OVERRIDE[itemKey];
         }
-        doneSave(cur);
+        doneSave(cur, [itemKey]);
         rebuildDaysPreserveState();
       });
       row.appendChild(node);
@@ -4715,7 +4871,7 @@ function renderDays(){
             delete OPEN_OVERRIDE[itemKey];
             showToast("已打卡，自动展开下一站 ✓");
           }
-          doneSave(cur);
+          doneSave(cur, [itemKey]);
           rebuildDaysPreserveState();
         });
         acts.appendChild(doneAction);
@@ -4729,9 +4885,7 @@ function renderDays(){
       tmEditBtn.appendChild(svgIcon("clock","sm"));
       tmEditBtn.appendChild(document.createTextNode("微调时间"));
       tmEditBtn.addEventListener("click", function(){
-        var input = window.prompt("修改该站时间（如 10:30–12:00；留空恢复自动推算）：", tmInfo.text);
-        if(input === null) return;
-        planSetTime(srcDay.id, entry.key, input);
+        openTimeModal(srcDay.id, entry.key, b.tt, tmInfo.text);
       });
       utilL.appendChild(tmEditBtn);
 
@@ -4932,13 +5086,21 @@ function renderProviders(){
     for(var j=0;j<links.length;j++){
       if(links[j].dataset.q) links[j].href = mapHref(links[j].dataset.q);
     }
+    var rLinks = document.querySelectorAll("a.day-route-link");
+    for(var r=0;r<rLinks.length;r++){
+      try{
+        var rStops = JSON.parse(rLinks[r].dataset.stops || "[]");
+        if(rStops.length >= 2) rLinks[r].href = dayRouteHref(rStops);
+      }catch(e){}
+    }
   });
 }
 
-/* SECTION: expense module（单机离线消费记录，支持预算对比与账单导入） */
+/* SECTION: expense module（双人云端同步消费记录，支持双人预算对比、汇率快照与账单导入） */
 var XP_KEY = "jp_trip_expenses_v1";
 var XP_RATE_KEY = "jp_trip_rate";
 var XP_CATS = ["餐饮","交通","门票/玩乐","购物","住宿","其他"];
+var XP_TRAVELERS = 2;
 var XP_BUDGET = {
   "餐饮":2400, "交通":840, "门票/玩乐":260, "购物":840, "住宿":2230, "其他":0
 };
@@ -5007,7 +5169,7 @@ function fetchLiveRate(manual){
       showToast("汇率同步失败，请稍后重试或手动输入");
     }
   }
-  fetch("https://open.er-api.com/v6/latest/CNY")
+  fetchWithTimeout("https://open.er-api.com/v6/latest/CNY", null, 8000)
     .then(function(res){ return res.ok ? res.json() : Promise.reject(); })
     .then(function(data){
       var jpy = data && data.rates && data.rates.JPY;
@@ -5015,14 +5177,16 @@ function fetchLiveRate(manual){
       else return Promise.reject();
     })
     .catch(function(){
-      return fetch("https://api.frankfurter.app/latest?from=CNY&to=JPY")
+      return fetchWithTimeout("https://api.frankfurter.app/latest?from=CNY&to=JPY", null, 8000)
         .then(function(res){ return res.ok ? res.json() : Promise.reject(); })
         .then(function(data){ doneSync(data && data.rates && data.rates.JPY); })
         .catch(function(){ doneSync(null); });
     });
 }
 function cnyOf(item){
-  return item.cur === "CNY" ? item.amt : item.amt / xpRate();
+  if(item.cur === "CNY") return item.amt;
+  var r = (item.rate && item.rate > 0) ? item.rate : xpRate();
+  return item.amt / r;
 }
 function payerName(p){
   if(p === "her") return "她付";
@@ -5031,11 +5195,13 @@ function payerName(p){
 }
 function xpAdd(dayId, cat, amt, cur, note, payer){
   var list = xpLoad();
-  list.push({
+  var item = {
     id: Date.now() + "_" + Math.floor(Math.random()*1000),
     day: dayId, cat: cat, amt: amt, cur: cur,
     note: (note || "").trim(), payer: payer || "me", ts: Date.now()
-  });
+  };
+  if(cur === "JPY") item.rate = xpRate();
+  list.push(item);
   xpSave(list);
   renderExp();
   showToast("已记入 " + cat + " ✓");
@@ -5056,6 +5222,7 @@ function openIcModal(dayId, payer, label){
   var inp = document.getElementById("icModalAmt");
   inp.value = "5000";
   document.getElementById("icmodalBg").classList.add("open");
+  syncBodyLock();
   setTimeout(function(){ inp.focus(); inp.select(); }, 60);
 }
 function initIcModal(){
@@ -5066,7 +5233,7 @@ function initIcModal(){
   var inp = document.getElementById("icModalAmt");
   var chips = document.getElementById("icChips");
   if(!bg) return;
-  function close(){ bg.classList.remove("open"); }
+  function close(){ bg.classList.remove("open"); syncBodyLock(); }
   cl.addEventListener("click", close);
   cancel.addEventListener("click", close);
   bg.addEventListener("click", function(ev){ if(ev.target === bg) close(); });
@@ -5076,8 +5243,8 @@ function initIcModal(){
     inp.value = b.dataset.v;
   });
   ok.addEventListener("click", function(){
-    var amt = parseFloat(inp.value);
-    if(isNaN(amt) || amt <= 0){ showToast("请输入大于 0 的金额"); return; }
+    var amt = parsePositiveAmount(inp.value);
+    if(isNaN(amt)){ showToast("请输入大于 0 的合法金额"); return; }
     xpAdd(_icCtx.dayId, "交通", amt, "JPY", "IC 卡充值", _icCtx.payer);
     close();
   });
@@ -5098,104 +5265,6 @@ function makeDelBtn(itemId){
     xpDelete(itemId);
   });
   return del;
-}
-
-function buildDayExpense(d){
-  var box = h("div","dexp");
-  box.id = "dexp-" + d.id;
-  var hd = h("div","dexp-h");
-  var hdLeft = h("span","dexp-h-left");
-  hdLeft.appendChild(svgIcon("card","sm"));
-  hdLeft.appendChild(document.createTextNode("今日消费"));
-  var sumBadge = h("span","dexp-sum","￥0");
-  sumBadge.id = "dexpsum-" + d.id;
-  hdLeft.appendChild(sumBadge);
-  hd.appendChild(hdLeft);
-  var toAll = h("button","dexp-link");
-  toAll.type = "button";
-  toAll.appendChild(document.createTextNode("看账本"));
-  toAll.appendChild(svgIcon("chevronRight","sm"));
-  toAll.addEventListener("click", function(){ switchTab("expense"); });
-  hd.appendChild(toAll);
-  box.appendChild(hd);
-
-  var quick = h("div","dexp-quick");
-  [["me","我"],["her","她"]].forEach(function(p){
-    var qbtn = h("button","chipbtn");
-    qbtn.type = "button";
-    qbtn.appendChild(svgIcon("card","sm"));
-    qbtn.appendChild(document.createTextNode("IC卡 · " + p[1]));
-    qbtn.addEventListener("click", function(){ openIcModal(d.id, p[0], p[1]); });
-    quick.appendChild(qbtn);
-  });
-
-  var toggleFormBtn = h("button","chipbtn accent");
-  toggleFormBtn.type = "button";
-  toggleFormBtn.appendChild(svgIcon("plus","sm"));
-  var toggleLbl = h("span","","记一笔");
-  toggleFormBtn.appendChild(toggleLbl);
-  quick.appendChild(toggleFormBtn);
-  box.appendChild(quick);
-
-  var drawer = h("div","dexp-drawer");
-  var form = document.createElement("form");
-  form.className = "dexp-form";
-  var selCat = document.createElement("select");
-  XP_CATS.forEach(function(c){
-    var o = document.createElement("option");
-    o.value = c; o.textContent = c;
-    selCat.appendChild(o);
-  });
-  var selPayer = document.createElement("select");
-  XP_PAYERS.forEach(function(p){
-    var o = document.createElement("option");
-    o.value = p[0]; o.textContent = p[1];
-    selPayer.appendChild(o);
-  });
-  var inpAmt = document.createElement("input");
-  inpAmt.type = "number"; inpAmt.inputMode = "decimal"; inpAmt.min = "0"; inpAmt.step = "0.01";
-  inpAmt.placeholder = "金额"; inpAmt.required = true;
-  var selCur = document.createElement("select");
-  [["JPY","日元 ¥"],["CNY","人民币 ￥"]].forEach(function(c){
-    var o = document.createElement("option");
-    o.value = c[0]; o.textContent = c[1];
-    selCur.appendChild(o);
-  });
-  var inpNote = document.createElement("input");
-  inpNote.type = "text"; inpNote.maxLength = 40; inpNote.placeholder = "备注（选填）";
-  inpNote.className = "note-in";
-  var add = h("button","dexp-add","记入当天账本");
-  add.type = "submit";
-  form.appendChild(selCat);
-  form.appendChild(selPayer);
-  form.appendChild(inpAmt);
-  form.appendChild(selCur);
-  form.appendChild(inpNote);
-  form.appendChild(add);
-  form.addEventListener("submit", function(ev){
-    ev.preventDefault();
-    var amt = parseFloat(inpAmt.value);
-    if(isNaN(amt) || amt <= 0) return;
-    xpAdd(d.id, selCat.value, amt, selCur.value, inpNote.value, selPayer.value);
-    inpAmt.value = ""; inpNote.value = "";
-    drawer.classList.remove("open");
-    toggleFormBtn.classList.remove("open");
-    toggleLbl.textContent = "记一笔";
-  });
-  drawer.appendChild(form);
-  box.appendChild(drawer);
-
-  toggleFormBtn.addEventListener("click", function(){
-    var open = drawer.classList.toggle("open");
-    toggleFormBtn.classList.toggle("open", open);
-    toggleLbl.textContent = open ? "收起" : "记一笔";
-    if(open) setTimeout(function(){ inpAmt.focus(); }, 60);
-  });
-
-  var lst = h("div","dexp-list");
-  lst.id = "dexplist-" + d.id;
-  box.appendChild(lst);
-  return box;
 }
 
 function initTabExpenseForm(){
@@ -5233,8 +5302,8 @@ function initTabExpenseForm(){
     var amtEl = document.getElementById("tabExpAmt");
     var curEl = document.getElementById("tabExpCur");
     var noteEl = document.getElementById("tabExpNote");
-    var amt = parseFloat(amtEl.value);
-    if(isNaN(amt) || amt <= 0) return;
+    var amt = parsePositiveAmount(amtEl.value);
+    if(isNaN(amt)){ showToast("请输入大于 0 的合法金额"); return; }
     xpAdd(selDay.value, selCat.value, amt, curEl.value, noteEl.value, selPayer.value);
     amtEl.value = ""; noteEl.value = "";
   });
@@ -5260,46 +5329,6 @@ function initTabExpenseForm(){
   }
 }
 
-function renderDayLists(){
-  var list = xpLoad();
-  DAYS.forEach(function(d){
-    var lst = document.getElementById("dexplist-" + d.id);
-    var sumEl = document.getElementById("dexpsum-" + d.id);
-    if(!lst) return;
-    lst.textContent = "";
-    var mine = list.filter(function(it){ return it.day === d.id; });
-    if(!mine.length){
-      if(sumEl) sumEl.textContent = "未记账";
-      return;
-    }
-    var dayTotal = 0, dMe = 0, dHer = 0, dShare = 0;
-    mine.slice().reverse().forEach(function(it){
-      var cny = cnyOf(it);
-      dayTotal += cny;
-      if(it.payer === "her") dHer += cny;
-      else if(it.payer === "shared") dShare += cny;
-      else dMe += cny;
-      var row = h("div","exp-row");
-      row.appendChild(h("span","tag", it.cat + " · " + payerName(it.payer)));
-      var nm = h("div","nm");
-      nm.appendChild(h("span","", it.note || "（无备注）"));
-      nm.appendChild(h("small","", (it.cur === "JPY" ? "≈ ￥" + cny.toFixed(1) : "")));
-      row.appendChild(nm);
-      row.appendChild(h("span","amt", (it.cur === "JPY" ? "¥" : "￥") + it.amt.toLocaleString("zh-CN")));
-      row.appendChild(makeDelBtn(it.id));
-      lst.appendChild(row);
-    });
-    if(sumEl) sumEl.textContent = "￥" + Math.round(dayTotal) + " · " + mine.length + " 笔";
-    var tot = h("div","exp-row");
-    var tl2 = h("div","nm");
-    tl2.appendChild(h("b","", "当天合计"));
-    tl2.appendChild(h("small","", "我付 ￥" + dMe.toFixed(0) + " · 她付 ￥" + dHer.toFixed(0) + " · 共同 ￥" + dShare.toFixed(0)));
-    tot.appendChild(tl2);
-    tot.appendChild(h("span","amt","￥" + dayTotal.toFixed(0)));
-    lst.appendChild(tot);
-  });
-}
-
 function renderExpCfg(){
   var box = document.getElementById("expcfg");
   if(!box) return;
@@ -5310,8 +5339,8 @@ function renderExpCfg(){
   inp.value = String(xpRate());
   inp.id = "xp-rate";
   inp.addEventListener("change", function(){
-    var v = parseFloat(inp.value);
-    if(!isNaN(v) && v > 0){
+    var v = parsePositiveAmount(inp.value);
+    if(!isNaN(v)){
       applyRate(v, true);
       showToast("汇率已手动设为 1元 = " + (Math.round(v * 100) / 100) + "円");
     }
@@ -5324,11 +5353,51 @@ function renderExpCfg(){
   box.appendChild(syncBtn);
 }
 
+function importExpenseJsonBackup(rawText){
+  var parsed = JSON.parse(String(rawText || "").replace(/^\uFEFF/, ""));
+  if(!Array.isArray(parsed)) throw new Error("JSON 需为记账数组");
+  var validDayIds = DAYS.map(function(d){ return d.id; });
+  var existing = xpLoad();
+  var byId = {};
+  existing.forEach(function(it){ if(it && it.id) byId[String(it.id)] = it; });
+  var added = 0, updated = 0;
+  parsed.forEach(function(raw, idx){
+    if(!raw || typeof raw !== "object") return;
+    var amt = parsePositiveAmount(raw.amt);
+    if(isNaN(amt)) return;
+    var day = validDayIds.indexOf(raw.day) >= 0 ? raw.day : DAYS[0].id;
+    var cat = XP_CATS.indexOf(raw.cat) >= 0 ? raw.cat : "其他";
+    var cur = (raw.cur === "CNY") ? "CNY" : "JPY";
+    var payer = (raw.payer === "her" || raw.payer === "shared") ? raw.payer : "me";
+    var id = String(raw.id || ("imp_" + Date.now() + "_" + idx));
+    var ts = Number(raw.ts) || Date.now();
+    var clean = {
+      id: id, day: day, cat: cat, amt: amt, cur: cur,
+      note: String(raw.note || "").trim().slice(0, 60),
+      payer: payer, ts: ts
+    };
+    if(raw.src) clean.src = String(raw.src);
+    if(cur === "JPY" && Number(raw.rate) > 0) clean.rate = Number(raw.rate);
+    if(!byId[id]){
+      byId[id] = clean;
+      added++;
+    }else if(ts > (Number(byId[id].ts) || 0)){
+      byId[id] = clean;
+      updated++;
+    }
+  });
+  var merged = Object.keys(byId).map(function(k){ return byId[k]; });
+  merged.sort(function(a, b){ return (Number(a.ts) || 0) - (Number(b.ts) || 0); });
+  xpSave(merged);
+  renderExp();
+  return { added: added, updated: updated, total: merged.length };
+}
+
 function renderExpBackup(){
   var box = document.getElementById("expbackup");
   if(!box) return;
   box.textContent = "";
-  box.appendChild(h("span","","本机记账备份："));
+  box.appendChild(h("span","","本机记账备份与恢复："));
   var expBtn = h("button","chipbtn secondary");
   expBtn.type = "button";
   expBtn.appendChild(svgIcon("copy","sm"));
@@ -5355,6 +5424,33 @@ function renderExpBackup(){
     showToast("已导出账单文件");
   });
   box.appendChild(dlBtn);
+
+  var impFile = document.createElement("input");
+  impFile.type = "file";
+  impFile.accept = ".json,application/json";
+  impFile.style.display = "none";
+  impFile.addEventListener("change", function(){
+    if(!impFile.files || !impFile.files[0]) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      try{
+        var r = importExpenseJsonBackup(reader.result);
+        showToast("已恢复：新增 " + r.added + " 笔" + (r.updated ? ("、更新 " + r.updated + " 笔") : "") + " ✓");
+      }catch(e){
+        showToast("JSON 格式无效，未能恢复备份");
+      }
+      impFile.value = "";
+    };
+    reader.readAsText(impFile.files[0], "utf-8");
+  });
+  box.appendChild(impFile);
+
+  var impBtn = h("button","chipbtn");
+  impBtn.type = "button";
+  impBtn.appendChild(svgIcon("plus","sm"));
+  impBtn.appendChild(document.createTextNode("导入 .json 恢复"));
+  impBtn.addEventListener("click", function(){ impFile.click(); });
+  box.appendChild(impBtn);
 }
 
 function renderExp(){
@@ -5444,33 +5540,34 @@ function renderExp(){
     });
   }
 
-  /* 分类对比 + 进度条 */
+  /* 分类对比 + 进度条（双人总预算 = 人均参考 × 2，与双人实际累计口径统一） */
   var cmp = document.getElementById("expcmp");
   if(cmp){
     cmp.textContent = "";
     XP_CATS.forEach(function(c){
       var spent = 0;
       list.forEach(function(it){ if(it.cat === c) spent += cnyOf(it); });
-      var bud = XP_BUDGET[c] || 0;
+      var perBud = XP_BUDGET[c] || 0;
+      var pairBud = perBud * XP_TRAVELERS;
       var row = h("div","cmp-row");
       var top = h("div","cmp-top");
       var left = h("div");
       left.appendChild(h("b","", c));
-      left.appendChild(h("span","", "  预算 ￥" + bud + (bud ? "" : "（未列）")));
+      left.appendChild(h("span","", pairBud ? ("  双人预算 ￥" + pairBud + "（人均 ￥" + perBud + "）") : "  预算未列"));
       top.appendChild(left);
       var right = h("div");
       right.appendChild(h("b","", "实际 ￥" + spent.toFixed(0)));
-      if(bud > 0){
-        var diff = spent - bud;
+      if(pairBud > 0){
+        var diff = spent - pairBud;
         var sp = h("span", diff > 0 ? "over" : "under", " · " + (diff > 0 ? "超 ￥" : "剩 ￥") + Math.abs(diff).toFixed(0));
         right.appendChild(sp);
       }
       top.appendChild(right);
       row.appendChild(top);
-      if(bud > 0){
-        var pct = Math.min(100, Math.round((spent / bud) * 100));
+      if(pairBud > 0){
+        var pct = Math.min(100, Math.round((spent / pairBud) * 100));
         var barBg = h("div","cmp-bar-bg");
-        var barFill = h("div","cmp-bar-fill" + (spent > bud ? " over" : ""));
+        var barFill = h("div","cmp-bar-fill" + (spent > pairBud ? " over" : ""));
         barFill.style.width = pct + "%";
         barBg.appendChild(barFill);
         row.appendChild(barBg);
@@ -5478,12 +5575,57 @@ function renderExp(){
       cmp.appendChild(row);
     });
   }
-
-  renderDayLists();
 }
 
-/* SECTION: bill import（本地解析支付宝/微信账单 CSV，不需要登录任何账号） */
-var TRIP_START = "2027-01-16", TRIP_END = "2027-01-24";
+/* SECTION: bill import（本地解析支付宝 GBK / 微信 UTF-8 账单 CSV，不需要登录任何账号） */
+var TRIP_START = TRIP_DATES[0], TRIP_END = TRIP_DATES[TRIP_DATES.length - 1];
+
+function decodeBillBytes(arrayBuffer){
+  var u8 = new Uint8Array(arrayBuffer);
+  if(typeof TextDecoder === "function"){
+    try{
+      return new TextDecoder("utf-8", { fatal: true }).decode(u8);
+    }catch(e){
+      try{
+        return new TextDecoder("gb18030").decode(u8);
+      }catch(e2){
+        try{ return new TextDecoder("gbk").decode(u8); }catch(e3){}
+      }
+    }
+    return new TextDecoder("utf-8").decode(u8);
+  }
+  var s = "";
+  for(var i=0;i<u8.length;i++) s += String.fromCharCode(u8[i]);
+  return s;
+}
+
+function parseCSVLine(line){
+  var cols = [];
+  var cur = "";
+  var inQuote = false;
+  for(var i=0;i<line.length;i++){
+    var ch = line[i];
+    if(inQuote){
+      if(ch === '"'){
+        if(line[i + 1] === '"'){ cur += '"'; i++; }
+        else inQuote = false;
+      }else{
+        cur += ch;
+      }
+    }else{
+      if(ch === '"'){
+        inQuote = true;
+      }else if(ch === ","){
+        cols.push(cur);
+        cur = "";
+      }else{
+        cur += ch;
+      }
+    }
+  }
+  cols.push(cur);
+  return cols;
+}
 
 function billCat(text){
   var s = text || "";
@@ -5496,41 +5638,55 @@ function billCat(text){
 }
 
 function billDay(dateStr){
-  var m = /(\d{4})-(\d{2})-(\d{2})/.exec(dateStr || "");
+  var m = /(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})(?:\s+(\d{1,2}):(\d{2}))?/.exec(dateStr || "");
   if(!m) return null;
-  var iso = m[1] + "-" + m[2] + "-" + m[3];
-  if(iso < TRIP_START || iso > TRIP_END) return null;
-  var idx = parseInt(m[3], 10) - 16;   /* 1.16 = D1 */
+  var y = parseInt(m[1], 10), mo = parseInt(m[2], 10), d = parseInt(m[3], 10);
+  var iso = y + "-" + String(mo).padStart(2, "0") + "-" + String(d).padStart(2, "0");
+  /* 支付宝/微信账单时间为北京时间，日本时间快 1 小时：若 23:xx 跨入日本次日，优先按日本时间归属 */
+  if(m[4] !== undefined){
+    var dt = new Date(Date.UTC(y, mo - 1, d, parseInt(m[4], 10) + 1, parseInt(m[5], 10)));
+    var jstIso = dt.getUTCFullYear() + "-" + String(dt.getUTCMonth() + 1).padStart(2, "0") + "-" + String(dt.getUTCDate()).padStart(2, "0");
+    var jIdx = TRIP_DATES.indexOf(jstIso);
+    if(jIdx >= 0 && jIdx < DAYS.length) return DAYS[jIdx].id;
+  }
+  var idx = TRIP_DATES.indexOf(iso);
   return (idx >= 0 && idx < DAYS.length) ? DAYS[idx].id : null;
 }
 
 function parseBillCSV(text){
-  var lines = String(text).split(/\r?\n/);
+  var cleanedText = String(text || "").replace(/^\uFEFF/, "");
+  var lines = cleanedText.split(/\r?\n/);
   var rows = [];
-  var dateIx = -1, amtIx = -1, titleIx = -1, orderIdIx = -1;
+  var dateIx = -1, amtIx = -1, titleIx = -1, orderIdIx = -1, dirIx = -1;
   lines.forEach(function(line){
-    var cols = line.split(",");
+    if(!line || !line.trim()) return;
+    var cols = parseCSVLine(line);
     if(dateIx < 0){
       for(var i=0;i<cols.length;i++){
-        var c = cols[i].replace(/"/g,"").trim();
+        var c = cols[i].trim();
         if(/交易时间|付款时间|交易创建时间|^时间$/.test(c)) dateIx = i;
-        else if(/金额|收支出|交易金额/.test(c) && amtIx < 0) amtIx = i;
+        else if(/收\/支|收支类型/.test(c) && dirIx < 0) dirIx = i;
+        else if(/金额|交易金额/.test(c) && amtIx < 0) amtIx = i;
         else if(/商品|商品说明|交易对方|商户|商品名称/.test(c) && titleIx < 0) titleIx = i;
-        else if(/交易号|商户单号|订单号/.test(c) && orderIdIx < 0) orderIdIx = i;
+        else if(/交易号|商户单号|订单号|交易单号/.test(c) && orderIdIx < 0) orderIdIx = i;
       }
       if(dateIx >= 0 && amtIx >= 0) return;
+      dateIx = -1; amtIx = -1; titleIx = -1; orderIdIx = -1; dirIx = -1;
+      return;
     }
-    if(dateIx < 0 || cols.length <= Math.max(dateIx, amtIx)) return;
-    var clean = function(v){ return (v || "").replace(/^"|"$/g,"").trim(); };
+    if(cols.length <= Math.max(dateIx, amtIx)) return;
+    var clean = function(v){ return (v || "").trim(); };
     var dateStr = clean(cols[dateIx]);
-    var amtRaw = clean(cols[amtIx]).replace(/[¥￥,\s]/g,"").replace(/元$/,"");
+    var dirStr = dirIx >= 0 ? clean(cols[dirIx]) : "";
+    if(dirStr && /收入|不计收支|退款/.test(dirStr)) return;
+    var amtRaw = clean(cols[amtIx]).replace(/[¥￥,，\s]/g,"").replace(/元$/,"");
     var amt = parseFloat(amtRaw.replace(/^\+/,""));
-    if(isNaN(amt)) return;
-    var isIncome = /退款|转账收入|收益/.test(clean(cols[titleIx >= 0 ? titleIx : 0]));
-    if(amt > 0 && !/-/.test(clean(cols[amtIx])) && /收入|退款/.test(line)) return;
+    if(isNaN(amt) || amt === 0) return;
+    var title = titleIx >= 0 ? clean(cols[titleIx]) : "";
+    var isIncome = /退款|转账收入|收益/.test(title);
+    if(!dirStr && amt > 0 && !/-/.test(clean(cols[amtIx])) && /收入|退款/.test(line)) return;
     var dayId = billDay(dateStr);
     if(!dayId || isIncome) return;
-    var title = titleIx >= 0 ? clean(cols[titleIx]) : "";
     rows.push({
       day: dayId,
       cat: billCat(title),
@@ -5547,12 +5703,12 @@ function renderExpImport(){
   var box = document.getElementById("expimport");
   if(!box) return;
   box.textContent = "";
-  var lab = h("span","","导入支付宝/微信账单（CSV）：");
+  var lab = h("span","","导入支付宝/微信账单（CSV，自动识别 GBK/UTF-8）：");
   box.appendChild(lab);
   var selPayer = document.createElement("select");
   selPayer.id = "xp-import-payer";
   selPayer.style.minHeight = "40px";
-  selPayer.style.fontSize = "14px";
+  selPayer.style.fontSize = "16px";
   selPayer.style.border = "1px solid #cdc7ba";
   selPayer.style.borderRadius = "8px";
   selPayer.style.padding = "0 8px";
@@ -5575,7 +5731,8 @@ function renderExpImport(){
     if(!file.files || !file.files[0]){ showToast("请先选择 CSV 账单文件"); return; }
     var reader = new FileReader();
     reader.onload = function(){
-      var rows = parseBillCSV(reader.result);
+      var decoded = decodeBillBytes(reader.result);
+      var rows = parseBillCSV(decoded);
       if(!rows.length){
         showToast("未找到 " + TRIP_START + " ~ " + TRIP_END + " 之间的支出记录");
         return;
@@ -5599,10 +5756,10 @@ function renderExpImport(){
       renderExp();
       showToast("已导入 " + fresh.length + " 笔行程期支出 ✓");
     };
-    reader.readAsText(file.files[0], "utf-8");
+    reader.readAsArrayBuffer(file.files[0]);
   });
   box.appendChild(btn);
-  box.appendChild(h("span","provnote","文件只在本机浏览器解析，不上传、无需登录任何账号。"));
+  box.appendChild(h("span","provnote","文件只在本机浏览器解析（支持支付宝 GBK 与微信 UTF-8），不上传、无需登录任何账号。"));
 }
 
 /* SECTION: phrasebook render（日语求助短句，点击可复制） */
@@ -5703,6 +5860,7 @@ function openPhraseModal(it){
   document.getElementById("pmCn").textContent = "中文含义：" + it[2];
   document.getElementById("pmRom").textContent = "中文谐音：" + it[1];
   document.getElementById("pmodalBg").classList.add("open");
+  syncBodyLock();
 }
 function initPhraseModal(){
   var bg = document.getElementById("pmodalBg");
@@ -5712,6 +5870,7 @@ function initPhraseModal(){
   if(!bg) return;
   function close(){
     bg.classList.remove("open");
+    syncBodyLock();
     if(typeof window.speechSynthesis !== "undefined"){
       try{ window.speechSynthesis.cancel(); }catch(e){}
       stopSpeakingUi();
@@ -5796,7 +5955,8 @@ function renderPhraseList(){
 function renderPhrase(){
   var tabs = document.getElementById("phraseTabs");
   if(tabs && !tabs.childElementCount){
-    var items = [{id:"all", label:"全部 (20)", icon:""}].concat(PHRASES.map(function(g, idx){
+    var totalPhr = PHRASES.reduce(function(acc, g){ return acc + (g.items ? g.items.length : 0); }, 0);
+    var items = [{id:"all", label:"全部 (" + totalPhr + ")", icon:""}].concat(PHRASES.map(function(g, idx){
       return {id:String(idx), label:stripEmoji(g.g), icon:PHRASE_ICONS[idx] || ""};
     }));
     items.forEach(function(it){
@@ -5837,9 +5997,6 @@ function renderPhrase(){
   }
   renderPhraseList();
 }
-
-/* SECTION: snow fall (no-op in editorial layout) */
-function initSnow(){}
 
 /* SECTION: optimization modules */
 var HOTEL_CARDS = {
@@ -5885,6 +6042,7 @@ function openHotelModal(stayName){
     copyText(txt, "已复制酒店日文地址");
   };
   document.getElementById("hmodalBg").classList.add("open");
+  syncBodyLock();
 }
 
 function renderHotelQuickCards(){
@@ -5918,8 +6076,9 @@ function initHotelModal(){
   var bg = document.getElementById("hmodalBg");
   var cl = document.getElementById("hmodalClose");
   if(!bg || !cl) return;
-  cl.addEventListener("click", function(){ bg.classList.remove("open"); });
-  bg.addEventListener("click", function(ev){ if(ev.target === bg) bg.classList.remove("open"); });
+  function close(){ bg.classList.remove("open"); syncBodyLock(); }
+  cl.addEventListener("click", close);
+  bg.addEventListener("click", function(ev){ if(ev.target === bg) close(); });
 }
 
 var refreshFxView = null;
@@ -5962,8 +6121,8 @@ function initFxCalc(){
   function refreshFx(){
     var r = xpRate();
     if(title) title.textContent = "汇率 & 10% 退税速算（1元 ≈ " + r + "円）";
-    var v = parseFloat(inp.value);
-    var valid = (!isNaN(v) && v > 0);
+    var v = parsePositiveAmount(inp.value);
+    var valid = !isNaN(v);
     var toTaxTxt = document.getElementById("fxToTaxTxt");
 
     if(fxDir === "jpy2cny"){
@@ -5986,7 +6145,7 @@ function initFxCalc(){
       outCny.textContent = "￥ " + (v / r).toFixed(1);
       outTf.textContent = "￥ " + (v / 1.1 / r).toFixed(1);
       if(box1Sub) box1Sub.textContent = "标价 ¥" + Math.round(v).toLocaleString("zh-CN") + " 円";
-      if(box2Sub) box2Sub.textContent = "预计可退 ¥" + refundJpy.toLocaleString("zh-CN") + " ≈ ￥" + refundCny;
+      if(box2Sub) box2Sub.textContent = "理论满额可退 ¥" + refundJpy.toLocaleString("zh-CN") + " ≈ ￥" + refundCny + "（机构或扣 1.5–3%）";
       if(toTaxTxt) toTaxTxt.textContent = "记入退税单 · 预计退 ￥" + refundCny + " ↓";
     }else{
       if(dirLbl) dirLbl.textContent = "人民币 → 日元";
@@ -6033,8 +6192,8 @@ function initFxCalc(){
   var toTaxBtn = document.getElementById("fxToTaxBtn");
   if(toTaxBtn){
     toTaxBtn.addEventListener("click", function(){
-      var v = parseFloat(inp.value);
-      if(isNaN(v) || v <= 0){ showToast("请先输入含税日元金额"); return; }
+      var v = parsePositiveAmount(inp.value);
+      if(isNaN(v)){ showToast("请先输入含税日元金额"); return; }
       var jpy = (fxDir === "jpy2cny") ? Math.round(v) : Math.round(v * xpRate());
       var taxAmt = document.getElementById("taxAmt");
       var taxShop = document.getElementById("taxShop");
@@ -6089,8 +6248,8 @@ function initTaxRefund(){
   }
 
   function calcTaxJpy(item){
-    var pct = item.pct === 8 ? 0.08 : 0.10;
-    return Math.round(item.amt - item.amt / (1 + pct));
+    var pct = Number(item.pct) === 8 ? 0.08 : 0.10;
+    return Math.round((Number(item.amt) || 0) - (Number(item.amt) || 0) / (1 + pct));
   }
 
   function renderTax(){
@@ -6107,7 +6266,7 @@ function initTaxRefund(){
     });
     var pendingCny = pendingJpy / r;
     if(totalCnyEl) totalCnyEl.textContent = "￥ " + Math.round(pendingCny).toLocaleString("zh-CN");
-    if(totalSubEl) totalSubEl.textContent = pendingCnt + " 笔待核验 · 约 " + pendingJpy.toLocaleString("zh-CN") + " 円（共 " + items.length + " 笔）";
+    if(totalSubEl) totalSubEl.textContent = pendingCnt + " 笔待核验 · 理论约 " + pendingJpy.toLocaleString("zh-CN") + " 円（共 " + items.length + " 笔，机构或扣 1.5–3% 手续费）";
 
     if(pendingBadge){
       if(items.length === 0) pendingBadge.textContent = "暂无记录";
@@ -6140,8 +6299,11 @@ function initTaxRefund(){
       var top = h("div","tax-row-top");
       var info = h("div");
       info.appendChild(h("div","tax-shop", it.shop));
+      var safePct = Number(it.pct) === 8 ? 8 : 10;
+      var safeAmt = Math.round(Number(it.amt) || 0);
       var meta = h("div","tax-meta");
-      meta.innerHTML = "含税 ¥" + Math.round(it.amt).toLocaleString("zh-CN") + "（" + (it.pct || 10) + "%） · 预计退 <b>¥" + tj.toLocaleString("zh-CN") + " ≈ ￥" + tc + "</b>";
+      meta.appendChild(document.createTextNode("含税 ¥" + safeAmt.toLocaleString("zh-CN") + "（" + safePct + "%） · 预计退 "));
+      meta.appendChild(h("b","", "¥" + tj.toLocaleString("zh-CN") + " ≈ ￥" + tc));
       info.appendChild(meta);
       top.appendChild(info);
 
@@ -6189,9 +6351,9 @@ function initTaxRefund(){
   form.addEventListener("submit", function(ev){
     ev.preventDefault();
     var shop = (shopIn.value || "").trim();
-    var amt = parseFloat(amtIn.value);
+    var amt = parsePositiveAmount(amtIn.value);
     var pct = parseInt(rateSel ? rateSel.value : "10", 10) === 8 ? 8 : 10;
-    if(!shop || isNaN(amt) || amt <= 0){ showToast("请填写店名与含税日元金额"); return; }
+    if(!shop || isNaN(amt)){ showToast("请填写店名与合法的含税日元金额"); return; }
     if(amt < 5400){ showToast("提示：日本免税通常需同店同日不含税满 5,000 円"); }
     var arr = loadTaxItems();
     arr.unshift({
@@ -6325,10 +6487,11 @@ function initPwaOffline(){
 
 document.addEventListener("keydown", function(ev){
   if(ev.key === "Escape"){
-    ["hmodalBg","pmodalBg","icmodalBg"].forEach(function(id){
+    ["hmodalBg","pmodalBg","icmodalBg","tmodalBg"].forEach(function(id){
       var el = document.getElementById(id);
       if(el) el.classList.remove("open");
     });
+    syncBodyLock();
     if(typeof window.speechSynthesis !== "undefined"){
       try{ window.speechSynthesis.cancel(); }catch(e){}
       stopSpeakingUi();
@@ -6340,6 +6503,7 @@ document.addEventListener("keydown", function(ev){
 var FLIGHTS = [
   {
     day:"D1 · 1.16 六",
+    dayId:"d1",
     dayIdx:0,
     title:"去程 · 成都 → 香港 → 札幌",
     legs:[
@@ -6353,17 +6517,19 @@ var FLIGHTS = [
   },
   {
     day:"D6 · 1.21 四",
+    dayId:"d6",
     dayIdx:5,
     title:"日本国内段 · 旭川 → 东京",
     legs:[
       { depTime:"14:30", depCode:"AKJ", depApt:"旭川空港", arrTime:"16:15", arrCode:"HND", arrApt:"羽田 T2", flightNo:"国内线", dur:"1h45m" }
     ],
     footType:"warn",
-    footTag:"时间红线",
-    foot:"提前 1–1.5h 值机托运；旭川站赴机场最晚坐 12:28 JR（50 分 / 750 円），KingBear 11:00 开门即点单。"
+    footTag:"大巴红线",
+    foot:"旭川机场不通 JR！须出旭川站北口至 9 号巴士站台乘机场联络大巴（35–45 分 / 1,000 円，不支持 Suica，备现金或 Visa/JCB 拍卡）；推荐 11:56 班次，12:00～13:11 整整 70 分钟无车（错过只能约 4,500 円打车）；KingBear 11:00 开门即点单。"
   },
   {
     day:"D9 · 1.24 日",
+    dayId:"d9",
     dayIdx:8,
     title:"回程 · 东京 → 北京 → 成都",
     legs:[
@@ -6415,7 +6581,7 @@ var PACK_GROUPS = [
     id:"carry",
     title:"随身电子与应急",
     items:[
-      { id:"p_taxbag", name:"退税商品专用收纳袋 / 行李层", note:"羽田 T3 必须先海关核验再托运，若抽中红屏需整单出示商品（少一件整张小票作废）" },
+      { id:"p_taxbag", name:"退税商品专用收纳袋 / 行李层", note:"2026.11 新制已取消消耗品密封袋，但羽田 T3 须先核验再托运；集中收纳便于红屏抽检完整出示（消耗品勿在境内用完）" },
       { id:"p_power", name:"充电宝（必须随身，不可托运）", note:"低温耗电快 + 迪士尼高频刷 App 必备" },
       { id:"p_plug", name:"转换插头（日本双扁插）", note:"两孔扁插直插可用；三孔插头需自备转换头" },
       { id:"p_rain", name:"折叠伞 / 轻便雨衣", note:"迪士尼飞溅山防湿身 & 东京冬季阵雨备用" },
@@ -6443,16 +6609,19 @@ function loadPackState(){
   try{ return JSON.parse(localStorage.getItem(PACK_KEY) || "{}") || {}; }
   catch(e){ return {}; }
 }
-function savePackState(map){
+function savePackState(map, changedKeys){
   try{ localStorage.setItem(PACK_KEY, JSON.stringify(map)); }catch(e){}
-  if(typeof cloudMarkDirty === "function") cloudMarkDirty("pack");
+  if(typeof cloudMarkDirty === "function") cloudMarkDirty("pack", null, changedKeys);
 }
 
 function renderFlights(){
   var box = document.getElementById("kitFlights");
   if(!box) return;
   box.textContent = "";
+  var curPlan = planLoad();
   FLIGHTS.forEach(function(f){
+    var targetSlot = (f.dayId && curPlan && Array.isArray(curPlan.dayMap)) ? curPlan.dayMap.indexOf(f.dayId) : -1;
+    if(targetSlot < 0) targetSlot = f.dayIdx;
     var card = h("div","bpass");
     var top = h("div","bpass-top");
     var tl = h("div","bpass-top-l");
@@ -6461,11 +6630,13 @@ function renderFlights(){
     top.appendChild(tl);
     var jump = h("button","bpass-jump");
     jump.type = "button";
-    jump.textContent = "看 " + DAYS[f.dayIdx].nav + " 行程";
+    jump.textContent = "看 " + DAYS[targetSlot].nav + " 行程";
     jump.appendChild(svgIcon("chevronRight","sm"));
     jump.addEventListener("click", function(){
+      var latestPlan = planLoad();
+      var slot = (f.dayId && latestPlan && Array.isArray(latestPlan.dayMap)) ? latestPlan.dayMap.indexOf(f.dayId) : -1;
       switchTab("trip");
-      showPage(f.dayIdx);
+      showPage(slot >= 0 ? slot : f.dayIdx);
     });
     top.appendChild(jump);
     card.appendChild(top);
@@ -6578,7 +6749,7 @@ function initPacking(){
           var cur = loadPackState();
           if(cur[it.id]) delete cur[it.id];
           else cur[it.id] = 1;
-          savePackState(cur);
+          savePackState(cur, [it.id]);
           renderPack();
         });
         wrap.appendChild(btn);
@@ -6618,7 +6789,9 @@ function initPacking(){
       resetArmed = false;
       resetBtn.classList.remove("arm");
       resetBtn.textContent = "清空勾选";
-      savePackState({});
+      var allPackIds = [];
+      PACK_GROUPS.forEach(function(g){ g.items.forEach(function(it){ allPackIds.push(it.id); }); });
+      savePackState({}, allPackIds);
       if(onlyUnchecked){
         onlyUnchecked = false;
         if(filterBtn){ filterBtn.classList.remove("on"); filterBtn.textContent = "仅看未备齐"; }
@@ -6903,34 +7076,45 @@ function fujiVisGrade(cloud, precipProb){
   return { lv:"poor", label:"大概率云雾遮挡", score: 10 };
 }
 
-function buildFujiAdvisor(wxCache){
+function buildFujiAdvisor(wxCache, plan){
+  var p = plan || planLoad();
+  var fujiSlot = (p && Array.isArray(p.dayMap)) ? p.dayMap.indexOf("d8") : 7;
+  if(fujiSlot < 0) fujiSlot = 7;
+  var disneySlot = (p && Array.isArray(p.dayMap)) ? p.dayMap.indexOf("d7") : 6;
+  if(disneySlot < 0) disneySlot = 6;
+  var fujiDate = TRIP_DATES[fujiSlot] || "2027-01-23";
+  var disneyDate = TRIP_DATES[disneySlot] || "2027-01-22";
+  var fujiShort = DAYS[fujiSlot] ? (DAYS[fujiSlot].nav + " · " + DAYS[fujiSlot].date) : "D8 · 1.23";
+  var disneyShort = DAYS[disneySlot] ? (DAYS[disneySlot].nav + " · " + DAYS[disneySlot].date) : "D7 · 1.22";
+  var isSwapped = (fujiSlot === 6 && disneySlot === 7);
+
   var locArr = (wxCache && wxCache.locs) ? wxCache.locs : null;
   var fujiLoc = (locArr && locArr[6]) ? locArr[6] : null;
   if(fujiLoc && fujiLoc.daily && Array.isArray(fujiLoc.daily.time)){
-    var i7 = fujiLoc.daily.time.indexOf("2027-01-22");
-    var i8 = fujiLoc.daily.time.indexOf("2027-01-23");
-    if(i7 >= 0 && i8 >= 0){
-      var c7 = Math.round(fujiLoc.daily.cloud_cover_mean[i7]);
-      var c8 = Math.round(fujiLoc.daily.cloud_cover_mean[i8]);
-      var p7 = Math.round((fujiLoc.daily.precipitation_probability_max && fujiLoc.daily.precipitation_probability_max[i7]) || 0);
-      var p8 = Math.round((fujiLoc.daily.precipitation_probability_max && fujiLoc.daily.precipitation_probability_max[i8]) || 0);
-      var g7 = fujiVisGrade(c7, p7);
-      var g8 = fujiVisGrade(c8, p8);
-      if((g8.lv === "poor" || g8.lv === "fair") && (g7.lv === "best" || (g7.lv === "good" && g7.score - g8.score >= 20))){
+    var iFuji = fujiLoc.daily.time.indexOf(fujiDate);
+    var iAlt = fujiLoc.daily.time.indexOf(disneyDate);
+    if(iFuji >= 0 && iAlt >= 0){
+      var cFuji = Math.round(fujiLoc.daily.cloud_cover_mean[iFuji]);
+      var cAlt = Math.round(fujiLoc.daily.cloud_cover_mean[iAlt]);
+      var pFuji = Math.round((fujiLoc.daily.precipitation_probability_max && fujiLoc.daily.precipitation_probability_max[iFuji]) || 0);
+      var pAlt = Math.round((fujiLoc.daily.precipitation_probability_max && fujiLoc.daily.precipitation_probability_max[iAlt]) || 0);
+      var gFuji = fujiVisGrade(cFuji, pFuji);
+      var gAlt = fujiVisGrade(cAlt, pAlt);
+      if((gFuji.lv === "poor" || gFuji.lv === "fair") && (gAlt.lv === "best" || (gAlt.lv === "good" && gAlt.score - gFuji.score >= 20))){
         return {
           cls: "swap",
-          html: "<b>富士山换日建议</b>：1.22 河口湖<b>" + g7.label + "</b>（云量 " + c7 + "%），明显优于 1.23（云量 " + c8 + "%）→ 建议在 1.20 退订窗前把「迪士尼 ⇄ 富士山」对调！"
+          html: "<b>富士山换日建议（当前在 " + fujiShort + "）</b>：" + disneyShort + " 河口湖<b>" + gAlt.label + "</b>（云量 " + cAlt + "%），明显优于 " + fujiShort + "（云量 " + cFuji + "%）→ 建议在 1.20 退订窗前把「迪士尼 ⇄ 富士山」" + (isSwapped ? "换回原日！" : "对调！")
         };
       }
-      if(g8.lv === "best" || g8.lv === "good"){
+      if(gFuji.lv === "best" || gFuji.lv === "good"){
         return {
           cls: "good",
-          html: "<b>富士山可见度参谋</b>：1.23 河口湖<b>" + g8.label + "</b>（云量 " + c8 + "%）· 无需换日，按原计划 D8 出发即可。"
+          html: "<b>富士山可见度参谋（当前在 " + fujiShort + "）</b>：" + fujiShort + " 河口湖<b>" + gFuji.label + "</b>（云量 " + cFuji + "%）· " + (isSwapped ? "当前已对调至更佳日期，按现计划出发即可。" : "无需换日，按原计划 " + fujiShort + " 出发即可。")
         };
       }
       return {
         cls: "",
-        html: "<b>富士山可见度参谋</b>：1.22（云量 " + c7 + "%）与 1.23（云量 " + c8 + "%）云层均偏多，1.20 免费退订截止前再盯一次。"
+        html: "<b>富士山可见度参谋（当前在 " + fujiShort + "）</b>：" + fujiShort + "（云量 " + cFuji + "%）与 " + disneyShort + "（云量 " + cAlt + "%）云层均偏多，1.20 免费退订截止前再盯一次。"
       };
     }
   }
@@ -6939,12 +7123,12 @@ function buildFujiAdvisor(wxCache){
     var cg = fujiVisGrade(cc, 0);
     return {
       cls: (cg.lv === "best" || cg.lv === "good") ? "good" : "",
-      html: "<b>见富士 &amp; 换日参谋</b>：今日河口湖实况云量 " + cc + "% · <b>" + cg.label + "</b>（1月8日起自动对比 D7/D8 云量给出迪士尼⇄富士山换日建议）"
+      html: "<b>见富士 &amp; 换日参谋（当前在 " + fujiShort + "）</b>：今日河口湖实况云量 " + cc + "% · <b>" + cg.label + "</b>（1月8日起自动对比 " + fujiShort + " / " + disneyShort + " 云量给出换日建议）"
     };
   }
   return {
     cls: "",
-    html: "<b>见富士 &amp; 换日参谋</b>：进入 16 天预报期（1月8日）后自动对比 1.22 / 1.23 河口湖云量，在 1.20 退订窗前提示是否与迪士尼换日。"
+    html: "<b>见富士 &amp; 换日参谋（当前在 " + fujiShort + "）</b>：进入 16 天预报期（1月8日）后自动对比 " + fujiShort + " / " + disneyShort + " 河口湖云量，在 1.20 退订窗前提示是否与迪士尼换日。"
   };
 }
 
@@ -7006,7 +7190,7 @@ function buildNodeStampMeta(itemKey, wxCache, overrideDate){
       return { cls:"light", icon:"sunset", txt:"雪原晚霞窗口 · 日落 " + s.sunset + "（蓝调至 " + s.blueEnd + "），塔顶室内展望台可避寒追光" };
     case "d6_1":
       var asaMin = (s.depMin !== null) ? s.depMin : -13;
-      return { cls:"delta", icon:"coat", txt:"2小时跨越 +" + Math.max(8, s.max - asaMin) + "°C 温差 · 羽田落地回升至 " + s.max + "°C 左右（若当日亮起大雪通告，优先乘 11:54 头班 JR）" };
+      return { cls:"delta", icon:"coat", txt:"2小时跨越 +" + Math.max(8, s.max - asaMin) + "°C 温差 · 羽田落地回升至 " + s.max + "°C 左右（若当日亮起大雪通告，优先提前坐 11:16 机场大巴，9号站台发车、12:00–13:11 无车）" };
     case "d7_3":
       return { cls:"", icon:"wind", txt:"东京湾舞滨海风 · 夜间站立等巡游体感约 " + s.feel + "°C（高空强风时烟花易取消）" };
     case "d8_1":
@@ -7088,7 +7272,7 @@ function fetchOpenMeteoBatch(){
     "&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,cloud_cover" +
     "&daily=weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_max,apparent_temperature_min,sunset,snowfall_sum,precipitation_probability_max,wind_speed_10m_max,cloud_cover_mean" +
     "&forecast_days=16&timezone=Asia%2FTokyo";
-  return fetch(url)
+  return fetchWithTimeout(url, null, 8000)
     .then(function(r){ return r.ok ? r.json() : Promise.reject(); })
     .then(function(arr){
       if(!Array.isArray(arr) || !arr.length) return;
@@ -7101,7 +7285,7 @@ function fetchOpenMeteoBatch(){
 function fetchJmaWarnings(){
   var offices = ["016000","012000","130000","120000","190000"];
   var tasks = offices.map(function(off){
-    return fetch("https://www.jma.go.jp/bosai/warning/data/r8/" + off + ".json")
+    return fetchWithTimeout("https://www.jma.go.jp/bosai/warning/data/r8/" + off + ".json", null, 8000)
       .then(function(r){ return r.ok ? r.json() : null; })
       .catch(function(){ return null; });
   });
@@ -7149,47 +7333,108 @@ function initTravelWeather(){
   }
 }
 
-/* SECTION: Two-Person Cloud Sync Engine (Supabase REST · Offline-First · Smart Merge) */
+/* SECTION: Two-Person Cloud Sync Engine (Supabase REST · Private Room · Timeout-Safe · Fine-Grained Merge) */
 var SYNC_URL = "https://uotpadzmffpnxlqtjwdo.supabase.co/rest/v1/trip_sync";
 var SYNC_KEY = "sb_publishable_210sb1VXE4ubXZb-0afQKw_pUMGLykh";
 var SYNC_ROOM_KEY = "jp_trip_sync_room_v1";
 var SYNC_META_KEY = "jp_trip_sync_meta_v1";
-var SYNC_DEFAULT_ROOM = "japan-2027-shared";
+var SYNC_LEGACY_PUBLIC_ROOM = "japan-2027-shared";
 
 var _cloudApplying = false;
 var _cloudSyncing = false;
 var _cloudPendingPush = false;
 var _cloudDebounceTimer = null;
-var _cloudStatus = "idle"; /* idle | syncing | ok | dirty | offline | err */
+var _cloudStatus = "idle"; /* unconfigured | idle | syncing | ok | dirty | offline | err */
 var _cloudLastOkTs = 0;
 var _cloudLastErr = "";
 
+function cloudCleanRoom(room){
+  return String(room || "").trim().replace(/[^\w\-\u4e00-\u9fa5]/g, "").slice(0, 36);
+}
+function cloudIsPrivateRoom(room){
+  var clean = cloudCleanRoom(room);
+  return clean.length >= 4 && clean !== SYNC_LEGACY_PUBLIC_ROOM;
+}
 function cloudGetRoom(){
   try{
-    var r = (localStorage.getItem(SYNC_ROOM_KEY) || "").trim();
-    return r || SYNC_DEFAULT_ROOM;
-  }catch(e){ return SYNC_DEFAULT_ROOM; }
+    var r = cloudCleanRoom(localStorage.getItem(SYNC_ROOM_KEY) || "");
+    return cloudIsPrivateRoom(r) ? r : "";
+  }catch(e){ return ""; }
 }
 function cloudSetRoom(room){
-  var clean = String(room || "").trim().replace(/[^\w\-\u4e00-\u9fa5]/g, "").slice(0, 36);
-  if(!clean) clean = SYNC_DEFAULT_ROOM;
+  var clean = cloudCleanRoom(room);
+  if(!cloudIsPrivateRoom(clean)) return "";
   try{ localStorage.setItem(SYNC_ROOM_KEY, clean); }catch(e){}
   return clean;
 }
-function cloudLoadMeta(){
-  var def = {
+function cloudGeneratePrivateRoom(){
+  var alphabet = "abcdefghjkmnpqrstuvwxyz23456789";
+  var bytes = [];
+  if(typeof crypto !== "undefined" && crypto.getRandomValues){
+    var arr = new Uint8Array(8);
+    crypto.getRandomValues(arr);
+    for(var i=0;i<arr.length;i++) bytes.push(arr[i]);
+  }else{
+    for(var j=0;j<8;j++) bytes.push(Math.floor(Math.random() * 256));
+  }
+  var code = "";
+  for(var k=0;k<8;k++){
+    if(k === 4) code += "-";
+    code += alphabet[bytes[k] % alphabet.length];
+  }
+  return "jp27-" + code;
+}
+function cloudShareUrl(room){
+  if(!room) return "";
+  var base = (window.location.origin && window.location.origin !== "null")
+    ? (window.location.origin + window.location.pathname)
+    : window.location.href.split("#")[0];
+  return base + "#room=" + encodeURIComponent(room);
+}
+function cloudParseHashRoom(){
+  try{
+    var hash = String(window.location.hash || "");
+    var m = hash.match(/(?:^#|&)room=([^&]+)/i);
+    if(!m) return "";
+    var decoded = decodeURIComponent(m[1]);
+    var clean = cloudCleanRoom(decoded);
+    return cloudIsPrivateRoom(clean) ? clean : "";
+  }catch(e){ return ""; }
+}
+
+function cloudDefaultMeta(){
+  return {
     ts: { plan:0, done:0, meal:0, pack:0, exp:0, tax:0 },
+    keyTs: { done:{}, meal:{}, pack:{} },
+    planMeta: { dayMapTs:0, dayTs:{}, customTs:{}, deletedCustom:{} },
     deleted: { exp:{}, tax:{} },
     dirty: false
   };
+}
+function cloudLoadMeta(){
+  var def = cloudDefaultMeta();
   try{
     var raw = JSON.parse(localStorage.getItem(SYNC_META_KEY) || "null");
     if(!raw || typeof raw !== "object") return def;
+    var rk = raw.keyTs || {};
+    var rp = raw.planMeta || {};
+    var rd = raw.deleted || {};
     return {
       ts: Object.assign({}, def.ts, raw.ts || {}),
+      keyTs: {
+        done: (rk.done && typeof rk.done === "object") ? rk.done : {},
+        meal: (rk.meal && typeof rk.meal === "object") ? rk.meal : {},
+        pack: (rk.pack && typeof rk.pack === "object") ? rk.pack : {}
+      },
+      planMeta: {
+        dayMapTs: Number(rp.dayMapTs) || 0,
+        dayTs: (rp.dayTs && typeof rp.dayTs === "object") ? rp.dayTs : {},
+        customTs: (rp.customTs && typeof rp.customTs === "object") ? rp.customTs : {},
+        deletedCustom: (rp.deletedCustom && typeof rp.deletedCustom === "object") ? rp.deletedCustom : {}
+      },
       deleted: {
-        exp: (raw.deleted && raw.deleted.exp) ? raw.deleted.exp : {},
-        tax: (raw.deleted && raw.deleted.tax) ? raw.deleted.tax : {}
+        exp: (rd.exp && typeof rd.exp === "object") ? rd.exp : {},
+        tax: (rd.tax && typeof rd.tax === "object") ? rd.tax : {}
       },
       dirty: !!raw.dirty
     };
@@ -7197,6 +7442,13 @@ function cloudLoadMeta(){
 }
 function cloudSaveMeta(meta){
   try{ localStorage.setItem(SYNC_META_KEY, JSON.stringify(meta)); }catch(e){}
+}
+function cloudTrimMap(obj, maxKeys){
+  var keys = Object.keys(obj || {});
+  if(keys.length <= maxKeys) return obj;
+  keys.sort(function(a, b){ return (obj[a] || 0) - (obj[b] || 0); });
+  for(var i=0;i<keys.length - maxKeys;i++) delete obj[keys[i]];
+  return obj;
 }
 function cloudFmtTime(ts){
   if(!ts) return "尚未同步";
@@ -7211,10 +7463,12 @@ function updateSyncPillUI(){
   var pill = document.getElementById("pwaPill");
   var txt = document.getElementById("pwaPillText");
   var offline = !navigator.onLine;
+  var room = cloudGetRoom();
   var meta = cloudLoadMeta();
 
   var st = _cloudStatus;
-  if(offline) st = "offline";
+  if(!room) st = "unconfigured";
+  else if(offline) st = "offline";
   else if(_cloudSyncing) st = "syncing";
   else if(meta.dirty && st !== "err") st = "dirty";
 
@@ -7222,10 +7476,12 @@ function updateSyncPillUI(){
     pill.classList.toggle("offline", st === "offline");
     pill.classList.toggle("syncing", st === "syncing");
     pill.classList.toggle("dirty", st === "dirty");
+    pill.classList.toggle("unconfigured", st === "unconfigured");
     pill.classList.toggle("err", st === "err");
   }
   if(txt){
-    if(st === "offline") txt.textContent = meta.dirty ? "离线·待传" : "离线";
+    if(st === "unconfigured") txt.textContent = "设置同步";
+    else if(st === "offline") txt.textContent = meta.dirty ? "离线·待传" : "离线";
     else if(st === "syncing") txt.textContent = "同步中";
     else if(st === "dirty") txt.textContent = "待同步";
     else if(st === "err") txt.textContent = "重试同步";
@@ -7235,40 +7491,101 @@ function updateSyncPillUI(){
 
   var desc = document.getElementById("syncStatusDesc");
   var last = document.getElementById("syncLastTime");
-  if(last) last.textContent = _cloudLastOkTs ? ("上次同步 " + cloudFmtTime(_cloudLastOkTs)) : "等待首次同步";
+  if(last) last.textContent = !room ? "未绑定口令" : (_cloudLastOkTs ? ("上次同步 " + cloudFmtTime(_cloudLastOkTs)) : "等待首次同步");
   if(desc){
-    if(st === "offline") desc.textContent = "当前离线，改动已保存在本机，联网后自动上传";
+    if(st === "unconfigured") desc.textContent = "点击下方设置专属私密同步口令（已停用公开默认房防串房）";
+    else if(st === "offline") desc.textContent = "当前离线，改动已保存在本机，联网后自动细粒度合并上传";
     else if(st === "syncing") desc.textContent = "正在与云端合并双人数据…";
     else if(st === "err") desc.textContent = "同步暂未成功（" + (_cloudLastErr || "网络波动") + "），点下方可重试";
     else if(st === "dirty") desc.textContent = "本机有新改动等待上传，即将自动同步";
-    else desc.textContent = "双人云端同步正常 · 房间：" + cloudGetRoom();
+    else desc.textContent = "双人云端同步正常 · 专属房间：" + room;
   }
 }
 
-function cloudMarkDirty(section, deletedId){
+function cloudMarkDirty(section, deletedId, extra){
   if(_cloudApplying) return;
   var meta = cloudLoadMeta();
   var now = Date.now();
   if(section && meta.ts[section] !== undefined){
     meta.ts[section] = now;
   }
+  if((section === "done" || section === "meal" || section === "pack") && Array.isArray(extra)){
+    extra.forEach(function(k){
+      if(k !== undefined && k !== null && String(k)) meta.keyTs[section][String(k)] = now;
+    });
+  }
+  if(section === "plan" && extra && typeof extra === "object"){
+    if(extra.dayMapChanged || extra.resetAll) meta.planMeta.dayMapTs = now;
+    if(extra.dayId) meta.planMeta.dayTs[String(extra.dayId)] = now;
+    if(extra.resetAll){
+      DAYS.forEach(function(d){ meta.planMeta.dayTs[d.id] = now; });
+    }
+    if(extra.customId) meta.planMeta.customTs[String(extra.customId)] = now;
+    if(extra.deletedCustomId){
+      meta.planMeta.deletedCustom[String(extra.deletedCustomId)] = now;
+      cloudTrimMap(meta.planMeta.deletedCustom, 300);
+    }
+    if(Array.isArray(extra.deletedCustomIds)){
+      extra.deletedCustomIds.forEach(function(cid){
+        if(cid) meta.planMeta.deletedCustom[String(cid)] = now;
+      });
+      cloudTrimMap(meta.planMeta.deletedCustom, 300);
+    }
+  }
   if(deletedId && (section === "exp" || section === "tax")){
     meta.deleted[section][String(deletedId)] = now;
-    var keys = Object.keys(meta.deleted[section]);
-    if(keys.length > 300){
-      keys.sort(function(a, b){ return meta.deleted[section][a] - meta.deleted[section][b]; });
-      for(var i=0;i<keys.length - 300;i++) delete meta.deleted[section][keys[i]];
-    }
+    cloudTrimMap(meta.deleted[section], 300);
   }
   meta.dirty = true;
   cloudSaveMeta(meta);
   updateSyncPillUI();
 
+  if(!cloudGetRoom()) return;
   if(_cloudDebounceTimer) clearTimeout(_cloudDebounceTimer);
   _cloudDebounceTimer = setTimeout(function(){
     _cloudDebounceTimer = null;
     cloudSyncNow(false);
   }, 650);
+}
+
+function cloudStampLocalDataForMigration(meta){
+  var now = Date.now();
+  var plan = planLoad();
+  var done = doneLoad();
+  var meal = mealPickLoad();
+  var pack = loadPackState();
+  var exp = xpLoad();
+  var tax = loadTaxItems();
+
+  if(planAnyModified(plan)){
+    meta.ts.plan = now;
+    if(JSON.stringify(plan.dayMap) !== JSON.stringify(DAYS.map(function(d){ return d.id; }))){
+      meta.planMeta.dayMapTs = now;
+    }
+    Object.keys(plan.days || {}).forEach(function(did){
+      meta.planMeta.dayTs[did] = now;
+      var cus = plan.days[did] && plan.days[did].custom;
+      if(cus){
+        Object.keys(cus).forEach(function(cid){ meta.planMeta.customTs[cid] = now; });
+      }
+    });
+  }
+  if(Object.keys(done).length){
+    meta.ts.done = now;
+    Object.keys(done).forEach(function(k){ meta.keyTs.done[k] = now; });
+  }
+  if(Object.keys(meal).length){
+    meta.ts.meal = now;
+    Object.keys(meal).forEach(function(k){ meta.keyTs.meal[k] = now; });
+  }
+  if(Object.keys(pack).length){
+    meta.ts.pack = now;
+    Object.keys(pack).forEach(function(k){ meta.keyTs.pack[k] = now; });
+  }
+  if(exp.length) meta.ts.exp = now;
+  if(tax.length) meta.ts.tax = now;
+  meta.dirty = true;
+  return meta;
 }
 
 function cloudBuildLocalSnapshot(meta){
@@ -7288,13 +7605,193 @@ function cloudBuildLocalSnapshot(meta){
   if(!meta.ts.tax && tax.length) meta.ts.tax = 1;
 
   return {
-    v: 1,
-    plan: { ts: meta.ts.plan || 0, data: plan },
-    done: { ts: meta.ts.done || 0, data: done },
-    meal: { ts: meta.ts.meal || 0, data: meal },
-    pack: { ts: meta.ts.pack || 0, data: pack },
+    v: 2,
+    plan: { ts: meta.ts.plan || 0, data: plan, planMeta: meta.planMeta },
+    done: { ts: meta.ts.done || 0, data: done, keyTs: meta.keyTs.done || {} },
+    meal: { ts: meta.ts.meal || 0, data: meal, keyTs: meta.keyTs.meal || {} },
+    pack: { ts: meta.ts.pack || 0, data: pack, keyTs: meta.keyTs.pack || {} },
     exp:  { ts: meta.ts.exp  || 0, items: exp, deleted: meta.deleted.exp || {} },
     tax:  { ts: meta.ts.tax  || 0, items: tax, deleted: meta.deleted.tax || {} }
+  };
+}
+
+function cloudMergeKeyMap(localSec, remoteSec){
+  var lData = (localSec && localSec.data && typeof localSec.data === "object") ? localSec.data : {};
+  var rData = (remoteSec && remoteSec.data && typeof remoteSec.data === "object") ? remoteSec.data : {};
+  var lKeyTs = (localSec && localSec.keyTs && typeof localSec.keyTs === "object") ? localSec.keyTs : {};
+  var rKeyTs = (remoteSec && remoteSec.keyTs && typeof remoteSec.keyTs === "object") ? remoteSec.keyTs : {};
+  var lSecTs = (localSec && localSec.ts) || 0;
+  var rSecTs = (remoteSec && remoteSec.ts) || 0;
+  var remoteHasKeyTs = Object.keys(rKeyTs).length > 0;
+  var localHasKeyTs = Object.keys(lKeyTs).length > 0;
+
+  var allKeys = {};
+  Object.keys(lData).forEach(function(k){ allKeys[k] = 1; });
+  Object.keys(rData).forEach(function(k){ allKeys[k] = 1; });
+  Object.keys(lKeyTs).forEach(function(k){ allKeys[k] = 1; });
+  Object.keys(rKeyTs).forEach(function(k){ allKeys[k] = 1; });
+
+  var mergedData = {};
+  var mergedKeyTs = {};
+  var maxTs = Math.max(lSecTs, rSecTs);
+
+  Object.keys(allKeys).sort().forEach(function(k){
+    var inL = Object.prototype.hasOwnProperty.call(lData, k);
+    var inR = Object.prototype.hasOwnProperty.call(rData, k);
+    var lkt = Number(lKeyTs[k]) || (inL ? (lSecTs || 1) : 0);
+    var rkt = Number(rKeyTs[k]) || (inR ? (rSecTs || 1) : 0);
+
+    /* Backward compat with v26 payloads lacking keyTs: if legacy remote explicitly wiped a key after our unkeyed state */
+    if(!remoteHasKeyTs && !inR && inL && !lKeyTs[k] && rSecTs > lSecTs){
+      rkt = rSecTs;
+    }
+    if(!localHasKeyTs && !inL && inR && !rKeyTs[k] && lSecTs > rSecTs){
+      lkt = lSecTs;
+    }
+
+    if(rkt > lkt){
+      if(inR) mergedData[k] = rData[k];
+      if(rkt > 0) mergedKeyTs[k] = rkt;
+      if(rkt > maxTs) maxTs = rkt;
+    }else if(lkt > rkt){
+      if(inL) mergedData[k] = lData[k];
+      if(lkt > 0) mergedKeyTs[k] = lkt;
+      if(lkt > maxTs) maxTs = lkt;
+    }else{
+      if(inL) mergedData[k] = lData[k];
+      else if(inR) mergedData[k] = rData[k];
+      if(lkt > 0) mergedKeyTs[k] = lkt;
+    }
+  });
+
+  var lJson = JSON.stringify(lData);
+  var rJson = JSON.stringify(rData);
+  var mJson = JSON.stringify(mergedData);
+  return {
+    ts: maxTs,
+    data: mergedData,
+    keyTs: mergedKeyTs,
+    changedLocal: (mJson !== lJson || JSON.stringify(mergedKeyTs) !== JSON.stringify(lKeyTs)),
+    needPush: (mJson !== rJson || JSON.stringify(mergedKeyTs) !== JSON.stringify(rKeyTs))
+  };
+}
+
+function cloudMergePlan(localSec, remoteSec){
+  var defPlan = planDefault();
+  var defMapStr = JSON.stringify(defPlan.dayMap);
+  var lPlan = (localSec && localSec.data && typeof localSec.data === "object") ? localSec.data : defPlan;
+  var rPlan = (remoteSec && remoteSec.data && typeof remoteSec.data === "object") ? remoteSec.data : null;
+  var lMeta = (localSec && localSec.planMeta && typeof localSec.planMeta === "object") ? localSec.planMeta : { dayMapTs:0, dayTs:{}, customTs:{}, deletedCustom:{} };
+  var rMeta = (remoteSec && remoteSec.planMeta && typeof remoteSec.planMeta === "object") ? remoteSec.planMeta : null;
+  var lSecTs = (localSec && localSec.ts) || 0;
+  var rSecTs = (remoteSec && remoteSec.ts) || 0;
+
+  var lMap = Array.isArray(lPlan.dayMap) && lPlan.dayMap.length === DAYS.length ? lPlan.dayMap.slice() : defPlan.dayMap.slice();
+  var rMap = (rPlan && Array.isArray(rPlan.dayMap) && rPlan.dayMap.length === DAYS.length) ? rPlan.dayMap.slice() : null;
+  var lMapTs = Number(lMeta.dayMapTs) || (JSON.stringify(lMap) !== defMapStr ? (lSecTs || 1) : 0);
+  var rMapTs = Number(rMeta && rMeta.dayMapTs) || ((rMap && JSON.stringify(rMap) !== defMapStr) ? (rSecTs || 1) : 0);
+  var mergedMap = (rMap && rMapTs > lMapTs) ? rMap : lMap;
+  var mergedDayMapTs = Math.max(lMapTs, rMapTs);
+
+  var mergedDelCustom = {};
+  var lDelC = (lMeta.deletedCustom && typeof lMeta.deletedCustom === "object") ? lMeta.deletedCustom : {};
+  var rDelC = (rMeta && rMeta.deletedCustom && typeof rMeta.deletedCustom === "object") ? rMeta.deletedCustom : {};
+  Object.keys(lDelC).forEach(function(k){ mergedDelCustom[k] = Number(lDelC[k]) || 0; });
+  Object.keys(rDelC).forEach(function(k){
+    var v = Number(rDelC[k]) || 0;
+    if(!mergedDelCustom[k] || v > mergedDelCustom[k]) mergedDelCustom[k] = v;
+  });
+  cloudTrimMap(mergedDelCustom, 300);
+
+  var mergedDays = {};
+  var mergedDayTs = {};
+  var mergedCustomTs = {};
+  var maxTs = Math.max(lSecTs, rSecTs, mergedDayMapTs);
+
+  DAYS.forEach(function(dayObj){
+    var did = dayObj.id;
+    var lCfg = (lPlan.days && lPlan.days[did]) || null;
+    var rCfg = (rPlan && rPlan.days && rPlan.days[did]) || null;
+    var lDTs = Number(lMeta.dayTs && lMeta.dayTs[did]) || (lCfg ? (lSecTs || 1) : 0);
+    var rDTs = Number(rMeta && rMeta.dayTs && rMeta.dayTs[did]) || (rCfg ? (rSecTs || 1) : 0);
+
+    var winCfg = (rDTs > lDTs) ? rCfg : lCfg;
+    var mergedCus = {};
+    function ingestCustom(cfg, cTsMap, fallbackTs){
+      if(!cfg || !cfg.custom || typeof cfg.custom !== "object") return;
+      Object.keys(cfg.custom).forEach(function(cid){
+        var item = cfg.custom[cid];
+        if(!item || typeof item !== "object") return;
+        var its = Number(cTsMap && cTsMap[cid]) || Number(item.ts) || fallbackTs || 1;
+        if(mergedDelCustom[cid] && mergedDelCustom[cid] >= its) return;
+        if(!mergedCus[cid] || its >= (mergedCustomTs[cid] || 0)){
+          mergedCus[cid] = item;
+          mergedCustomTs[cid] = its;
+        }
+      });
+    }
+    ingestCustom(lCfg, lMeta.customTs, lDTs);
+    ingestCustom(rCfg, rMeta && rMeta.customTs, rDTs);
+
+    var cusKeys = Object.keys(mergedCus);
+    var baseOrder = (winCfg && Array.isArray(winCfg.order)) ? winCfg.order.slice() : planDefaultOrder(dayObj);
+    var filteredOrder = [];
+    var seen = {};
+    baseOrder.forEach(function(k){
+      var sk = String(k);
+      if(seen[sk]) return;
+      if(sk.indexOf("c_") === 0){
+        if(mergedCus[sk]){ seen[sk] = 1; filteredOrder.push(sk); }
+      }else{
+        seen[sk] = 1; filteredOrder.push(sk);
+      }
+    });
+    cusKeys.forEach(function(cid){
+      if(!seen[cid]){ seen[cid] = 1; filteredOrder.push(cid); }
+    });
+
+    var skipped = {};
+    if(winCfg && winCfg.skipped){
+      Object.keys(winCfg.skipped).forEach(function(k){
+        if(winCfg.skipped[k] && (!mergedDelCustom[k])) skipped[k] = 1;
+      });
+    }
+    var times = {};
+    if(winCfg && winCfg.times){
+      Object.keys(winCfg.times).forEach(function(k){
+        if(winCfg.times[k] && (!mergedDelCustom[k])) times[k] = winCfg.times[k];
+      });
+    }
+
+    var candidate = { order: filteredOrder, skipped: skipped, custom: mergedCus, times: times };
+    var hasAny = (cusKeys.length > 0) ||
+      (Object.keys(skipped).length > 0) ||
+      (Object.keys(times).length > 0) ||
+      (JSON.stringify(filteredOrder) !== JSON.stringify(planDefaultOrder(dayObj)));
+    if(hasAny){
+      mergedDays[did] = candidate;
+    }
+    var dMax = Math.max(lDTs, rDTs);
+    if(dMax > 0) mergedDayTs[did] = dMax;
+    if(dMax > maxTs) maxTs = dMax;
+  });
+
+  var mergedData = { dayMap: mergedMap, days: mergedDays };
+  var mergedPlanMeta = {
+    dayMapTs: mergedDayMapTs,
+    dayTs: mergedDayTs,
+    customTs: mergedCustomTs,
+    deletedCustom: mergedDelCustom
+  };
+  var lJson = JSON.stringify({ dayMap: lMap, days: lPlan.days || {} });
+  var rJson = rPlan ? JSON.stringify({ dayMap: rMap || defPlan.dayMap, days: rPlan.days || {} }) : "";
+  var mJson = JSON.stringify(mergedData);
+  return {
+    ts: maxTs,
+    data: mergedData,
+    planMeta: mergedPlanMeta,
+    changedLocal: (mJson !== lJson || JSON.stringify(mergedPlanMeta) !== JSON.stringify(lMeta)),
+    needPush: (!rPlan || mJson !== rJson || JSON.stringify(mergedPlanMeta) !== JSON.stringify(rMeta || {}))
   };
 }
 
@@ -7348,6 +7845,16 @@ function cloudMergeItemLists(localSec, remoteSec, sortDesc){
 
 function cloudSyncNow(manual){
   if(typeof fetch !== "function") return Promise.resolve(false);
+  var room = cloudGetRoom();
+  if(!room){
+    _cloudStatus = "unconfigured";
+    updateSyncPillUI();
+    if(manual){
+      showToast("请先设置专属私密同步口令");
+      openSyncSheet();
+    }
+    return Promise.resolve(false);
+  }
   if(!navigator.onLine){
     updateSyncPillUI();
     if(manual) showToast("当前离线，恢复联网后将自动同步");
@@ -7361,11 +7868,10 @@ function cloudSyncNow(manual){
   _cloudPendingPush = false;
   updateSyncPillUI();
 
-  var room = cloudGetRoom();
   var headers = { "apikey": SYNC_KEY, "Accept": "application/json" };
   var pullUrl = SYNC_URL + "?room_id=eq." + encodeURIComponent(room) + "&select=payload,updated_at";
 
-  return fetch(pullUrl, { method: "GET", headers: headers, cache: "no-store" })
+  return fetchWithTimeout(pullUrl, { method: "GET", headers: headers, cache: "no-store" }, 10000)
     .then(function(res){
       if(!res.ok) throw new Error("HTTP " + res.status);
       return res.json();
@@ -7375,25 +7881,27 @@ function cloudSyncNow(manual){
       var remote = (remoteRow && remoteRow.payload && typeof remoteRow.payload === "object") ? remoteRow.payload : null;
       var meta = cloudLoadMeta();
       var local = cloudBuildLocalSnapshot(meta);
-      var merged = { v: 1 };
+      var merged = { v: 2 };
       var changed = { trip: false, exp: false, tax: false, pack: false };
       var needPush = !remoteRow || meta.dirty;
 
-      ["plan","done","meal","pack"].forEach(function(sec){
-        var lTs = local[sec].ts || 0;
-        var rObj = (remote && remote[sec] && typeof remote[sec] === "object") ? remote[sec] : null;
-        var rTs = rObj ? (rObj.ts || 0) : 0;
-        if(rObj && rTs > lTs){
-          merged[sec] = { ts: rTs, data: rObj.data };
-          meta.ts[sec] = rTs;
-          if(JSON.stringify(rObj.data) !== JSON.stringify(local[sec].data)){
-            if(sec === "pack") changed.pack = true;
-            else changed.trip = true;
-          }
-        }else{
-          merged[sec] = { ts: lTs, data: local[sec].data };
-          if(lTs > rTs) needPush = true;
+      var planM = cloudMergePlan(local.plan, remote && remote.plan);
+      merged.plan = { ts: planM.ts, data: planM.data, planMeta: planM.planMeta };
+      meta.ts.plan = planM.ts;
+      meta.planMeta = planM.planMeta;
+      if(planM.changedLocal) changed.trip = true;
+      if(planM.needPush) needPush = true;
+
+      ["done","meal","pack"].forEach(function(sec){
+        var km = cloudMergeKeyMap(local[sec], remote && remote[sec]);
+        merged[sec] = { ts: km.ts, data: km.data, keyTs: km.keyTs };
+        meta.ts[sec] = km.ts;
+        meta.keyTs[sec] = km.keyTs;
+        if(km.changedLocal){
+          if(sec === "pack") changed.pack = true;
+          else changed.trip = true;
         }
+        if(km.needPush) needPush = true;
       });
 
       var expM = cloudMergeItemLists(local.exp, remote && remote.exp, false);
@@ -7439,7 +7947,7 @@ function cloudSyncNow(manual){
 
       var hasAnyLocalData = (merged.plan.ts || merged.done.ts || merged.meal.ts || merged.pack.ts || merged.exp.items.length || merged.tax.items.length);
       if(needPush && (hasAnyLocalData || remoteRow)){
-        return fetch(SYNC_URL + "?on_conflict=room_id", {
+        return fetchWithTimeout(SYNC_URL + "?on_conflict=room_id", {
           method: "POST",
           headers: {
             "apikey": SYNC_KEY,
@@ -7451,7 +7959,7 @@ function cloudSyncNow(manual){
             payload: merged,
             updated_at: new Date().toISOString()
           }])
-        }).then(function(pRes){
+        }, 10000).then(function(pRes){
           if(!pRes.ok) throw new Error("Upload HTTP " + pRes.status);
           meta.dirty = false;
           cloudSaveMeta(meta);
@@ -7498,26 +8006,67 @@ function openSyncSheet(){
   if(roomIn) roomIn.value = cloudGetRoom();
   updateSyncPillUI();
   bg.classList.add("open");
+  syncBodyLock();
 }
 
 function initCloudSync(){
   var pill = document.getElementById("pwaPill");
   var nowBtn = document.getElementById("syncNowBtn");
+  var copyLinkBtn = document.getElementById("syncCopyLinkBtn");
+  var genBtn = document.getElementById("syncGenRoomBtn");
   var roomIn = document.getElementById("syncRoomInput");
   var roomSave = document.getElementById("syncRoomSaveBtn");
 
+  /* Support quick partner onboarding via #room=<private-code> URL hash */
+  var hashRoom = cloudParseHashRoom();
+  if(hashRoom && hashRoom !== cloudGetRoom()){
+    cloudSetRoom(hashRoom);
+    var hashMeta = cloudDefaultMeta();
+    cloudSaveMeta(hashMeta);
+    showToast("已通过专属链接绑定云同步房间 ✓");
+  }
+
   if(pill) pill.addEventListener("click", openSyncSheet);
   if(nowBtn) nowBtn.addEventListener("click", function(){ cloudSyncNow(true); });
+  if(copyLinkBtn){
+    copyLinkBtn.addEventListener("click", function(){
+      var cur = cloudGetRoom();
+      if(!cur){
+        showToast("请先生成或保存专属私密口令");
+        return;
+      }
+      copyText(cloudShareUrl(cur), "已复制绑定链接，发给同行人点开即可互通 ✓");
+    });
+  }
+  if(genBtn){
+    genBtn.addEventListener("click", function(){
+      var next = cloudGeneratePrivateRoom();
+      cloudSetRoom(next);
+      if(roomIn) roomIn.value = next;
+      var meta = cloudStampLocalDataForMigration(cloudDefaultMeta());
+      cloudSaveMeta(meta);
+      copyText(cloudShareUrl(next), "已生成专属口令并复制同行人绑定链接 ✓");
+      cloudSyncNow(true);
+    });
+  }
   if(roomSave && roomIn){
     roomSave.addEventListener("click", function(){
-      var next = cloudSetRoom(roomIn.value);
+      var raw = cloudCleanRoom(roomIn.value);
+      if(raw === SYNC_LEGACY_PUBLIC_ROOM){
+        showToast("为防公开串房，请换一个你们两人的专属口令");
+        return;
+      }
+      if(raw.length < 4){
+        showToast("专属口令至少需要 4 个字符");
+        return;
+      }
+      var prev = cloudGetRoom();
+      var next = cloudSetRoom(raw);
       roomIn.value = next;
-      /* Reset local section timestamps so switching rooms pulls remote cleanly */
-      var meta = cloudLoadMeta();
-      meta.ts = { plan:0, done:0, meal:0, pack:0, exp:0, tax:0 };
-      meta.dirty = false;
+      var meta = cloudDefaultMeta();
+      if(!prev) cloudStampLocalDataForMigration(meta);
       cloudSaveMeta(meta);
-      showToast("已切换双人口令：" + next);
+      showToast("已绑定专属口令：" + next);
       cloudSyncNow(true);
     });
   }
@@ -7536,17 +8085,17 @@ function initCloudSync(){
   });
 
   setInterval(function(){
-    if(!document.hidden && navigator.onLine && !DRAG_REORDERING && !_cloudSyncing){
+    if(!document.hidden && navigator.onLine && !DRAG_REORDERING && !_cloudSyncing && cloudGetRoom()){
       cloudSyncNow(false);
     }
   }, 15000);
 
   updateSyncPillUI();
-  cloudSyncNow(false);
+  if(cloudGetRoom()) cloudSyncNow(false);
 }
 
 /* SECTION: boot */
-initSnow();
+initTimeModal();
 initTabBar();
 renderProviders();
 renderHotelQuickCards();
