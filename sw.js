@@ -1,9 +1,13 @@
-/* Service Worker for 日本行 PWA — 离线可用 + 弱网 3 秒兜底 + 按需更新 */
-const CACHE_NAME = "japan-trip-v27";
+/* Service Worker for 行旅手账 PWA — 多趟离线可用 + 弱网 3 秒兜底 + 按需更新 */
+const CACHE_NAME = "japan-trip-v28";
 const CORE_ASSETS = [
   "./",
   "./index.html",
-  "./manifest.webmanifest?v=8",
+  "./manifest.webmanifest?v=9",
+  "./css/v28-multitrip.css",
+  "./js/country-presets.js",
+  "./js/trip-store.js",
+  "./js/trip-editors.js",
   "./icon-180-v4.png",
   "./icon-512-v4.png"
 ];
