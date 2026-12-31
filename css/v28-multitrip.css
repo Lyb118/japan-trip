@@ -227,6 +227,6 @@
   }
   .tabbar-in{max-width:100%!important;padding:0 10px}
   body{padding-bottom:96px!important}
-  .phr-toast{bottom:88px}
+  .phr-toast{bottom:88px!important}
   .sw-banner{bottom:88px}
 }

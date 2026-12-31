@@ -3041,6 +3041,9 @@ function appendSafeRichText(el, str){
 function syncBodyLock(){
   var anyOpen = !!document.querySelector(".sheet-bg.open, .hmodal-bg.open");
   if(document.body) document.body.classList.toggle("body-locked", anyOpen);
+  if(!anyOpen && document.documentElement && document.documentElement.style && typeof document.documentElement.style.setProperty === "function"){
+    document.documentElement.style.setProperty("--kb-inset", "0px");
+  }
 }
 
 var ACTIVE_TRIP = (typeof TripStore !== "undefined") ? TripStore.defaultJapanMeta() : {
@@ -4603,7 +4606,12 @@ function openQuickExpSheet(prefillNote, prefillCat, editItem){
     curSel.appendChild(o1);
     curSel.appendChild(o2);
     var wantCur = isEdit ? String(editItem.cur || c.code) : String(pref.cur || c.code);
-    if(wantCur !== c.code && wantCur !== "CNY") wantCur = c.code;
+    if(wantCur !== c.code && wantCur !== "CNY"){
+      /* Preserve a third currency (e.g. USD) when editing instead of silently resetting it */
+      var o3 = document.createElement("option");
+      o3.value = wantCur; o3.textContent = wantCur;
+      curSel.appendChild(o3);
+    }
     curSel.value = wantCur;
   }
 
@@ -4664,7 +4672,7 @@ function renderQuickExpSelectors(){
   }
   if(splitBox){
     splitBox.textContent = "";
-    XP_SPLITS.forEach(function(sp){
+    xpSplitOptions().forEach(function(sp){
       var b = h("button","qexp-payer" + (_qexpState.split === sp[0] ? " on" : ""), sp[1]);
       b.type = "button";
       b.addEventListener("click", function(){
@@ -5598,7 +5606,10 @@ var XP_BUDGET = {
   "餐饮":2400, "交通":840, "门票/玩乐":260, "购物":840, "住宿":2230, "其他":0
 };
 var XP_PAYERS = [["me","我付"],["her","她付"]];
-var XP_SPLITS = [["aa","共同 AA"],["me","仅算我"],["her","仅算她"]];
+function xpSplitOptions(){
+  var t = expTravelerNames();
+  return [["aa","共同 AA"],["me","仅算" + t[0]],["her","仅算" + t[1]]];
+}
 var QEXP_PREF_KEY = "jp_local_qexp_pref_v1";
 var EXP_FILTER_DAY = "all";
 
@@ -5627,9 +5638,16 @@ function expSplitOf(it){
   if(it && (it.split === "me" || it.split === "her" || it.split === "aa")) return it.split;
   return "aa";
 }
+function expTravelerNames(){
+  var t = (typeof tripCur === "function" && tripCur().travelers && tripCur().travelers.length >= 2)
+    ? tripCur().travelers
+    : ["我", "她"];
+  return [String(t[0] || "我"), String(t[1] || "她")];
+}
 function expSplitName(sp){
-  if(sp === "me") return "仅算我";
-  if(sp === "her") return "仅算她";
+  var t = expTravelerNames();
+  if(sp === "me") return "仅算" + t[0];
+  if(sp === "her") return "仅算" + t[1];
   return "共同 AA";
 }
 /* Two-person AA net settlement (legacy payer=shared / who=both treated as already settled halves) */
@@ -5659,9 +5677,10 @@ function expAaNet(list){
   });
   var net = mePaid - meOwed; /* > 0 : she should transfer to me */
   if(Math.abs(net) < 0.5) net = 0;
+  var t = expTravelerNames();
   var text;
-  if(net > 0) text = "AA 结清：她应转给我 ￥" + Math.round(net).toLocaleString("zh-CN");
-  else if(net < 0) text = "AA 结清：我应转给她 ￥" + Math.round(-net).toLocaleString("zh-CN");
+  if(net > 0) text = "AA 结清：" + t[1] + "应转给" + t[0] + " ￥" + Math.round(net).toLocaleString("zh-CN");
+  else if(net < 0) text = "AA 结清：" + t[0] + "应转给" + t[1] + " ￥" + Math.round(-net).toLocaleString("zh-CN");
   else text = "双人账目已平 ✓";
   return {
     mePaid: mePaid,
@@ -5940,7 +5959,7 @@ function initTabExpenseForm(){
   });
   if(selSplit){
     selSplit.textContent = "";
-    XP_SPLITS.forEach(function(sp){
+    xpSplitOptions().forEach(function(sp){
       var o = document.createElement("option");
       o.value = sp[0]; o.textContent = sp[1];
       selSplit.appendChild(o);
@@ -6202,9 +6221,9 @@ function renderExp(){
       st.appendChild(box);
     });
     var aaCard = h("div","exp-aa-card");
-    aaCard.appendChild(h("div","k","双人 AA 净额结算（共同 AA 各半 / 仅算我 / 仅算她）"));
+    aaCard.appendChild(h("div","k","双人 AA 净额结算（共同 AA 各半 / 仅算" + trav[0] + " / 仅算" + trav[1] + "）"));
     aaCard.appendChild(h("div","v", aa.text));
-    aaCard.appendChild(h("div","sub", "净额 = 我垫付 ￥" + aa.mePaid.toFixed(0) + " − 我应承担 ￥" + aa.meOwed.toFixed(0) + " = ￥" + aa.net.toFixed(0)));
+    aaCard.appendChild(h("div","sub", "净额 = " + trav[0] + "垫付 ￥" + aa.mePaid.toFixed(0) + " − " + trav[0] + "应承担 ￥" + aa.meOwed.toFixed(0) + " = ￥" + aa.net.toFixed(0)));
     st.appendChild(aaCard);
   }
 
@@ -8299,6 +8318,7 @@ var _cloudApplying = false;
 var _cloudSyncing = false;
 var _cloudPendingPush = false;
 var _cloudDebounceTimer = null;
+var _lastBgFlushTs = 0;
 var _cloudStatus = "idle"; /* unconfigured | idle | syncing | ok | dirty | offline | err */
 var _cloudLastOkTs = 0;
 var _cloudLastErr = "";
@@ -8743,6 +8763,37 @@ function cloudMergeContent(localContent, remoteContent, meta, opts){
   var hydratedBefore = !!(meta && meta.hydrated);
   var remoteRowExists = (opts.remoteRowExists !== undefined) ? !!opts.remoteRowExists : !!rRaw;
 
+  var emptySub = {};
+  CLOUD_CONTENT_DOMAINS.forEach(function(dom){
+    emptySub[dom] = Math.max(Number(lSub[dom]) || 0, Number(rSub[dom]) || 0);
+  });
+
+  /* P1-1: an unhydrated 1-day shell must never be persisted as real local content
+     when the cloud has nothing to hydrate from. */
+  if(lUnhyd && !rHasContent){
+    return {
+      ts: 0,
+      data: null,
+      subTs: emptySub,
+      changedLocal: false,
+      needPush: false,
+      hydrated: false
+    };
+  }
+
+  /* P0-1: with neither local nor remote content (pristine default Japan seed not yet
+     persisted), keep data null instead of fabricating an empty 9-day shell. */
+  if(!lData && !rData){
+    return {
+      ts: 0,
+      data: null,
+      subTs: emptySub,
+      changedLocal: false,
+      needPush: false,
+      hydrated: true
+    };
+  }
+
   var mergedData = {};
   if(lData){
     mergedData = (typeof TripStore !== "undefined" && TripStore.deepClone) ? TripStore.deepClone(lData) : JSON.parse(JSON.stringify(lData));
@@ -9047,7 +9098,6 @@ function cloudMergeItemLists(localSec, remoteSec, sortDesc){
   };
 }
 
-var _cloudKeepalive = false;
 function cloudFetchSync(url, opts, timeoutMs, keepalive){
   var o = Object.assign({}, opts || {});
   if(keepalive) o.keepalive = true;
@@ -9076,7 +9126,11 @@ function cloudSyncCatalog(room, opts){
         TripStore.saveIndex(resM.index);
         if(typeof updateTripMastheadUI === "function") updateTripMastheadUI();
       }
-      var hasCustomTrips = resM.index.trips.length > 1 || Object.keys(resM.index.deleted || {}).length > 0 || !!remoteRow;
+      var hasCustomTrips = resM.index.trips.length > 1
+        || Object.keys(resM.index.deleted || {}).length > 0
+        || !!remoteRow
+        || resM.index.trips.some(function(t){ return Number(t.updatedAt) > 1 || !!t.archived; })
+        || !!_catalogDirty;
       if((resM.needPush || _catalogDirty) && hasCustomTrips){
         return cloudFetchSync(SYNC_URL + "?on_conflict=room_id", {
           method: "POST",
@@ -9120,12 +9174,14 @@ function cloudPullTripRow(roomId, keepalive){
 }
 function cloudPushTripRow(roomId, payload, prevUpdatedAt, keepalive){
   var newUpdatedAt = new Date().toISOString();
-  var body = JSON.stringify([{
+  var postBody = JSON.stringify([{
     room_id: roomId,
     payload: payload,
     updated_at: newUpdatedAt
   }]);
   if(prevUpdatedAt){
+    /* PostgREST PATCH only accepts a single JSON object; an array body returns 400 (PGRST102). */
+    var patchBody = JSON.stringify({ payload: payload, updated_at: newUpdatedAt });
     var patchUrl = SYNC_URL + "?room_id=eq." + encodeURIComponent(roomId) + "&updated_at=eq." + encodeURIComponent(prevUpdatedAt);
     return cloudFetchSync(patchUrl, {
       method: "PATCH",
@@ -9135,7 +9191,7 @@ function cloudPushTripRow(roomId, payload, prevUpdatedAt, keepalive){
         "Accept": "application/json",
         "Prefer": "return=representation"
       },
-      body: body
+      body: patchBody
     }, 10000, keepalive).then(function(res){
       if(res.status === 409) return { conflict: true };
       if(!res.ok) throw new Error("Upload HTTP " + res.status);
@@ -9152,7 +9208,7 @@ function cloudPushTripRow(roomId, payload, prevUpdatedAt, keepalive){
       "Content-Type": "application/json",
       "Prefer": "return=minimal"
     },
-    body: body
+    body: postBody
   }, 10000, keepalive).then(function(res){
     if(res.status === 409) return { conflict: true };
     if(!res.ok){
@@ -9251,7 +9307,7 @@ function cloudSyncTripPayload(ctx, room, opts){
         }
       }
 
-      meta.hydrated = true;
+      if(cM.hydrated === true) meta.hydrated = true;
       /* Never upload a 1-day unhydrated fallback shell over cloud content */
       if(local.content && local.content.unhydrated && merged.content.data && merged.content.data._unhydrated){
         if(!(remote && remote.content && remote.content.data)){
@@ -9271,7 +9327,7 @@ function cloudSyncTripPayload(ctx, room, opts){
             throw new Error("云端已被同行人抢先写入，请重试");
           }
           meta.dirty = false;
-          meta.hydrated = true;
+          if(cM.hydrated === true) meta.hydrated = true;
           cloudSaveMetaByKey(ctxMetaKey, meta);
           return changed;
         });
@@ -9389,8 +9445,12 @@ function cloudLocalHasData(){
 function cloudFlushOnBackground(){
   try{
     if(typeof cloudGetRoom !== "function" || !cloudGetRoom()) return;
+    /* Reentry lock + short throttle: visibilitychange(hidden) and pagehide fire back-to-back,
+       so only one keepalive flush is allowed per 1.5s window. */
+    if(_cloudSyncing || (Date.now() - _lastBgFlushTs < 1500)) return;
+    _lastBgFlushTs = Date.now();
     var meta = cloudLoadMeta();
-    if(!meta || !meta.dirty) return;
+    if(!(meta && meta.dirty) && !_catalogDirty) return;
     if(_cloudDebounceTimer){ clearTimeout(_cloudDebounceTimer); _cloudDebounceTimer = null; }
     if(typeof cloudSyncNow === "function") cloudSyncNow(false, { keepalive: true });
   }catch(e){}
@@ -9421,7 +9481,6 @@ function cloudSyncNow(manual, opts){
   _cloudSyncing = true;
   _cloudPendingPush = false;
   var keepalive = !!opts.keepalive;
-  _cloudKeepalive = keepalive;
   updateSyncPillUI();
 
   /* Snapshot every context value up-front so async callbacks never read mutable globals */
@@ -9436,7 +9495,6 @@ function cloudSyncNow(manual, opts){
     if(ctxDoc && Array.isArray(ctxDoc.days) && ctxDoc.days.length) ctxDays = ctxDoc.days;
   }catch(e){}
   var ctx = { tripId: ctxTripId, keys: ctxKeys, days: ctxDays };
-  var ctxEpoch = _tripSwitchEpoch;
 
   return cloudSyncCatalog(room, { keepalive: keepalive })
     .then(function(catChanged){
@@ -9446,7 +9504,6 @@ function cloudSyncNow(manual, opts){
       return cloudBackfillDirtyTrips(room, ctxTripId, keepalive).then(function(backfilled){
         if(backfilled && backfilled.length) changed.backfilled = backfilled;
         _cloudSyncing = false;
-        _cloudKeepalive = false;
         _cloudStatus = "ok";
         _cloudLastOkTs = Date.now();
         _cloudLastErr = "";
@@ -9466,7 +9523,6 @@ function cloudSyncNow(manual, opts){
     })
     .catch(function(err){
       _cloudSyncing = false;
-      _cloudKeepalive = false;
       _cloudStatus = "err";
       _cloudLastErr = (err && err.message) ? err.message : "连接失败";
       updateSyncPillUI();
@@ -9855,6 +9911,7 @@ function handleDayDelete(doc, dayIdx){
       if(it && it.day === delDayId && targetDay){
         it.day = targetDay.id;
         if(delDate) it.origDate = it.origDate || delDate;
+        it.ts = nextSyncTs(Number(it.ts) || 0);
         moved = true;
       }
     });
@@ -9912,6 +9969,19 @@ function shiftTripDatesForMeta(tripId, deltaDays){
     }
   });
   doc.tripDates = doc.days.map(function(d, i){ return d.iso || (doc.tripDates && doc.tripDates[i]) || ""; });
+  if(Array.isArray(doc.flights)){
+    doc.flights.forEach(function(f){
+      if(!f || !f.dayId) return;
+      for(var fi=0; fi<doc.days.length; fi++){
+        if(doc.days[fi].id === f.dayId){
+          f.dayIdx = fi;
+          var fd = doc.days[fi];
+          f.day = fd.nav + " · " + fd.date + (fd.wk ? (" " + fd.wk.replace("周", "")) : "");
+          break;
+        }
+      }
+    });
+  }
   var ts = nextSyncTs(Number(doc.updatedAt) || 0);
   doc.updatedAt = ts;
   TripStore.saveTripDoc(tripId, doc);

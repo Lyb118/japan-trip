@@ -452,9 +452,13 @@ function createFakeServer(initialRows = {}){
       return makeResponse(201, null, { date: new Date().toUTCString() });
     }
     if(method === "PATCH"){
+      /* PostgREST PATCH rejects JSON arrays with HTTP 400 (PGRST102) */
+      if(Array.isArray(body)){
+        return makeResponse(400, { code: "PGRST102", message: "Expected a single JSON object, not an array" }, { date: new Date().toUTCString() });
+      }
       const updatedEq = u.searchParams.get("updated_at") || "";
       const prev = updatedEq.startsWith("eq.") ? decodeURIComponent(updatedEq.slice(3)) : null;
-      const r = Array.isArray(body) ? body[0] : body;
+      const r = body || {};
       const existing = rows.get(roomId);
       if(!existing || (prev && existing.updated_at !== prev)){
         return makeResponse(200, [], { date: new Date().toUTCString() });
@@ -647,9 +651,10 @@ test("2b. content sub-domain merge keeps local day edits and applies remote hote
   assert.ok(patchCall, "existing row update must use PATCH");
   assert.ok(patchCall.url.includes("updated_at=eq." + encodeURIComponent("2026-01-02T00:00:00.000Z")), "PATCH must carry optimistic updated_at filter");
   assert.equal(String(patchCall.headers.Prefer || "").includes("return=representation"), true, "PATCH must ask return=representation");
-  assert.equal(patchCall.body[0].payload.content.subTs.hotels, remoteHotelsTs);
-  assert.ok(patchCall.body[0].payload.content.subTs.days > 100, "local days timestamp should be retained and pushed");
-  assert.equal(patchCall.body[0].payload.content.data.days[0].city, "本地日程·札幌雪祭");
+  assert.equal(Array.isArray(patchCall.body), false, "PATCH body must be a single object, not an array");
+  assert.equal(patchCall.body.payload.content.subTs.hotels, remoteHotelsTs);
+  assert.ok(patchCall.body.payload.content.subTs.days > 100, "local days timestamp should be retained and pushed");
+  assert.equal(patchCall.body.payload.content.data.days[0].city, "本地日程·札幌雪祭");
 });
 
 test("2c. unhydrated 1-day shell never overwrites non-empty cloud content", async () => {
@@ -705,6 +710,104 @@ test("2c. unhydrated 1-day shell never overwrites non-empty cloud content", asyn
       assert.notEqual(cdata.days[0].city, created.doc.days[0].city, "unhydrated shell must not be uploaded over cloud");
     }
   }
+});
+
+test("2d. pristine default Japan seed is never emptied on first sync with only a ledger entry", async () => {
+  const server = createFakeServer();
+  const app = createSandbox({ onLine: false, fetch: server });
+  const Store = app.TripStore;
+  const room = "p0-1-room";
+  app.localStorage.setItem("jp_trip_sync_room_v1", room);
+  assert.equal(app.localStorage.getItem("jp_trip_doc_" + Store.DEFAULT_TRIP_ID), null, "precondition: no persisted default doc yet");
+  assert.equal(app.DAYS[0].blocks.length, 3, "precondition: built-in seed day has 3 blocks");
+  const hotelCount = Object.keys(app.HOTEL_CARDS).length;
+  const flightCount = app.FLIGHTS.length;
+  const tipCount = app.TIPS.length;
+  const packCount = app.PACK_GROUPS.length;
+  const phraseCount = app.PHRASES.length;
+
+  app.xpAdd("d1", "餐饮", 500, "JPY", "首笔记账", "me", "aa");
+  app.navigator.onLine = true;
+  await app.cloudSyncNow(true);
+
+  assert.equal(app.DAYS[0].blocks.length, 3, "built-in seed day blocks preserved after sync");
+  assert.equal(Object.keys(app.HOTEL_CARDS).length, hotelCount, "hotels preserved");
+  assert.equal(app.FLIGHTS.length, flightCount, "flights preserved");
+  assert.equal(app.TIPS.length, tipCount, "tips preserved");
+  assert.equal(app.PACK_GROUPS.length, packCount, "pack groups preserved");
+  assert.equal(app.PHRASES.length, phraseCount, "phrases preserved");
+  assert.equal(app.localStorage.getItem("jp_trip_doc_" + Store.DEFAULT_TRIP_ID), null, "no empty shell doc written to localStorage");
+});
+
+test("2e. unhydrated shell with empty cloud never uploads a 1-day shell nor sets hydrated", async () => {
+  const server = createFakeServer();
+  const app = createSandbox({ onLine: false, fetch: server });
+  const Store = app.TripStore;
+  const created = Store.createTripFromForm({
+    title: "名古屋行", country: "JP", city: "名古屋", currency: "JPY", currencySymbol: "円",
+    defaultRate: 24.1, startDate: "2027-04-01", endDate: "2027-04-02", travelers: ["我", "她"]
+  });
+  const tripId = created.meta.id;
+  const keys = Store.storageKeysForTrip(tripId);
+  app.localStorage.removeItem("jp_trip_doc_" + tripId);
+  app.localStorage.setItem("jp_trip_sync_room_v1", "unhyd-empty");
+  app.TripApp.switchTrip(tripId);
+  assert.equal(app.DAYS.length, 1, "shell is 1-day");
+  assert.equal(app.TripApp.getResolvedDocForTrip(tripId)._unhydrated, true);
+
+  app.xpAdd("d1", "餐饮", 100, "JPY", "设备B记账", "me", "aa");
+  app.navigator.onLine = true;
+  await app.cloudSyncNow(true);
+
+  const roomId = "unhyd-empty::trip::" + tripId;
+  const pushed = server.calls.find(c => (c.method === "POST" || c.method === "PATCH") && c.roomId === roomId);
+  assert.ok(pushed, "expense should still be pushed even without real content");
+  const payload = Array.isArray(pushed.body) ? pushed.body[0].payload : pushed.body.payload;
+  assert.equal(payload.content && payload.content.data, null, "content.data must stay null (no 1-day shell upload)");
+  assert.equal(payload.content && payload.content.ts, 0, "content.ts must stay 0 (no shell)");
+  const meta = app.cloudLoadMetaByKey(keys.syncMeta);
+  assert.equal(meta.hydrated, false, "meta.hydrated must remain false without real content");
+});
+
+test("2f. background flush is reentry-safe: hidden+pagehide fire exactly one keepalive sync", async () => {
+  const server = createFakeServer();
+  const app = createSandbox({ onLine: true, fetch: server });
+  const room = "bg-flush-room";
+  app.localStorage.setItem("jp_trip_sync_room_v1", room);
+  const meta = app.cloudLoadMeta();
+  meta.dirty = true;
+  app.cloudSaveMeta(meta);
+
+  app.document.hidden = true;
+  app.document.dispatch("visibilitychange");
+  app.dispatch("pagehide");
+
+  await tick(600);
+
+  const catRoomId = room + "::__trips__";
+  const catalogGets = server.calls.filter(c => c.method === "GET" && c.roomId === catRoomId);
+  assert.equal(catalogGets.length, 1, "back-to-back hidden+pagehide must produce only one catalog pull (no follow-up sync)");
+  assert.equal(catalogGets[0].opts.keepalive, true, "background flush must be keepalive");
+  const nonKeepaliveGets = server.calls.filter(c => c.method === "GET" && c.roomId === catRoomId && (!c.opts || c.opts.keepalive !== true));
+  assert.equal(nonKeepaliveGets.length, 0, "no non-keepalive background request");
+});
+
+test("2g. single default trip catalog edit (archive) still syncs to <room>::__trips__", async () => {
+  const server = createFakeServer();
+  const app = createSandbox({ onLine: false, fetch: server });
+  const Store = app.TripStore;
+  const room = "catalog-room";
+  app.localStorage.setItem("jp_trip_sync_room_v1", room);
+  Store.updateTripMeta(Store.DEFAULT_TRIP_ID, { archived: true });
+  app.TripApp.markCatalogDirty();
+  app.navigator.onLine = true;
+  await app.cloudSyncNow(true);
+
+  const catRoomId = room + "::__trips__";
+  const write = server.calls.find(c => c.method === "POST" && c.roomId === catRoomId);
+  assert.ok(write, "single default trip catalog change must upload <room>::__trips__");
+  assert.equal(write.body[0].payload.trips.some(t => t.id === Store.DEFAULT_TRIP_ID && t.archived === true), true, "archived flag persisted in catalog row");
+  assert.ok(server.rows.has(catRoomId), "catalog row persisted on server");
 });
 
 /* ==================== 3. XSS whitelist sanitizer ==================== */
@@ -873,6 +976,33 @@ test("5b. deleting a day aligns remaining dates, meta bounds, flight indices and
   app.TripApp.handleDayDelete(doc, doc.days.length - 1);
   assert.equal(doc.days.length, 7);
   assert.equal(Store.getTripMeta(Store.DEFAULT_TRIP_ID).endDate, "2027-01-23");
+});
+
+test("5d. orphan bill migration bumps ts so a stale remote record cannot roll it back", () => {
+  const app = createSandbox({ onLine: false });
+  const doc = app.TripApp.getEditableActiveDoc();
+  doc.days[1].iso = "2027-01-17";
+  doc.days[1].date = "1.17";
+  app.xpAdd("d2", "餐饮", 100, "JPY", "被删日账单", "me", "aa");
+  const before = app.xpLoad().find(e => e.note === "被删日账单");
+  const oldTs = before.ts;
+  app.TripApp.handleDayDelete(doc, 1);
+
+  const local = app.xpLoad().find(e => e.note === "被删日账单");
+  assert.equal(local.day, "d1", "orphan bill moved to neighbor day");
+  assert.equal(local.origDate, "1.17");
+  assert.ok(local.ts > oldTs, "migrated bill must get a fresh ts");
+
+  const remoteSec = {
+    ts: oldTs,
+    items: [{ id: before.id, day: "d2", cat: "餐饮", amt: 100, cur: "JPY", note: "被删日账单", payer: "me", split: "aa", ts: oldTs }],
+    deleted: {}
+  };
+  const localSec = { ts: local.ts, items: app.xpLoad(), deleted: {} };
+  const merged = app.cloudMergeItemLists(localSec, remoteSec, false);
+  const winner = merged.items.find(e => e.id === before.id);
+  assert.equal(winner.day, "d1", "stale remote record must not roll back the migrated day");
+  assert.equal(winner.origDate, "1.17", "origDate preserved after merge");
 });
 
 test("5c. stop editor preserves r.place and flight editor supports multi-leg add/edit", () => {
@@ -1073,6 +1203,7 @@ test("9. CSS load order and sw.js CORE_ASSETS consistency", () => {
   const exCss = readRoot("css/v28-multitrip.css");
   assert.ok(exCss.includes("right:auto!important"));
   assert.ok(exCss.includes("flex-wrap:wrap"));
+  assert.ok(exCss.includes(".phr-toast{bottom:88px!important}"), "desktop .phr-toast overrides inline style");
   assert.ok(html.includes("--kb-inset"));
   assert.ok(html.includes("replaceState"));
   assert.ok(html.includes("keepalive: true"));
@@ -1099,4 +1230,51 @@ test("9. CSS load order and sw.js CORE_ASSETS consistency", () => {
   assert.ok(sw.includes('status: 504') && sw.includes('statusText: "Offline"'), "offline fallback returns 504 Response, never undefined");
   assert.equal(sw.includes("resolve(undefined)"), false);
   assert.ok(sw.includes("CORE_CODE_ASSETS"), "unified core code group list present");
+});
+
+/* ==================== 10. P2 polish regressions ==================== */
+test("10a. AA settlement text follows custom traveler names", () => {
+  const app = createSandbox({ onLine: false });
+  const trip = app.TripStore.createTripFromForm({
+    title: "曼谷双人行", country: "TH", city: "曼谷", currency: "THB", currencySymbol: "฿",
+    defaultRate: 4.7, startDate: "2027-03-01", endDate: "2027-03-03", travelers: ["小明", "小红"]
+  });
+  app.TripApp.switchTrip(trip.meta.id);
+  const aa = app.expAaNet([{ id: "a", cur: "CNY", amt: 100, payer: "me", split: "aa" }]);
+  assert.ok(aa.text.includes("小红应转给小明"), "AA text uses custom traveler names");
+  assert.equal(aa.text.includes("她应转给我"), false, "no hardcoded 她/我 in AA text");
+  app.localStorage.setItem(app.XP_KEY, JSON.stringify([{ id: "g", day: "d1", cat: "餐饮", amt: 100, cur: "CNY", payer: "me", split: "aa", ts: 1 }]));
+  app.renderExp();
+  const statsText = app.document.getElementById("expstats").textContent;
+  assert.ok(statsText.includes("小明垫付"), "stats card uses custom traveler name");
+});
+
+test("10b. shiftTripDatesForMeta refreshes flight day text", () => {
+  const app = createSandbox({ onLine: false });
+  const Store = app.TripStore;
+  const doc = app.TripApp.getEditableActiveDoc();
+  assert.equal(doc.days[5].id, "d6");
+  app.TripApp.shiftTripDatesForMeta(Store.DEFAULT_TRIP_ID, 1);
+  const saved = Store.loadTripDoc(Store.DEFAULT_TRIP_ID);
+  const flight = saved.flights.find(f => f.dayId === "d6");
+  const newDay = saved.days.find(d => d.id === "d6");
+  assert.ok(flight, "d6 flight exists");
+  assert.equal(flight.dayIdx, 5, "flight dayIdx unchanged");
+  assert.ok(flight.day.startsWith("D6 · "), "flight day nav preserved");
+  assert.ok(flight.day.includes(newDay.date), "flight day text reflects shifted date");
+});
+
+test("10c. editing a third-currency bill preserves its currency", () => {
+  const app = createSandbox({ onLine: false });
+  app.openQuickExpSheet(null, null, { id: "x", day: "d1", cat: "餐饮", amt: 10, cur: "USD", note: "", payer: "me", split: "aa" });
+  const curSel = app.document.getElementById("qexpCur");
+  assert.equal(curSel.value, "USD", "third currency kept as selected");
+  assert.ok(curSel.children.some(o => o.value === "USD"), "third currency option appended to select");
+});
+
+test("10d. syncBodyLock resets --kb-inset to 0 when no sheet is open", () => {
+  const app = createSandbox({ onLine: false });
+  app.document.documentElement.style.setProperty("--kb-inset", "300px");
+  app.syncBodyLock();
+  assert.equal(app.document.documentElement.style["--kb-inset"], "0px", "--kb-inset reset after sheets close");
 });
