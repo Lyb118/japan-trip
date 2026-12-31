@@ -227,16 +227,17 @@
           });
           acts.appendChild(expBtn);
 
-          if(!isAct && t.id !== Store.DEFAULT_TRIP_ID){
-            var arcBtn = el("button", "tm-act", t.archived ? "取消归档" : "归档");
-            arcBtn.type = "button";
-            arcBtn.addEventListener("click", function(){
-              Store.updateTripMeta(t.id, { archived: !t.archived });
-              App.markCatalogDirty();
-              openTripManager();
-            });
-            acts.appendChild(arcBtn);
+          var arcBtn = el("button", "tm-act", t.archived ? "取消归档" : "归档");
+          arcBtn.type = "button";
+          arcBtn.addEventListener("click", function(){
+            Store.updateTripMeta(t.id, { archived: !t.archived });
+            App.markCatalogDirty();
+            if(typeof App.syncNow === "function") App.syncNow(false);
+            openTripManager();
+          });
+          acts.appendChild(arcBtn);
 
+          if(!isAct && t.id !== Store.DEFAULT_TRIP_ID){
             var delBtn = el("button", "tm-act danger", "删除");
             delBtn.type = "button";
             delBtn.addEventListener("click", function(){
@@ -250,6 +251,7 @@
               }
               Store.deleteTrip(t.id);
               App.markCatalogDirty();
+              if(typeof App.syncNow === "function") App.syncNow(false);
               App.toast("已删除行程：" + t.title);
               openTripManager();
             });
@@ -327,6 +329,17 @@
       rowDates.appendChild(fieldWrap("返程日期", endIn));
       sec.appendChild(rowDates);
 
+      var shiftDatesCb = null;
+      if(isEdit){
+        var shiftLbl = el("label", "crud-check");
+        shiftDatesCb = document.createElement("input");
+        shiftDatesCb.type = "checkbox";
+        shiftDatesCb.checked = true;
+        shiftLbl.appendChild(shiftDatesCb);
+        shiftLbl.appendChild(el("span", "", "修改出发日时自动顺延各天日期（建议保持勾选）"));
+        sec.appendChild(shiftLbl);
+      }
+
       var t1In = makeInput("text", (isEdit && curMeta.travelers && curMeta.travelers[0]) || "我", "同行人 1");
       var t2In = makeInput("text", (isEdit && curMeta.travelers && curMeta.travelers[1]) || "她", "同行人 2");
       t1In.maxLength = 10; t2In.maxLength = 10;
@@ -371,6 +384,12 @@
         var travelers = [t1In.value.trim() || "我", t2In.value.trim() || "她"];
 
         if(isEdit){
+          var oldStartIso = curMeta.startDate || "";
+          var newStartIso = startIn.value || curMeta.startDate || "";
+          var dateDelta = 0;
+          var od = /^(\d{4})-(\d{2})-(\d{2})$/.test(oldStartIso) ? new Date(oldStartIso + "T00:00:00Z") : null;
+          var nd = /^(\d{4})-(\d{2})-(\d{2})$/.test(newStartIso) ? new Date(newStartIso + "T00:00:00Z") : null;
+          if(od && nd) dateDelta = Math.round((nd.getTime() - od.getTime()) / 86400000);
           Store.updateTripMeta(editTripId, {
             title: title,
             subtitle: cityIn.value.trim(),
@@ -387,9 +406,14 @@
             endDate: endIn.value || curMeta.endDate,
             travelers: travelers
           });
+          if(dateDelta !== 0 && (!shiftDatesCb || shiftDatesCb.checked) && typeof App.shiftTripDatesForMeta === "function"){
+            App.shiftTripDatesForMeta(editTripId, dateDelta);
+          }
           App.markCatalogDirty();
           if(Store.getActiveTripId() === editTripId){
             App.reloadActiveTrip();
+          }else if(typeof App.syncNow === "function"){
+            App.syncNow(false);
           }
           App.toast("旅程信息已更新 ✓");
           close();
@@ -492,9 +516,18 @@
             setTimeout(function(){ if(delBtn.dataset.arm){ delete delBtn.dataset.arm; delBtn.textContent = "删除这天"; } }, 3000);
             return;
           }
-          doc.days.splice(dayIdx, 1);
-          doc.days.forEach(function(d, idx){ d.nav = "D" + (idx + 1); });
-          doc.tripDates = doc.days.map(function(d, idx){ return d.iso || (doc.tripDates && doc.tripDates[idx]) || ""; });
+          if(typeof App.handleDayDelete === "function"){
+            App.handleDayDelete(doc, dayIdx);
+          }else{
+            var oldDates = Array.isArray(doc.tripDates) ? doc.tripDates.slice() : doc.days.map(function(d){ return d.iso || ""; });
+            doc.days.splice(dayIdx, 1);
+            oldDates.splice(dayIdx, 1);
+            doc.days.forEach(function(d, idx){
+              d.nav = "D" + (idx + 1);
+              if(!d.iso && oldDates[idx]) d.iso = oldDates[idx];
+            });
+            doc.tripDates = doc.days.map(function(d, idx){ return d.iso || oldDates[idx] || ""; });
+          }
           App.commitActiveDoc(doc, { resetDayMap: true, jumpPage: Math.max(0, dayIdx - 1) });
           App.toast("已删除该行程日");
           close();
@@ -660,7 +693,7 @@
         recLbl.appendChild(recCb);
         recLbl.appendChild(el("span", "", "标为「推荐」班次"));
         item.appendChild(recLbl);
-        item._refs = { tm: tm, bd: bd, rec: recCb };
+        item._refs = { tm: tm, bd: bd, rec: recCb, place: (r && r.place) ? String(r.place) : "" };
         tRowsBox.appendChild(item);
       }
       if(!isNew && curBlock.list && Array.isArray(curBlock.list.rows)){
@@ -724,7 +757,10 @@
           }else{
             var idx = parseInt(entryKey, 10);
             doc.days[dayIdx].blocks.splice(idx, 1);
-            App.commitActiveDoc(doc, { clearDayOrderFor: srcDayId });
+            if(typeof App.shiftDayStateAfterDelete === "function"){
+              App.shiftDayStateAfterDelete(srcDayId, idx);
+            }
+            App.commitActiveDoc(doc);
             App.toast("已删除该站点");
           }
           close();
@@ -748,6 +784,7 @@
           var bd = ch._refs.bd.value.trim();
           if(!tm && !bd) return;
           var r = { time: tm || "班次", body: bd };
+          if(ch._refs.place) r.place = ch._refs.place;
           if(ch._refs.rec.checked) r.rec = 1;
           tRows.push(r);
         });
@@ -787,7 +824,7 @@
           App.toast("已添加站点：" + tt + " ✓");
         }else if(isCustom){
           built.id = entryKey;
-          built.ts = Date.now();
+          built.ts = (typeof global.nextSyncTs === "function") ? global.nextSyncTs(0) : Date.now();
           App.updateCustomStop(srcDayId, entryKey, built);
           App.toast("已保存临时站点修改 ✓");
         }else{
@@ -843,6 +880,9 @@
       r2.appendChild(fieldWrap("导航地址 / 链接", mapIn));
       sec.appendChild(r2);
 
+      var bookingIn = makeInput("text", cur.bookingNo || "", "酒店预订确认号 / 订单号（选填，卡片可一键复制）");
+      sec.appendChild(fieldWrap("预订确认号（选填）", bookingIn));
+
       var subIn = makeInput("text", cur.sub || "", "周边地铁站、入住时间或寄存行李备注");
       sec.appendChild(fieldWrap("交通与入住备注", subIn));
       form.appendChild(sec);
@@ -876,18 +916,20 @@
         if(!key || !localIn.value.trim()){ App.toast("请填写酒店简称与当地名称"); return; }
         if(!doc.hotels) doc.hotels = {};
         if(!Array.isArray(doc.hotelMeta)) doc.hotelMeta = [];
+        var prevHotel = (isEdit && doc.hotels[editStayKey]) ? doc.hotels[editStayKey] : {};
         if(isEdit && key !== editStayKey){
           delete doc.hotels[editStayKey];
           doc.hotelMeta = doc.hotelMeta.filter(function(m){ return m.stay !== editStayKey; });
         }
-        doc.hotels[key] = {
+        doc.hotels[key] = Object.assign({}, prevHotel, {
           jp: localIn.value.trim(),
           cn: key,
           addr: addrIn.value.trim(),
           tel: telIn.value.trim(),
           sub: subIn.value.trim(),
+          bookingNo: bookingIn.value.trim(),
           mapQ: mapIn.value.trim() || localIn.value.trim()
-        };
+        });
         var found = false;
         for(var k=0;k<doc.hotelMeta.length;k++){
           if(doc.hotelMeta[k].stay === key){
@@ -911,13 +953,14 @@
     var doc = App.getEditableActiveDoc();
     var isEdit = (flightIdx >= 0 && doc.flights && doc.flights[flightIdx]);
     var cur = isEdit ? doc.flights[flightIdx] : null;
-    var leg0 = (cur && cur.legs && cur.legs[0] && !cur.legs[0].transfer) ? cur.legs[0] : {};
 
     openSheet(isEdit ? "编辑航班 / 车次卡" : "新增航班 / 城际车次卡", function(body, close){
       var form = el("form", "crud-form");
       var sec = el("div", "sheet-sec");
 
-      var dayOpts = doc.days.map(function(d){ return [d.id, d.nav + " · " + d.date + " " + d.city.slice(0, 10)]; });
+      var dayOpts = doc.days.map(function(d){
+        return [d.id, d.nav + " · " + d.date + " " + String(d.city || "").slice(0, 10)];
+      });
       var daySel = makeSelect(dayOpts, (cur && cur.dayId) || (doc.days[0] && doc.days[0].id) || "d1");
       var titleIn = makeInput("text", cur ? cur.title : "", "如：去程 · 成都 → 曼谷");
       titleIn.required = true;
@@ -926,30 +969,85 @@
       r1.appendChild(fieldWrap("行程标题", titleIn));
       sec.appendChild(r1);
 
-      var depTimeIn = makeInput("text", leg0.depTime || "09:00", "出发时间 09:00");
-      var depCodeIn = makeInput("text", leg0.depCode || "CTU", "代码如 CTU");
-      var depAptIn = makeInput("text", leg0.depApt || "", "出发航站楼/车站");
-      var rDep = el("div", "crud-row three");
-      rDep.appendChild(fieldWrap("出发时间", depTimeIn));
-      rDep.appendChild(fieldWrap("出发代码", depCodeIn));
-      rDep.appendChild(fieldWrap("出发机场/站", depAptIn));
-      sec.appendChild(rDep);
+      sec.appendChild(el("div", "sheet-sec-h", "✈️ 航段 / 中转（支持多段联程与中转提示）"));
+      var legsBox = el("div", "crud-sublist legs-box");
+      sec.appendChild(legsBox);
 
-      var arrTimeIn = makeInput("text", leg0.arrTime || "12:30", "到达时间 12:30");
-      var arrCodeIn = makeInput("text", leg0.arrCode || "BKK", "代码如 BKK");
-      var arrAptIn = makeInput("text", leg0.arrApt || "", "到达航站楼/车站");
-      var rArr = el("div", "crud-row three");
-      rArr.appendChild(fieldWrap("到达时间", arrTimeIn));
-      rArr.appendChild(fieldWrap("到达代码", arrCodeIn));
-      rArr.appendChild(fieldWrap("到达机场/站", arrAptIn));
-      sec.appendChild(rArr);
+      function addTransitHint(hintText){
+        var item = el("div", "crud-subitem");
+        var top = el("div", "crud-subitem-top");
+        var tx = makeInput("text", hintText || "", "中转停留/换乘提示，如：香港 T1 中转 1h25m · 行李直挂");
+        tx.style.flex = "1";
+        var del = el("button", "crud-del-x", "×");
+        del.type = "button";
+        del.addEventListener("click", function(){ item.remove(); });
+        top.appendChild(tx);
+        top.appendChild(del);
+        item.appendChild(top);
+        item._refs = { transfer: tx };
+        legsBox.appendChild(item);
+      }
 
-      var noIn = makeInput("text", leg0.flightNo || "", "航班号/车次，如 CA471");
-      var durIn = makeInput("text", leg0.dur || "", "飞行/车程时长，如 3h10m");
-      var rNo = el("div", "crud-row");
-      rNo.appendChild(fieldWrap("航班号 / 车次", noIn));
-      rNo.appendChild(fieldWrap("预计时长", durIn));
-      sec.appendChild(rNo);
+      function addLegRow(leg){
+        leg = leg || {};
+        var item = el("div", "crud-subitem leg-item");
+        var depTimeIn = makeInput("text", leg.depTime || "", "出发时间 09:00");
+        var depCodeIn = makeInput("text", leg.depCode || "", "代码如 CTU");
+        var depAptIn = makeInput("text", leg.depApt || "", "出发航站楼/车站");
+        var rDep = el("div", "crud-row three");
+        rDep.appendChild(fieldWrap("出发时间", depTimeIn));
+        rDep.appendChild(fieldWrap("出发代码", depCodeIn));
+        rDep.appendChild(fieldWrap("出发机场/站", depAptIn));
+        item.appendChild(rDep);
+
+        var arrTimeIn = makeInput("text", leg.arrTime || "", "到达时间 12:30");
+        var arrCodeIn = makeInput("text", leg.arrCode || "", "代码如 BKK");
+        var arrAptIn = makeInput("text", leg.arrApt || "", "到达航站楼/车站");
+        var rArr = el("div", "crud-row three");
+        rArr.appendChild(fieldWrap("到达时间", arrTimeIn));
+        rArr.appendChild(fieldWrap("到达代码", arrCodeIn));
+        rArr.appendChild(fieldWrap("到达机场/站", arrAptIn));
+        item.appendChild(rArr);
+
+        var noIn = makeInput("text", leg.flightNo || "", "航班号/车次，如 CA471");
+        var durIn = makeInput("text", leg.dur || "", "飞行/车程时长，如 3h10m");
+        var rNo = el("div", "crud-row");
+        rNo.appendChild(fieldWrap("航班号 / 车次", noIn));
+        rNo.appendChild(fieldWrap("预计时长", durIn));
+        item.appendChild(rNo);
+
+        var del = el("button", "crud-del-x", "×");
+        del.type = "button";
+        del.addEventListener("click", function(){ item.remove(); });
+        var foot = el("div", "crud-subitem-top");
+        foot.style.justifyContent = "flex-end";
+        foot.appendChild(el("span", "crud-subitem-top", "删除此航段"));
+        foot.appendChild(del);
+        item.appendChild(foot);
+
+        item._refs = {
+          depTime: depTimeIn, depCode: depCodeIn, depApt: depAptIn,
+          arrTime: arrTimeIn, arrCode: arrCodeIn, arrApt: arrAptIn,
+          flightNo: noIn, dur: durIn
+        };
+        legsBox.appendChild(item);
+      }
+
+      var initLegs = (cur && Array.isArray(cur.legs) && cur.legs.length) ? cur.legs : [{}];
+      initLegs.forEach(function(l){
+        if(l && l.transfer !== undefined && l.transfer !== null) addTransitHint(l.transfer);
+        else addLegRow(l || {});
+      });
+      var legBtns = el("div", "sheet-actions");
+      var addLegBtn = el("button", "crud-add-inline", "+ 添加一段航班 / 车次");
+      addLegBtn.type = "button";
+      addLegBtn.addEventListener("click", function(){ addLegRow({}); });
+      legBtns.appendChild(addLegBtn);
+      var addHintBtn = el("button", "crud-add-inline", "+ 添加一条中转提示");
+      addHintBtn.type = "button";
+      addHintBtn.addEventListener("click", function(){ addTransitHint(""); });
+      legBtns.appendChild(addHintBtn);
+      sec.appendChild(legBtns);
 
       var footTagIn = makeInput("text", cur ? (cur.footTag || "") : "出行提示", "如：值机提醒 / 转机红线");
       var footTypeSel = makeSelect([["info","普通提示"],["warn","重要红线"]], cur ? (cur.footType || "info") : "info");
@@ -994,20 +1092,42 @@
         for(var k=0;k<doc.days.length;k++){
           if(doc.days[k].id === dayId){ dIdx = k; dayObj = doc.days[k]; break; }
         }
-        var newLeg = {
-          depTime: depTimeIn.value.trim() || "—",
-          depCode: depCodeIn.value.trim().toUpperCase() || "DEP",
-          depApt: depAptIn.value.trim(),
-          arrTime: arrTimeIn.value.trim() || "—",
-          arrCode: arrCodeIn.value.trim().toUpperCase() || "ARR",
-          arrApt: arrAptIn.value.trim(),
-          flightNo: noIn.value.trim() || "直达",
-          dur: durIn.value.trim()
-        };
-        var legs = (isEdit && cur.legs && cur.legs.length > 1) ? [newLeg].concat(cur.legs.slice(1)) : [newLeg];
+        var legs = [];
+        Array.prototype.slice.call(legsBox.children).forEach(function(ch){
+          if(!ch._refs) return;
+          if(ch._refs.transfer){
+            var tt = ch._refs.transfer.value.trim();
+            if(tt) legs.push({ transfer: tt });
+            return;
+          }
+          var r = ch._refs;
+          var depTime = r.depTime.value.trim();
+          var depCode = r.depCode.value.trim().toUpperCase();
+          var depApt = r.depApt.value.trim();
+          var arrTime = r.arrTime.value.trim();
+          var arrCode = r.arrCode.value.trim().toUpperCase();
+          var arrApt = r.arrApt.value.trim();
+          var flightNo = r.flightNo.value.trim();
+          var dur = r.dur.value.trim();
+          if(!depTime && !depCode && !depApt && !arrTime && !arrCode && !arrApt && !flightNo && !dur) return;
+          legs.push({
+            depTime: depTime || "—",
+            depCode: depCode || "DEP",
+            depApt: depApt,
+            arrTime: arrTime || "—",
+            arrCode: arrCode || "ARR",
+            arrApt: arrApt,
+            flightNo: flightNo || "直达",
+            dur: dur
+          });
+        });
+        if(!legs.some(function(l){ return !l.transfer; })){
+          App.toast("请至少填写一段航班 / 车次信息");
+          return;
+        }
         var built = {
           day: (dayObj ? (dayObj.nav + " · " + dayObj.date + (dayObj.wk ? (" " + dayObj.wk.replace("周", "")) : "")) : "D1"),
-          dayId: dayId,
+            dayId: dayId,
           dayIdx: dIdx,
           title: title,
           legs: legs,
@@ -1137,9 +1257,9 @@
         ev.preventDefault();
         if(!localIn.value.trim() || !cnIn.value.trim()){ App.toast("请填写当地语言短句与中文含义"); return; }
         if(!Array.isArray(doc.phrases)) doc.phrases = [];
-        var entry = [localIn.value.trim(), romIn.value.trim() || "直接大字出示", cnIn.value.trim(), enIn.value.trim()];
+        var entry = [localIn.value.trim(), romIn.value.trim() || "直接大字出示", cnIn.value.trim(), enIn.value.trim(), 1];
         if(grpSel.value === "__new__" || !doc.phrases[parseInt(grpSel.value, 10)]){
-          doc.phrases.push({ g: "✨ 自定义短句", items: [entry] });
+          doc.phrases.push({ g: "✨ 自定义短句", custom: true, items: [entry] });
         }else{
           doc.phrases[parseInt(grpSel.value, 10)].items.unshift(entry);
         }
@@ -1150,6 +1270,81 @@
 
       body.appendChild(form);
     });
+  }
+
+  function openPhraseEditModal(groupIdx, itemIdx){
+    var App = global.TripApp;
+    var doc = App.getEditableActiveDoc();
+    var grp = (Array.isArray(doc.phrases) && doc.phrases[groupIdx]) ? doc.phrases[groupIdx] : null;
+    var cur = (grp && Array.isArray(grp.items)) ? grp.items[itemIdx] : null;
+    if(!cur) return;
+
+    openSheet("编辑自定义短句", function(body, close){
+      var form = el("form", "crud-form");
+      var sec = el("div", "sheet-sec");
+      sec.appendChild(el("div", "sheet-sec-h", "分类：" + (grp.g || "自定义短句")));
+
+      var localIn = makeInput("text", cur[0] || "", "当地语言原文");
+      localIn.required = true;
+      sec.appendChild(fieldWrap("当地语言短句", localIn));
+
+      var cnIn = makeInput("text", cur[2] || "", "中文含义");
+      cnIn.required = true;
+      var romIn = makeInput("text", cur[1] || "", "读音 / 备注（选填）");
+      var r1 = el("div", "crud-row");
+      r1.appendChild(fieldWrap("中文含义", cnIn));
+      r1.appendChild(fieldWrap("读音 / 备注（选填）", romIn));
+      sec.appendChild(r1);
+
+      var enIn = makeInput("text", cur[3] || "", "英文对照（选填）");
+      sec.appendChild(fieldWrap("英文对照（选填）", enIn));
+      form.appendChild(sec);
+
+      var acts = el("div", "sheet-actions");
+      var delBtn = el("button", "sheet-btn danger", "删除短句");
+      delBtn.type = "button";
+      delBtn.addEventListener("click", function(){
+        removePhraseItem(groupIdx, itemIdx);
+        close();
+      });
+      acts.appendChild(delBtn);
+      var saveBtn = el("button", "sheet-btn primary", "保存短句 ✓");
+      saveBtn.type = "submit";
+      acts.appendChild(saveBtn);
+      form.appendChild(acts);
+
+      form.addEventListener("submit", function(ev){
+        ev.preventDefault();
+        if(!localIn.value.trim() || !cnIn.value.trim()){ App.toast("请填写当地语言短句与中文含义"); return; }
+        cur[0] = localIn.value.trim();
+        cur[1] = romIn.value.trim() || "直接大字出示";
+        cur[2] = cnIn.value.trim();
+        cur[3] = enIn.value.trim();
+        cur[4] = 1;
+        App.commitActiveDoc(doc);
+        App.toast("已保存短句修改 ✓");
+        close();
+      });
+
+      body.appendChild(form);
+    });
+  }
+
+  function removePhraseItem(groupIdx, itemIdx){
+    var App = global.TripApp;
+    var doc = App.getEditableActiveDoc();
+    var grp = (Array.isArray(doc.phrases) && doc.phrases[groupIdx]) ? doc.phrases[groupIdx] : null;
+    if(!grp || !Array.isArray(grp.items)) return;
+    grp.items.splice(itemIdx, 1);
+    if((grp.custom || /自定义/.test(grp.g || "")) && !grp.items.length){
+      doc.phrases.splice(groupIdx, 1);
+    }
+    App.commitActiveDoc(doc);
+    App.toast("已删除该短句");
+  }
+
+  function deletePhraseItem(groupIdx, itemIdx){
+    removePhraseItem(groupIdx, itemIdx);
   }
 
   /* ==================== 9. TIPS ADD / EDIT ==================== */
@@ -1268,6 +1463,8 @@
     openFlightEditor: openFlightEditor,
     openPackItemModal: openPackItemModal,
     openPhraseAddModal: openPhraseAddModal,
+    openPhraseEditModal: openPhraseEditModal,
+    deletePhraseItem: deletePhraseItem,
     openTipEditor: openTipEditor,
     openBudgetEditor: openBudgetEditor
   };

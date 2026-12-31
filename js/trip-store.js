@@ -12,6 +12,250 @@
     return JSON.parse(JSON.stringify(obj));
   }
 
+  function nowSync(prev){
+    if(typeof global.nextSyncTs === "function") return global.nextSyncTs(prev);
+    return Math.max(Date.now(), (Number(prev) || 0) + 1);
+  }
+
+  function strVal(v, def){
+    if(v === undefined || v === null) return def || "";
+    return String(v);
+  }
+
+  /* Schema normalization: guarantees a renderable non-empty trip document
+     no matter what old / partially corrupted / imported data looks like. */
+  function normalizeTripDoc(doc, meta){
+    meta = (meta && typeof meta === "object") ? meta : {};
+    var src = (doc && typeof doc === "object" && !Array.isArray(doc)) ? doc : {};
+    var defaultCity = strVal(meta.subtitle || meta.title || meta.countryName || "行程");
+    var fallbackDates = buildDateSpan(meta.startDate, meta.endDate);
+    var oldTripDates = Array.isArray(src.tripDates) ? src.tripDates.slice() : [];
+    var rawDays = Array.isArray(src.days) ? src.days : [];
+    var days = [];
+    var usedIds = {};
+
+    rawDays.forEach(function(d, i){
+      if(!d || typeof d !== "object" || Array.isArray(d)) return;
+      var iso = strVal(d.iso || oldTripDates[i] || (fallbackDates[i] && fallbackDates[i].iso) || "");
+      var span = iso ? buildDateSpan(iso, iso) : [];
+      var id = strVal(d.id) || ("d" + (i + 1));
+      if(usedIds[id]){
+        var suffix = 2;
+        while(usedIds[id + "_" + suffix]) suffix++;
+        id = id + "_" + suffix;
+      }
+      usedIds[id] = 1;
+
+      var blocks = Array.isArray(d.blocks) ? d.blocks.filter(function(b){
+        return b && typeof b === "object" && !Array.isArray(b);
+      }).map(function(b){
+        var nb = Object.assign({}, b);
+        nb.t = strVal(b.t);
+        nb.type = strVal(b.type);
+        nb.tt = strVal(b.tt);
+        nb.d = strVal(b.d);
+        if(b.badge !== undefined && b.badge !== null) nb.badge = String(b.badge);
+        if(b.map !== undefined && b.map !== null) nb.map = String(b.map);
+        if(b.redline !== undefined && b.redline !== null) nb.redline = String(b.redline);
+        if(b.photo !== undefined && b.photo !== null) nb.photo = String(b.photo);
+        if(b.meal !== undefined && b.meal !== null) nb.meal = String(b.meal);
+        if(b.list && typeof b.list === "object" && !Array.isArray(b.list)){
+          nb.list = {
+            h: strVal(b.list.h),
+            rows: Array.isArray(b.list.rows) ? b.list.rows.filter(function(r){
+              return r && typeof r === "object" && !Array.isArray(r);
+            }).map(function(r){
+              var nr = Object.assign({}, r);
+              nr.time = strVal(r.time);
+              nr.body = strVal(r.body);
+              if(r.place !== undefined && r.place !== null) nr.place = String(r.place);
+              return nr;
+            }) : []
+          };
+        } else if(b.list !== undefined) {
+          delete nb.list;
+        }
+        if(Array.isArray(b.opts)){
+          nb.opts = b.opts.filter(function(o){
+            return o && typeof o === "object" && !Array.isArray(o);
+          }).map(function(o){
+            var no = Object.assign({}, o);
+            no.n = strVal(o.n);
+            no.e = strVal(o.e);
+            if(o.mapq !== undefined && o.mapq !== null) no.mapq = String(o.mapq);
+            return no;
+          });
+        } else if(b.opts !== undefined) {
+          delete nb.opts;
+        }
+        nb.warns = Array.isArray(b.warns) ? b.warns.filter(function(w){ return w !== undefined && w !== null; }) : [];
+        return nb;
+      }) : [];
+
+      var warns = Array.isArray(d.warns)
+        ? d.warns.filter(function(w){ return w !== undefined && w !== null; })
+        : (typeof d.warns === "string" && d.warns ? [d.warns] : []);
+      var latNum = (typeof d.lat === "number" && isFinite(d.lat)) ? d.lat : null;
+      var lonNum = (typeof d.lon === "number" && isFinite(d.lon)) ? d.lon : null;
+      days.push(Object.assign({}, d, {
+        id: id,
+        nav: strVal(d.nav) || ("D" + (i + 1)),
+        date: strVal(d.date) || (span[0] ? span[0].date : ""),
+        iso: iso,
+        wk: strVal(d.wk) || (span[0] ? span[0].wk : ""),
+        city: strVal(d.city) || defaultCity,
+        cost: (d.cost === undefined || d.cost === null) ? "—" : String(d.cost),
+        wake: strVal(d.wake),
+        stay: strVal(d.stay),
+        blocks: blocks,
+        warns: warns,
+        lat: latNum,
+        lon: lonNum
+      }));
+    });
+
+    if(!days.length){
+      var spanList = fallbackDates.length ? fallbackDates : [{ iso: strVal(meta.startDate), date: "", wk: "" }];
+      if(!spanList[0].iso) spanList = [{ iso: "", date: "Day 1", wk: "" }];
+      spanList.forEach(function(sp, i){
+        days.push({
+          id: "d" + (i + 1),
+          nav: "D" + (i + 1),
+          date: sp.date || ("Day " + (i + 1)),
+          iso: sp.iso || "",
+          wk: sp.wk || "",
+          city: defaultCity,
+          cost: "—",
+          wake: "",
+          stay: "",
+          lat: null,
+          lon: null,
+          blocks: [],
+          warns: []
+        });
+      });
+    }
+
+    var tripDates = days.map(function(d, i){
+      return d.iso || oldTripDates[i] || "";
+    });
+
+    var hotelsSrc = (src.hotels && typeof src.hotels === "object" && !Array.isArray(src.hotels)) ? src.hotels : {};
+    var hotels = {};
+    Object.keys(hotelsSrc).forEach(function(k){
+      var hv = hotelsSrc[k];
+      if(!hv || typeof hv !== "object" || Array.isArray(hv)) return;
+      var nh = Object.assign({}, hv);
+      ["jp", "cn", "addr", "tel", "sub", "mapQ", "bookingNo"].forEach(function(f){
+        nh[f] = strVal(hv[f]);
+      });
+      if(!nh.cn) nh.cn = String(k);
+      if(!nh.jp) nh.jp = String(k);
+      hotels[String(k)] = nh;
+    });
+    var hotelMeta = Array.isArray(src.hotelMeta) ? src.hotelMeta.filter(function(m){
+      return m && typeof m === "object" && !Array.isArray(m);
+    }).map(function(m){
+      return { stay: strVal(m.stay), days: strVal(m.days) || "住宿酒店" };
+    }).filter(function(m){ return !!m.stay; }) : [];
+    if(!hotelMeta.length && Object.keys(hotels).length){
+      hotelMeta = Object.keys(hotels).map(function(k){ return { stay: k, days: "住宿酒店" }; });
+    }
+
+    var flights = Array.isArray(src.flights) ? src.flights.filter(function(f){
+      return f && typeof f === "object" && !Array.isArray(f);
+    }).map(function(f){
+      var nf = Object.assign({}, f);
+      nf.title = strVal(f.title) || "航班 / 车次";
+      nf.day = strVal(f.day);
+      nf.dayId = strVal(f.dayId);
+      nf.dayIdx = (typeof f.dayIdx === "number" && isFinite(f.dayIdx)) ? f.dayIdx : 0;
+      nf.foot = strVal(f.foot);
+      nf.footTag = strVal(f.footTag);
+      nf.footType = strVal(f.footType) || "info";
+      nf.legs = Array.isArray(f.legs) ? f.legs.filter(function(l){
+        return l && typeof l === "object" && !Array.isArray(l);
+      }).map(function(l){
+        var nl = Object.assign({}, l);
+        if(l.transfer !== undefined && l.transfer !== null){
+          nl.transfer = String(l.transfer);
+          return nl;
+        }
+        ["depTime", "depCode", "depApt", "arrTime", "arrCode", "arrApt", "flightNo", "dur"].forEach(function(k){
+          nl[k] = strVal(l[k]);
+        });
+        return nl;
+      }) : [];
+      return nf;
+    }) : [];
+
+    var packGroups = Array.isArray(src.packGroups) ? src.packGroups.filter(function(g){
+      return g && typeof g === "object" && !Array.isArray(g);
+    }).map(function(g, gi){
+      var ng = Object.assign({}, g);
+      ng.id = strVal(g.id) || ("g_" + (gi + 1));
+      ng.title = strVal(g.title) || "行前清单";
+      ng.items = Array.isArray(g.items) ? g.items.filter(function(it){
+        return it && typeof it === "object" && !Array.isArray(it);
+      }).map(function(it, ii){
+        var ni = Object.assign({}, it);
+        ni.id = strVal(it.id) || ("pc_" + gi + "_" + ii);
+        ni.name = strVal(it.name) || "未命名物品";
+        ni.note = strVal(it.note);
+        if(it.tag !== undefined && it.tag !== null) ni.tag = String(it.tag);
+        return ni;
+      }) : [];
+      return ng;
+    }) : [];
+
+    var phrases = Array.isArray(src.phrases) ? src.phrases.filter(function(g){
+      return g && typeof g === "object" && !Array.isArray(g);
+    }).map(function(g, gi){
+      var ng = Object.assign({}, g);
+      ng.g = strVal(g.g) || "当地短句";
+      ng.items = Array.isArray(g.items) ? g.items.filter(function(it){
+        return Array.isArray(it) && it.length >= 3;
+      }).map(function(it){
+        var arr = [strVal(it[0]), strVal(it[1]), strVal(it[2]), strVal(it[3])];
+        if(it[4]) arr.push(1);
+        return arr;
+      }) : [];
+      return ng;
+    }) : [];
+
+    var tips = Array.isArray(src.tips) ? src.tips.filter(function(t){
+      return typeof t === "string" || typeof t === "number";
+    }).map(function(t){ return String(t); }) : [];
+
+    var emergencySrc = (src.emergency && typeof src.emergency === "object" && !Array.isArray(src.emergency)) ? src.emergency : {};
+    var emergency = {
+      urgent: Array.isArray(emergencySrc.urgent) ? emergencySrc.urgent.filter(function(x){ return x && typeof x === "object"; }) : [],
+      list: Array.isArray(emergencySrc.list) ? emergencySrc.list.filter(function(x){ return x && typeof x === "object"; }) : []
+    };
+    var budgetSummary = Array.isArray(src.budgetSummary) ? src.budgetSummary.filter(function(r){ return r !== undefined && r !== null; }) : [];
+    var xpBudget = (src.xpBudget && typeof src.xpBudget === "object" && !Array.isArray(src.xpBudget))
+      ? src.xpBudget
+      : { "餐饮":1500, "交通":600, "门票/玩乐":500, "购物":1000, "住宿":2000, "其他":0 };
+
+    var out = Object.assign({}, src, {
+      version: Number(src.version) || 1,
+      updatedAt: Number(src.updatedAt) || 0,
+      days: days,
+      tripDates: tripDates,
+      hotels: hotels,
+      hotelMeta: hotelMeta,
+      flights: flights,
+      packGroups: packGroups,
+      emergency: emergency,
+      tips: tips,
+      phrases: phrases,
+      budgetSummary: budgetSummary,
+      xpBudget: xpBudget
+    });
+    if(src._unhydrated) out._unhydrated = true;
+    return out;
+  }
+
   function formatDateRangeShort(startIso, endIso){
     var s = String(startIso || "").replace(/-/g, ".");
     var e = String(endIso || "").replace(/-/g, ".");
@@ -165,12 +409,16 @@
   function loadTripDoc(tripId){
     try{
       var raw = JSON.parse(localStorage.getItem(DOC_PREFIX + tripId) || "null");
-      return (raw && typeof raw === "object") ? raw : null;
+      if(!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+      return normalizeTripDoc(raw, getTripMeta(tripId));
     }catch(e){ return null; }
   }
 
   function saveTripDoc(tripId, doc){
-    try{ localStorage.setItem(DOC_PREFIX + tripId, JSON.stringify(doc)); }catch(e){}
+    try{
+      var normalized = normalizeTripDoc(doc, getTripMeta(tripId));
+      localStorage.setItem(DOC_PREFIX + tripId, JSON.stringify(normalized));
+    }catch(e){}
   }
 
   function removeTripStorage(tripId){
@@ -252,7 +500,7 @@
       travelers: [t1, t2],
       archived: false,
       isDefaultJapan: false,
-      updatedAt: Date.now()
+      updatedAt: nowSync(0)
     };
 
     var doc = {
@@ -271,7 +519,7 @@
       phrases: deepClone(preset.phrases || []),
       budgetSummary: [],
       xpBudget: { "餐饮":1500, "交通":600, "门票/玩乐":500, "购物":1000, "住宿":2000, "其他":0 },
-      updatedAt: Date.now()
+      updatedAt: nowSync(0)
     };
 
     var idx = loadIndex();
@@ -289,10 +537,10 @@
     meta.title = String(newTitle || (srcMeta.title + "（副本）")).trim().slice(0, 32);
     meta.archived = false;
     meta.isDefaultJapan = false;
-    meta.updatedAt = Date.now();
+    meta.updatedAt = nowSync(0);
 
-    var doc = deepClone(sourceDoc);
-    doc.updatedAt = Date.now();
+    var doc = normalizeTripDoc(deepClone(sourceDoc), meta);
+    doc.updatedAt = nowSync(Number(sourceDoc && sourceDoc.updatedAt) || 0);
 
     var idx = loadIndex();
     idx.trips.push(meta);
@@ -306,7 +554,7 @@
     var found = null;
     for(var i=0;i<idx.trips.length;i++){
       if(idx.trips[i].id === tripId){
-        idx.trips[i] = Object.assign({}, idx.trips[i], patch, { updatedAt: Date.now() });
+        idx.trips[i] = Object.assign({}, idx.trips[i], patch, { updatedAt: nowSync(idx.trips[i].updatedAt) });
         found = idx.trips[i];
         break;
       }
@@ -320,7 +568,7 @@
     var idx = loadIndex();
     idx.trips = idx.trips.filter(function(t){ return t.id !== tripId; });
     if(!idx.deleted) idx.deleted = {};
-    idx.deleted[tripId] = Date.now();
+    idx.deleted[tripId] = nowSync(idx.deleted[tripId] || 0);
     saveIndex(idx);
     removeTripStorage(tripId);
     if(getActiveTripId() === tripId){
@@ -404,7 +652,7 @@
 
   function importTripBundle(rawText){
     var parsed = JSON.parse(String(rawText || "").replace(/^\uFEFF/, ""));
-    if(!parsed || !parsed.meta || !parsed.doc || !Array.isArray(parsed.doc.days)){
+    if(!parsed || typeof parsed !== "object" || !parsed.meta || typeof parsed.meta !== "object" || !parsed.doc || typeof parsed.doc !== "object"){
       throw new Error("无效的旅程 JSON 文件");
     }
     var id = "trip_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6);
@@ -412,9 +660,23 @@
     meta.id = id;
     meta.isDefaultJapan = false;
     meta.archived = false;
-    meta.updatedAt = Date.now();
-    var doc = deepClone(parsed.doc);
-    doc.updatedAt = Date.now();
+    meta.title = strVal(meta.title) || "导入的旅程";
+    meta.country = strVal(meta.country) || "OTHER";
+    meta.countryName = strVal(meta.countryName) || "境外";
+    meta.flag = strVal(meta.flag) || "🌍";
+    meta.currency = strVal(meta.currency) || "USD";
+    meta.currencyName = strVal(meta.currencyName) || meta.currency;
+    meta.currencySymbol = strVal(meta.currencySymbol) || meta.currency;
+    meta.currencyPrefix = strVal(meta.currencyPrefix) || (meta.currency + " ");
+    meta.defaultRate = Number(meta.defaultRate) > 0 ? Number(meta.defaultRate) : 1;
+    meta.speechLang = strVal(meta.speechLang) || "en-US";
+    meta.travelers = (Array.isArray(meta.travelers) && meta.travelers.length) ? meta.travelers.map(String).slice(0, 2) : ["我", "她"];
+    if(meta.travelers.length < 2) meta.travelers.push("她");
+    meta.startDate = strVal(meta.startDate);
+    meta.endDate = strVal(meta.endDate) || meta.startDate;
+    meta.updatedAt = nowSync(0);
+    var doc = normalizeTripDoc(deepClone(parsed.doc), meta);
+    doc.updatedAt = nowSync(Number(parsed.doc.updatedAt) || 0);
 
     var idx = loadIndex();
     idx.trips.push(meta);
@@ -438,6 +700,8 @@
   global.TripStore = {
     DEFAULT_TRIP_ID: DEFAULT_TRIP_ID,
     deepClone: deepClone,
+    normalizeTripDoc: normalizeTripDoc,
+    nowSync: nowSync,
     formatDateRangeShort: formatDateRangeShort,
     buildDateSpan: buildDateSpan,
     defaultJapanMeta: defaultJapanMeta,

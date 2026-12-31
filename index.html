@@ -13,7 +13,6 @@
 <link rel="icon" type="image/png" href="icon-180-v4.png">
 <link rel="manifest" href="manifest.webmanifest?v=9">
 <title>日本行 · 行旅手账</title>
-<link rel="stylesheet" href="css/v28-multitrip.css">
 <style>
 /* SECTION: base — First Love (初恋 Hatsukoi) Hokkaido Cinema Blue & Structured Ledger */
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -62,7 +61,7 @@ body{
   padding-bottom:calc(var(--tab-h) + 32px + env(safe-area-inset-bottom, 0px));
   min-height:100vh;
 }
-body.body-locked{overflow:hidden;touch-action:none}
+body.body-locked{overflow:hidden}
 .wrap{max-width:720px;margin:0 auto;padding:0 16px}
 .num{font-variant-numeric:tabular-nums}
 .ico{
@@ -177,6 +176,7 @@ body.body-locked{overflow:hidden;touch-action:none}
 /* SECTION: sticky editorial calendar day nav */
 .daynav{
   position:sticky;top:0;z-index:20;
+  padding-top:env(safe-area-inset-top, 0px);
   background:rgba(245,241,232,.93);
   backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
   border-bottom:1px solid var(--line);
@@ -1028,16 +1028,22 @@ body.body-locked{overflow:hidden;touch-action:none}
   background:var(--surface-alt);scrollbar-width:none;
 }
 .exp-filter::-webkit-scrollbar{display:none}
-.exp-row{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px dashed var(--line);font-size:13px}
+.exp-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:10px 16px;border-bottom:1px dashed var(--line);font-size:13px}
 .exp-row:last-child{border-bottom:none}
 .exp-row .tag{
-  flex:0 0 auto;font-size:10.5px;font-weight:700;color:var(--aizome);
+  flex:1 1 auto;min-width:0;font-size:10.5px;font-weight:700;color:var(--aizome);
   background:var(--aizome-soft);border:1px solid var(--aizome-line);
   border-radius:4px;padding:2px 6px;
 }
-.exp-row .nm{flex:1;min-width:0;color:var(--ink)}
+.exp-row .nm{flex:1 1 100%;order:5;min-width:0;color:var(--ink);overflow-wrap:anywhere}
 .exp-row .nm small{display:block;color:var(--sub);font-size:11.5px;font-variant-numeric:tabular-nums}
 .exp-row .amt{flex:0 0 auto;font-weight:800;font-variant-numeric:tabular-nums}
+.exp-aa-card{grid-column:1/-1;background:#fff;border:1px solid var(--hatsukoi-line);border-radius:12px;padding:10px 12px}
+.exp-aa-card .k{font-size:11px;color:var(--sub)}
+.exp-aa-card .v{font-size:15px;font-weight:800;color:var(--hatsukoi-deep);margin-top:2px;font-variant-numeric:tabular-nums}
+.exp-aa-card .sub{font-size:10.5px;color:var(--sub);margin-top:2px}
+.exp-subtotal{padding:9px 16px;font-size:12px;font-weight:800;color:var(--hatsukoi-deep);background:var(--hatsukoi-soft);border-bottom:1px dashed var(--hatsukoi-line)}
+.exp-ccy-head{padding:7px 16px;font-size:11px;font-weight:800;color:var(--aizome);background:var(--surface-alt);border-bottom:1px solid var(--line)}
 .exp-del{
   flex:0 0 auto;border:1px solid var(--crimson-line);background:var(--crimson-soft);color:var(--crimson);
   font-size:11.5px;font-weight:700;border-radius:6px;padding:4px 9px;cursor:pointer;min-height:32px;
@@ -1290,7 +1296,7 @@ body.body-locked{overflow:hidden;touch-action:none}
 .hmodal{
   width:100%;max-width:440px;background:var(--surface);border:1px solid var(--line);
   border-radius:18px;padding:22px 18px 20px;box-shadow:var(--shadow-lg);position:relative;
-  max-height:90vh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  max-height:90vh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;
 }
 .hmodal-tag{
   display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;
@@ -1412,7 +1418,7 @@ body{
   backdrop-filter:blur(18px) saturate(160%)!important;
   -webkit-backdrop-filter:blur(18px) saturate(160%)!important;
   border-bottom:1px solid rgba(16,45,78,.08)!important;
-  padding:2px 0 0!important;
+  padding:calc(2px + env(safe-area-inset-top, 0px)) 0 0!important;
 }
 .daynav-inner{
   max-width:720px;padding:2px 14px 0!important;gap:4px!important;
@@ -1889,6 +1895,8 @@ body{
   position:fixed;inset:0;z-index:990;background:rgba(12,30,52,.42);
   backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
   display:none;align-items:flex-end;justify-content:center;
+  touch-action:none;overscroll-behavior:contain;
+  padding-bottom:var(--kb-inset, 0px);
 }
 .sheet-bg.open{display:flex}
 .sheet{
@@ -1921,6 +1929,7 @@ body{
 .sheet-body{
   padding:14px 18px 22px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
   display:flex;flex-direction:column;gap:12px;
+  touch-action:pan-y;flex:1 1 auto;min-height:0;
 }
 .sheet-sec{
   background:#ffffff;border-radius:16px;padding:13px 14px;
@@ -1954,6 +1963,11 @@ body{
 }
 .qexp-cat.on{background:var(--hatsukoi);border-color:var(--hatsukoi);color:#fff}
 .qexp-payers{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.qexp-payers.two{grid-template-columns:repeat(2,1fr)}
+.qexp-day-sel{
+  border:1px solid rgba(16,45,78,.12);border-radius:8px;background:#fff;color:var(--vermilion);
+  font-size:12px;font-weight:800;font-family:inherit;padding:2px 6px;max-width:60%;
+}
 .qexp-payer{
   border:1px solid rgba(16,45,78,.12);background:#ffffff;color:var(--ink-2);
   font-size:12px;font-weight:700;padding:7px 8px;border-radius:10px;cursor:pointer;font-family:inherit;text-align:center;
@@ -2004,7 +2018,18 @@ body{
 @media (pointer: coarse){
   input,select,textarea{font-size:16px!important}
 }
+@media (max-width: 959px){
+  .sheet-bg{padding-bottom:var(--kb-inset, 0px)}
+  .sheet-bg .sheet{max-height:85dvh;max-height:min(85dvh, calc(100dvh - var(--kb-inset, 0px) - 24px))}
+}
+/* Keep long body copy / URLs from causing horizontal overflow on narrow screens */
+.td,.tlbody,.twarn-txt,.tip-row-body,.pack-note,.phr-jp,.phr-cn,.phr-en,.hmodal-jp,.hmodal-addr,.hmodal-sub,.hquick-jp,.bpass-foot,.lg-title,.ed-city,.tm-card-info,.note,.sync-scope,.phr-empty,.hmodal-booking,a{overflow-wrap:anywhere;word-break:break-word}
+.hmodal-booking{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--hatsukoi-soft);border:1px dashed var(--hatsukoi-line);border-radius:10px;padding:8px 12px;margin-bottom:12px;font-size:12.5px;color:var(--ink-2)}
+.hmodal-booking b{font-family:var(--font-mono);font-size:14px;color:var(--hatsukoi-deep);overflow-wrap:anywhere}
+.hquick-booking{font-size:11px;color:var(--hatsukoi-deep);font-weight:700;margin-top:2px;overflow-wrap:anywhere}
+.phr-btn.danger{color:var(--crimson);border-color:var(--crimson-line);background:var(--crimson-soft)}
 </style>
+<link rel="stylesheet" href="css/v28-multitrip.css">
 </head>
 <body>
 
@@ -2254,6 +2279,7 @@ body{
           <select id="tabExpDay" aria-label="选择天数"></select>
           <select id="tabExpCat" aria-label="选择分类"></select>
           <select id="tabExpPayer" aria-label="选择付款人"></select>
+          <select id="tabExpSplit" aria-label="选择分摊方式"></select>
           <input id="tabExpAmt" type="text" inputmode="decimal" placeholder="金额" required>
           <select id="tabExpCur" aria-label="选择币种">
             <option value="JPY">日元 ¥</option>
@@ -2455,11 +2481,16 @@ body{
 <div class="hmodal-bg" id="hmodalBg" role="dialog" aria-modal="true" aria-label="酒店日文地址卡">
   <div class="hmodal">
     <button type="button" class="hmodal-close" id="hmodalClose" aria-label="关闭">×</button>
-    <div class="hmodal-tag">出示给司机 · 问路日文地址卡</div>
+    <div class="hmodal-tag" id="hmTag">出示给司机 · 问路日文地址卡</div>
     <div class="hmodal-jp" id="hmJp"></div>
     <div class="hmodal-cn" id="hmCn"></div>
     <div class="hmodal-addr" id="hmAddr"></div>
     <div class="hmodal-sub" id="hmSub"></div>
+    <div class="hmodal-booking" id="hmBookingRow" style="display:none">
+      <span>预订确认号</span>
+      <b id="hmBooking"></b>
+      <button type="button" class="hmodal-btn" id="hmBookingCopy" style="flex:0 0 auto;min-width:0;min-height:34px;padding:0 12px">复制确认号</button>
+    </div>
     <div class="hmodal-actions">
       <button type="button" class="hmodal-btn primary" id="hmCopy">
         <span class="ico sm"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span>
@@ -2481,7 +2512,7 @@ body{
 <div class="hmodal-bg" id="pmodalBg" role="dialog" aria-modal="true" aria-label="日语大字出示卡">
   <div class="hmodal pmodal">
     <button type="button" class="hmodal-close" id="pmodalClose" aria-label="关闭">×</button>
-    <div class="hmodal-tag">请直接出示给店员 / 司机看</div>
+    <div class="hmodal-tag" id="pmTag">请直接出示给店员 / 司机看</div>
     <div class="pmodal-jp" id="pmJp"></div>
     <div class="pmodal-en" id="pmEn"></div>
     <div class="pmodal-ref">
@@ -2491,11 +2522,11 @@ body{
     <div class="hmodal-actions">
       <button type="button" class="hmodal-btn primary" id="pmSpeak">
         <span class="ico sm"><svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span>
-        <span>语音朗读日语</span>
+        <span id="pmSpeakTxt">语音朗读日语</span>
       </button>
       <button type="button" class="hmodal-btn" id="pmCopy">
         <span class="ico sm"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span>
-        <span>复制日英双语</span>
+        <span id="pmCopyTxt">复制日英双语</span>
       </button>
     </div>
   </div>
@@ -2570,7 +2601,7 @@ body{
     </div>
     <form class="sheet-body" id="qexpForm">
       <div class="sheet-sec">
-        <div class="sheet-sec-h"><span>分类</span><span id="qexpDayLbl" style="color:var(--vermilion)">D1 · 1.16</span></div>
+        <div class="sheet-sec-h"><span>分类</span><select id="qexpDayLbl" class="qexp-day-sel" aria-label="选择记账日期"></select></div>
         <div class="qexp-cats" id="qexpCats"></div>
       </div>
       <div class="sheet-sec">
@@ -2582,21 +2613,16 @@ body{
             <option value="CNY">人民币 ¥</option>
           </select>
         </div>
-        <div class="fx-chips" id="qexpChips">
-          <button type="button" class="fx-chip" data-v="600">600</button>
-          <button type="button" class="fx-chip" data-v="1200">1,200</button>
-          <button type="button" class="fx-chip" data-v="2500">2,500</button>
-          <button type="button" class="fx-chip" data-v="5000">5,000</button>
-          <button type="button" class="fx-chip" data-v="10000">10,000</button>
-        </div>
+        <div class="fx-chips" id="qexpChips"></div>
         <input class="qexp-note" id="qexpNote" type="text" maxlength="40" placeholder="备注（选填，如：汤咖喱、罗森零食、IC卡充值）">
       </div>
       <div class="sheet-sec">
-        <div class="sheet-sec-h"><span>谁付的</span></div>
-        <div class="qexp-payers" id="qexpPayers"></div>
+        <div class="sheet-sec-h"><span>谁垫付 · 怎么摊</span><span id="qexpEditHint" style="color:var(--vermilion)"></span></div>
+        <div class="qexp-payers two" id="qexpPayers"></div>
+        <div class="qexp-payers" id="qexpSplits"></div>
       </div>
       <div class="sheet-actions">
-        <button type="submit" class="sheet-btn primary">✓ 记入当日账本</button>
+        <button type="submit" class="sheet-btn primary" id="qexpSubmitBtn">✓ 记入当日账本</button>
       </div>
     </form>
   </div>
@@ -2687,12 +2713,12 @@ var DAYS = [
   wake:"06:30 到双流 T1 · 08:15 起飞",
   stay:"札幌北2条JR酒店",
   blocks:[
-    {t:"08:15–20:00",type:"✈️ 抵达入住",tt:"双流 T1 → 札幌北2条JR酒店",map:"JRイン札幌北2条",d:"全程约 11h45m（含转机与出关），今天可不化妆，行李直挂新千岁。出关后坐 <b>JR 快速エアポート</b> 到札幌站（约 40 分钟），出站步行约 10 分钟，约 20:00 抵达酒店办首次入住。",badge:"首次入住",list:{h:"全程衔接节点",rows:[
+{t:"08:15–20:00",type:"✈️ 抵达入住",tt:"双流 T1 → 札幌北2条JR酒店",map:"JRイン札幌北2条",d:"全程约 10h45m（含转机与出关），今天可不化妆，行李直挂新千岁。出关后坐 <b>JR 快速エアポート</b> 到札幌站（约 40 分钟），出站步行约 10 分钟，约 20:00 抵达酒店办首次入住。",badge:"首次入住",list:{h:"全程衔接节点",rows:[
       {time:"08:15–11:00",body:"双流 T1 → 香港（中转停留 1h25m，行李直达）。"},
       {time:"12:25–17:50",body:"香港 → 新千岁机场（过关约 0.5h，预计 18:30 出关）。"},
       {time:"18:30–20:00",body:"新千岁机场 → JR 快速エアポート → 札幌站 → 步行 10 分钟到札幌北2条JR酒店。",rec:1}
     ]}},
-    {t:"20:00 后",type:"🍜 晚餐",tt:"Soup Curry Garaku 汤咖喱",d:"狸小路附近，营业至 21:00，走路 30 分钟 / 坐车 22 分钟。原文说明：札幌美食比旭川好吃些；赶不到就直接回酒店附近吃",badge:"21:00 打烊"},
+    {t:"20:00 后",type:"🍜 晚餐",tt:"Soup Curry Garaku 汤咖喱",d:"狸小路附近，营业至 21:00，<b>L.O. 20:30</b>（最后点单，务必 20:20 前到店），走路 30 分钟 / 坐车 22 分钟。原文说明：札幌美食比旭川好吃些；若赶不上 L.O. 20:30，直接改酒店附近便利店或狸小路备选店，别硬赌",badge:"L.O. 20:30 · 21:00 打烊"},
     {t:"饭后",type:"🚶 散步",tt:"狸小路 → 大通公园 → 电视塔",d:"狸小路营业至 23:00，电视塔 24:00 关灯；散步约 20 分钟，以吃饭为主，看体力决定走不走回酒店（回酒店 1.4 公里，步行约 20 分钟）",redline:"末班车约 23:00——落地延误要立刻改打车方案，别赌地铁。"}
   ],
   warns:[
@@ -2707,7 +2733,7 @@ var DAYS = [
     {t:"10:00–12:00",type:"🏛️ 游玩",tt:"北海道大学（2 小时）",d:"9 点起床化妆、10 点出门：酒店步行到 JR 札幌站北口，再走约 7–10 分钟到北大正门。冬日雪景校园、克拉克雕像，慢慢散步拍照，节奏松弛。",photo:"克拉克博士胸像、雪后林荫大道、古河纪念讲堂周边雪景"},
     {t:"12:10–14:10",type:"🍱 公园+午餐",tt:"大通公园 + 午饭（2 小时）",d:"<b>交通</b>：经札幌站地下商业街直达大通站（10 分钟，雨雪天不用上地面吹风）。出站即公园，闲逛拍照约 30 分钟，其余 1.5h 吃饭 + 室内取暖；电视塔夜景留到晚上再拍。",photo:"大通公园长条雪地草坪"},
     {t:"14:25–15:20",type:"🏞️ 游玩",tt:"中岛公园（55 分钟）",d:"<b>交通</b>：大通站乘南北线（绿色）往真驹内方向 3 分钟（含进出站步行约 15 分钟，210 円）。园内停留 55 分钟。",photo:"结冰湖面、日式亭子雪景、落雪林间小路",redline:"从大通出发共坐 4 段地铁（中岛↔圆山不同线需换乘），约 840 円；今天 1.17 是周日，买周末地铁一日券 Donichi-ka（约 520 円，以站内为准）更划算。"},
-    {t:"15:35–16:35",type:"⛩️ 游玩",tt:"北海道神宫（60 分钟）",d:"<b>交通（需换乘）</b>：中岛公园站（南北线往麻生方向 2 站）→ 大通站换<b>东西线（橙色）</b>往宫之泽方向 4 站到圆山公园站，3 号口出步行 8 分钟。<br><b>动线</b>：第三鸟居 → 表参道 → 手水舍 → 神门 → 拜殿参拜（投 10 円·二拜二拍手一拜）→ 社务所御守/神签 → 开拓神社 → 出口左手即六花亭神宫茶屋吃福饼。",photo:"大雪中的大鸟居、参道两旁积雪松树、本殿、手水舍",badge:"16:30 往回走",redline:"冬季 16:00 闭馆、16:27 日落，16:30 务必往回走——林间没有照明，天黑后既不好拍照也不安全。"},
+    {t:"15:35–16:35",type:"⛩️ 游玩",tt:"北海道神宫（60 分钟）",d:"<b>交通（需换乘）</b>：中岛公园站（南北线往麻生方向 2 站）→ 大通站换<b>东西线（橙色）</b>往宫之泽方向 4 站到圆山公园站，3 号口出步行 8 分钟。<br><b>动线</b>：第三鸟居 → 表参道 → 手水舍 → 神门 → 拜殿参拜（投 10 円·二拜二拍手一拜）→ 社务所御守/神签 → 开拓神社 → 出口左手即六花亭神宫茶屋吃福饼。",photo:"大雪中的大鸟居、参道两旁积雪松树、本殿、手水舍",badge:"16:00 关门 · 需提前抵达",redline:"冬季 16:00 关门，务必提前抵达参拜（建议 15:35 前入境内殿区域）；16:27 日落，16:30 往回走——林间没有照明，天黑后既不好拍照也不安全。"},
     {t:"17:00–19:10",type:"🛍️ 逛吃",tt:"狸小路买伴手礼 + 晚餐",d:"<b>交通</b>：步行 12–15 分钟回圆山公园站，乘<b>东西线（橙色）往新札幌方向</b> 4 站到大通，步行 5–8 分钟到狸小路。<br><b>安排</b>：先用 40 分钟专心买伴手礼，17:40 起在狸小路/大通附近就近吃拉面、海鲜、汤咖喱或居酒屋，按排队情况现选。"},
     {t:"19:10–19:50",type:"🌃 夜景",tt:"大通公园拍电视塔亮灯",map:"さっぽろテレビ塔",d:"狸小路步行 5 分钟即达，无交通费。拍完直接走地下通道步行回札幌北2条JR酒店，约 20–21 点回到。",photo:"夜晚全亮灯的札幌电视塔，雪地草坪当前景拍塔"}
   ],
@@ -2749,7 +2775,7 @@ var DAYS = [
   wake:"08:30 起床 · 09:30 退房出门",
   stay:"旭川 JR Inn",
   blocks:[
-    {t:"09:30–12:10",type:"🚄 跨城入住",tt:"札幌 → 旭川 JR Inn（寄存行李）",map:"JRイン旭川",d:"8:30 起床收拾、09:30–10:00 退房步行 7–8 分钟到札幌站南口。乘 <b>10:20–11:45 特急 Lilac / Kamui</b>（1h25m，4,910 円，前进方向左侧雪原景色好）。抵达后酒店就在旭川站旁，前台寄存行李轻装出门。",badge:"首次入住",redline:"别买区域 4 日 JR Pass（买亏），单独购票即可；特急指定席可去窗口免费预约。"},
+    {t:"09:30–12:10",type:"🚄 跨城入住",tt:"札幌 → 旭川 JR Inn（寄存行李）",map:"JRイン旭川",d:"8:30 起床收拾、09:30–10:00 退房步行 7–8 分钟到札幌站南口。乘 <b>10:20–11:45 特急 Lilac / Kamui</b>（1h25m，4,910 円，前进方向左侧雪原景色好）。抵达后酒店就在旭川站旁，前台寄存行李轻装出门。",badge:"首次入住",redline:"别买区域 4 日 JR Pass（买亏），单独购票即可；没有 Pass 免费划座，建议提前在 Ekinet 预订折扣指定席（或站内售票机购买指定席券）。"},
     {t:"12:10–13:40",type:"🍜 午餐",tt:"旭川站前午餐",map:"旭川駅",d:"寄存行李后直接在旭川站周边吃午饭（汤咖喱留到 D6 的 KingBear）。",meal:"午餐可选 4 家具名店",opts:[
       {n:"山头火 旭川本店（盐味拉面名店）",e:"旭川站步行 2 分钟；营业 11:00–22:00，招牌盐味拉面，人均约 1,000 円。"},
       {n:"青叶拉面（あおば，酱油拉面老店）",e:"站前步行约 8 分钟；经典酱油拉面，老铺柴鱼汤底，人均约 1,000 円。"},
@@ -2773,7 +2799,7 @@ var DAYS = [
   wake:"08:00 起床 · 08:50 出门（先吃早饭）",
   stay:"旭川 JR Inn",
   blocks:[
-    {t:"08:50–11:10",type:"🌊 游玩",tt:"白金不動の滝 → 蓝河",map:"白金不動の滝 美瑛",d:"8 点起床、8:50 从旭川 JR Inn 步行 5 分钟到旭川站乘车。下车过马路走雪中小路：不动之滝 → 蓝河 → 白须瀑布（步行约 30 分钟，步道券 900 円）。",redline:"一定提前在旭川吃好早饭——美瑛那边午饭不好找。",list:{h:"旭川 → 白金两种方式（约 1.5h）",rows:[
+    {t:"08:50–11:10",type:"🌊 游玩",tt:"白金不動の滝 → 蓝河",map:"白金不動の滝 美瑛",d:"8 点起床、8:50 从旭川 JR Inn 步行 5 分钟到旭川站乘车。下车过马路走雪中小路：不动之滝 → 蓝河 → 白须瀑布（步行约 30 分钟，步道券 900 円）。",redline:"一定提前在旭川吃好早饭——美瑛那边午饭不好找。🚨红线：旭川/美瑛巴士全线不可刷 Suica（需备纸币零钱，部分支持 Visa 拍卡）；JR 富良野线（旭川↔美瑛）不在 IC 卡区间，切勿刷手机 Suica 进站赴美瑛，否则美瑛无法出站会锁卡，影响后续东京乘车。",list:{h:"旭川 → 白金两种方式（约 1.5h）",rows:[
       {time:"39 路巴士 9:38/9:40 → 11:02",body:"建议 9:20 到站；1,630 円，有座位，原文推荐。",rec:1},
       {time:"JR + 42 路巴士",body:"旭川站坐 JR 到美瑛站，再转 42 路巴士，1,580 円。"}
     ]}},
@@ -2783,8 +2809,8 @@ var DAYS = [
       {time:"13:12 → 13:44 · 42 路",body:"玩得慢就坐这班。",rec:1},
       {time:"14:38 → 15:10 · 39 路",body:"最晚一班，再晚会压缩小镇游玩时间。"}
     ]}},
-    {t:"14:00–16:30",type:"📸 午餐+游玩",tt:"美瑛小镇午餐 + 四季之塔",d:"在美瑛站附近现选咖喱、天妇罗等吃午饭，饭后逛小镇拍照，16:30 登四季之塔正好赶上雪原落日晚霞。"},
-    {t:"16:24–19:30",type:"🚆 返程+晚餐",tt:"美瑛返程旭川 + 晚餐",map:"旭川駅",d:"乘 JR 回旭川（680–750 円，最晚 21:00 还有车）。若 17:00 前回到且有体力可顺路逛常磐公园看千鸟池日落；否则直接吃晚饭回酒店。",list:{h:"美瑛 → 旭川 JR 班次（原文推荐 17:35）",rows:[
+    {t:"14:00–16:15",type:"📸 午餐+游玩",tt:"美瑛小镇午餐 + 四季之塔",d:"在美瑛站附近现选咖喱、天妇罗等吃午饭，饭后逛小镇拍照；四季之塔冬季 16:30 停止入场，建议 16:00 前登塔看雪原落日，16:15 前下山赶 16:24 JR（或改乘 17:35 班次更从容）。"},
+    {t:"16:24–19:30",type:"🚆 返程+晚餐",tt:"美瑛返程旭川 + 晚餐",map:"旭川駅",d:"乘 JR 回旭川（680–750 円，最晚 21:00 还有车）。16:15 从四季之塔下山可赶 16:24 班次；想多拍雪原日落就坐推荐 17:35 班次。若 17:00 前回到且有体力可顺路逛常磐公园看千鸟池日落；否则直接吃晚饭回酒店。",list:{h:"美瑛 → 旭川 JR 班次（原文推荐 17:35）",rows:[
       {time:"16:24（37 分）",body:"最快的一班，玩得早可选。"},
       {time:"17:35（44 分）",body:"原文推荐，速度适中衔接顺。",rec:1},
       {time:"18:01（36 分）",body:"到旭川约 18:37。"}
@@ -2855,7 +2881,7 @@ var DAYS = [
   wake:"05:30 起床 · 06:00 退房（要退税 05:00 起）",
   stay:"回家",
   blocks:[
-    {t:"05:30–06:40",type:"⏰ 退房+退税",tt:"退房前往羽田 T3（含退税办理）",map:"羽田空港 第3ターミナル",d:"酒店→羽田 T3 约 35 分钟。<b>2026.11 退税新制</b>：到 T3 后先在国际出发大厅连专用 Wi-Fi 用 Visit Japan Web 在线核验（或刷自助机），绿屏再去托运行李；过安检后机场 Duty-Free 仍是直接免税价。",badge:"要退税 5 点起",redline:"要退税就必须 5:00 起床、5:30 退房（6:10 到机场）先核验再托运；不退税则 5:30 起床、6:00 前退房。"},
+    {t:"05:30–06:40",type:"⏰ 退房+退税",tt:"退房前往羽田 T3（含退税办理）",map:"羽田空港 第3ターミナル",d:"酒店→羽田 T3 约 35 分钟（JR 浜松町站 → 羽田机场单轨 520 円）。<b>2026.11 退税新制</b>：到 T3 后先在国际出发大厅连专用 Wi-Fi 用 Visit Japan Web 在线核验（或刷自助机），绿屏再去托运行李；过安检后机场 Duty-Free 仍是直接免税价。",badge:"要退税 5 点起",redline:"要退税就必须 5:00 起床、5:30 退房（6:10 到机场）先核验再托运；不退税则 5:30 起床、6:00 前退房。"},
     {t:"08:30–17:10",type:"✈️ 回程航班",tt:"羽田 T3 → 双流 T2（经北京中转）",d:"全程 9h40m，行李直达不用取出重托；早饭在羽田航站楼吃，机上有餐食。",list:{h:"回程两段航班",rows:[
       {time:"08:30–11:40",body:"羽田 T3 → 北京首都国际机场（中转停留 2h15m，行李直达）。"},
       {time:"13:55–17:10",body:"北京 → 成都双流 T2，顺利到家。",rec:1}
@@ -2869,7 +2895,7 @@ var DAYS = [
 ];
 
 var BUDGET = [
-  ["机票", "成都飞旭川 1,767.05 + 旭川飞东京 518 + 东京飞成都 1,567.07", "3,852.12 元"],
+  ["机票", "成都飞札幌 1,767.05 + 旭川飞东京 518 + 东京飞成都 1,567.07", "3,852.12 元"],
   ["酒店", "旭川 2 晚 1,131 + 札幌 3 晚 1,747 + 东京 3 晚 1,577 = 4,455 元；原文总预算公式按 2,230 计入（即两人分摊）", "约 2,230 元"],
   ["当地交通", "原文预估 19,350 円（按 20,000 円准备，折合约 836 元）", "840 元"],
   ["餐费", "一天约 6,800 円 / 300 元", "2,400 元"],
@@ -2879,9 +2905,9 @@ var BUDGET = [
 ];
 
 var TIPS = [
-  "<b>IC 卡走天下</b>：札幌地铁、JR 普通车、小樽/旭川巴士基本都能刷，省去每次买票。",
-  "<b>特急指定席免费拿</b>：Pass 含特急基本乘车权，去窗口/自助机拿指定席票，旺季不推荐只坐自由席碰运气。",
-  "<b>巴士不含在 Pass</b>：天狗山巴士、旭川市内巴士（雪之美术馆、男山酒造）、美瑛 39/42 路都要另外付钱。",
+  "<b>IC 卡走天下（但旭川/美瑛是红线例外）</b>：札幌地铁、JR 普通车、小樽巴士基本都能刷；但🚨红线：<b>旭川/美瑛巴士全线不可刷 Suica</b>（需备纸币零钱，部分支持 Visa 拍卡）；<b>JR 富良野线（旭川↔美瑛）不在 IC 卡区间</b>，切勿刷手机 Suica 进站赴美瑛，否则美瑛无法出站会锁卡，影响后续东京乘车。",
+  "<b>特急指定席提前在 Ekinet 订</b>：本行程不买 JR Pass，没有窗口免费划指定席；建议提前在 Ekinet 预订折扣指定席（或站内自助机购买指定席券），旺季不推荐只坐自由席碰运气。",
+  "<b>巴士不含在 JR Pass</b>：天狗山巴士、旭川市内巴士（男山酒造等）、美瑛 39/42 路都要另外付钱；旭川/美瑛巴士不可刷 Suica，请备好纸币零钱或支持拍卡的 Visa。",
   "<b>神宫参拜礼仪</b>：投 10 円，二拜二拍手一拜；神签有繁体中文，凶签绑在旁边架子上不用带走。",
   "<b>保暖三件套</b>：帽子、厚围巾、手套——天狗山顶风极大，雪林步道易滑。",
   "<b>以站内公示为准</b>：本卡所有时刻均引自文档内的冬季参考时刻表，工作日/周末会有微调。"
@@ -2951,6 +2977,67 @@ function parsePositiveAmount(raw){
   return (!isNaN(v) && isFinite(v) && v > 0) ? v : NaN;
 }
 
+/* SECTION: monotonic logical timestamps & server clock calibration (v29 P0-3) */
+var _serverOffsetMs = 0;
+function nextSyncTs(prevTs){
+  return Math.max(Date.now() + _serverOffsetMs, (Number(prevTs) || 0) + 1);
+}
+function calibrateServerClock(res){
+  try{
+    var hdr = res && res.headers && typeof res.headers.get === "function" ? res.headers.get("Date") : null;
+    if(!hdr) return;
+    var serverMs = Date.parse(hdr);
+    if(!isNaN(serverMs)){
+      var off = serverMs - Date.now();
+      /* ignore obviously bogus headers > 24h */
+      if(Math.abs(off) <= 24 * 3600 * 1000) _serverOffsetMs = off;
+    }
+  }catch(e){}
+}
+
+/* Safe rich-text renderer: whitelist only attribute-less <b>...</b> and <br>.
+   Everything else (including <img onerror>, <script>, any attribute) becomes plain text. */
+function decodeBasicEntities(str){
+  return String(str || "")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
+    .replace(/&quot;/gi, "\"")
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&amp;/gi, "&");
+}
+function appendSafeRichText(el, str){
+  if(!el) return el;
+  var s = (str === undefined || str === null) ? "" : String(str);
+  var tokenRe = /<br\s*\/?>|<\/b>|<b>/gi;
+  var cur = el;
+  var stack = [];
+  var lastIdx = 0;
+  var m;
+  function pushText(txt){
+    if(!txt) return;
+    cur.appendChild(document.createTextNode(decodeBasicEntities(txt)));
+  }
+  while((m = tokenRe.exec(s)) !== null){
+    pushText(s.slice(lastIdx, m.index));
+    lastIdx = tokenRe.lastIndex;
+    var tag = m[0].toLowerCase();
+    if(tag.indexOf("<br") === 0){
+      cur.appendChild(document.createElement("br"));
+    }else if(tag === "<b>"){
+      var b = document.createElement("b");
+      cur.appendChild(b);
+      stack.push(cur);
+      cur = b;
+    }else if(tag === "</b>"){
+      if(stack.length) cur = stack.pop();
+      else pushText(m[0]);
+    }
+  }
+  pushText(s.slice(lastIdx));
+  return el;
+}
+
 function syncBodyLock(){
   var anyOpen = !!document.querySelector(".sheet-bg.open, .hmodal-bg.open");
   if(document.body) document.body.classList.toggle("body-locked", anyOpen);
@@ -2967,7 +3054,7 @@ var LAST_DAY_KEY = "jp_last_day";
 function tripCur(){
   var t = ACTIVE_TRIP || {};
   var code = t.currency || "JPY";
-  var zeroDec = (code === "JPY" || code === "KRW");
+  var zeroDec = (code === "JPY" || code === "KRW" || code === "VND" || code === "IDR" || code === "TWD");
   return {
     code: code,
     name: t.currencyName || code,
@@ -3079,8 +3166,7 @@ function buildList(cfg, defaultQ, isPlain){
     var row = h("div","tlrow");
     row.appendChild(h("span","tltime", r.time));
     var body = h("div","tlbody");
-    if(isPlain) body.textContent = r.body || "";
-    else body.innerHTML = r.body || "";
+    appendSafeRichText(body, r.body || "");
     row.appendChild(body);
     if(r.rec) row.appendChild(h("span","tlrec","推荐"));
     if(r.place){
@@ -3265,7 +3351,6 @@ var MAP_PLACES = [
   ["松屋银座","松屋 銀座"],
   ["印度菜","インド料理 旭川"],
   ["男山","男山酒造 旭川"],
-  ["雪之美术馆","雪の美術館 旭川"],
   ["圆山公园站","円山公園駅"],
   ["中岛公园站","中島公園駅"],
   ["大通站","大通駅"],
@@ -3285,6 +3370,7 @@ var MAP_PLACES = [
 function matchAll(text, limit){
   var out = [];
   if(!text) return out;
+  if(!tripCur().isDefaultJapan) return out;
   var hits = [];
   for(var i=0;i<MAP_PLACES.length;i++){
     var k = MAP_PLACES[i][0];
@@ -3304,15 +3390,27 @@ function matchAll(text, limit){
   return out;
 }
 
-/* 地点识别：优先使用显式 map 字段；日本行程自动匹配词典，其他国家按站点标题+城市生成通用导航 */
+/* Generic nav query: stop title + day city */
+function genericNavQuery(block, dayCity){
+  var t = String((block && block.tt) || "").trim();
+  if(!t) return "";
+  var cityHint = String(dayCity || "").split(/[·→]/)[0].trim();
+  return (cityHint && t.indexOf(cityHint) < 0) ? (t + " " + cityHint) : t;
+}
+
+/* 地点识别：优先使用显式 map 字段；仅内置默认日本行程使用北海道/东京词典，
+   自建多国/自建日本行程与 _plain 站点统一按「站点标题 + 当日城市」通用导航兜底 */
 function mapItems(block, dayCity){
   if(block.map) return [{q:block.map, label:""}];
   var ty = block.type || "";
+  var t = String(block.tt || "");
+  var isDefJp = tripCur().isDefaultJapan;
+  var isPlain = !!block._plain;
   var transit = ty.indexOf("✈️") >= 0 || ty.indexOf("🚆") >= 0 || ty.indexOf("🚄") >= 0 || ty.indexOf("🚇") >= 0 || ty.indexOf("🚌") >= 0;
-  if(transit) return [];
-  if(ty.indexOf("🏨") >= 0 && (block.tt || "").indexOf("第一次入住") < 0 && tripCur().isDefaultJapan) return [];
-  var t = block.tt || "";
-  if(tripCur().isJapan){
+  var looksTransitHub = /(机场|空港|駅|车站|站|港|ターミナル|机场|T[123]\b|airport|station|terminal)/i.test(t);
+  if(transit && !looksTransitHub) return [];
+  if(ty.indexOf("🏨") >= 0 && t.indexOf("第一次入住") < 0 && isDefJp && !isPlain) return [];
+  if(isDefJp && !isPlain){
     if(t.indexOf("→") >= 0){
       var one = matchAll(t.split("→").pop().trim(), 1);
       if(one.length) return [{q:one[0][2], label:one[0][1]}];
@@ -3327,9 +3425,8 @@ function mapItems(block, dayCity){
       if(inDesc.length) return [{q:inDesc[0][2], label:inDesc[0][1]}];
     }
   }
-  if(!tripCur().isDefaultJapan && t.trim()){
-    var cityHint = String(dayCity || "").split(/[·→]/)[0].trim();
-    var q = (cityHint && t.indexOf(cityHint) < 0) ? (t.trim() + " " + cityHint) : t.trim();
+  if((!isDefJp || isPlain) && t.trim()){
+    var q = genericNavQuery(block, dayCity);
     return [{ q: q, label: "" }];
   }
   return [];
@@ -3342,12 +3439,12 @@ function mapQueries(block, dayCity){
 function placeLink(name, fallback){
   var raw = String(name || "").trim();
   if(/^https?:\/\//i.test(raw)) return makeMapLink(raw);
-  if(tripCur().isJapan){
+  if(tripCur().isDefaultJapan){
     var hits = matchAll(raw, 1);
     if(!hits.length) hits = matchAll(fallback || "", 1);
     if(hits.length) return makeMapLink(hits[0][2]);
   }
-  if(raw) return makeMapLink(raw + (fallback && !tripCur().isJapan ? (" " + String(fallback).split(" ")[0]) : ""));
+  if(raw) return makeMapLink(raw);
   return null;
 }
 
@@ -3390,7 +3487,7 @@ var EXACT_PLACES = {
 function mapHref(q){
   var raw = String(q || "").trim();
   if(/^https?:\/\//i.test(raw)) return raw;
-  var ex = tripCur().isJapan ? EXACT_PLACES[raw] : null;
+  var ex = tripCur().isDefaultJapan ? EXACT_PLACES[raw] : null;
   if(MAP_PROVIDER === "apple"){
     var ae = encodeURIComponent(ex ? ex.appleQ : raw);
     if(MAP_MODE === "dir") return "https://maps.apple.com/?daddr=" + ae + "&dirflg=r";
@@ -3442,14 +3539,21 @@ function compressRouteStops(stops, maxStops){
 function dayRouteHref(stops, travelMode){
   var compact = compressRouteStops(stops, 5);
   if(!compact || compact.length < 2) return "";
+  var isDefJp = tripCur().isDefaultJapan;
   var o0 = compact[0], d0 = compact[compact.length - 1];
-  var ox = EXACT_PLACES[o0], dx = EXACT_PLACES[d0];
+  var ox = isDefJp ? EXACT_PLACES[o0] : null;
+  var dx = isDefJp ? EXACT_PLACES[d0] : null;
 
   if(MAP_PROVIDER === "apple"){
-    var ao = encodeURIComponent(ox ? ox.appleQ : o0);
-    var ad = encodeURIComponent(dx ? dx.appleQ : d0);
+    /* Apple Maps supports multiple chained &daddr= waypoints */
+    var parts = compact.map(function(s){
+      var ex = isDefJp ? EXACT_PLACES[s] : null;
+      return encodeURIComponent(ex ? ex.appleQ : s);
+    });
+    var aurl = "https://maps.apple.com/?saddr=" + parts[0];
+    for(var ai=1; ai<parts.length; ai++) aurl += "&daddr=" + parts[ai];
     var flag = (compact.length === 2) ? "r" : "d";
-    return "https://maps.apple.com/?saddr=" + ao + "&daddr=" + ad + "&dirflg=" + flag;
+    return aurl + "&dirflg=" + flag;
   }
 
   var url = "https://www.google.com/maps/dir/?api=1&origin=" + encodeURIComponent(ox ? ox.gname : o0);
@@ -3458,7 +3562,10 @@ function dayRouteHref(stops, travelMode){
   if(dx) url += "&destination_place_id=" + dx.pid;
 
   if(compact.length > 2){
-    var wps = compact.slice(1, -1).map(function(s){ return EXACT_PLACES[s] ? EXACT_PLACES[s].gname : s; });
+    var wps = compact.slice(1, -1).map(function(s){
+      var wex = isDefJp ? EXACT_PLACES[s] : null;
+      return wex ? wex.gname : s;
+    });
     url += "&waypoints=" + wps.map(encodeURIComponent).join("%7C");
     /* Google Maps URLs do not support waypoints with travelmode=transit; use driving/walking for overview */
     url += "&travelmode=" + (travelMode === "walking" ? "walking" : "driving");
@@ -3590,6 +3697,13 @@ function initDaySwipe(){
     var tag = (ev.target && ev.target.tagName) ? ev.target.tagName.toLowerCase() : "";
     if(tag === "input" || tag === "select" || tag === "textarea") return;
     if(ev.target && ev.target.closest && ev.target.closest(".drag-handle")) return;
+    /* Never let horizontal action bars / scrollable strips trigger whole-day swipe */
+    if(ev.target && ev.target.closest && ev.target.closest(".ed-bar, .meal-pills, .fx-chips, #daynav, #expDayFilter, #phraseTabs")) return;
+    var anc = ev.target;
+    while(anc && anc !== el && anc.nodeType === 1){
+      if(anc.scrollWidth > anc.clientWidth + 2) return;
+      anc = anc.parentElement;
+    }
     sx = ev.touches[0].clientX;
     sy = ev.touches[0].clientY;
     tracking = true;
@@ -3607,6 +3721,74 @@ function initDaySwipe(){
       showPage(CUR_PAGE - 1, false, "right");
     }
   }, {passive:true});
+}
+
+/* Mouse wheel vertical -> horizontal for scrollable nav / filter / tab strips */
+function initHorizontalWheelScroll(){
+  if(typeof document === "undefined" || !document.addEventListener) return;
+  document.addEventListener("wheel", function(ev){
+    var t = ev.target;
+    if(!t || !t.closest) return;
+    var strip = t.closest("#daynav, #expDayFilter, #phraseTabs, .ed-bar, .fx-chips, .phr-tabs");
+    if(!strip) return;
+    if(strip.scrollWidth <= strip.clientWidth + 2) return;
+    if(Math.abs(ev.deltaY) > Math.abs(ev.deltaX)){
+      strip.scrollLeft += ev.deltaY;
+      if(ev.preventDefault) ev.preventDefault();
+    }
+  }, {passive:false});
+}
+
+/* iOS soft keyboard inset tracking via visualViewport (P0-8) */
+function updateKbInset(){
+  try{
+    var vv = window.visualViewport;
+    if(!vv) return;
+    var fullH = window.innerHeight || document.documentElement.clientHeight || 0;
+    var kb = fullH - (vv.height + (vv.offsetTop || 0));
+    if(!isFinite(kb) || kb < 0) kb = 0;
+    if(kb < 60) kb = 0;
+    if(fullH > 0 && kb > fullH * 0.6) kb = Math.round(fullH * 0.6);
+    if(document.documentElement && document.documentElement.style && document.documentElement.style.setProperty){
+      document.documentElement.style.setProperty("--kb-inset", Math.round(kb) + "px");
+    }
+  }catch(e){}
+}
+function initVisualViewportKeyboard(){
+  if(typeof window === "undefined" || !window.visualViewport) return;
+  var vv = window.visualViewport;
+  if(vv.addEventListener){
+    vv.addEventListener("resize", updateKbInset);
+    vv.addEventListener("scroll", updateKbInset);
+  }
+  window.addEventListener("resize", updateKbInset);
+  window.addEventListener("orientationchange", function(){ setTimeout(updateKbInset, 250); });
+  document.addEventListener("focusin", function(ev){
+    var t = ev.target;
+    if(t && t.closest && t.closest(".sheet-body, .hmodal")){
+      setTimeout(function(){
+        updateKbInset();
+        try{ if(t.scrollIntoView) t.scrollIntoView({block:"center", behavior:"smooth"}); }catch(e){}
+      }, 260);
+    }
+  });
+  updateKbInset();
+}
+
+/* Only block scroll-through on backdrop area, never inside .sheet-body/.hmodal */
+function initSheetTouchGuard(){
+  var bgs = document.querySelectorAll(".sheet-bg, .hmodal-bg");
+  for(var i=0;i<bgs.length;i++){
+    (function(bg){
+      if(!bg || bg.dataset.tguard) return;
+      bg.dataset.tguard = "1";
+      bg.addEventListener("touchmove", function(ev){
+        var t = ev.target;
+        if(t && t.closest && t.closest(".sheet-body, .hmodal")) return;
+        if(ev.cancelable && ev.preventDefault) ev.preventDefault();
+      }, {passive:false});
+    })(bgs[i]);
+  }
 }
 
 function renderNav(){
@@ -3706,7 +3888,8 @@ function planSourceDay(slotIdx, plan){
 }
 function planDefaultOrder(srcDay){
   var arr = [];
-  for(var i=0;i<srcDay.blocks.length;i++) arr.push(String(i));
+  var blocks = (srcDay && Array.isArray(srcDay.blocks)) ? srcDay.blocks : [];
+  for(var i=0;i<blocks.length;i++) arr.push(String(i));
   return arr;
 }
 function planNormalizedOrder(srcDay, dayCfg){
@@ -3765,11 +3948,12 @@ function planDayHasEdits(srcDay, plan){
   }
   return false;
 }
-function planAnyModified(plan){
+function planAnyModified(plan, days){
   var p = plan || planLoad();
-  for(var i=0;i<DAYS.length;i++){
-    if(p.dayMap[i] !== DAYS[i].id) return true;
-    if(planDayHasEdits(DAYS[i], p)) return true;
+  var list = Array.isArray(days) ? days : DAYS;
+  for(var i=0;i<list.length;i++){
+    if(p.dayMap[i] !== list[i].id) return true;
+    if(planDayHasEdits(list[i], p)) return true;
   }
   return false;
 }
@@ -3786,11 +3970,16 @@ function planRouteStops(srcDay, plan){
   entries.forEach(function(e){
     if(e.skipped) return;
     if(e.isCustom){
-      var cq = (e.block.map || e.block.tt || "").trim();
+      var cq = String(e.block.map || "").trim();
+      if(!cq || /^https?:\/\//i.test(cq)) cq = genericNavQuery(e.block, srcDay.city);
       if(cq) stops.push(cq);
     }else{
       var items = mapItems(e.block, srcDay.city);
-      items.forEach(function(m){ if(m.q) stops.push(m.q); });
+      items.forEach(function(m){
+        var q = m.q || "";
+        if(q && /^https?:\/\//i.test(q)) q = genericNavQuery(e.block, srcDay.city);
+        if(q) stops.push(q);
+      });
     }
   });
   return compressRouteStops(stops, 5);
@@ -4181,7 +4370,7 @@ function planAddCustom(srcDayId, timeStr, titleStr, noteStr){
     tt: tt,
     d: note,
     map: tt,
-    ts: Date.now()
+    ts: nextSyncTs(0)
   };
   cfg.order.push(cid);
   planSave(plan, { dayId: srcDay.id, customId: cid });
@@ -4248,6 +4437,7 @@ function closeSheets(){
   if(s2) s2.classList.remove("open");
   if(s3) s3.classList.remove("open");
   if(s4) s4.classList.remove("open");
+  if(typeof _qexpState !== "undefined" && _qexpState) _qexpState.editId = null;
   syncBodyLock();
 }
 function initBottomSheets(){
@@ -4313,23 +4503,96 @@ function initTimeModal(){
 }
 
 /* Quick Expense Sheet from Trip Tab */
-var _qexpState = { cat: "餐饮", payer: "me" };
-function openQuickExpSheet(prefillNote, prefillCat){
+var _qexpState = { cat: "餐饮", payer: "me", split: "aa", editId: null };
+function qexpPresetAmounts(curCode){
+  var c = tripCur();
+  var code = curCode || c.code;
+  if(code === "CNY") return [20,50,100,200,500,1000];
+  if(code === "JPY") return [600,1200,2500,5000,10000];
+  if(code === "KRW") return [5000,10000,20000,50000,100000];
+  if(code === "THB") return [100,200,300,500,1000];
+  if(code === "VND") return [50000,100000,200000,500000,1000000];
+  if(code === "IDR") return [50000,100000,200000,500000,1000000];
+  if(code === "TWD") return [100,200,500,1000,2000];
+  if(code === "EUR" || code === "USD" || code === "GBP" || code === "SGD") return [5,10,20,50,100];
+  if(c.defaultRate >= 1000) return [10000,50000,100000,500000,1000000];
+  if(c.defaultRate >= 50) return [1000,5000,10000,20000,50000];
+  if(c.defaultRate >= 5) return [100,200,500,1000,2000];
+  return [10,20,50,100,200];
+}
+function renderQuickExpChips(){
+  var chips = document.getElementById("qexpChips");
+  if(!chips) return;
+  var curSel = document.getElementById("qexpCur");
+  var curCode = curSel && curSel.value ? curSel.value : tripCur().code;
+  chips.textContent = "";
+  qexpPresetAmounts(curCode).forEach(function(v){
+    var b = h("button","fx-chip", fmtLocalAmt(v, curCode));
+    b.type = "button";
+    b.dataset.v = String(v);
+    chips.appendChild(b);
+  });
+}
+function renderQuickExpDayOptions(selectedId){
+  var sel = document.getElementById("qexpDayLbl");
+  if(!sel) return;
+  sel.textContent = "";
+  var todayIdx = getTodayTripIdx();
+  DAYS.forEach(function(d, i){
+    var o = document.createElement("option");
+    o.value = d.id;
+    o.textContent = d.nav + " · " + d.date + (i === todayIdx ? " · 今" : "");
+    sel.appendChild(o);
+  });
+  var ok = false;
+  for(var k=0;k<DAYS.length;k++) if(DAYS[k].id === selectedId){ ok = true; break; }
+  sel.value = ok ? selectedId : ((DAYS[0] && DAYS[0].id) || "d1");
+}
+function qexpSelectDay(dayId){
+  var d = null;
+  for(var i=0;i<DAYS.length;i++) if(DAYS[i].id === dayId){ d = DAYS[i]; break; }
+  if(!d) d = DAYS[CUR_PAGE] || DAYS[0];
+  var sel = document.getElementById("qexpDayLbl");
+  if(sel && d && sel.value !== d.id) sel.value = d.id;
+  var titleEl = document.getElementById("qexpSheetTitle");
+  if(titleEl && d) titleEl.textContent = (_qexpState.editId ? "编辑账单 · " : "随手记一笔 · ") + d.nav;
+  return d;
+}
+function updateQexpHint(){
+  var amtIn = document.getElementById("qexpAmt");
+  var curSel = document.getElementById("qexpCur");
+  var hint = document.getElementById("qexpCnyHint");
+  if(!amtIn || !curSel || !hint) return;
+  var c = tripCur();
+  var v = parsePositiveAmount(amtIn.value);
+  if(isNaN(v)){
+    hint.textContent = "1元 ≈ " + xpRate() + c.symbol;
+    return;
+  }
+  if(curSel.value !== "CNY"){
+    hint.textContent = "≈ ￥ " + (v / xpRate()).toFixed(1) + " 元";
+  }else{
+    hint.textContent = "≈ " + fmtLocalAmt(v * xpRate(), c.code);
+  }
+}
+function openQuickExpSheet(prefillNote, prefillCat, editItem){
   var bg = document.getElementById("qexpSheetBg");
   if(!bg) return;
-  var d = DAYS[CUR_PAGE] || DAYS[0];
-  if(prefillCat && XP_CATS.indexOf(prefillCat) >= 0) _qexpState.cat = prefillCat;
-  var dayLbl = document.getElementById("qexpDayLbl");
-  if(dayLbl) dayLbl.textContent = d.nav + " · " + d.date;
-  var titleEl = document.getElementById("qexpSheetTitle");
-  if(titleEl) titleEl.textContent = "随手记一笔 · " + d.nav;
-  var noteIn = document.getElementById("qexpNote");
-  if(noteIn) noteIn.value = prefillNote || "";
-  var amtIn = document.getElementById("qexpAmt");
-  if(amtIn) amtIn.value = "";
   var c = tripCur();
-  var hint = document.getElementById("qexpCnyHint");
-  if(hint) hint.textContent = "1元 ≈ " + xpRate() + c.symbol;
+  var pref = qexpPrefLoad();
+  var isEdit = !!(editItem && editItem.id);
+  _qexpState.editId = isEdit ? String(editItem.id) : null;
+  if(isEdit){
+    _qexpState.cat = (XP_CATS.indexOf(editItem.cat) >= 0) ? editItem.cat : "其他";
+    _qexpState.payer = (expPayerOf(editItem) === "her") ? "her" : "me";
+    _qexpState.split = expSplitOf(editItem);
+  }else{
+    if(prefillCat && XP_CATS.indexOf(prefillCat) >= 0) _qexpState.cat = prefillCat;
+    else if(XP_CATS.indexOf(pref.cat) >= 0) _qexpState.cat = pref.cat;
+    _qexpState.payer = (pref.payer === "her") ? "her" : "me";
+    _qexpState.split = (pref.split === "me" || pref.split === "her") ? pref.split : "aa";
+  }
+
   var curSel = document.getElementById("qexpCur");
   if(curSel){
     curSel.textContent = "";
@@ -4339,15 +4602,40 @@ function openQuickExpSheet(prefillNote, prefillCat){
     o2.value = "CNY"; o2.textContent = "人民币 ￥";
     curSel.appendChild(o1);
     curSel.appendChild(o2);
+    var wantCur = isEdit ? String(editItem.cur || c.code) : String(pref.cur || c.code);
+    if(wantCur !== c.code && wantCur !== "CNY") wantCur = c.code;
+    curSel.value = wantCur;
   }
+
+  var dayId = "";
+  if(isEdit && editItem.day) dayId = editItem.day;
+  else{
+    var todayIdx = getTodayTripIdx();
+    dayId = (todayIdx >= 0 && DAYS[todayIdx]) ? DAYS[todayIdx].id : ((DAYS[CUR_PAGE] || DAYS[0]).id);
+  }
+  renderQuickExpDayOptions(dayId);
+  var d = qexpSelectDay(dayId);
+
+  var noteIn = document.getElementById("qexpNote");
+  if(noteIn) noteIn.value = isEdit ? (editItem.note || "") : (prefillNote || "");
+  var amtIn = document.getElementById("qexpAmt");
+  if(amtIn) amtIn.value = isEdit ? String(editItem.amt || "") : "";
+  var editHint = document.getElementById("qexpEditHint");
+  if(editHint) editHint.textContent = isEdit ? ("正在编辑：" + d.nav) : "";
+  var submitBtn = document.getElementById("qexpSubmitBtn");
+  if(submitBtn) submitBtn.textContent = isEdit ? "✓ 保存账单修改" : "✓ 记入当日账本";
+
   renderQuickExpSelectors();
+  renderQuickExpChips();
+  updateQexpHint();
   bg.classList.add("open");
   syncBodyLock();
-  setTimeout(function(){ if(amtIn) amtIn.focus(); }, 60);
+  setTimeout(function(){ if(amtIn && !isEdit) amtIn.focus(); }, 60);
 }
 function renderQuickExpSelectors(){
   var catBox = document.getElementById("qexpCats");
   var payBox = document.getElementById("qexpPayers");
+  var splitBox = document.getElementById("qexpSplits");
   if(catBox){
     catBox.textContent = "";
     XP_CATS.forEach(function(c){
@@ -4355,6 +4643,7 @@ function renderQuickExpSelectors(){
       b.type = "button";
       b.addEventListener("click", function(){
         _qexpState.cat = c;
+        qexpPrefSave({ cat: c });
         renderQuickExpSelectors();
       });
       catBox.appendChild(b);
@@ -4367,9 +4656,23 @@ function renderQuickExpSelectors(){
       b.type = "button";
       b.addEventListener("click", function(){
         _qexpState.payer = p[0];
+        qexpPrefSave({ payer: p[0] });
         renderQuickExpSelectors();
       });
       payBox.appendChild(b);
+    });
+  }
+  if(splitBox){
+    splitBox.textContent = "";
+    XP_SPLITS.forEach(function(sp){
+      var b = h("button","qexp-payer" + (_qexpState.split === sp[0] ? " on" : ""), sp[1]);
+      b.type = "button";
+      b.addEventListener("click", function(){
+        _qexpState.split = sp[0];
+        qexpPrefSave({ split: sp[0] });
+        renderQuickExpSelectors();
+      });
+      splitBox.appendChild(b);
     });
   }
 }
@@ -4379,29 +4682,20 @@ function initQuickExpSheet(){
   var curSel = document.getElementById("qexpCur");
   var noteIn = document.getElementById("qexpNote");
   var chips = document.getElementById("qexpChips");
-  var hint = document.getElementById("qexpCnyHint");
-  function updateHint(){
-    if(!amtIn || !curSel || !hint) return;
-    var c = tripCur();
-    var v = parsePositiveAmount(amtIn.value);
-    if(isNaN(v)){
-      hint.textContent = "1元 ≈ " + xpRate() + c.symbol;
-      return;
-    }
-    if(curSel.value !== "CNY"){
-      hint.textContent = "≈ ￥ " + (v / xpRate()).toFixed(1) + " 元";
-    }else{
-      hint.textContent = "≈ " + fmtLocalAmt(v * xpRate(), c.code);
-    }
-  }
-  if(amtIn) amtIn.addEventListener("input", updateHint);
-  if(curSel) curSel.addEventListener("change", updateHint);
+  var daySel = document.getElementById("qexpDayLbl");
+  if(amtIn) amtIn.addEventListener("input", updateQexpHint);
+  if(curSel) curSel.addEventListener("change", function(){
+    qexpPrefSave({ cur: curSel.value });
+    renderQuickExpChips();
+    updateQexpHint();
+  });
+  if(daySel) daySel.addEventListener("change", function(){ qexpSelectDay(daySel.value); });
   if(chips){
     chips.addEventListener("click", function(ev){
       var b = ev.target.closest ? ev.target.closest(".fx-chip") : null;
       if(!b || !amtIn) return;
       amtIn.value = b.dataset.v;
-      updateHint();
+      updateQexpHint();
     });
   }
   if(form){
@@ -4409,8 +4703,22 @@ function initQuickExpSheet(){
       ev.preventDefault();
       var amt = parsePositiveAmount(amtIn ? amtIn.value : "");
       if(isNaN(amt)){ showToast("请输入大于 0 的合法金额"); return; }
-      var d = DAYS[CUR_PAGE] || DAYS[0];
-      xpAdd(d.id, _qexpState.cat, amt, curSel ? curSel.value : tripCur().code, noteIn ? noteIn.value : "", _qexpState.payer);
+      var dayId = (daySel && daySel.value) ? daySel.value : ((DAYS[CUR_PAGE] || DAYS[0]).id);
+      var curVal = curSel ? curSel.value : tripCur().code;
+      var payerVal = _qexpState.payer === "her" ? "her" : "me";
+      var splitVal = (_qexpState.split === "me" || _qexpState.split === "her") ? _qexpState.split : "aa";
+      qexpPrefSave({ payer: payerVal, cur: curVal, cat: _qexpState.cat, split: splitVal });
+      if(_qexpState.editId){
+        var editId = _qexpState.editId;
+        _qexpState.editId = null;
+        xpUpdate(editId, {
+          day: dayId, cat: _qexpState.cat, amt: amt, cur: curVal,
+          note: (noteIn ? noteIn.value : "").trim(),
+          payer: payerVal, split: splitVal
+        });
+      }else{
+        xpAdd(dayId, _qexpState.cat, amt, curVal, noteIn ? noteIn.value : "", payerVal, splitVal);
+      }
       closeSheets();
     });
   }
@@ -4463,7 +4771,7 @@ function openDayToolsSheet(slotIdx){
     var wearRow = h("div","wx-wear");
     wearRow.appendChild(svgIcon("coat","sm"));
     var wearSp = h("span");
-    wearSp.innerHTML = wearInfo.html;
+    appendSafeRichText(wearSp, wearInfo.html);
     wearRow.appendChild(wearSp);
     wSec.appendChild(wearRow);
 
@@ -4512,7 +4820,7 @@ function openDayToolsSheet(slotIdx){
       var adv = buildFujiAdvisor(wxCache, plan);
       var fBox = h("div","wx-fuji" + (adv.cls ? " " + adv.cls : ""));
       fBox.appendChild(svgIcon("mountain","sm"));
-      var fSp = h("span"); fSp.innerHTML = adv.html;
+      var fSp = h("span"); appendSafeRichText(fSp, adv.html);
       fBox.appendChild(fSp);
       wSec.appendChild(fBox);
     }
@@ -4965,8 +5273,7 @@ function renderDays(){
 
       if(b.d){
         var dd = h("div","td");
-        if(entry.isCustom || b._plain) dd.textContent = b.d;
-        else dd.innerHTML = b.d;
+        appendSafeRichText(dd, b.d);
         dIn.appendChild(dd);
       }
 
@@ -5185,11 +5492,7 @@ function renderTips(){
     li.appendChild(svgIcon("shield","sm"));
     var wrap = h("div","tip-row-wrap");
     var sp = h("span","tip-row-body");
-    if(typeof t === "string" && t.indexOf("<b>") >= 0 && tripCur().isDefaultJapan){
-      sp.innerHTML = t;
-    }else{
-      sp.textContent = String(t || "").replace(/<[^>]+>/g, "");
-    }
+    appendSafeRichText(sp, t);
     wrap.appendChild(sp);
     var edBtn = h("button","kit-mini-btn","编辑");
     edBtn.type = "button";
@@ -5208,7 +5511,7 @@ function renderFixes(){
   ul.textContent = "";
   FIXES.forEach(function(f){
     var li = h("li");
-    li.innerHTML = f;
+    appendSafeRichText(li, f);
     ul.appendChild(li);
   });
 }
@@ -5294,8 +5597,82 @@ var XP_TRAVELERS = 2;
 var XP_BUDGET = {
   "餐饮":2400, "交通":840, "门票/玩乐":260, "购物":840, "住宿":2230, "其他":0
 };
-var XP_PAYERS = [["me","我付"],["her","她付"],["shared","共同"]];
+var XP_PAYERS = [["me","我付"],["her","她付"]];
+var XP_SPLITS = [["aa","共同 AA"],["me","仅算我"],["her","仅算她"]];
+var QEXP_PREF_KEY = "jp_local_qexp_pref_v1";
 var EXP_FILTER_DAY = "all";
+
+function qexpPrefLoad(){
+  try{
+    var raw = JSON.parse(localStorage.getItem(QEXP_PREF_KEY) || "null");
+    return (raw && typeof raw === "object" && !Array.isArray(raw)) ? raw : {};
+  }catch(e){ return {}; }
+}
+function qexpPrefSave(patch){
+  try{
+    var cur = qexpPrefLoad();
+    var next = Object.assign({}, cur, patch || {});
+    localStorage.setItem(QEXP_PREF_KEY, JSON.stringify(next));
+  }catch(e){}
+}
+function expPayerOf(it){
+  if(!it || typeof it !== "object") return "me";
+  if(it.payer === "her" || it.payer === "me" || it.payer === "shared") return it.payer;
+  if(it.who === "her") return "her";
+  if(it.who === "me") return "me";
+  if(it.who === "both") return "both";
+  return "me";
+}
+function expSplitOf(it){
+  if(it && (it.split === "me" || it.split === "her" || it.split === "aa")) return it.split;
+  return "aa";
+}
+function expSplitName(sp){
+  if(sp === "me") return "仅算我";
+  if(sp === "her") return "仅算她";
+  return "共同 AA";
+}
+/* Two-person AA net settlement (legacy payer=shared / who=both treated as already settled halves) */
+function expAaNet(list){
+  var arr = Array.isArray(list) ? list : [];
+  var mePaid = 0, herPaid = 0, sharePaid = 0;
+  var meOwed = 0, herOwed = 0;
+  arr.forEach(function(it){
+    if(!it || typeof it !== "object") return;
+    var cny = cnyOf(it);
+    var p = expPayerOf(it);
+    var sp = expSplitOf(it);
+    if(p === "shared" || p === "both"){
+      /* Legacy joint / already-even records: count as half paid + half owed each => zero net */
+      sharePaid += cny;
+      mePaid += cny / 2;
+      herPaid += cny / 2;
+      meOwed += cny / 2;
+      herOwed += cny / 2;
+      return;
+    }
+    if(p === "her") herPaid += cny;
+    else mePaid += cny;
+    if(sp === "me") meOwed += cny;
+    else if(sp === "her") herOwed += cny;
+    else { meOwed += cny / 2; herOwed += cny / 2; }
+  });
+  var net = mePaid - meOwed; /* > 0 : she should transfer to me */
+  if(Math.abs(net) < 0.5) net = 0;
+  var text;
+  if(net > 0) text = "AA 结清：她应转给我 ￥" + Math.round(net).toLocaleString("zh-CN");
+  else if(net < 0) text = "AA 结清：我应转给她 ￥" + Math.round(-net).toLocaleString("zh-CN");
+  else text = "双人账目已平 ✓";
+  return {
+    mePaid: mePaid,
+    herPaid: herPaid,
+    sharePaid: sharePaid,
+    meOwed: meOwed,
+    herOwed: herOwed,
+    net: net,
+    text: text
+  };
+}
 
 function xpLoad(){
   try{
@@ -5393,21 +5770,58 @@ function cnyOf(item){
 function payerName(p){
   var trav = tripCur().travelers;
   if(p === "her") return trav[1] + "付";
-  if(p === "shared") return "共同";
+  if(p === "shared" || p === "both") return "共同(旧单)";
   return trav[0] + "付";
 }
-function xpAdd(dayId, cat, amt, cur, note, payer){
+function xpNextTs(list){
+  var maxTs = 0;
+  (Array.isArray(list) ? list : []).forEach(function(it){
+    var t = Number(it && it.ts) || 0;
+    if(t > maxTs) maxTs = t;
+  });
+  return nextSyncTs(maxTs);
+}
+function xpAdd(dayId, cat, amt, cur, note, payer, split){
   var list = xpLoad();
   var item = {
-    id: Date.now() + "_" + Math.floor(Math.random()*1000),
+    id: "xp_" + Date.now().toString(36) + "_" + Math.floor(Math.random()*100000),
     day: dayId, cat: cat, amt: amt, cur: cur,
-    note: (note || "").trim(), payer: payer || "me", ts: Date.now()
+    note: (note || "").trim(), payer: (payer === "her" ? "her" : "me"),
+    split: (split === "me" || split === "her") ? split : "aa",
+    ts: xpNextTs(list)
   };
   if(cur !== "CNY") item.rate = xpRate();
   list.push(item);
   xpSave(list);
   renderExp();
   showToast("已记入 " + cat + " ✓");
+  return item;
+}
+function xpUpdate(id, patch){
+  var list = xpLoad();
+  var found = null;
+  for(var i=0;i<list.length;i++){
+    if(list[i] && String(list[i].id) === String(id)){
+      var prev = list[i];
+      var next = Object.assign({}, prev, patch || {});
+      next.id = prev.id;
+      next.ts = nextSyncTs(Number(prev.ts) || 0);
+      if(next.cur !== "CNY"){
+        if(!(Number(prev.rate) > 0) || prev.cur !== next.cur) next.rate = xpRate();
+      }else{
+        delete next.rate;
+      }
+      list[i] = next;
+      found = next;
+      break;
+    }
+  }
+  if(found){
+    xpSave(list);
+    renderExp();
+    showToast("已保存账单修改 ✓");
+  }
+  return found;
 }
 function xpDelete(id){
   xpSave(xpLoad().filter(function(x){ return x.id !== id; }), id);
@@ -5465,7 +5879,7 @@ function initIcModal(){
   ok.addEventListener("click", function(){
     var amt = parsePositiveAmount(inp.value);
     if(isNaN(amt)){ showToast("请输入大于 0 的合法金额"); return; }
-    xpAdd(_icCtx.dayId, "交通", amt, tripCur().code, "交通卡充值", _icCtx.payer);
+    xpAdd(_icCtx.dayId, "交通", amt, tripCur().code, "交通卡充值", _icCtx.payer, _icCtx.payer === "her" ? "her" : "me");
     close();
   });
 }
@@ -5473,7 +5887,8 @@ function initIcModal(){
 function makeDelBtn(itemId){
   var del = h("button","exp-del","删");
   del.type = "button";
-  del.addEventListener("click", function(){
+  del.addEventListener("click", function(ev){
+    if(ev && ev.stopPropagation) ev.stopPropagation();
     if(!del.classList.contains("arm")){
       del.classList.add("arm");
       del.textContent = "确认删?";
@@ -5491,13 +5906,14 @@ function initTabExpenseForm(){
   var selDay = document.getElementById("tabExpDay");
   var selCat = document.getElementById("tabExpCat");
   var selPayer = document.getElementById("tabExpPayer");
+  var selSplit = document.getElementById("tabExpSplit");
   var selCur = document.getElementById("tabExpCur");
   var form = document.getElementById("tabExpForm");
   if(!form || !selDay) return;
 
   var c = tripCur();
   var trav = c.travelers;
-  XP_PAYERS = [["me", trav[0] + "付"], ["her", trav[1] + "付"], ["shared", "共同"]];
+  XP_PAYERS = [["me", trav[0] + "付"], ["her", trav[1] + "付"]];
 
   var icMeLbl = document.getElementById("tabIcMeLbl");
   var icHerLbl = document.getElementById("tabIcHerLbl");
@@ -5522,6 +5938,14 @@ function initTabExpenseForm(){
     o.value = p[0]; o.textContent = p[1];
     selPayer.appendChild(o);
   });
+  if(selSplit){
+    selSplit.textContent = "";
+    XP_SPLITS.forEach(function(sp){
+      var o = document.createElement("option");
+      o.value = sp[0]; o.textContent = sp[1];
+      selSplit.appendChild(o);
+    });
+  }
   if(selCur){
     selCur.textContent = "";
     var oc1 = document.createElement("option");
@@ -5572,7 +5996,7 @@ function initTabExpenseForm(){
       var noteEl = document.getElementById("tabExpNote");
       var amt = parsePositiveAmount(amtEl.value);
       if(isNaN(amt)){ showToast("请输入大于 0 的合法金额"); return; }
-      xpAdd(selDay.value, selCat.value, amt, curEl.value, noteEl.value, selPayer.value);
+      xpAdd(selDay.value, selCat.value, amt, curEl.value, noteEl.value, selPayer.value, selSplit ? selSplit.value : "aa");
       amtEl.value = ""; noteEl.value = "";
     });
   }
@@ -5619,14 +6043,16 @@ function importExpenseJsonBackup(rawText){
     var day = validDayIds.indexOf(raw.day) >= 0 ? raw.day : DAYS[0].id;
     var cat = XP_CATS.indexOf(raw.cat) >= 0 ? raw.cat : "其他";
     var cur = raw.cur ? String(raw.cur).toUpperCase() : curDefault;
-    var payer = (raw.payer === "her" || raw.payer === "shared") ? raw.payer : "me";
+    var payer = (raw.payer === "her" || raw.payer === "shared" || raw.payer === "me") ? raw.payer : "me";
+    var split = (raw.split === "me" || raw.split === "her" || raw.split === "aa") ? raw.split : "aa";
     var id = String(raw.id || ("imp_" + Date.now() + "_" + idx));
-    var ts = Number(raw.ts) || Date.now();
+    var ts = Number(raw.ts) || nextSyncTs(0);
     var clean = {
       id: id, day: day, cat: cat, amt: amt, cur: cur,
       note: String(raw.note || "").trim().slice(0, 60),
-      payer: payer, ts: ts
+      payer: payer, split: split, ts: ts
     };
+    if(raw.who) clean.who = String(raw.who);
     if(raw.src) clean.src = String(raw.src);
     if(cur !== "CNY" && Number(raw.rate) > 0) clean.rate = Number(raw.rate);
     if(!byId[id]){
@@ -5708,6 +6134,7 @@ function renderExp(){
   var list = xpLoad();
   var rate = xpRate();
   var c = tripCur();
+  var trav = c.travelers;
   var rb = document.getElementById("expRateBadge");
   if(rb) rb.textContent = "1元 ≈ " + rate + c.symbol;
 
@@ -5724,16 +6151,18 @@ function renderExp(){
   var cb = document.getElementById("expCountBadge");
   if(cb) cb.textContent = list.length + " 笔";
 
-  var totalCny = 0, totalForeign = 0, cnt = list.length;
-  var meCny = 0, herCny = 0, shareCny = 0;
+  var totalCny = 0, cnt = list.length;
+  var curTotals = {};
   list.forEach(function(it){
+    if(!it || typeof it !== "object") return;
     var cny = cnyOf(it);
     totalCny += cny;
-    if(it.cur !== "CNY") totalForeign += it.amt;
-    if(it.payer === "her") herCny += cny;
-    else if(it.payer === "shared") shareCny += cny;
-    else meCny += cny;
+    var code = it.cur || c.code;
+    if(!curTotals[code]) curTotals[code] = { sum:0, count:0 };
+    curTotals[code].sum += Number(it.amt) || 0;
+    curTotals[code].count++;
   });
+  var aa = expAaNet(list);
 
   /* 顶部总览卡 */
   var heroBox = document.getElementById("expHeroBox");
@@ -5746,8 +6175,13 @@ function renderExp(){
     hero.appendChild(left);
     var meta = h("div","exp-hero-meta");
     var m1 = h("div"); m1.appendChild(document.createTextNode("已记笔数")); m1.appendChild(h("b","", cnt + " 笔"));
-    var m2 = h("div"); m2.appendChild(document.createTextNode("其中" + c.name)); m2.appendChild(h("b","", fmtLocalAmt(totalForeign, c.code)));
-    meta.appendChild(m1); meta.appendChild(m2);
+    meta.appendChild(m1);
+    Object.keys(curTotals).forEach(function(code){
+      var mm = h("div");
+      mm.appendChild(document.createTextNode("其中" + (code === c.code ? c.name : (code === "CNY" ? "人民币" : code))));
+      mm.appendChild(h("b","", fmtLocalAmt(curTotals[code].sum, code)));
+      meta.appendChild(mm);
+    });
     hero.appendChild(meta);
     heroBox.appendChild(hero);
   }
@@ -5757,9 +6191,9 @@ function renderExp(){
   if(st){
     st.textContent = "";
     [
-      [payerName("me"), "￥" + meCny.toFixed(0), ""],
-      [payerName("her"), "￥" + herCny.toFixed(0), ""],
-      ["共同支出", "￥" + shareCny.toFixed(0), "各半 ￥" + (shareCny/2).toFixed(0)]
+      [trav[0] + "垫付", "￥" + aa.mePaid.toFixed(0), "应承担 ￥" + aa.meOwed.toFixed(0)],
+      [trav[1] + "垫付", "￥" + aa.herPaid.toFixed(0), "应承担 ￥" + aa.herOwed.toFixed(0)],
+      ["旧版共同/已平单", "￥" + aa.sharePaid.toFixed(0), "各半兼容"]
     ].forEach(function(kv){
       var box = h("div","exp-stat");
       box.appendChild(h("div","k", kv[0]));
@@ -5767,6 +6201,11 @@ function renderExp(){
       if(kv[2]) box.appendChild(h("div","sub", kv[2]));
       st.appendChild(box);
     });
+    var aaCard = h("div","exp-aa-card");
+    aaCard.appendChild(h("div","k","双人 AA 净额结算（共同 AA 各半 / 仅算我 / 仅算她）"));
+    aaCard.appendChild(h("div","v", aa.text));
+    aaCard.appendChild(h("div","sub", "净额 = 我垫付 ￥" + aa.mePaid.toFixed(0) + " − 我应承担 ￥" + aa.meOwed.toFixed(0) + " = ￥" + aa.net.toFixed(0)));
+    st.appendChild(aaCard);
   }
 
   /* 全部明细（支持按天筛选 + 删除） */
@@ -5777,19 +6216,65 @@ function renderExp(){
     if(!shown.length){
       lb.appendChild(h("div","exp-row","还没有记录，直接在上方记一笔吧。"));
     }
-    shown.slice().reverse().forEach(function(it){
+    if(EXP_FILTER_DAY !== "all" && shown.length){
+      var subtotalCny = 0;
+      var subByCur = {};
+      shown.forEach(function(it){
+        subtotalCny += cnyOf(it);
+        var code = it.cur || c.code;
+        if(!subByCur[code]) subByCur[code] = 0;
+        subByCur[code] += Number(it.amt) || 0;
+      });
+      var subTxt = Object.keys(subByCur).map(function(code){ return fmtLocalAmt(subByCur[code], code); }).join(" + ");
+      lb.appendChild(h("div","exp-subtotal", "当日小计：￥" + subtotalCny.toFixed(1) + " · " + shown.length + " 笔" + (Object.keys(subByCur).length > 1 ? ("（" + subTxt + "）") : "")));
+    }
+    function buildExpRow(it){
       var d = null;
       for(var i=0;i<DAYS.length;i++) if(DAYS[i].id === it.day) d = DAYS[i];
+      var p = expPayerOf(it);
+      var splitTxt = (p === "shared" || p === "both") ? "各半已平" : expSplitName(expSplitOf(it));
+      var dayTxt = d ? d.nav : (it.origDate ? ("原" + it.origDate) : "?");
       var row = h("div","exp-row");
-      row.appendChild(h("span","tag", (d ? d.nav : "?") + " · " + it.cat + " · " + payerName(it.payer)));
+      row.style.cursor = "pointer";
+      row.title = "点击可回填编辑这笔账单";
+      row.appendChild(h("span","tag", dayTxt + " · " + it.cat + " · " + payerName(p) + " · " + splitTxt));
       var nm = h("div","nm");
-      nm.appendChild(h("span","", it.note || "（无备注）"));
+      nm.appendChild(h("span","", (it.note || "（无备注）") + (it.origDate ? ("（原 " + it.origDate + " 账单已归并）") : "")));
       nm.appendChild(h("small","", (it.cur !== "CNY" ? fmtLocalAmt(it.amt, it.cur) + " ≈ ￥" + cnyOf(it).toFixed(1) : "￥" + it.amt.toFixed(1))));
       row.appendChild(nm);
       row.appendChild(h("span","amt", fmtLocalAmt(it.amt, it.cur)));
       row.appendChild(makeDelBtn(it.id));
-      lb.appendChild(row);
+      row.addEventListener("click", function(ev){
+        if(ev && ev.target && ev.target.closest && ev.target.closest(".exp-del")) return;
+        openQuickExpSheet(it.note || "", it.cat, it);
+      });
+      return row;
+    }
+    var curKeys = [];
+    shown.forEach(function(it){
+      var code = it.cur || c.code;
+      if(curKeys.indexOf(code) < 0) curKeys.push(code);
     });
+    if(curKeys.length > 1){
+      /* Multi-currency: group by currency; never add different foreign currencies together */
+      curKeys.sort(function(a, b){
+        if(a === c.code) return -1;
+        if(b === c.code) return 1;
+        if(a === "CNY") return -1;
+        if(b === "CNY") return 1;
+        return a.localeCompare(b);
+      });
+      curKeys.forEach(function(code){
+        var items = shown.filter(function(it){ return (it.cur || c.code) === code; });
+        if(!items.length) return;
+        var sumLocal = 0, sumCny = 0;
+        items.forEach(function(it){ sumLocal += Number(it.amt) || 0; sumCny += cnyOf(it); });
+        lb.appendChild(h("div","exp-ccy-head", code + " 共 " + items.length + " 笔 · 本币小计 " + fmtLocalAmt(sumLocal, code) + " ≈ ￥" + sumCny.toFixed(1)));
+        items.slice().reverse().forEach(function(it){ lb.appendChild(buildExpRow(it)); });
+      });
+    }else{
+      shown.slice().reverse().forEach(function(it){ lb.appendChild(buildExpRow(it)); });
+    }
   }
 
   /* 分类对比 + 进度条（双人总预算 = 人均参考 × 2，与双人实际累计口径统一） */
@@ -6001,7 +6486,7 @@ function renderExpImport(){
       fresh.forEach(function(r){
         list.push({
           id: Date.now() + "_" + Math.floor(Math.random()*1e6),
-          day: r.day, cat: r.cat, amt: r.amt, cur: r.cur, note: r.note, src: r.src, payer: chosen, ts: Date.now()
+        day: r.day, cat: r.cat, amt: r.amt, cur: r.cur, note: r.note, src: r.src, payer: chosen, ts: nextSyncTs(0)
         });
       });
       xpSave(list);
@@ -6130,7 +6615,7 @@ function initPhraseModal(){
   cp.addEventListener("click", function(){
     if(!_curPhraseItem) return;
     var t = _curPhraseItem[3] ? _curPhraseItem[0] + "\n" + _curPhraseItem[3] : _curPhraseItem[0];
-    copyText(t, "已复制日英短句 ✓");
+    copyText(t, tripCur().isJapan ? "已复制日英短句 ✓" : "已复制双语短句 ✓");
   });
 }
 
@@ -6188,6 +6673,24 @@ function renderPhraseList(){
       acts.appendChild(btnSpeak);
       acts.appendChild(btnBig);
       acts.appendChild(btnCopy);
+      var isCustomPhrase = !!grp.custom || !!it[4] || /自定义/.test(grp.g || "");
+      if(isCustomPhrase){
+        var origIdx = grp.items.indexOf(it);
+        var btnEditPhrase = h("button","phr-btn","编辑");
+        btnEditPhrase.type = "button";
+        btnEditPhrase.addEventListener("click", function(ev){
+          if(ev && ev.stopPropagation) ev.stopPropagation();
+          if(typeof TripEditors !== "undefined") TripEditors.openPhraseEditModal(gi, origIdx);
+        });
+        acts.appendChild(btnEditPhrase);
+        var btnDelPhrase = h("button","phr-btn danger","删除");
+        btnDelPhrase.type = "button";
+        btnDelPhrase.addEventListener("click", function(ev){
+          if(ev && ev.stopPropagation) ev.stopPropagation();
+          if(typeof TripEditors !== "undefined") TripEditors.deletePhraseItem(gi, origIdx);
+        });
+        acts.appendChild(btnDelPhrase);
+      }
       row.appendChild(acts);
       body.appendChild(row);
     });
@@ -6255,7 +6758,8 @@ var HOTEL_CARDS = {
     jp: "JRイン札幌北2条",
     cn: "札幌北2条 JR 酒店（JR Inn Sapporo Kita 2-jo）",
     addr: "〒060-0002 北海道札幌市中央区北2条西2丁目8番地1",
-    tel: "011-212-1256",
+    tel: "+81-11-212-1256",
+    bookingNo: "",
     sub: "JR札幌站步行约 7 分钟，地铁札幌站出口近；自带大浴场。",
     mapQ: "JRイン札幌北2条"
   },
@@ -6263,7 +6767,8 @@ var HOTEL_CARDS = {
     jp: "JRイン旭川",
     cn: "旭川 JR Inn（旭川站直连旁）",
     addr: "〒070-0030 北海道旭川市宮下通7丁目2番5号",
-    tel: "0166-24-8888",
+    tel: "+81-166-24-8888",
+    bookingNo: "",
     sub: "JR旭川站出站步行约 2 分钟（AEON MALL 旁），自带大浴场。",
     mapQ: "JRイン旭川"
   },
@@ -6271,7 +6776,8 @@ var HOTEL_CARDS = {
     jp: "ホテルタビノス浜松町",
     cn: "旅之棲浜松町酒店（HOTEL TAVINOS Hamamatsucho）",
     addr: "〒105-0022 東京都港区海岸1丁目13番3号",
-    tel: "03-6837-6863",
+    tel: "+81-3-6837-6863",
+    bookingNo: "",
     sub: "百合海鸥线「竹芝站」2B 出口步行 1 分钟 / JR「浜松町站」北口步行 8 分钟。",
     mapQ: "ホテルタビノス浜松町"
   }
@@ -6280,17 +6786,43 @@ var HOTEL_CARDS = {
 function openHotelModal(stayName){
   var info = HOTEL_CARDS[stayName];
   if(!info) return;
-  document.getElementById("hmJp").textContent = info.jp;
-  document.getElementById("hmCn").textContent = info.cn;
-  document.getElementById("hmAddr").textContent = info.addr;
-  document.getElementById("hmSub").textContent = "TEL: " + info.tel + " ｜ " + info.sub;
+  var tel = String(info.tel || "").trim();
+  var bookingNo = String(info.bookingNo || "").trim();
+  document.getElementById("hmJp").textContent = info.jp || "";
+  document.getElementById("hmCn").textContent = info.cn || "";
+  document.getElementById("hmAddr").textContent = info.addr || "";
+  var subParts = [];
+  if(tel) subParts.push("TEL: " + tel);
+  if(info.sub) subParts.push(info.sub);
+  document.getElementById("hmSub").textContent = subParts.join(" ｜ ");
+  var hmTag = document.getElementById("hmTag");
+  if(hmTag) hmTag.textContent = tripCur().isJapan ? "出示给司机 · 问路日文地址卡" : "出示给司机 · 当地地址卡";
   var mlink = document.getElementById("hmMap");
   mlink.href = mapHref(info.mapQ);
   mlink.dataset.q = info.mapQ;
-  document.getElementById("hmTel").href = "tel:" + info.tel;
+  var telLink = document.getElementById("hmTel");
+  if(telLink){
+    if(tel){
+      telLink.href = "tel:" + tel.replace(/\s+/g, "");
+      telLink.style.display = "";
+    }else{
+      telLink.removeAttribute("href");
+      telLink.style.display = "none";
+    }
+  }
+  var bookRow = document.getElementById("hmBookingRow");
+  var bookEl = document.getElementById("hmBooking");
+  if(bookRow) bookRow.style.display = bookingNo ? "" : "none";
+  if(bookEl) bookEl.textContent = bookingNo;
+  var bookCopy = document.getElementById("hmBookingCopy");
+  if(bookCopy){
+    bookCopy.onclick = function(){
+      if(bookingNo) copyText(bookingNo, "已复制预订确认号 ✓");
+    };
+  }
   document.getElementById("hmCopy").onclick = function(){
-    var txt = info.jp + "\n" + info.addr + "\nTEL: " + info.tel;
-    copyText(txt, "已复制酒店日文地址");
+    var txt = info.jp + "\n" + info.addr + (tel ? ("\nTEL: " + tel) : "") + (bookingNo ? ("\n预订确认号: " + bookingNo) : "");
+    copyText(txt, tripCur().isJapan ? "已复制酒店日文地址" : "已复制酒店当地地址");
   };
   document.getElementById("hmodalBg").classList.add("open");
   syncBodyLock();
@@ -6335,6 +6867,7 @@ function renderHotelQuickCards(){
     btn.appendChild(top);
     btn.appendChild(h("div","hquick-jp", info.jp));
     btn.appendChild(h("div","hquick-cn", m.stay));
+    if(info.bookingNo) btn.appendChild(h("div","hquick-booking", "预订确认号：" + info.bookingNo));
     btn.addEventListener("click", function(){ openHotelModal(m.stay); });
     grid.appendChild(btn);
   });
@@ -6606,7 +7139,7 @@ function initTaxRefund(){
         p.addEventListener("click", function(){
           var arr = loadTaxItems();
           for(var i=0;i<arr.length;i++){
-            if(arr[i].id === it.id){ arr[i][cfg.key] = !arr[i][cfg.key]; arr[i].ts = Date.now(); break; }
+            if(arr[i].id === it.id){ arr[i][cfg.key] = !arr[i][cfg.key]; arr[i].ts = nextSyncTs(Number(arr[i].ts) || 0); break; }
           }
           saveTaxItems(arr);
           renderTax();
@@ -6641,7 +7174,7 @@ function initTaxRefund(){
       reg: false,
       packed: false,
       customs: false,
-      ts: Date.now()
+      ts: nextSyncTs(0)
     });
     saveTaxItems(arr);
     shopIn.value = "";
@@ -6676,6 +7209,8 @@ function initPwaOffline(){
   var swReloadBtn = document.getElementById("swReloadBtn");
   var swReg = null;
   var waitingWorker = null;
+  var hadController = !!(navigator.serviceWorker && navigator.serviceWorker.controller);
+  var userTriggeredUpdate = false;
 
   function renderNetStatus(cachedReady){
     var offline = !navigator.onLine;
@@ -6706,14 +7241,14 @@ function initPwaOffline(){
       renderNetStatus(!!(reg.active || navigator.serviceWorker.controller));
       if(reg.waiting){
         waitingWorker = reg.waiting;
-        if(swBanner) swBanner.classList.add("show");
+        if(swBanner && hadController) swBanner.classList.add("show");
       }
       reg.addEventListener("updatefound", function(){
         var nw = reg.installing;
         if(!nw) return;
         nw.addEventListener("statechange", function(){
           if(nw.state === "installed"){
-            if(navigator.serviceWorker.controller){
+            if(hadController && navigator.serviceWorker.controller){
               waitingWorker = nw;
               if(swBanner) swBanner.classList.add("show");
             }else{
@@ -6728,7 +7263,10 @@ function initPwaOffline(){
 
     var _reloading = false;
     navigator.serviceWorker.addEventListener("controllerchange", function(){
+      /* First-ever visit takeover (!hadController) must never reload the page;
+         only a user-triggered update of an existing SW reloads. */
       if(_reloading) return;
+      if(!hadController || !userTriggeredUpdate) return;
       _reloading = true;
       window.location.reload();
     });
@@ -6738,6 +7276,7 @@ function initPwaOffline(){
 
   if(swReloadBtn){
     swReloadBtn.addEventListener("click", function(){
+      userTriggeredUpdate = true;
       if(waitingWorker) waitingWorker.postMessage({type:"SKIP_WAITING"});
       else window.location.reload();
     });
@@ -6756,6 +7295,7 @@ function initPwaOffline(){
           }
         }).catch(function(){ showToast("检查更新失败，请稍后重试"); });
       }else{
+        userTriggeredUpdate = true;
         window.location.reload();
       }
     });
@@ -6790,7 +7330,7 @@ var FLIGHTS = [
     ],
     footType:"info",
     footTag:"出关提示",
-    foot:"全程 8h35m，预计 18:30 出关后乘 JR 快速エアポート到札幌站（约 40 分）；CX586 实际时刻以航司 App 为准。"
+    foot:"全程约 10h45m（含转机与出关），预计 18:30 出关后乘 JR 快速エアポート到札幌站（约 40 分）；CX586 实际时刻以航司 App 为准。"
   },
   {
     day:"D6 · 1.21 四",
@@ -6798,7 +7338,7 @@ var FLIGHTS = [
     dayIdx:5,
     title:"日本国内段 · 旭川 → 东京",
     legs:[
-      { depTime:"14:30", depCode:"AKJ", depApt:"旭川空港", arrTime:"16:15", arrCode:"HND", arrApt:"羽田 T2", flightNo:"国内线", dur:"1h45m" }
+      { depTime:"14:30", depCode:"AKJ", depApt:"旭川空港", arrTime:"16:15", arrCode:"HND", arrApt:"羽田 T2", flightNo:"ADO84 / NH4784", dur:"1h45m" }
     ],
     footType:"warn",
     footTag:"大巴红线",
@@ -6828,7 +7368,7 @@ var PACK_GROUPS = [
       { id:"p_passport", name:"护照（确认有效期 6 个月以上）", tag:"必带", note:"免税购物、酒店入住与登机均需原件" },
       { id:"p_visa", name:"日本单次签证", tag:"必带", note:"确认电子签 / 贴纸页信息无误并留离线截图" },
       { id:"p_visa_card", name:"Visa 信用卡（迪士尼买 DPA 必需）", tag:"红线", note:"D7 东京迪士尼入园抢 DPA 必须提前一晚在 App 绑好 Visa 卡" },
-      { id:"p_suica", name:"手机绑定 Suica / 西瓜卡（IC 卡）", note:"札幌地铁、JR 普通车、小樽 / 旭川巴士都能刷" },
+      { id:"p_suica", name:"手机绑定 Suica / 西瓜卡（IC 卡）", tag:"红线", note:"札幌地铁、JR 普通车、小樽巴士能刷；🚨红线：旭川/美瑛巴士全线不可刷 Suica（须备纸币零钱，部分支持 Visa 拍卡）；JR 富良野线（旭川↔美瑛）不在 IC 卡区间，切勿刷手机 Suica 进站赴美瑛，否则美瑛无法出站会锁卡，影响后续东京乘车" },
       { id:"p_cash", name:"少量日元现金 + 银联取现卡", note:"北海道神宫 10 円参拜、小店餐饮、投币寄存柜备用" }
     ]
   },
@@ -6936,7 +7476,7 @@ function renderFlights(){
         var tr = h("div","ftransfer");
         tr.appendChild(svgIcon("clock","sm"));
         var ts = h("span");
-        ts.innerHTML = leg.transfer;
+        appendSafeRichText(ts, leg.transfer);
         tr.appendChild(ts);
         legsBox.appendChild(tr);
         return;
@@ -7196,7 +7736,7 @@ var WX_DAY_CFG = {
         jma:[{off:"016000", c20:"0110000", name:"札幌", c10:"016010"},{off:"012000", c20:"0120400", name:"旭川", c10:"012010"}] },
   d5: { date:"2027-01-20", loc:3, jr:true, base:{ cond:"极寒粉雪", icon:"snow", min:-15, max:-6, feel:-18, sunset:"16:25", wind:18, snow:7 },
         jma:[{off:"012000", c20:"0145900", name:"美瑛", c10:"012010"},{off:"012000", c20:"0120400", name:"旭川", c10:"012010"}] },
-  d6: { date:"2027-01-21", loc:4, depLoc:2, jr:true, base:{ cond:"跨城转晴", icon:"sun", min:2, max:10, feel:-1, depMin:-13, sunset:"16:56", wind:16, snow:0 },
+  d6: { date:"2027-01-21", loc:4, depLoc:2, jr:false, base:{ cond:"跨城转晴", icon:"sun", min:2, max:10, feel:-1, depMin:-13, sunset:"16:56", wind:16, snow:0 },
         jma:[{off:"012000", c20:"0120400", name:"旭川", c10:"012010"},{off:"130000", c20:"1310300", name:"东京", c10:"130010"}] },
   d7: { date:"2027-01-22", loc:5, jr:false, fuji:true, base:{ cond:"晴朗海风", icon:"sun", min:2, max:10, feel:-1, sunset:"16:57", wind:23, snow:0 },
         jma:[{off:"120000", c20:"1222700", name:"浦安迪士尼", c10:"120010"}] },
@@ -7817,19 +8357,24 @@ function cloudParseHashRoom(){
   }catch(e){ return ""; }
 }
 
+function cloudDefaultContentSubTs(){
+  return { days:0, hotels:0, flights:0, packGroups:0, phrases:0, tips:0, xpBudget:0 };
+}
 function cloudDefaultMeta(){
   return {
     ts: { plan:0, done:0, meal:0, pack:0, exp:0, tax:0, content:0 },
     keyTs: { done:{}, meal:{}, pack:{} },
     planMeta: { dayMapTs:0, dayTs:{}, customTs:{}, deletedCustom:{} },
     deleted: { exp:{}, tax:{} },
+    contentSubTs: cloudDefaultContentSubTs(),
+    hydrated: false,
     dirty: false
   };
 }
-function cloudLoadMeta(){
+function cloudLoadMetaByKey(metaKey){
   var def = cloudDefaultMeta();
   try{
-    var raw = JSON.parse(localStorage.getItem(SYNC_META_KEY) || "null");
+    var raw = JSON.parse(localStorage.getItem(metaKey) || "null");
     if(!raw || typeof raw !== "object") return def;
     var rk = raw.keyTs || {};
     var rp = raw.planMeta || {};
@@ -7851,12 +8396,20 @@ function cloudLoadMeta(){
         exp: (rd.exp && typeof rd.exp === "object") ? rd.exp : {},
         tax: (rd.tax && typeof rd.tax === "object") ? rd.tax : {}
       },
+      contentSubTs: Object.assign(cloudDefaultContentSubTs(), (raw.contentSubTs && typeof raw.contentSubTs === "object") ? raw.contentSubTs : {}),
+      hydrated: !!raw.hydrated,
       dirty: !!raw.dirty
     };
   }catch(e){ return def; }
 }
+function cloudSaveMetaByKey(metaKey, meta){
+  try{ localStorage.setItem(metaKey, JSON.stringify(meta)); }catch(e){}
+}
+function cloudLoadMeta(){
+  return cloudLoadMetaByKey(SYNC_META_KEY);
+}
 function cloudSaveMeta(meta){
-  try{ localStorage.setItem(SYNC_META_KEY, JSON.stringify(meta)); }catch(e){}
+  cloudSaveMetaByKey(SYNC_META_KEY, meta);
 }
 function cloudTrimMap(obj, maxKeys){
   var keys = Object.keys(obj || {});
@@ -7920,35 +8473,45 @@ function updateSyncPillUI(){
 function cloudMarkDirty(section, deletedId, extra){
   if(_cloudApplying) return;
   var meta = cloudLoadMeta();
-  var now = Date.now();
+  var now = nextSyncTs((section && meta.ts[section] !== undefined) ? meta.ts[section] : 0);
+  function stamp(prev){ now = nextSyncTs(Math.max(Number(prev) || 0, now)); return now; }
   if(section && meta.ts[section] !== undefined){
     meta.ts[section] = now;
   }
+  if(section === "content"){
+    meta.contentSubTs = Object.assign(cloudDefaultContentSubTs(), meta.contentSubTs || {});
+    var domains = (extra && Array.isArray(extra.domains) && extra.domains.length) ? extra.domains : Object.keys(meta.contentSubTs);
+    domains.forEach(function(dom){
+      if(meta.contentSubTs[dom] === undefined) return;
+      meta.contentSubTs[dom] = stamp(meta.contentSubTs[dom]);
+    });
+    if(meta.ts.content < now) meta.ts.content = now;
+  }
   if((section === "done" || section === "meal" || section === "pack") && Array.isArray(extra)){
     extra.forEach(function(k){
-      if(k !== undefined && k !== null && String(k)) meta.keyTs[section][String(k)] = now;
+      if(k !== undefined && k !== null && String(k)) meta.keyTs[section][String(k)] = stamp(meta.keyTs[section][String(k)]);
     });
   }
   if(section === "plan" && extra && typeof extra === "object"){
-    if(extra.dayMapChanged || extra.resetAll) meta.planMeta.dayMapTs = now;
-    if(extra.dayId) meta.planMeta.dayTs[String(extra.dayId)] = now;
+    if(extra.dayMapChanged || extra.resetAll) meta.planMeta.dayMapTs = stamp(meta.planMeta.dayMapTs);
+    if(extra.dayId) meta.planMeta.dayTs[String(extra.dayId)] = stamp(meta.planMeta.dayTs[String(extra.dayId)]);
     if(extra.resetAll){
-      DAYS.forEach(function(d){ meta.planMeta.dayTs[d.id] = now; });
+      DAYS.forEach(function(d){ meta.planMeta.dayTs[d.id] = stamp(meta.planMeta.dayTs[d.id]); });
     }
-    if(extra.customId) meta.planMeta.customTs[String(extra.customId)] = now;
+    if(extra.customId) meta.planMeta.customTs[String(extra.customId)] = stamp(meta.planMeta.customTs[String(extra.customId)]);
     if(extra.deletedCustomId){
-      meta.planMeta.deletedCustom[String(extra.deletedCustomId)] = now;
+      meta.planMeta.deletedCustom[String(extra.deletedCustomId)] = stamp(meta.planMeta.deletedCustom[String(extra.deletedCustomId)]);
       cloudTrimMap(meta.planMeta.deletedCustom, 300);
     }
     if(Array.isArray(extra.deletedCustomIds)){
       extra.deletedCustomIds.forEach(function(cid){
-        if(cid) meta.planMeta.deletedCustom[String(cid)] = now;
+        if(cid) meta.planMeta.deletedCustom[String(cid)] = stamp(meta.planMeta.deletedCustom[String(cid)]);
       });
       cloudTrimMap(meta.planMeta.deletedCustom, 300);
     }
   }
   if(deletedId && (section === "exp" || section === "tax")){
-    meta.deleted[section][String(deletedId)] = now;
+    meta.deleted[section][String(deletedId)] = stamp(meta.deleted[section][String(deletedId)]);
     cloudTrimMap(meta.deleted[section], 300);
   }
   meta.dirty = true;
@@ -7963,73 +8526,295 @@ function cloudMarkDirty(section, deletedId, extra){
   }, 650);
 }
 
-function cloudStampLocalDataForMigration(meta){
-  var now = Date.now();
-  var plan = planLoad();
-  var done = doneLoad();
-  var meal = mealPickLoad();
-  var pack = loadPackState();
-  var exp = xpLoad();
-  var tax = loadTaxItems();
-
-  if(planAnyModified(plan)){
-    meta.ts.plan = now;
-    if(JSON.stringify(plan.dayMap) !== JSON.stringify(DAYS.map(function(d){ return d.id; }))){
-      meta.planMeta.dayMapTs = now;
-    }
-    Object.keys(plan.days || {}).forEach(function(did){
-      meta.planMeta.dayTs[did] = now;
-      var cus = plan.days[did] && plan.days[did].custom;
-      if(cus){
-        Object.keys(cus).forEach(function(cid){ meta.planMeta.customTs[cid] = now; });
-      }
+function cloudReadJson(key, def){
+  try{
+    var raw = localStorage.getItem(key);
+    if(raw === null || raw === undefined || raw === "") return def;
+    var v = JSON.parse(raw);
+    return (v === null || v === undefined) ? def : v;
+  }catch(e){ return def; }
+}
+function cloudPlanDefaultFor(days){
+  return { dayMap: (days || []).map(function(d){ return d.id; }), days: {} };
+}
+function cloudPlanLoad(key, days){
+  var def = cloudPlanDefaultFor(days);
+  try{
+    var raw = JSON.parse(localStorage.getItem(key) || "null");
+    if(!raw || typeof raw !== "object") return def;
+    var validIds = def.dayMap;
+    var dm = Array.isArray(raw.dayMap) && raw.dayMap.length === validIds.length ? raw.dayMap.slice() : validIds.slice();
+    var seen = {};
+    var dmOk = dm.every(function(id){
+      if(validIds.indexOf(id) < 0 || seen[id]) return false;
+      seen[id] = 1;
+      return true;
     });
-  }
-  if(Object.keys(done).length){
-    meta.ts.done = now;
-    Object.keys(done).forEach(function(k){ meta.keyTs.done[k] = now; });
-  }
-  if(Object.keys(meal).length){
-    meta.ts.meal = now;
-    Object.keys(meal).forEach(function(k){ meta.keyTs.meal[k] = now; });
-  }
-  if(Object.keys(pack).length){
-    meta.ts.pack = now;
-    Object.keys(pack).forEach(function(k){ meta.keyTs.pack[k] = now; });
-  }
-  if(exp.length) meta.ts.exp = now;
-  if(tax.length) meta.ts.tax = now;
+    return {
+      dayMap: dmOk ? dm : validIds.slice(),
+      days: (raw.days && typeof raw.days === "object") ? raw.days : {}
+    };
+  }catch(e){ return def; }
+}
+function cloudStampLocalDataForMigration(meta, minTs){
+  var def = cloudDefaultMeta();
+  if(!meta || typeof meta !== "object") meta = def;
+  meta.ts = Object.assign({}, def.ts, meta.ts || {});
+  meta.keyTs = Object.assign({ done:{}, meal:{}, pack:{} }, meta.keyTs || {});
+  meta.keyTs.done = meta.keyTs.done || {};
+  meta.keyTs.meal = meta.keyTs.meal || {};
+  meta.keyTs.pack = meta.keyTs.pack || {};
+  meta.planMeta = Object.assign({ dayMapTs:0, dayTs:{}, customTs:{}, deletedCustom:{} }, meta.planMeta || {});
+  meta.deleted = Object.assign({ exp:{}, tax:{} }, meta.deleted || {});
+
+  var keys = { plan:PLAN_KEY, done:DONE_KEY, meal:MEAL_PICK_KEY, pack:PACK_KEY, exp:XP_KEY, tax:TAX_KEY };
+  var days = (typeof DAYS !== "undefined" && Array.isArray(DAYS)) ? DAYS : [];
+  var plan = cloudPlanLoad(keys.plan, days);
+  var done = cloudReadJson(keys.done, {}) || {};
+  var meal = cloudReadJson(keys.meal, {}) || {};
+  var pack = cloudReadJson(keys.pack, {}) || {};
+  var exp = cloudReadJson(keys.exp, []);
+  if(!Array.isArray(exp)) exp = [];
+  var tax = cloudReadJson(keys.tax, []);
+  if(!Array.isArray(tax)) tax = [];
+
+  var prevMax = Number(minTs) || 0;
+  ["plan","done","meal","pack","exp","tax","content"].forEach(function(k){
+    if(Number(meta.ts[k]) > prevMax) prevMax = Number(meta.ts[k]);
+  });
+  var now = nextSyncTs(prevMax);
+  meta.ts.plan = now; meta.ts.done = now; meta.ts.meal = now; meta.ts.pack = now;
+  meta.ts.exp = now; meta.ts.tax = now; meta.ts.content = now;
+
+  Object.keys(done).forEach(function(k){ meta.keyTs.done[k] = now; });
+  Object.keys(meal).forEach(function(k){ meta.keyTs.meal[k] = now; });
+  Object.keys(pack).forEach(function(k){ meta.keyTs.pack[k] = now; });
+
+  meta.planMeta.dayMapTs = now;
+  days.forEach(function(d){ meta.planMeta.dayTs[d.id] = now; });
+  Object.keys(plan.days || {}).forEach(function(did){
+    meta.planMeta.dayTs[did] = now;
+    var cus = plan.days[did] && plan.days[did].custom;
+    if(cus) Object.keys(cus).forEach(function(cid){ meta.planMeta.customTs[cid] = now; });
+  });
+
+  meta.contentSubTs = cloudDefaultContentSubTs();
+  Object.keys(meta.contentSubTs).forEach(function(k){ meta.contentSubTs[k] = now; });
+
+  try{
+    if(exp.length){
+      exp.forEach(function(it){ if(it && typeof it === "object") it.ts = now; });
+      localStorage.setItem(keys.exp, JSON.stringify(exp));
+    }
+    if(tax.length){
+      tax.forEach(function(it){ if(it && typeof it === "object") it.ts = now; });
+      localStorage.setItem(keys.tax, JSON.stringify(tax));
+    }
+  }catch(e){}
+  try{
+    var tripId = (typeof ACTIVE_TRIP !== "undefined" && ACTIVE_TRIP && ACTIVE_TRIP.id) || (typeof TripStore !== "undefined" ? TripStore.DEFAULT_TRIP_ID : "");
+    if(tripId && typeof TripStore !== "undefined"){
+      var doc = TripStore.loadTripDoc(tripId);
+      if(doc && !doc._unhydrated){
+        doc.updatedAt = now;
+        TripStore.saveTripDoc(tripId, doc);
+      }
+    }
+  }catch(e){}
   meta.dirty = true;
   return meta;
 }
 
-function cloudBuildLocalSnapshot(meta){
-  var plan = planLoad();
-  var done = doneLoad();
-  var meal = mealPickLoad();
-  var pack = loadPackState();
-  var exp = xpLoad();
-  var tax = loadTaxItems();
-  var tripDoc = (typeof TripStore !== "undefined") ? TripStore.loadTripDoc(ACTIVE_TRIP.id) : null;
+function cloudBuildLocalSnapshot(meta, ctx){
+  ctx = ctx || {};
+  var keys = ctx.keys || {
+    plan: PLAN_KEY, done: DONE_KEY, meal: MEAL_PICK_KEY, pack: PACK_KEY, exp: XP_KEY, tax: TAX_KEY
+  };
+  var days = (Array.isArray(ctx.days) && ctx.days.length) ? ctx.days : DAYS;
+  var tripId = ctx.tripId || (ACTIVE_TRIP && ACTIVE_TRIP.id) || (typeof TripStore !== "undefined" ? TripStore.DEFAULT_TRIP_ID : "");
+  var plan = cloudPlanLoad(keys.plan, days);
+  var doneRaw = cloudReadJson(keys.done, {});
+  var done = (doneRaw && typeof doneRaw === "object" && !Array.isArray(doneRaw)) ? doneRaw : {};
+  var mealRaw = cloudReadJson(keys.meal, {});
+  var meal = (mealRaw && typeof mealRaw === "object" && !Array.isArray(mealRaw)) ? mealRaw : {};
+  var packRaw = cloudReadJson(keys.pack, {});
+  var pack = (packRaw && typeof packRaw === "object" && !Array.isArray(packRaw)) ? packRaw : {};
+  var exp = cloudReadJson(keys.exp, []);
+  if(!Array.isArray(exp)) exp = [];
+  var tax = cloudReadJson(keys.tax, []);
+  if(!Array.isArray(tax)) tax = [];
+
+  var tripDoc = (typeof TripStore !== "undefined") ? TripStore.loadTripDoc(tripId) : null;
+  var unhydrated = false;
+  if(tripDoc && tripDoc._unhydrated) unhydrated = true;
+  if(!tripDoc && typeof getResolvedDocForTrip === "function" && typeof TripStore !== "undefined" && tripId !== TripStore.DEFAULT_TRIP_ID){
+    try{
+      tripDoc = getResolvedDocForTrip(tripId);
+      if(tripDoc){
+        tripDoc._unhydrated = true;
+        unhydrated = true;
+      }
+    }catch(e){ tripDoc = null; }
+  }
+
+  meta.ts = meta.ts || { plan:0, done:0, meal:0, pack:0, exp:0, tax:0, content:0 };
+  meta.keyTs = meta.keyTs || { done:{}, meal:{}, pack:{} };
+  meta.deleted = meta.deleted || { exp:{}, tax:{} };
 
   /* Seed ts=1 if pre-existing local edits exist before first cloud sync */
-  if(!meta.ts.plan && planAnyModified(plan)) meta.ts.plan = 1;
+  if(!meta.ts.plan && planAnyModified(plan, days)) meta.ts.plan = 1;
   if(!meta.ts.done && Object.keys(done).length) meta.ts.done = 1;
   if(!meta.ts.meal && Object.keys(meal).length) meta.ts.meal = 1;
   if(!meta.ts.pack && Object.keys(pack).length) meta.ts.pack = 1;
   if(!meta.ts.exp && exp.length) meta.ts.exp = 1;
   if(!meta.ts.tax && tax.length) meta.ts.tax = 1;
-  if(!meta.ts.content && tripDoc) meta.ts.content = Number(tripDoc.updatedAt) || 1;
+  if(!meta.ts.content && tripDoc && !unhydrated) meta.ts.content = Number(tripDoc.updatedAt) || 1;
+
+  var subTs = Object.assign(cloudDefaultContentSubTs(), meta.contentSubTs || {});
+  var anySub = Object.keys(subTs).some(function(k){ return Number(subTs[k]) > 0; });
+  if(!anySub && meta.ts.content > 0){
+    Object.keys(subTs).forEach(function(k){ subTs[k] = meta.ts.content; });
+  }
 
   return {
-    v: 3,
+    v: 4,
     plan: { ts: meta.ts.plan || 0, data: plan, planMeta: meta.planMeta },
     done: { ts: meta.ts.done || 0, data: done, keyTs: meta.keyTs.done || {} },
     meal: { ts: meta.ts.meal || 0, data: meal, keyTs: meta.keyTs.meal || {} },
     pack: { ts: meta.ts.pack || 0, data: pack, keyTs: meta.keyTs.pack || {} },
     exp:  { ts: meta.ts.exp  || 0, items: exp, deleted: meta.deleted.exp || {} },
     tax:  { ts: meta.ts.tax  || 0, items: tax, deleted: meta.deleted.tax || {} },
-    content: { ts: meta.ts.content || 0, data: tripDoc }
+    content: { ts: meta.ts.content || 0, data: tripDoc || null, subTs: subTs, unhydrated: unhydrated }
+  };
+}
+
+/* ==================== Content sub-domain merge (v29 P0-2) ==================== */
+var CLOUD_CONTENT_DOMAINS = ["days","hotels","flights","packGroups","phrases","tips","xpBudget"];
+function cloudContentDomainObj(doc, dom){
+  if(!doc || typeof doc !== "object") return null;
+  if(dom === "days") return { days: doc.days || [], tripDates: doc.tripDates || [] };
+  if(dom === "hotels") return { hotels: doc.hotels || {}, hotelMeta: doc.hotelMeta || [] };
+  if(dom === "flights") return { flights: doc.flights || [] };
+  if(dom === "packGroups") return { packGroups: doc.packGroups || [] };
+  if(dom === "phrases") return { phrases: doc.phrases || [] };
+  if(dom === "tips") return { tips: doc.tips || [], budgetSummary: doc.budgetSummary || [], emergency: doc.emergency || null };
+  if(dom === "xpBudget") return { xpBudget: doc.xpBudget || {} };
+  return null;
+}
+function cloudApplyContentDomain(target, dom, sourceDoc){
+  var part = cloudContentDomainObj(sourceDoc, dom);
+  if(!part) return;
+  if(dom === "days"){ target.days = part.days; target.tripDates = part.tripDates; }
+  else if(dom === "hotels"){ target.hotels = part.hotels; target.hotelMeta = part.hotelMeta; }
+  else if(dom === "flights") target.flights = part.flights;
+  else if(dom === "packGroups") target.packGroups = part.packGroups;
+  else if(dom === "phrases") target.phrases = part.phrases;
+  else if(dom === "tips"){
+    target.tips = part.tips;
+    target.budgetSummary = part.budgetSummary;
+    if(part.emergency) target.emergency = part.emergency;
+  }
+  else if(dom === "xpBudget") target.xpBudget = part.xpBudget;
+}
+function cloudContentDomainsJson(doc){
+  if(!doc) return "";
+  return CLOUD_CONTENT_DOMAINS.map(function(dom){
+    return JSON.stringify(cloudContentDomainObj(doc, dom));
+  }).join("|");
+}
+function cloudMergeContent(localContent, remoteContent, meta, opts){
+  opts = opts || {};
+  var lSub = Object.assign(cloudDefaultContentSubTs(), (localContent && localContent.subTs) || {});
+  var lTs = Number(localContent && localContent.ts) || 0;
+  var lData = (localContent && localContent.data && typeof localContent.data === "object") ? localContent.data : null;
+  var lUnhyd = !!(localContent && (localContent.unhydrated || (lData && lData._unhydrated)));
+  var rRaw = (remoteContent && typeof remoteContent === "object") ? remoteContent : null;
+  var rTs = rRaw ? (Number(rRaw.ts) || 0) : 0;
+  var rData = (rRaw && rRaw.data && typeof rRaw.data === "object") ? rRaw.data : null;
+  var rHasContent = !!(rData && (Array.isArray(rData.days) ? rData.days.length > 0 : true));
+  var rHasSub = !!(rRaw && rRaw.subTs && typeof rRaw.subTs === "object" && Object.keys(rRaw.subTs).length > 0);
+  var rSub = {};
+  CLOUD_CONTENT_DOMAINS.forEach(function(dom){
+    rSub[dom] = rHasSub ? (Number(rRaw.subTs[dom]) || 0) : rTs;
+  });
+  var lAnySub = CLOUD_CONTENT_DOMAINS.some(function(d){ return Number(lSub[d]) > 0; });
+  CLOUD_CONTENT_DOMAINS.forEach(function(d){ if(!lAnySub && lTs > 0) lSub[d] = lTs; });
+
+  var hydratedBefore = !!(meta && meta.hydrated);
+  var remoteRowExists = (opts.remoteRowExists !== undefined) ? !!opts.remoteRowExists : !!rRaw;
+
+  var mergedData = {};
+  if(lData){
+    mergedData = (typeof TripStore !== "undefined" && TripStore.deepClone) ? TripStore.deepClone(lData) : JSON.parse(JSON.stringify(lData));
+  }else if(rData){
+    mergedData = (typeof TripStore !== "undefined" && TripStore.deepClone) ? TripStore.deepClone(rData) : JSON.parse(JSON.stringify(rData));
+  }
+  var mergedSub = {};
+  CLOUD_CONTENT_DOMAINS.forEach(function(dom){
+    var lTime = Number(lSub[dom]) || 0;
+    var rTime = Number(rSub[dom]) || 0;
+    var lVal = lData ? cloudContentDomainObj(lData, dom) : null;
+    var rVal = rData ? cloudContentDomainObj(rData, dom) : null;
+    var hasL = !!lVal;
+    var hasR = !!rVal;
+    var chooseRemote = false;
+
+    if(lUnhyd && !hydratedBefore && rHasContent){
+      /* Never let an unhydrated 1-day empty shell overwrite real cloud content */
+      chooseRemote = true;
+    }else if(rTime > lTime){
+      chooseRemote = true;
+    }else if(rTime < lTime){
+      chooseRemote = false;
+    }else if(!hasL && hasR){
+      chooseRemote = true;
+    }else if(rTs > lTs && hasR){
+      chooseRemote = true;
+    }else{
+      chooseRemote = false;
+    }
+
+    if(chooseRemote && rData){
+      cloudApplyContentDomain(mergedData, dom, rData);
+      mergedSub[dom] = rTime;
+    }else if(lData){
+      cloudApplyContentDomain(mergedData, dom, lData);
+      mergedSub[dom] = lTime;
+    }else if(rData){
+      cloudApplyContentDomain(mergedData, dom, rData);
+      mergedSub[dom] = rTime;
+    }else{
+      mergedSub[dom] = Math.max(lTime, rTime);
+    }
+  });
+  delete mergedData._unhydrated;
+
+  var lOut = lData ? cloudContentDomainsJson(lData) : "";
+  var rOut = rData ? cloudContentDomainsJson(rData) : "";
+  var mOut = mergedData ? cloudContentDomainsJson(mergedData) : "";
+  var rSubJson = rHasSub ? JSON.stringify(CLOUD_CONTENT_DOMAINS.map(function(d){ return Number(rRaw.subTs[d]) || 0; })) : "";
+  var mSubJson = JSON.stringify(CLOUD_CONTENT_DOMAINS.map(function(d){ return Number(mergedSub[d]) || 0; }));
+  var localHasReal = !!lData && !lUnhyd;
+  var changedLocal = (mOut !== lOut) || (lUnhyd && rHasContent);
+  var needPush = false;
+  if(lUnhyd){
+    needPush = false;
+  }else if(rData){
+    needPush = (mOut !== rOut) || (rHasSub && mSubJson !== rSubJson);
+  }else if(remoteRowExists){
+    needPush = localHasReal;
+  }else{
+    needPush = localHasReal;
+  }
+  var contentTs = Math.max(lTs, rTs, 0);
+  CLOUD_CONTENT_DOMAINS.forEach(function(d){ if(Number(mergedSub[d]) > contentTs) contentTs = Number(mergedSub[d]); });
+  return {
+    ts: contentTs,
+    data: mergedData,
+    subTs: mergedSub,
+    changedLocal: changedLocal,
+    needPush: needPush,
+    hydrated: true
   };
 }
 
@@ -8094,8 +8879,9 @@ function cloudMergeKeyMap(localSec, remoteSec){
   };
 }
 
-function cloudMergePlan(localSec, remoteSec){
-  var defPlan = planDefault();
+function cloudMergePlan(localSec, remoteSec, days){
+  var dayList = (Array.isArray(days) && days.length) ? days : DAYS;
+  var defPlan = { dayMap: dayList.map(function(d){ return d.id; }), days: {} };
   var defMapStr = JSON.stringify(defPlan.dayMap);
   var lPlan = (localSec && localSec.data && typeof localSec.data === "object") ? localSec.data : defPlan;
   var rPlan = (remoteSec && remoteSec.data && typeof remoteSec.data === "object") ? remoteSec.data : null;
@@ -8104,8 +8890,8 @@ function cloudMergePlan(localSec, remoteSec){
   var lSecTs = (localSec && localSec.ts) || 0;
   var rSecTs = (remoteSec && remoteSec.ts) || 0;
 
-  var lMap = Array.isArray(lPlan.dayMap) && lPlan.dayMap.length === DAYS.length ? lPlan.dayMap.slice() : defPlan.dayMap.slice();
-  var rMap = (rPlan && Array.isArray(rPlan.dayMap) && rPlan.dayMap.length === DAYS.length) ? rPlan.dayMap.slice() : null;
+  var lMap = Array.isArray(lPlan.dayMap) && lPlan.dayMap.length === dayList.length ? lPlan.dayMap.slice() : defPlan.dayMap.slice();
+  var rMap = (rPlan && Array.isArray(rPlan.dayMap) && rPlan.dayMap.length === dayList.length) ? rPlan.dayMap.slice() : null;
   var lMapTs = Number(lMeta.dayMapTs) || (JSON.stringify(lMap) !== defMapStr ? (lSecTs || 1) : 0);
   var rMapTs = Number(rMeta && rMeta.dayMapTs) || ((rMap && JSON.stringify(rMap) !== defMapStr) ? (rSecTs || 1) : 0);
   var mergedMap = (rMap && rMapTs > lMapTs) ? rMap : lMap;
@@ -8126,7 +8912,7 @@ function cloudMergePlan(localSec, remoteSec){
   var mergedCustomTs = {};
   var maxTs = Math.max(lSecTs, rSecTs, mergedDayMapTs);
 
-  DAYS.forEach(function(dayObj){
+  dayList.forEach(function(dayObj){
     var did = dayObj.id;
     var lCfg = (lPlan.days && lPlan.days[did]) || null;
     var rCfg = (rPlan && rPlan.days && rPlan.days[did]) || null;
@@ -8261,12 +9047,22 @@ function cloudMergeItemLists(localSec, remoteSec, sortDesc){
   };
 }
 
-function cloudSyncCatalog(room){
+var _cloudKeepalive = false;
+function cloudFetchSync(url, opts, timeoutMs, keepalive){
+  var o = Object.assign({}, opts || {});
+  if(keepalive) o.keepalive = true;
+  return fetchWithTimeout(url, o, timeoutMs || 10000).then(function(res){
+    calibrateServerClock(res);
+    return res;
+  });
+}
+function cloudSyncCatalog(room, opts){
+  opts = opts || {};
   if(typeof TripStore === "undefined") return Promise.resolve(false);
   var catRoomId = TripStore.syncRoomIdForCatalog(room);
   var headers = { "apikey": SYNC_KEY, "Accept": "application/json" };
   var pullUrl = SYNC_URL + "?room_id=eq." + encodeURIComponent(catRoomId) + "&select=payload,updated_at";
-  return fetchWithTimeout(pullUrl, { method: "GET", headers: headers, cache: "no-store" }, 10000)
+  return cloudFetchSync(pullUrl, { method: "GET", headers: headers, cache: "no-store" }, 10000, opts.keepalive)
     .then(function(res){
       if(!res.ok) throw new Error("Catalog HTTP " + res.status);
       return res.json();
@@ -8281,8 +9077,8 @@ function cloudSyncCatalog(room){
         if(typeof updateTripMastheadUI === "function") updateTripMastheadUI();
       }
       var hasCustomTrips = resM.index.trips.length > 1 || Object.keys(resM.index.deleted || {}).length > 0 || !!remoteRow;
-      if(resM.needPush && hasCustomTrips){
-        return fetchWithTimeout(SYNC_URL + "?on_conflict=room_id", {
+      if((resM.needPush || _catalogDirty) && hasCustomTrips){
+        return cloudFetchSync(SYNC_URL + "?on_conflict=room_id", {
           method: "POST",
           headers: {
             "apikey": SYNC_KEY,
@@ -8294,16 +9090,314 @@ function cloudSyncCatalog(room){
             payload: resM.index,
             updated_at: new Date().toISOString()
           }])
-        }, 10000).then(function(pRes){
+        }, 10000, opts.keepalive).then(function(pRes){
           if(!pRes.ok) throw new Error("Catalog Upload HTTP " + pRes.status);
+          _catalogDirty = false;
           return resM.changedLocal;
         });
       }
+      _catalogDirty = false;
       return resM.changedLocal;
     });
 }
 
-function cloudSyncNow(manual){
+function cloudPullTripRow(roomId, keepalive){
+  var headers = { "apikey": SYNC_KEY, "Accept": "application/json" };
+  var pullUrl = SYNC_URL + "?room_id=eq." + encodeURIComponent(roomId) + "&select=payload,updated_at";
+  return cloudFetchSync(pullUrl, { method: "GET", headers: headers, cache: "no-store" }, 10000, keepalive)
+    .then(function(res){
+      if(!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    })
+    .then(function(rows){
+      var row = (Array.isArray(rows) && rows.length) ? rows[0] : null;
+      return {
+        row: row,
+        payload: (row && row.payload && typeof row.payload === "object") ? row.payload : null,
+        updatedAt: row && row.updated_at ? String(row.updated_at) : ""
+      };
+    });
+}
+function cloudPushTripRow(roomId, payload, prevUpdatedAt, keepalive){
+  var newUpdatedAt = new Date().toISOString();
+  var body = JSON.stringify([{
+    room_id: roomId,
+    payload: payload,
+    updated_at: newUpdatedAt
+  }]);
+  if(prevUpdatedAt){
+    var patchUrl = SYNC_URL + "?room_id=eq." + encodeURIComponent(roomId) + "&updated_at=eq." + encodeURIComponent(prevUpdatedAt);
+    return cloudFetchSync(patchUrl, {
+      method: "PATCH",
+      headers: {
+        "apikey": SYNC_KEY,
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+        "Prefer": "return=representation"
+      },
+      body: body
+    }, 10000, keepalive).then(function(res){
+      if(res.status === 409) return { conflict: true };
+      if(!res.ok) throw new Error("Upload HTTP " + res.status);
+      return res.json().then(function(rows){
+        if(Array.isArray(rows) && rows.length === 0) return { conflict: true };
+        return { ok: true };
+      }).catch(function(){ return { ok: true }; });
+    });
+  }
+  return cloudFetchSync(SYNC_URL, {
+    method: "POST",
+    headers: {
+      "apikey": SYNC_KEY,
+      "Content-Type": "application/json",
+      "Prefer": "return=minimal"
+    },
+    body: body
+  }, 10000, keepalive).then(function(res){
+    if(res.status === 409) return { conflict: true };
+    if(!res.ok){
+      return res.text().then(function(txt){
+        if(/duplicate|conflict|23505/i.test(String(txt || ""))) return { conflict: true };
+        throw new Error("Upload HTTP " + res.status);
+      });
+    }
+    return { ok: true };
+  });
+}
+
+function cloudSyncTripPayload(ctx, room, opts){
+  opts = opts || {};
+  var tripRoomId = (typeof TripStore !== "undefined") ? TripStore.syncRoomIdForTrip(room, ctx.tripId) : room;
+  var ctxMetaKey = ctx.keys.syncMeta;
+  var accum = { trip:false, exp:false, tax:false, pack:false, content:false, catalog: !!opts.catalogChanged };
+  var maxAttempts = (typeof opts.maxAttempts === "number" && opts.maxAttempts > 0) ? opts.maxAttempts : 3;
+
+  function attemptOnce(attempt){
+    return cloudPullTripRow(tripRoomId, opts.keepalive).then(function(pulled){
+      var remoteRow = pulled.row;
+      var remote = pulled.payload;
+      var meta = cloudLoadMetaByKey(ctxMetaKey);
+      var local = cloudBuildLocalSnapshot(meta, ctx);
+      var merged = { v: 4 };
+      var changed = { trip:false, exp:false, tax:false, pack:false, content:false, catalog: !!opts.catalogChanged };
+      var needPush = !remoteRow || meta.dirty;
+
+      var cM = cloudMergeContent(local.content, remote && remote.content, meta, { remoteRowExists: !!remoteRow });
+      merged.content = { ts: cM.ts, data: cM.data, subTs: cM.subTs };
+      meta.ts.content = cM.ts;
+      meta.contentSubTs = cM.subTs;
+      if(cM.changedLocal) changed.content = true;
+      if(cM.needPush) needPush = true;
+
+      var planM = cloudMergePlan(local.plan, remote && remote.plan, ctx.days);
+      merged.plan = { ts: planM.ts, data: planM.data, planMeta: planM.planMeta };
+      meta.ts.plan = planM.ts;
+      meta.planMeta = planM.planMeta;
+      if(planM.changedLocal) changed.trip = true;
+      if(planM.needPush) needPush = true;
+
+      ["done","meal","pack"].forEach(function(sec){
+        var km = cloudMergeKeyMap(local[sec], remote && remote[sec]);
+        merged[sec] = { ts: km.ts, data: km.data, keyTs: km.keyTs };
+        meta.ts[sec] = km.ts;
+        meta.keyTs[sec] = km.keyTs;
+        if(km.changedLocal){
+          if(sec === "pack") changed.pack = true;
+          else changed.trip = true;
+        }
+        if(km.needPush) needPush = true;
+      });
+
+      var expM = cloudMergeItemLists(local.exp, remote && remote.exp, false);
+      merged.exp = { ts: expM.ts, items: expM.items, deleted: expM.deleted };
+      meta.ts.exp = expM.ts;
+      meta.deleted.exp = expM.deleted;
+      if(expM.changedLocal) changed.exp = true;
+      if(expM.needPush) needPush = true;
+
+      var taxM = cloudMergeItemLists(local.tax, remote && remote.tax, true);
+      merged.tax = { ts: taxM.ts, items: taxM.items, deleted: taxM.deleted };
+      meta.ts.tax = taxM.ts;
+      meta.deleted.tax = taxM.deleted;
+      if(taxM.changedLocal) changed.tax = true;
+      if(taxM.needPush) needPush = true;
+
+      if(changed.content || changed.trip || changed.exp || changed.tax || changed.pack){
+        _cloudApplying = true;
+        try{
+          if(changed.content && merged.content.data && typeof TripStore !== "undefined"){
+            TripStore.saveTripDoc(ctx.tripId, merged.content.data);
+          }
+          if(changed.trip){
+            localStorage.setItem(ctx.keys.plan, JSON.stringify(merged.plan.data || cloudPlanDefaultFor(ctx.days)));
+            localStorage.setItem(ctx.keys.done, JSON.stringify(merged.done.data || {}));
+            localStorage.setItem(ctx.keys.meal, JSON.stringify(merged.meal.data || {}));
+          }
+          if(changed.pack) localStorage.setItem(ctx.keys.pack, JSON.stringify(merged.pack.data || {}));
+          if(changed.exp) localStorage.setItem(ctx.keys.exp, JSON.stringify(merged.exp.items || []));
+          if(changed.tax) localStorage.setItem(ctx.keys.tax, JSON.stringify(merged.tax.items || []));
+        }catch(e){}
+        _cloudApplying = false;
+        var isActiveNow = (typeof ACTIVE_TRIP !== "undefined" && ACTIVE_TRIP && ACTIVE_TRIP.id === ctx.tripId);
+        if(isActiveNow){
+          if(changed.content){
+            try{ if(typeof applyActiveTrip === "function") applyActiveTrip(ctx.tripId, true); }catch(e){}
+          }else{
+            try{ if(changed.trip) rebuildDaysPreserveState(); }catch(e){}
+          }
+          try{ if(changed.exp) renderExp(); }catch(e){}
+          try{ if(changed.tax) refreshTaxView(); }catch(e){}
+          try{ if(changed.pack) refreshPackView(); }catch(e){}
+        }
+      }
+
+      meta.hydrated = true;
+      /* Never upload a 1-day unhydrated fallback shell over cloud content */
+      if(local.content && local.content.unhydrated && merged.content.data && merged.content.data._unhydrated){
+        if(!(remote && remote.content && remote.content.data)){
+          merged.content.data = null;
+          merged.content.ts = 0;
+        }
+      }
+      var hasAnyLocalData = (merged.content.ts || merged.plan.ts || merged.done.ts || merged.meal.ts || merged.pack.ts || merged.exp.items.length || merged.tax.items.length);
+      var shouldPush = !!(needPush && (hasAnyLocalData || remoteRow));
+      meta.dirty = shouldPush;
+      cloudSaveMetaByKey(ctxMetaKey, meta);
+
+      if(shouldPush){
+        return cloudPushTripRow(tripRoomId, merged, remoteRow ? pulled.updatedAt : "", opts.keepalive).then(function(r){
+          if(r && r.conflict){
+            if(attempt < maxAttempts) return attemptOnce(attempt + 1);
+            throw new Error("云端已被同行人抢先写入，请重试");
+          }
+          meta.dirty = false;
+          meta.hydrated = true;
+          cloudSaveMetaByKey(ctxMetaKey, meta);
+          return changed;
+        });
+      }
+      return changed;
+    });
+  }
+  return attemptOnce(1).then(function(changed){
+    ["trip","exp","tax","pack","content"].forEach(function(k){
+      if(changed && changed[k]) accum[k] = true;
+    });
+    accum.catalog = !!(opts.catalogChanged || (changed && changed.catalog));
+    return accum;
+  });
+}
+
+function cloudBackfillDirtyTrips(room, activeTripId, keepalive){
+  if(typeof TripStore === "undefined") return Promise.resolve([]);
+  var idx = null;
+  try{ idx = TripStore.loadIndex(); }catch(e){ return Promise.resolve([]); }
+  var targets = (idx && Array.isArray(idx.trips) ? idx.trips : []).filter(function(t){
+    if(!t || !t.id || t.id === activeTripId) return false;
+    try{
+      var keys = TripStore.storageKeysForTrip(t.id);
+      var m = cloudLoadMetaByKey(keys.syncMeta);
+      return !!(m && m.dirty);
+    }catch(e){ return false; }
+  });
+  var out = [];
+  return targets.reduce(function(chain, t){
+    return chain.then(function(){
+      var keys = TripStore.storageKeysForTrip(t.id);
+      var m = cloudLoadMetaByKey(keys.syncMeta);
+      if(!m || !m.dirty) return;
+      var days = null;
+      try{
+        var doc = getResolvedDocForTrip(t.id);
+        if(doc && Array.isArray(doc.days) && doc.days.length) days = doc.days;
+      }catch(e){}
+      if(!days) days = [{ id:"d1", blocks:[] }];
+      var ctxOther = { tripId: t.id, keys: keys, days: days };
+      return cloudSyncTripPayload(ctxOther, room, { keepalive: keepalive }).then(function(){
+        out.push(t.id);
+      }).catch(function(){});
+    });
+  }, Promise.resolve()).then(function(){ return out; });
+}
+
+function cloudPayloadMaxTs(p){
+  var vals = [0];
+  if(!p || typeof p !== "object") return 0;
+  ["plan","done","meal","pack","exp","tax","content"].forEach(function(k){
+    var sec = p[k];
+    if(!sec || typeof sec !== "object") return;
+    vals.push(Number(sec.ts) || 0);
+    if(sec.subTs && typeof sec.subTs === "object") Object.keys(sec.subTs).forEach(function(d){ vals.push(Number(sec.subTs[d]) || 0); });
+    if(sec.keyTs && typeof sec.keyTs === "object") Object.keys(sec.keyTs).forEach(function(kk){ vals.push(Number(sec.keyTs[kk]) || 0); });
+    if(Array.isArray(sec.items)) sec.items.forEach(function(it){ vals.push(Number(it && it.ts) || 0); });
+    if(Array.isArray(sec.data)) sec.data.forEach(function(it){ vals.push(Number(it && it.ts) || 0); });
+  });
+  if(p.plan && p.plan.planMeta && typeof p.plan.planMeta === "object"){
+    var pm = p.plan.planMeta;
+    vals.push(Number(pm.dayMapTs) || 0);
+    ["dayTs","customTs","deletedCustom"].forEach(function(f){
+      if(pm[f] && typeof pm[f] === "object") Object.keys(pm[f]).forEach(function(k){ vals.push(Number(pm[f][k]) || 0); });
+    });
+  }
+  return Math.max.apply(null, vals);
+}
+function cloudProbeRoom(room){
+  if(typeof fetch !== "function") return Promise.resolve({ hasData:false, maxRemoteTs:0 });
+  var headers = { "apikey": SYNC_KEY, "Accept": "application/json" };
+  var tripRoomId = (typeof TripStore !== "undefined") ? TripStore.syncRoomIdForTrip(room, TripStore.DEFAULT_TRIP_ID) : room;
+  var catRoomId = (typeof TripStore !== "undefined") ? TripStore.syncRoomIdForCatalog(room) : (room + "::__trips__");
+  function getRow(id){
+    return cloudFetchSync(SYNC_URL + "?room_id=eq." + encodeURIComponent(id) + "&select=payload,updated_at", { method:"GET", headers:headers, cache:"no-store" }, 8000)
+      .then(function(res){ if(!res.ok) return null; return res.json(); })
+      .then(function(rows){ return (Array.isArray(rows) && rows.length) ? rows[0] : null; })
+      .catch(function(){ return null; });
+  }
+  return Promise.all([getRow(tripRoomId), getRow(catRoomId)]).then(function(rows){
+    var tripRow = rows[0], catRow = rows[1];
+    var payload = (tripRow && tripRow.payload && typeof tripRow.payload === "object") ? tripRow.payload : null;
+    var hasData = false;
+    if(payload){
+      if(payload.content && payload.content.data && Array.isArray(payload.content.data.days) && payload.content.data.days.length) hasData = true;
+      if(payload.plan && (Number(payload.plan.ts) || Object.keys((payload.plan.data && payload.plan.data.days) || {}).length)) hasData = true;
+      if(payload.done && (Number(payload.done.ts) || Object.keys((payload.done.data) || {}).length)) hasData = true;
+      if(payload.meal && (Number(payload.meal.ts) || Object.keys((payload.meal.data) || {}).length)) hasData = true;
+      if(payload.pack && (Number(payload.pack.ts) || Object.keys((payload.pack.data) || {}).length)) hasData = true;
+      if(payload.exp && Array.isArray(payload.exp.items) && payload.exp.items.length) hasData = true;
+      if(payload.tax && Array.isArray(payload.tax.items) && payload.tax.items.length) hasData = true;
+    }
+    if(catRow && catRow.payload && typeof catRow.payload === "object") hasData = true;
+    return { hasData: hasData, maxRemoteTs: cloudPayloadMaxTs(payload), hasCatalog: !!catRow };
+  });
+}
+function cloudLocalHasData(){
+  try{
+    if(planAnyModified(planLoad(), DAYS)) return true;
+    if(Object.keys(doneLoad()).length) return true;
+    if(Object.keys(mealPickLoad()).length) return true;
+    if(Object.keys(loadPackState()).length) return true;
+    if(xpLoad().length) return true;
+    if(loadTaxItems().length) return true;
+    if(typeof TripStore !== "undefined" && typeof ACTIVE_TRIP !== "undefined" && ACTIVE_TRIP){
+      var doc = TripStore.loadTripDoc(ACTIVE_TRIP.id);
+      if(doc && !doc._unhydrated) return true;
+      var idx = TripStore.loadIndex();
+      if(idx && idx.trips && idx.trips.length > 1) return true;
+    }
+  }catch(e){}
+  return false;
+}
+function cloudFlushOnBackground(){
+  try{
+    if(typeof cloudGetRoom !== "function" || !cloudGetRoom()) return;
+    var meta = cloudLoadMeta();
+    if(!meta || !meta.dirty) return;
+    if(_cloudDebounceTimer){ clearTimeout(_cloudDebounceTimer); _cloudDebounceTimer = null; }
+    if(typeof cloudSyncNow === "function") cloudSyncNow(false, { keepalive: true });
+  }catch(e){}
+}
+
+function cloudSyncNow(manual, opts){
+  opts = opts || {};
   if(typeof fetch !== "function") return Promise.resolve(false);
   var room = cloudGetRoom();
   if(!room){
@@ -8326,158 +9420,53 @@ function cloudSyncNow(manual){
   }
   _cloudSyncing = true;
   _cloudPendingPush = false;
+  var keepalive = !!opts.keepalive;
+  _cloudKeepalive = keepalive;
   updateSyncPillUI();
 
-  var activeTripId = (ACTIVE_TRIP && ACTIVE_TRIP.id) || (typeof TripStore !== "undefined" ? TripStore.DEFAULT_TRIP_ID : "jp-2027-hokkaido-tokyo");
-  var tripRoomId = (typeof TripStore !== "undefined") ? TripStore.syncRoomIdForTrip(room, activeTripId) : room;
-  var headers = { "apikey": SYNC_KEY, "Accept": "application/json" };
-  var pullUrl = SYNC_URL + "?room_id=eq." + encodeURIComponent(tripRoomId) + "&select=payload,updated_at";
+  /* Snapshot every context value up-front so async callbacks never read mutable globals */
+  var ctxTripId = (ACTIVE_TRIP && ACTIVE_TRIP.id) || (typeof TripStore !== "undefined" ? TripStore.DEFAULT_TRIP_ID : "jp-2027-hokkaido-tokyo");
+  var ctxKeys = (typeof TripStore !== "undefined") ? TripStore.storageKeysForTrip(ctxTripId) : {
+    plan: PLAN_KEY, done: DONE_KEY, meal: MEAL_PICK_KEY, pack: PACK_KEY,
+    exp: XP_KEY, tax: TAX_KEY, syncMeta: SYNC_META_KEY
+  };
+  var ctxDays = DAYS;
+  try{
+    var ctxDoc = getResolvedDocForTrip(ctxTripId);
+    if(ctxDoc && Array.isArray(ctxDoc.days) && ctxDoc.days.length) ctxDays = ctxDoc.days;
+  }catch(e){}
+  var ctx = { tripId: ctxTripId, keys: ctxKeys, days: ctxDays };
+  var ctxEpoch = _tripSwitchEpoch;
 
-  return cloudSyncCatalog(room)
+  return cloudSyncCatalog(room, { keepalive: keepalive })
     .then(function(catChanged){
-      return fetchWithTimeout(pullUrl, { method: "GET", headers: headers, cache: "no-store" }, 10000)
-        .then(function(res){
-          if(!res.ok) throw new Error("HTTP " + res.status);
-          return res.json();
-        })
-        .then(function(rows){
-          var remoteRow = (Array.isArray(rows) && rows.length) ? rows[0] : null;
-          var remote = (remoteRow && remoteRow.payload && typeof remoteRow.payload === "object") ? remoteRow.payload : null;
-          var meta = cloudLoadMeta();
-          var local = cloudBuildLocalSnapshot(meta);
-          var merged = { v: 3 };
-          var changed = { trip: false, exp: false, tax: false, pack: false, content: false, catalog: !!catChanged };
-          var needPush = !remoteRow || meta.dirty;
-
-          /* Merge editable trip content document (days/stops/hotels/flights/packGroups/tips/phrases/budgets) */
-          var lContentTs = (local.content && local.content.ts) || 0;
-          var rContent = (remote && remote.content && typeof remote.content === "object") ? remote.content : null;
-          var rContentTs = rContent ? (Number(rContent.ts) || 0) : 0;
-          if(rContent && rContent.data && rContentTs > lContentTs){
-            merged.content = { ts: rContentTs, data: rContent.data };
-            meta.ts.content = rContentTs;
-            if(JSON.stringify(rContent.data) !== JSON.stringify(local.content.data)){
-              changed.content = true;
-            }
-          }else{
-            merged.content = { ts: lContentTs, data: local.content.data };
-            if(lContentTs > rContentTs && local.content.data) needPush = true;
-          }
-
-          var planM = cloudMergePlan(local.plan, remote && remote.plan);
-          merged.plan = { ts: planM.ts, data: planM.data, planMeta: planM.planMeta };
-          meta.ts.plan = planM.ts;
-          meta.planMeta = planM.planMeta;
-          if(planM.changedLocal) changed.trip = true;
-          if(planM.needPush) needPush = true;
-
-          ["done","meal","pack"].forEach(function(sec){
-            var km = cloudMergeKeyMap(local[sec], remote && remote[sec]);
-            merged[sec] = { ts: km.ts, data: km.data, keyTs: km.keyTs };
-            meta.ts[sec] = km.ts;
-            meta.keyTs[sec] = km.keyTs;
-            if(km.changedLocal){
-              if(sec === "pack") changed.pack = true;
-              else changed.trip = true;
-            }
-            if(km.needPush) needPush = true;
-          });
-
-          var expM = cloudMergeItemLists(local.exp, remote && remote.exp, false);
-          merged.exp = { ts: expM.ts, items: expM.items, deleted: expM.deleted };
-          meta.ts.exp = expM.ts;
-          meta.deleted.exp = expM.deleted;
-          if(expM.changedLocal) changed.exp = true;
-          if(expM.needPush) needPush = true;
-
-          var taxM = cloudMergeItemLists(local.tax, remote && remote.tax, true);
-          merged.tax = { ts: taxM.ts, items: taxM.items, deleted: taxM.deleted };
-          meta.ts.tax = taxM.ts;
-          meta.deleted.tax = taxM.deleted;
-          if(taxM.changedLocal) changed.tax = true;
-          if(taxM.needPush) needPush = true;
-
-          /* Apply any remote updates to localStorage without re-triggering dirty */
-          if(changed.content || changed.trip || changed.exp || changed.tax || changed.pack){
-            _cloudApplying = true;
-            try{
-              if(changed.content && merged.content.data && typeof TripStore !== "undefined"){
-                TripStore.saveTripDoc(activeTripId, merged.content.data);
-              }
-              if(changed.trip){
-                localStorage.setItem(PLAN_KEY, JSON.stringify(merged.plan.data || planDefault()));
-                localStorage.setItem(DONE_KEY, JSON.stringify(merged.done.data || {}));
-                localStorage.setItem(MEAL_PICK_KEY, JSON.stringify(merged.meal.data || {}));
-              }
-              if(changed.pack){
-                localStorage.setItem(PACK_KEY, JSON.stringify(merged.pack.data || {}));
-              }
-              if(changed.exp){
-                localStorage.setItem(XP_KEY, JSON.stringify(merged.exp.items || []));
-              }
-              if(changed.tax){
-                localStorage.setItem(TAX_KEY, JSON.stringify(merged.tax.items || []));
-              }
-            }catch(e){}
-            _cloudApplying = false;
-
-            if(changed.content && typeof applyActiveTrip === "function"){
-              applyActiveTrip(activeTripId, true);
-            }else{
-              if(changed.trip) rebuildDaysPreserveState();
-              if(changed.exp && typeof renderExp === "function") renderExp();
-              if(changed.tax && typeof refreshTaxView === "function") refreshTaxView();
-              if(changed.pack && typeof refreshPackView === "function") refreshPackView();
-            }
-          }
-
-          var hasAnyLocalData = (merged.content.ts || merged.plan.ts || merged.done.ts || merged.meal.ts || merged.pack.ts || merged.exp.items.length || merged.tax.items.length);
-          if(needPush && (hasAnyLocalData || remoteRow)){
-            return fetchWithTimeout(SYNC_URL + "?on_conflict=room_id", {
-              method: "POST",
-              headers: {
-                "apikey": SYNC_KEY,
-                "Content-Type": "application/json",
-                "Prefer": "resolution=merge-duplicates,return=minimal"
-              },
-              body: JSON.stringify([{
-                room_id: tripRoomId,
-                payload: merged,
-                updated_at: new Date().toISOString()
-              }])
-            }, 10000).then(function(pRes){
-              if(!pRes.ok) throw new Error("Upload HTTP " + pRes.status);
-              meta.dirty = false;
-              cloudSaveMeta(meta);
-              return changed;
-            });
-          }else{
-            meta.dirty = false;
-            cloudSaveMeta(meta);
-            return changed;
-          }
-        });
+      return cloudSyncTripPayload(ctx, room, { keepalive: keepalive, catalogChanged: !!catChanged });
     })
     .then(function(changed){
-      _cloudSyncing = false;
-      _cloudStatus = "ok";
-      _cloudLastOkTs = Date.now();
-      _cloudLastErr = "";
-      updateSyncPillUI();
-      var anyRemote = !!(changed && (changed.catalog || changed.content || changed.trip || changed.exp || changed.tax || changed.pack));
-      if(manual){
-        showToast(anyRemote ? "已拉取最新多趟云端修改 ✓" : "已是双人最新数据 ✓");
-      }else if(anyRemote){
-        showToast("已同步云端最新修改 ✓");
-      }
-      if(_cloudPendingPush){
-        _cloudPendingPush = false;
-        setTimeout(function(){ cloudSyncNow(false); }, 400);
-      }
-      return true;
+      return cloudBackfillDirtyTrips(room, ctxTripId, keepalive).then(function(backfilled){
+        if(backfilled && backfilled.length) changed.backfilled = backfilled;
+        _cloudSyncing = false;
+        _cloudKeepalive = false;
+        _cloudStatus = "ok";
+        _cloudLastOkTs = Date.now();
+        _cloudLastErr = "";
+        updateSyncPillUI();
+        var anyRemote = !!(changed && (changed.catalog || changed.content || changed.trip || changed.exp || changed.tax || changed.pack || (changed.backfilled && changed.backfilled.length)));
+        if(manual){
+          showToast(anyRemote ? "已拉取最新多趟云端修改 ✓" : "已是双人最新数据 ✓");
+        }else if(anyRemote){
+          showToast("已同步云端最新修改 ✓");
+        }
+        if(_cloudPendingPush){
+          _cloudPendingPush = false;
+          setTimeout(function(){ cloudSyncNow(false); }, 400);
+        }
+        return true;
+      });
     })
     .catch(function(err){
       _cloudSyncing = false;
+      _cloudKeepalive = false;
       _cloudStatus = "err";
       _cloudLastErr = (err && err.message) ? err.message : "连接失败";
       updateSyncPillUI();
@@ -8504,13 +9493,34 @@ function initCloudSync(){
   var roomIn = document.getElementById("syncRoomInput");
   var roomSave = document.getElementById("syncRoomSaveBtn");
 
-  /* Support quick partner onboarding via #room=<private-code> URL hash */
+  /* Support quick partner onboarding via #room=<private-code> URL hash.
+     Immediately strip the secret from the address bar after parsing. */
+  var rawHash = String(window.location.hash || "");
   var hashRoom = cloudParseHashRoom();
-  if(hashRoom && hashRoom !== cloudGetRoom()){
-    cloudSetRoom(hashRoom);
-    var hashMeta = cloudDefaultMeta();
-    cloudSaveMeta(hashMeta);
-    showToast("已通过专属链接绑定云同步房间 ✓");
+  var hasRoomHash = /(?:^#|&)room=/i.test(rawHash);
+  if(hasRoomHash || hashRoom){
+    try{
+      if(window.history && typeof window.history.replaceState === "function"){
+        window.history.replaceState(null, "", window.location.pathname + window.location.search);
+      }
+    }catch(e){}
+  }
+  if(hashRoom){
+    var existingRoom = cloudGetRoom();
+    if(existingRoom && existingRoom !== hashRoom){
+      var allowSwitch = (typeof window.confirm === "function")
+        ? window.confirm("本机已绑定口令「" + existingRoom + "」。\n是否切换并覆盖为链接中的口令「" + hashRoom + "」？")
+        : false;
+      if(allowSwitch){
+        cloudSetRoom(hashRoom);
+        cloudSaveMeta(cloudDefaultMeta());
+        showToast("已通过专属链接切换云同步房间 ✓");
+      }
+    }else if(!existingRoom){
+      cloudSetRoom(hashRoom);
+      cloudSaveMeta(cloudDefaultMeta());
+      showToast("已通过专属链接绑定云同步房间 ✓");
+    }
   }
 
   if(pill) pill.addEventListener("click", openSyncSheet);
@@ -8547,14 +9557,51 @@ function initCloudSync(){
         showToast("专属口令至少需要 4 个字符");
         return;
       }
-      var prev = cloudGetRoom();
-      var next = cloudSetRoom(raw);
-      roomIn.value = next;
-      var meta = cloudDefaultMeta();
-      if(!prev) cloudStampLocalDataForMigration(meta);
-      cloudSaveMeta(meta);
-      showToast("已绑定专属口令：" + next);
-      cloudSyncNow(true);
+      var next = raw;
+      try{ roomSave.disabled = true; }catch(e){}
+      cloudProbeRoom(next).then(function(info){
+        try{ roomSave.disabled = false; }catch(e){}
+        var prev = cloudGetRoom();
+        var localDirty = cloudLocalHasData();
+        function bindWith(mode){
+          cloudSetRoom(next);
+          roomIn.value = next;
+          var meta = cloudDefaultMeta();
+          if(mode === "local_overwrite"){
+            meta = cloudStampLocalDataForMigration(meta, info.maxRemoteTs);
+          }else if(mode === "stamp_local"){
+            meta = cloudStampLocalDataForMigration(meta, 0);
+          }
+          cloudSaveMeta(meta);
+          showToast("已绑定专属口令：" + next);
+          cloudSyncNow(true);
+        }
+        if(info.hasData && localDirty){
+          var useCloud = (typeof window.confirm === "function")
+            ? window.confirm("云端口令「" + next + "」已有数据，本机也有修改。\n\n点「确定」= 以云端合并为主（默认，推荐）\n点「取消」= 本机覆盖云端")
+            : true;
+          bindWith(useCloud ? "merge_cloud_first" : "local_overwrite");
+        }else if(info.hasData){
+          bindWith("merge_cloud_first");
+        }else if(localDirty){
+          bindWith("stamp_local");
+        }else{
+          bindWith("merge_cloud_first");
+        }
+      }).catch(function(){
+        try{ roomSave.disabled = false; }catch(e){}
+        var prev = cloudGetRoom();
+        var localDirty = cloudLocalHasData();
+        var meta = cloudDefaultMeta();
+        if(!prev && localDirty || (prev && prev !== next && localDirty)){
+          meta = cloudStampLocalDataForMigration(meta, 0);
+        }
+        cloudSetRoom(next);
+        roomIn.value = next;
+        cloudSaveMeta(meta);
+        showToast("已绑定专属口令：" + next);
+        cloudSyncNow(true);
+      });
     });
   }
 
@@ -8566,9 +9613,16 @@ function initCloudSync(){
     updateSyncPillUI();
   });
   document.addEventListener("visibilitychange", function(){
-    if(!document.hidden && navigator.onLine){
+    if(document.hidden){
+      cloudFlushOnBackground();
+      return;
+    }
+    if(navigator.onLine){
       cloudSyncNow(false);
     }
+  });
+  window.addEventListener("pagehide", function(){
+    cloudFlushOnBackground();
   });
 
   setInterval(function(){
@@ -8614,12 +9668,12 @@ function getResolvedDocForTrip(tripId){
       if(Array.isArray(stored.budgetSummary)) base.budgetSummary = stored.budgetSummary;
       if(stored.xpBudget && typeof stored.xpBudget === "object") base.xpBudget = stored.xpBudget;
     }
-    return base;
+    return TripStore.normalizeTripDoc(base, TripStore.getTripMeta(tripId));
   }
-  if(stored && Array.isArray(stored.days) && stored.days.length) return TripStore.deepClone(stored);
+  if(stored && Array.isArray(stored.days) && stored.days.length) return TripStore.normalizeTripDoc(TripStore.deepClone(stored), TripStore.getTripMeta(tripId));
   var meta = TripStore.getTripMeta(tripId);
   var preset = (typeof getCountryPreset === "function") ? getCountryPreset(meta.country) : { emergency:{urgent:[],list:[]}, phrases:[] };
-  return {
+  var fallback = {
     days: [{ id:"d1", nav:"D1", date:"Day 1", iso: meta.startDate || "", wk:"", city: meta.subtitle || meta.title, cost:"—", wake:"", stay:"", blocks:[], warns:[] }],
     tripDates: [meta.startDate || ""],
     hotels: {}, hotelMeta: [], flights: [],
@@ -8628,6 +9682,8 @@ function getResolvedDocForTrip(tripId){
     tips: [], phrases: TripStore.deepClone(preset.phrases || []),
     budgetSummary: [], xpBudget: { "餐饮":1500, "交通":600, "门票/玩乐":500, "购物":1000, "住宿":2000, "其他":0 }
   };
+  fallback._unhydrated = true;
+  return TripStore.normalizeTripDoc(fallback, meta);
 }
 
 function updateTripMastheadUI(){
@@ -8661,85 +9717,348 @@ function updateTripMastheadUI(){
   if(hotelCardTitle) hotelCardTitle.textContent = c.isJapan ? "酒店日文地址卡" : "酒店当地地址卡";
   var phraseTitle = document.getElementById("phraseTitle");
   if(phraseTitle) phraseTitle.textContent = c.isJapan ? "日语求助短句" : ((t.countryName || "当地") + "实用短句");
+  var hmTag = document.getElementById("hmTag");
+  if(hmTag) hmTag.textContent = c.isJapan ? "出示给司机 · 问路日文地址卡" : "出示给司机 · 当地地址卡";
+  var hmodalBg = document.getElementById("hmodalBg");
+  if(hmodalBg) hmodalBg.setAttribute("aria-label", c.isJapan ? "酒店日文地址卡" : "酒店当地地址卡");
+  var pmodalBg = document.getElementById("pmodalBg");
+  if(pmodalBg) pmodalBg.setAttribute("aria-label", c.isJapan ? "日语大字出示卡" : "当地语言大字出示卡");
+  var pmSpeakTxt = document.getElementById("pmSpeakTxt");
+  if(pmSpeakTxt) pmSpeakTxt.textContent = c.isJapan ? "语音朗读日语" : "语音朗读";
+  var pmCopyTxt = document.getElementById("pmCopyTxt");
+  if(pmCopyTxt) pmCopyTxt.textContent = c.isJapan ? "复制日英双语" : "复制双语短句";
   var sosTitle = document.getElementById("sosTitle");
   if(sosTitle) sosTitle.textContent = (t.countryName || "境外") + "紧急电话与领保";
   var guideSub = document.getElementById("guideSub");
   if(guideSub) guideSub.textContent = "航班与城际车次卡 · 行前打包清单 · " + (t.countryName || "境外") + "紧急电话与提醒";
 }
 
+/* SECTION: v29 trip-switch epoch, content sub-domain diff & CRUD index helpers */
+var _tripSwitchEpoch = 0;
+var _catalogDirty = false;
+
+function contentDomainValues(doc){
+  doc = (doc && typeof doc === "object") ? doc : {};
+  return {
+    days: JSON.stringify({ days: doc.days || [], tripDates: doc.tripDates || [] }),
+    hotels: JSON.stringify({ hotels: doc.hotels || {}, hotelMeta: doc.hotelMeta || [] }),
+    flights: JSON.stringify(doc.flights || []),
+    packGroups: JSON.stringify(doc.packGroups || []),
+    phrases: JSON.stringify(doc.phrases || []),
+    tips: JSON.stringify({ tips: doc.tips || [], budgetSummary: doc.budgetSummary || [], emergency: doc.emergency || {} }),
+    xpBudget: JSON.stringify(doc.xpBudget || {})
+  };
+}
+function diffContentDomains(prevDoc, nextDoc){
+  var cur = contentDomainValues(nextDoc);
+  var prev = prevDoc ? contentDomainValues(prevDoc) : null;
+  var out = [];
+  Object.keys(cur).forEach(function(k){
+    if(!prev || prev[k] !== cur[k]) out.push(k);
+  });
+  return out;
+}
+function shiftKeyIndex(k, idx){
+  var s = String(k);
+  if(/^\d+$/.test(s)){
+    var n = parseInt(s, 10);
+    if(n === idx) return null;
+    if(n > idx) return String(n - 1);
+  }
+  return s;
+}
+function planShiftAfterBlockDelete(dayId, idx){
+  var plan = planLoad();
+  var cfg = (plan.days && plan.days[dayId]) ? plan.days[dayId] : null;
+  var planChanged = false;
+  if(cfg){
+    if(Array.isArray(cfg.order)){
+      var nextOrder = [];
+      cfg.order.forEach(function(k){
+        var nk = shiftKeyIndex(k, idx);
+        if(nk !== null && nextOrder.indexOf(nk) < 0) nextOrder.push(nk);
+      });
+      cfg.order = nextOrder;
+      planChanged = true;
+    }
+    ["skipped", "times"].forEach(function(field){
+      if(cfg[field] && typeof cfg[field] === "object"){
+        var next = {};
+        Object.keys(cfg[field]).forEach(function(k){
+          var nk = shiftKeyIndex(k, idx);
+          if(nk !== null) next[nk] = cfg[field][k];
+        });
+        cfg[field] = next;
+        planChanged = true;
+      }
+    });
+  }
+  if(planChanged) planSave(plan, { dayId: dayId });
+
+  var prefix = dayId + "_";
+  function shiftDayKeyMap(map, saveFn){
+    var changed = [];
+    var next = {};
+    Object.keys(map || {}).forEach(function(k){
+      if(k.indexOf(prefix) !== 0){ next[k] = map[k]; return; }
+      var suffix = k.slice(prefix.length);
+      var nk = shiftKeyIndex(suffix, idx);
+      if(nk === null){ changed.push(k); return; }
+      var fullKey = prefix + nk;
+      next[fullKey] = map[k];
+      if(fullKey !== k) changed.push(k, fullKey);
+    });
+    if(changed.length) saveFn(next, changed);
+  }
+  shiftDayKeyMap(doneLoad(), doneSave);
+  shiftDayKeyMap(mealPickLoad(), mealPickSave);
+}
+function handleDayDelete(doc, dayIdx){
+  if(!doc || !Array.isArray(doc.days) || doc.days.length <= 1) return;
+  if(dayIdx < 0 || dayIdx >= doc.days.length) return;
+  var oldTripDates = Array.isArray(doc.tripDates) ? doc.tripDates.slice() : doc.days.map(function(d){ return d.iso || ""; });
+  var deletedDay = doc.days[dayIdx] || {};
+  var delDayId = deletedDay.id;
+  var delDate = deletedDay.date || oldTripDates[dayIdx] || "";
+  doc.days.splice(dayIdx, 1);
+  oldTripDates.splice(dayIdx, 1);
+  doc.days.forEach(function(d, idx){
+    d.nav = "D" + (idx + 1);
+    if(!d.iso && oldTripDates[idx]) d.iso = oldTripDates[idx];
+    if(d.iso){
+      var span = TripStore.buildDateSpan(d.iso, d.iso);
+      if(span.length){ d.date = span[0].date; d.wk = span[0].wk; }
+    }
+    if(!d.date) d.date = oldTripDates[idx] || ("Day " + (idx + 1));
+  });
+  doc.tripDates = doc.days.map(function(d, idx){ return d.iso || oldTripDates[idx] || ""; });
+
+  if(Array.isArray(doc.flights)){
+    doc.flights = doc.flights.filter(function(f){ return f && f.dayId !== delDayId; }).map(function(f){
+      var found = -1;
+      for(var i=0;i<doc.days.length;i++) if(doc.days[i].id === f.dayId){ found = i; break; }
+      if(found >= 0){
+        f.dayIdx = found;
+        var dd = doc.days[found];
+        f.day = dd.nav + " · " + dd.date + (dd.wk ? (" " + dd.wk.replace("周", "")) : "");
+      }
+      return f;
+    });
+  }
+
+  /* Move expenses from the deleted day to a safe neighbor so they never show "? · 分类" */
+  try{
+    var expList = xpLoad();
+    var moved = false;
+    var targetDay = doc.days[Math.max(0, Math.min(dayIdx - 1, doc.days.length - 1))] || doc.days[0];
+    expList.forEach(function(it){
+      if(it && it.day === delDayId && targetDay){
+        it.day = targetDay.id;
+        if(delDate) it.origDate = it.origDate || delDate;
+        moved = true;
+      }
+    });
+    if(moved) xpSave(expList);
+  }catch(e){}
+
+  /* Remove persisted per-day state for the deleted day */
+  try{
+    var doneMap = doneLoad(), doneChanged = [];
+    Object.keys(doneMap).forEach(function(k){ if(k.indexOf(delDayId + "_") === 0){ delete doneMap[k]; doneChanged.push(k); } });
+    if(doneChanged.length) doneSave(doneMap, doneChanged);
+    var mealMap = mealPickLoad(), mealChanged = [];
+    Object.keys(mealMap).forEach(function(k){ if(k.indexOf(delDayId + "_") === 0){ delete mealMap[k]; mealChanged.push(k); } });
+    if(mealChanged.length) mealPickSave(mealMap, mealChanged);
+    var plan = planLoad();
+    if(plan.days && plan.days[delDayId]) delete plan.days[delDayId];
+    if(Array.isArray(plan.dayMap)) plan.dayMap = plan.dayMap.filter(function(id){ return id !== delDayId; });
+    planSave(plan, { dayMapChanged: true, dayId: delDayId });
+  }catch(e){}
+
+  var firstIso = doc.days[0] && doc.days[0].iso;
+  var lastIso = doc.days[doc.days.length - 1] && doc.days[doc.days.length - 1].iso;
+  if(typeof TripStore !== "undefined" && ACTIVE_TRIP && ACTIVE_TRIP.id){
+    var patch = {};
+    if(firstIso) patch.startDate = firstIso;
+    if(lastIso) patch.endDate = lastIso;
+    if(Object.keys(patch).length){
+      var updated = TripStore.updateTripMeta(ACTIVE_TRIP.id, patch);
+      if(updated) ACTIVE_TRIP = updated;
+      if(typeof updateTripMastheadUI === "function") updateTripMastheadUI();
+    }
+  }
+  _catalogDirty = true;
+}
+function shiftTripDatesForMeta(tripId, deltaDays){
+  deltaDays = parseInt(deltaDays, 10);
+  if(!deltaDays || typeof TripStore === "undefined") return;
+  if(typeof cloudLoadMetaByKey !== "function") return;
+  var doc = getResolvedDocForTrip(tripId);
+  if(!doc || !Array.isArray(doc.days)) return;
+  function shiftIso(iso, delta){
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(String(iso || ""))) return iso || "";
+    var dt = new Date(iso + "T00:00:00Z");
+    if(isNaN(dt.getTime())) return iso;
+    dt.setUTCDate(dt.getUTCDate() + delta);
+    return dt.toISOString().slice(0, 10);
+  }
+  doc.days.forEach(function(d, i){
+    var baseIso = d.iso || (doc.tripDates && doc.tripDates[i]) || "";
+    var newIso = shiftIso(baseIso, deltaDays);
+    d.iso = newIso;
+    if(newIso){
+      var span = TripStore.buildDateSpan(newIso, newIso);
+      if(span.length){ d.date = span[0].date; d.wk = span[0].wk; }
+    }
+  });
+  doc.tripDates = doc.days.map(function(d, i){ return d.iso || (doc.tripDates && doc.tripDates[i]) || ""; });
+  var ts = nextSyncTs(Number(doc.updatedAt) || 0);
+  doc.updatedAt = ts;
+  TripStore.saveTripDoc(tripId, doc);
+  var firstIso = doc.tripDates[0] || "";
+  var lastIso = doc.tripDates[doc.tripDates.length - 1] || "";
+  var patch = {};
+  if(firstIso) patch.startDate = firstIso;
+  if(lastIso) patch.endDate = lastIso;
+  var updated = TripStore.updateTripMeta(tripId, patch);
+  var keys = TripStore.storageKeysForTrip(tripId);
+  var meta = cloudLoadMetaByKey(keys.syncMeta);
+  var metaTs = nextSyncTs(Number(meta.ts.content) || 0);
+  meta.ts.content = metaTs;
+  meta.contentSubTs = Object.assign(cloudDefaultContentSubTs(), meta.contentSubTs || {});
+  meta.contentSubTs.days = metaTs;
+  meta.dirty = true;
+  cloudSaveMetaByKey(keys.syncMeta, meta);
+  _catalogDirty = true;
+  if(ACTIVE_TRIP && tripId === ACTIVE_TRIP.id && updated) ACTIVE_TRIP = updated;
+  if(typeof updateTripMastheadUI === "function") updateTripMastheadUI();
+}
+
 function applyActiveTrip(tripId, skipRemotePull){
   if(typeof TripStore === "undefined") return;
-  var meta = TripStore.getTripMeta(tripId);
-  TripStore.setActiveTripId(meta.id);
-  ACTIVE_TRIP = meta;
-
-  var keys = TripStore.storageKeysForTrip(meta.id);
-  PLAN_KEY = keys.plan;
-  DONE_KEY = keys.done;
-  MEAL_PICK_KEY = keys.meal;
-  PACK_KEY = keys.pack;
-  XP_KEY = keys.exp;
-  TAX_KEY = keys.tax;
-  XP_RATE_KEY = keys.rate;
-  XP_RATE_TS_KEY = keys.rateTs;
-  XP_RATE_MANUAL_KEY = keys.rateManual;
-  LAST_DAY_KEY = keys.lastDay;
-  SYNC_META_KEY = keys.syncMeta;
-  WX_CACHE_KEY = keys.wx;
-  JMA_CACHE_KEY = keys.jma;
-
-  var doc = getResolvedDocForTrip(meta.id);
-  DAYS = doc.days;
-  TRIP_DATES = (Array.isArray(doc.tripDates) && doc.tripDates.length === DAYS.length)
-    ? doc.tripDates
-    : DAYS.map(function(d){ return d.iso || ""; });
-  TRIP_START = TRIP_DATES[0] || meta.startDate || "";
-  TRIP_END = TRIP_DATES[TRIP_DATES.length - 1] || meta.endDate || "";
-  HOTEL_CARDS = doc.hotels || {};
-  HOTEL_META = Array.isArray(doc.hotelMeta) ? doc.hotelMeta : [];
-  FLIGHTS = Array.isArray(doc.flights) ? doc.flights : [];
-  PACK_GROUPS = Array.isArray(doc.packGroups) ? doc.packGroups : [];
-  EMERGENCY_CONTACTS = doc.emergency || { urgent:[], list:[] };
-  TIPS = Array.isArray(doc.tips) ? doc.tips : [];
-  PHRASES = Array.isArray(doc.phrases) ? doc.phrases : [];
-  BUDGET = Array.isArray(doc.budgetSummary) ? doc.budgetSummary : [];
-  XP_BUDGET = doc.xpBudget || { "餐饮":1500, "交通":600, "门票/玩乐":500, "购物":1000, "住宿":2000, "其他":0 };
-  XP_DEFAULT_RATE = tripCur().defaultRate;
-  EDIT_DAY_SLOT = -1;
-  OPEN_OVERRIDE = {};
-
-  updateTripMastheadUI();
-  renderNav();
-  renderDays();
-  var initIdx = getTodayTripIdx();
-  if(initIdx < 0){
-    try{
-      var savedDay = parseInt(localStorage.getItem(LAST_DAY_KEY), 10);
-      initIdx = (!isNaN(savedDay) && savedDay >= 0 && savedDay < DAYS.length) ? savedDay : 0;
-    }catch(e){ initIdx = 0; }
+  var requestedId = tripId || TripStore.DEFAULT_TRIP_ID;
+  var meta = null;
+  var doc = null;
+  var keys = null;
+  var days = null;
+  try{
+    meta = TripStore.getTripMeta(requestedId);
+    if(!meta || !meta.id) throw new Error("missing trip meta");
+    keys = TripStore.storageKeysForTrip(meta.id);
+    doc = getResolvedDocForTrip(meta.id);
+    if(!doc || !Array.isArray(doc.days) || !doc.days.length) throw new Error("missing trip days");
+    days = doc.days;
+    if(!days[0] || typeof days[0].city !== "string") throw new Error("invalid day schema");
+  }catch(err){
+    if(requestedId !== TripStore.DEFAULT_TRIP_ID){
+      try{ TripStore.setActiveTripId(TripStore.DEFAULT_TRIP_ID); }catch(e){}
+      if(typeof showToast === "function") showToast("该行程数据异常，已自动回退到默认日本行程");
+      return applyActiveTrip(TripStore.DEFAULT_TRIP_ID, true);
+    }
+    if(typeof showToast === "function") showToast("行程数据异常，请刷新页面重试");
+    return;
   }
-  showPage(initIdx, true);
-  renderHotelQuickCards();
-  renderPhrase();
-  if(typeof refreshFxView === "function") refreshFxView();
-  if(typeof refreshTaxView === "function") refreshTaxView();
-  initTabExpenseForm();
-  renderExpCfg();
-  renderExpImport();
-  renderExpBackup();
-  renderExp();
-  renderTripKit();
-  renderBudget();
-  renderTips();
-  initTravelWeather();
-  updateSyncPillUI();
-  fetchLiveRate(false);
+
+  var coreRendered = false;
+  try{
+    ACTIVE_TRIP = meta;
+    PLAN_KEY = keys.plan;
+    DONE_KEY = keys.done;
+    MEAL_PICK_KEY = keys.meal;
+    PACK_KEY = keys.pack;
+    XP_KEY = keys.exp;
+    TAX_KEY = keys.tax;
+    XP_RATE_KEY = keys.rate;
+    XP_RATE_TS_KEY = keys.rateTs;
+    XP_RATE_MANUAL_KEY = keys.rateManual;
+    LAST_DAY_KEY = keys.lastDay;
+    SYNC_META_KEY = keys.syncMeta;
+    WX_CACHE_KEY = keys.wx;
+    JMA_CACHE_KEY = keys.jma;
+
+    DAYS = days;
+    TRIP_DATES = (Array.isArray(doc.tripDates) && doc.tripDates.length === DAYS.length)
+      ? doc.tripDates
+      : DAYS.map(function(d){ return d.iso || ""; });
+    TRIP_START = TRIP_DATES[0] || meta.startDate || "";
+    TRIP_END = TRIP_DATES[TRIP_DATES.length - 1] || meta.endDate || "";
+    HOTEL_CARDS = doc.hotels || {};
+    HOTEL_META = Array.isArray(doc.hotelMeta) ? doc.hotelMeta : [];
+    FLIGHTS = Array.isArray(doc.flights) ? doc.flights : [];
+    PACK_GROUPS = Array.isArray(doc.packGroups) ? doc.packGroups : [];
+    EMERGENCY_CONTACTS = doc.emergency || { urgent:[], list:[] };
+    TIPS = Array.isArray(doc.tips) ? doc.tips : [];
+    PHRASES = Array.isArray(doc.phrases) ? doc.phrases : [];
+    BUDGET = Array.isArray(doc.budgetSummary) ? doc.budgetSummary : [];
+    XP_BUDGET = doc.xpBudget || { "餐饮":1500, "交通":600, "门票/玩乐":500, "购物":1000, "住宿":2000, "其他":0 };
+    XP_DEFAULT_RATE = tripCur().defaultRate;
+    EDIT_DAY_SLOT = -1;
+    OPEN_OVERRIDE = {};
+
+    updateTripMastheadUI();
+    renderNav();
+    renderDays();
+    var initIdx = getTodayTripIdx();
+    if(initIdx < 0){
+      try{
+        var savedDay = parseInt(localStorage.getItem(LAST_DAY_KEY), 10);
+        initIdx = (!isNaN(savedDay) && savedDay >= 0 && savedDay < DAYS.length) ? savedDay : 0;
+      }catch(e){ initIdx = 0; }
+    }
+    showPage(initIdx, true);
+    coreRendered = true;
+  }catch(err){
+    coreRendered = false;
+  }
+
+  if(!coreRendered){
+    if(meta.id !== TripStore.DEFAULT_TRIP_ID){
+      try{ TripStore.setActiveTripId(TripStore.DEFAULT_TRIP_ID); }catch(e){}
+      if(typeof showToast === "function") showToast("该行程数据异常，已自动回退到默认日本行程");
+      return applyActiveTrip(TripStore.DEFAULT_TRIP_ID, true);
+    }
+    if(typeof showToast === "function") showToast("行程渲染异常，请刷新页面重试");
+    return;
+  }
+
+  /* Core first screen rendered successfully -> now persist active trip selection */
+  TripStore.setActiveTripId(meta.id);
+
+  /* Secondary modules: isolate failures so one bad section never bricks the app */
+  try{ renderHotelQuickCards(); }catch(e){}
+  try{ renderPhrase(); }catch(e){}
+  try{ if(typeof refreshFxView === "function") refreshFxView(); }catch(e){}
+  try{ if(typeof refreshTaxView === "function") refreshTaxView(); }catch(e){}
+  try{ initTabExpenseForm(); }catch(e){}
+  try{ renderExpCfg(); }catch(e){}
+  try{ renderExpImport(); }catch(e){}
+  try{ renderExpBackup(); }catch(e){}
+  try{ renderExp(); }catch(e){}
+  try{ renderTripKit(); }catch(e){}
+  try{ renderBudget(); }catch(e){}
+  try{ renderTips(); }catch(e){}
+  try{ initTravelWeather(); }catch(e){}
+  try{ updateSyncPillUI(); }catch(e){}
+  try{ fetchLiveRate(false); }catch(e){}
   if(!skipRemotePull && cloudGetRoom()) cloudSyncNow(false);
 }
 
 window.TripApp = {
-  switchTrip: function(tripId){ applyActiveTrip(tripId, false); },
-  reloadActiveTrip: function(){ applyActiveTrip(ACTIVE_TRIP.id, true); },
+  switchTrip: function(tripId){
+    _tripSwitchEpoch++;
+    if(_cloudDebounceTimer){ clearTimeout(_cloudDebounceTimer); _cloudDebounceTimer = null; }
+    applyActiveTrip(tripId, false);
+  },
+  reloadActiveTrip: function(){
+    _tripSwitchEpoch++;
+    if(_cloudDebounceTimer){ clearTimeout(_cloudDebounceTimer); _cloudDebounceTimer = null; }
+    applyActiveTrip(ACTIVE_TRIP.id, true);
+    if(typeof cloudGetRoom === "function" && cloudGetRoom()) cloudSyncNow(false);
+  },
+  syncNow: function(manual){
+    if(typeof cloudSyncNow === "function") return cloudSyncNow(!!manual);
+    return Promise.resolve(false);
+  },
   getResolvedDocForTrip: getResolvedDocForTrip,
   getEditableActiveDoc: function(){ return getResolvedDocForTrip(ACTIVE_TRIP.id); },
   getSourceDayAtSlot: function(slotIdx){ return planSourceDay(slotIdx, planLoad()); },
@@ -8755,7 +10074,11 @@ window.TripApp = {
   },
   getCurrentBudget: function(){ return XP_BUDGET; },
   commitActiveDoc: function(doc, opts){
-    doc.updatedAt = Date.now();
+    if(!doc) return;
+    var prevDoc = getResolvedDocForTrip(ACTIVE_TRIP.id);
+    var baseTs = Math.max(Number(doc.updatedAt) || 0, Number(prevDoc && prevDoc.updatedAt) || 0);
+    doc.updatedAt = nextSyncTs(baseTs);
+    var changedDomains = diffContentDomains(prevDoc, doc);
     TripStore.saveTripDoc(ACTIVE_TRIP.id, doc);
     if(opts && opts.resetDayMap){
       var p = planLoad();
@@ -8769,15 +10092,18 @@ window.TripApp = {
         planSave(p2, { dayId: opts.clearDayOrderFor });
       }
     }
-    cloudMarkDirty("content");
+    cloudMarkDirty("content", null, { domains: changedDomains, docUpdatedAt: doc.updatedAt });
     applyActiveTrip(ACTIVE_TRIP.id, true);
     if(opts && typeof opts.jumpPage === "number"){
       showPage(Math.max(0, Math.min(DAYS.length - 1, opts.jumpPage)), true);
     }
   },
+  handleDayDelete: function(doc, dayIdx){ return handleDayDelete(doc, dayIdx); },
+  shiftDayStateAfterDelete: function(dayId, idx){ planShiftAfterBlockDelete(dayId, idx); },
+  shiftTripDatesForMeta: function(tripId, delta){ return shiftTripDatesForMeta(tripId, delta); },
   markCatalogDirty: function(){
+    _catalogDirty = true;
     updateTripMastheadUI();
-    if(cloudGetRoom()) cloudSyncNow(false);
   },
   toast: showToast
 };
@@ -8813,6 +10139,9 @@ initQuickExpSheet();
 initIcModal();
 initAccordions();
 initDaySwipe();
+initHorizontalWheelScroll();
+initVisualViewportKeyboard();
+initSheetTouchGuard();
 initMultiTripControls();
 renderFixes();
 applyActiveTrip(typeof TripStore !== "undefined" ? TripStore.getActiveTripId() : "jp-2027-hokkaido-tokyo", true);
