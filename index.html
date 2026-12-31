@@ -4607,10 +4607,15 @@ function openQuickExpSheet(prefillNote, prefillCat, editItem){
     curSel.appendChild(o2);
     var wantCur = isEdit ? String(editItem.cur || c.code) : String(pref.cur || c.code);
     if(wantCur !== c.code && wantCur !== "CNY"){
-      /* Preserve a third currency (e.g. USD) when editing instead of silently resetting it */
-      var o3 = document.createElement("option");
-      o3.value = wantCur; o3.textContent = wantCur;
-      curSel.appendChild(o3);
+      if(isEdit){
+        /* Preserve a third currency (e.g. USD) when editing instead of silently resetting it */
+        var o3 = document.createElement("option");
+        o3.value = wantCur; o3.textContent = wantCur;
+        curSel.appendChild(o3);
+      }else{
+        /* A stale pref currency from another trip must not leak into a new entry */
+        wantCur = c.code;
+      }
     }
     curSel.value = wantCur;
   }
@@ -9997,6 +10002,7 @@ function shiftTripDatesForMeta(tripId, deltaDays){
   meta.ts.content = metaTs;
   meta.contentSubTs = Object.assign(cloudDefaultContentSubTs(), meta.contentSubTs || {});
   meta.contentSubTs.days = metaTs;
+  if(Array.isArray(doc.flights) && doc.flights.length) meta.contentSubTs.flights = metaTs;
   meta.dirty = true;
   cloudSaveMetaByKey(keys.syncMeta, meta);
   _catalogDirty = true;

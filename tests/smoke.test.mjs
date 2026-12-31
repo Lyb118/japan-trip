@@ -1249,7 +1249,7 @@ test("10a. AA settlement text follows custom traveler names", () => {
   assert.ok(statsText.includes("小明垫付"), "stats card uses custom traveler name");
 });
 
-test("10b. shiftTripDatesForMeta refreshes flight day text", () => {
+test("10b. shiftTripDatesForMeta refreshes flight day text and flights sub-domain ts", () => {
   const app = createSandbox({ onLine: false });
   const Store = app.TripStore;
   const doc = app.TripApp.getEditableActiveDoc();
@@ -1262,14 +1262,31 @@ test("10b. shiftTripDatesForMeta refreshes flight day text", () => {
   assert.equal(flight.dayIdx, 5, "flight dayIdx unchanged");
   assert.ok(flight.day.startsWith("D6 · "), "flight day nav preserved");
   assert.ok(flight.day.includes(newDay.date), "flight day text reflects shifted date");
+  const keys = Store.storageKeysForTrip(Store.DEFAULT_TRIP_ID);
+  const meta = app.cloudLoadMetaByKey(keys.syncMeta);
+  assert.ok(Number(meta.contentSubTs.flights) > 0, "flights sub-domain ts bumped when flights exist");
 });
 
-test("10c. editing a third-currency bill preserves its currency", () => {
+test("10c. third-currency handling: preserve on edit, fall back to active currency on new entry", () => {
   const app = createSandbox({ onLine: false });
+
+  /* Editing an existing third-currency bill keeps that currency */
   app.openQuickExpSheet(null, null, { id: "x", day: "d1", cat: "餐饮", amt: 10, cur: "USD", note: "", payer: "me", split: "aa" });
-  const curSel = app.document.getElementById("qexpCur");
-  assert.equal(curSel.value, "USD", "third currency kept as selected");
-  assert.ok(curSel.children.some(o => o.value === "USD"), "third currency option appended to select");
+  const curSelEdit = app.document.getElementById("qexpCur");
+  assert.equal(curSelEdit.value, "USD", "third currency kept as selected on edit");
+  assert.ok(curSelEdit.children.some(o => o.value === "USD"), "third currency option appended to select");
+
+  /* New entry with a stale pref currency (JPY) while on a THB trip must not leak JPY */
+  const thai = app.TripStore.createTripFromForm({
+    title: "曼谷行", country: "TH", city: "曼谷", currency: "THB", currencySymbol: "฿",
+    defaultRate: 4.7, startDate: "2027-03-01", endDate: "2027-03-03", travelers: ["我", "她"]
+  });
+  app.localStorage.setItem("jp_local_qexp_pref_v1", JSON.stringify({ cur: "JPY" }));
+  app.TripApp.switchTrip(thai.meta.id);
+  app.openQuickExpSheet("", "");
+  const curSelNew = app.document.getElementById("qexpCur");
+  assert.equal(curSelNew.value, "THB", "new entry falls back to active trip currency");
+  assert.equal(curSelNew.children.some(o => o.value === "JPY"), false, "stale JPY option must not be added for a new entry");
 });
 
 test("10d. syncBodyLock resets --kb-inset to 0 when no sheet is open", () => {
