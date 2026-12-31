@@ -171,6 +171,14 @@
     flex-direction:column;
     gap:12px;
   }
+  /* Desktop: wrap the whole quick dock so every action button stays visible/clickable */
+  .ed-bar{
+    flex-wrap:wrap;
+    overflow-x:visible;
+  }
+  .ed-bar .ed-act{
+    flex:1 1 auto;
+  }
   .daycard-desk-left .ed-hero{margin-top:0!important}
   .daycard-desk-right{
     min-width:0;
@@ -219,6 +227,6 @@
   }
   .tabbar-in{max-width:100%!important;padding:0 10px}
   body{padding-bottom:96px!important}
-  .phr-toast{bottom:88px}
+  .phr-toast{bottom:88px!important}
   .sw-banner{bottom:88px}
 }
